@@ -1,5 +1,101 @@
 # C ABI generator prototype
 
+## Array-only Python packages
+
+Python policy `groups` may be an empty object when `array_groups` contains at
+least one group. No unrelated scalar provider is required for an object/array
+library. A policy still needs a nonempty scalar or array group; malformed group
+settings, reserved names and protected-output checks retain their usual rules.
+`test_python_array_only.py` verifies the generated API and compiled checked/O3
+clients without scalar symbols. Existing scalar-generation and incremental
+array-cache regressions cover unchanged mixed-package behavior.
+
+## Pure free-function completion predicates
+
+An owned-result completion, owned-input `object_preconditions` rule or public
+numeric-record constructor may select an ordinary free predicate:
+
+```json
+{
+  "function": {
+    "source": "src/value_checks.f90",
+    "module": "value_checks",
+    "procedure": "valid_value"
+  },
+  "success": true,
+  "failure_status": 1
+}
+```
+
+This is an alternative to the existing method/component completion rules. Review
+the exact source, module and concrete public function. It must be pure (including
+an implicitly pure elemental function), have one required ordinary scalar
+`type`/`class` argument with only `intent(in)`, and return an ordinary default
+logical scalar through an explicit result name. Imported argument-type aliases
+are resolved against the owning type's exact provider. Optional or additional
+arguments, pointers, coarrays, separate storage attributes, impure functions,
+nonlogical/kind-specific/array results, generic-only or private procedures and
+unreviewed providers are rejected. Numerical validity remains the consumer's
+responsibility; the generator does not infer a predicate or its mathematical rules.
+
+The `success` mapping must be an explicit boolean and `failure_status` a positive
+C integer. `success: false` supports predicates that report invalidity. A failed
+precondition returns before native execution. Failed result or copied-record
+completion preserves the destination, as with method completion. Native-status
+and capacity checks retain their existing order and commit rules.
+
+Imports use deterministic private aliases at module scope, shared by repeated
+predicate uses. Source signatures are inspected afresh on each review; conflicting
+source providers for a module, import collisions and output paths that would
+overwrite predicate sources (including ownership-registry outputs) are rejected.
+No arbitrary Fortran expression or runtime function pointer is accepted.
+
+`test_free_completion_functions.py` compiles checked/optimized C11, C++11 and
+Python clients. It covers aliased provider types, cross-module imports, input
+preconditions, result/copy rollback, inverse predicates, empty records, concurrent
+independent owners, signature/schema rejection and protected source files.
+The focused local checks used GNU Fortran 16.2.0 (MinGW-UCRT r3) and GNU Fortran
+17.0.0 20261129 (experimental), with `-std=f2018 -fimplicit-none
+-Werror=implicit-interface`, checked `-O0 -g -fcheck=all -fbacktrace -ftrapv` and
+optimized `-O3` profiles. Existing completion-code and record-constructor
+regressions passed alongside them. For example, from the repository root:
+
+```bat
+set "PATH=C:\gcc16\mingw64\bin;%PATH%"
+set "CALLBACK_COMPILER_BIN=C:\gcc16\mingw64\bin"
+set "PYTHONPATH=%CD%\build\callback-compiler-runtime;%CD%\tools\cabi_generator;%CD%\tools\cabi_generator\tests"
+build\cabi-generator-venv\Scripts\python.exe -m unittest test_free_completion_functions test_owned_completion_codes test_forward_value_constructors test_raw_value_constructors -v
+```
+
+The local Windows bootstrap in `build/callback-compiler-runtime` registers the
+selected compiler's runtime DLL directory for child Python clients. The generic
+fixture also registers its compiler directory explicitly. Select the GNU 17
+directory for the corresponding compiler run. These focused generator/client
+checks cover this isolated code-generation extension; no numerical code changed,
+and the full FPM numerical suite was not rerun for it.
+
+`bindings/python/tests/test_sparse_predicate_codegen.py` provides a consuming
+SciFort integration, separate from the generic tool fixtures. It generates an
+array-only package and C adapters against the actual `src/sparse.f90` CSR/CSC
+types, `valid_csr`/`valid_csc`, dense constructors and dense conversions. Checked
+and optimized C11/C++11/Python clients validate copied inputs, capacity counts,
+empty matrices, invalid replacements and concurrent independent owners. It uses
+the existing native numerical code unchanged. This fixture validates generator
+capabilities; the complete production sparse API is a separate integration batch.
+
+The local integration checks used both compiler directories above, with system
+Python (NumPy installed) and the optional generator dependencies available:
+
+```bat
+set "PATH=C:\gcc16\mingw64\bin;%PATH%"
+set "PYTHONPATH=%CD%\build\cabi-generator-venv\Lib\site-packages;%CD%\bindings\python;%CD%\bindings\python\tests"
+python -m unittest test_sparse_predicate_codegen -v
+```
+
+The fixture skips when fparser is unavailable; ordinary generated-package users
+do not need the generator dependency. No other consuming-project integration is
+claimed by these generic and SciFort-specific checks.
+
 ## Reviewed public numeric record constructors
 
 A forwarding configuration may contain `value_constructors`, alongside or

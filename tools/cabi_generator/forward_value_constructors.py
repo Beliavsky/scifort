@@ -10,7 +10,7 @@ import fortran_lines
 import generate
 
 
-def prepare(entry, config, tree, root, types, comment, dtype):
+def prepare(entry, config, tree, root, types, comment, dtype, *, completion_imports=None):
     required = {'name', 'type', 'destination', 'components', 'completion',
                 'description', 'argument_docs'}
     if not isinstance(entry, dict) or set(entry) != required:
@@ -116,7 +116,7 @@ def prepare(entry, config, tree, root, types, comment, dtype):
         body += ['        '+status+'=0']
     else:
         body += forward_owned_results.completion_lines(entry['completion'], label, tree,
-                                                      config, root, types, actual='fb_value')
+            config, root, types, actual='fb_value', imports=completion_imports)
     body += ['        if ('+status+'/=0) return',
              '        call move_alloc(fb_value,fb_destination%value)',
              '    end subroutine '+entry['name']]

@@ -1,3 +1,15 @@
+## Free-predicate completion and array-only generation (2026-12-13)
+
+The predicate metadata review, module-import collection, array-only Python policy
+support and generic/consuming integration tests are original MIT code. No numerical
+implementation, dependency or external code is imported. Predicate meanings and
+failure-status mappings remain consumer configuration; the tool contains no
+SciFort algorithm/type policy. The consuming integration compiles the existing
+MIT `src/sparse.f90` and `src/kinds.f90` unchanged to verify generated CSR/CSC
+construction, validity and conversion interfaces. It does not copy or translate
+another numerical library's implementation and makes no claim about integrations
+with other projects. Existing sparse numerical provenance remains authoritative.
+
 ## Regular-grid interpolation foreign interfaces (2026-12-13)
 
 The consuming ownership/forwarding/C/Python policies, generated adapters,

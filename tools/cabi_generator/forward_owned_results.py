@@ -7,6 +7,7 @@ import audit_parser
 import discover
 import generate
 import forward_methods
+import forward_completion_functions
 
 
 def readonly_method(method, label, config, root, types):
@@ -47,17 +48,25 @@ def ordinary_result(node, name):
                 raise ValueError('reviewed method result must be an ordinary scalar')
 
 
-def completion_lines(completion, label, tree, config, root, types, actual='fb_result'):
-    """Validate an integer status or explicitly mapped logical result method."""
+def completion_lines(completion, label, tree, config, root, types, actual='fb_result',
+                     *, imports=None):
+    """Validate a status component/method or an explicitly mapped logical predicate."""
     if not isinstance(completion, dict) or set(completion) not in (
-            {'component'}, {'method'}, {'method', 'success', 'failure_status'}):
-        raise ValueError('owned result completion requires one public component or method')
+            {'component'}, {'method'}, {'method', 'success', 'failure_status'},
+            {'function', 'success', 'failure_status'}):
+        raise ValueError('owned result completion requires a reviewed component, method or pure function')
     predicate = 'success' in completion
     if predicate:
         if (type(completion['success']) is not bool
                 or type(completion['failure_status']) is not int
                 or not 0 < completion['failure_status'] < 2**31):
             raise ValueError('logical completion needs boolean success and positive C integer failure_status')
+    if 'function' in completion:
+        alias = forward_completion_functions.prepare(completion['function'], label, config,
+                                                      root, types, imports)
+        expected = '.true.' if completion['success'] else '.false.'
+        return ['        '+config['status_argument']+'=merge(0,'+str(completion['failure_status'])+','
+                +alias+'('+actual+') .eqv. '+expected+')']
     if 'component' in completion:
         return forward_methods.status_lines(
             dict(argument='value', component=completion['component']),
@@ -123,7 +132,7 @@ def preconditions(entry, tree, config, root, types, objects):
             actual = temporary
             completion = evaluation['completion']
         output['lines'] += completion_lines(completion, label, tree, config, root, types,
-                                             actual=actual)
+            actual=actual, imports=objects.setdefault('completion_imports', {}))
         output['lines'].append('        if ('+config['status_argument']+'/=0) return')
     return output
 
@@ -154,7 +163,8 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
                                  and not a.get('_native_completion_output')
                                  for a in args):
         raise ValueError('owned result functions currently require read-only native inputs')
-    finish = completion_lines(policy['completion'],label,tree,config,root,types)
+    finish = completion_lines(policy['completion'],label,tree,config,root,types,
+                              imports=objects.setdefault('completion_imports', {}))
     pointer = 'fb_result_destination'
     objects['declarations'] += ['        type('+spec['box']+'), pointer :: '+pointer,
         '        type('+spec['alias']+'), allocatable :: fb_result',

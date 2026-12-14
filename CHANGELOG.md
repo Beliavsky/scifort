@@ -1,3 +1,14 @@
+## 2026-12-13 - Free completion predicates and array-only Python generation
+
+- Review pure public scalar-logical functions as owned-result, input-precondition
+  and copied-record completion predicates, including imported type aliases.
+- Deduplicate module-level imports and protect predicate providers from output
+  overwrites; retain native status, capacity and destination commit semantics.
+- Generate Python packages containing only array/object groups without a dummy
+  scalar provider; preserve mixed-package validation and cache behavior.
+- Add compiled generic and actual SciFort CSR/CSC C/C++/Python integration checks.
+  Complete production sparse interfaces remain a following integration batch.
+
 ## 2026-12-13 - Regular-grid interpolation foreign interfaces
 
 - Add 26 generated C/Python entries for axis records, real/complex regular-grid
