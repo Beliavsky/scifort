@@ -110,10 +110,10 @@ introduced.
 
 ## Coverage still to add
 
-This batch covers real sparse systems. Complex sparse solvers and operator
-callback entry points remain separate interface work. Persistent LGMRES/GCROT
-recycle arrays need an owned-state protocol before their full native contracts
-can cross C. Matrix-exponential/Krylov action routines and copied nested factor
+This batch covers real sparse systems. The subsequent
+[persistent-basis interfaces](sparse_recycling_c_api.md) expose LGMRES/GCROT
+recycle arrays through caller-owned states. Complex sparse solvers and operator
+callback entry points remain separate interface work. Matrix-exponential/Krylov action routines and copied nested factor
 fields also remain to be exposed. These gaps do not reduce the project-wide
 objective of covering every public native procedure.
 

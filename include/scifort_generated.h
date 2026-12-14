@@ -682,6 +682,8 @@
 #include "scifort_generated_sparse_matrix_functions.h"
 #include "scifort_generated_sparse_norms.h"
 #include "scifort_generated_sparse_ownership.h"
+#include "scifort_generated_sparse_recycle_state.h"
+#include "scifort_generated_sparse_recycled.h"
 #include "scifort_generated_sparse_spectral.h"
 #include "scifort_generated_sparse_storage_fields.h"
 #include "scifort_generated_spatial_distance.h"

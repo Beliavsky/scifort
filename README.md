@@ -237,6 +237,8 @@ and grid Laplacians.
 traversals, shortest paths, graph Laplacians, exact flow totals and bipartite matching.
 [Sparse solver interfaces](docs/sparse_solver_c_api.md) add iterative and direct
 systems, owned LU/ILU factors, least squares, selected spectra and matrix norms.
+[Persistent sparse solver bases](docs/sparse_recycling_c_api.md) retain LGMRES
+and GCROT directions in independent caller-owned states.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6948 |
+| exports | 6965 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5502 |
+| array_adapters | 5517 |
 | elementwise | 1192 |
-| python | 6694 |
+| python | 6709 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -6243,6 +6243,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_box_laplacian |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_lil |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_lu |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_recycle |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_count |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_mask |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bsr |  |  |  |  |  |
@@ -6261,6 +6262,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_type_laplacian |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_lil |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_lu |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_recycle |  |  |  |  |  |
 | scifort_sparse_ownership | ilu_create |  |  | scifort_sparse_ilu_create |  | sparse_ownership.ilu_create |
 | scifort_sparse_ownership | ilu_destroy |  |  | scifort_sparse_ilu_destroy |  | sparse_ownership.ilu_destroy |
 | scifort_sparse_ownership | laplacian_create |  |  | scifort_sparse_laplacian_create |  | sparse_ownership.laplacian_create |
@@ -6269,6 +6271,21 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | lil_destroy |  |  | scifort_sparse_lil_destroy |  | sparse_ownership.lil_destroy |
 | scifort_sparse_ownership | lu_create |  |  | scifort_sparse_lu_create |  | sparse_ownership.lu_create |
 | scifort_sparse_ownership | lu_destroy |  |  | scifort_sparse_lu_destroy |  | sparse_ownership.lu_destroy |
+| scifort_sparse_ownership | recycle_create |  |  | scifort_sparse_recycle_create |  | sparse_ownership.recycle_create |
+| scifort_sparse_ownership | recycle_destroy |  |  | scifort_sparse_recycle_destroy |  | sparse_ownership.recycle_destroy |
+| scifort_sparse_recycle_state_bridge | recycle_allocated |  |  | scifort_sparse_recycle_allocated |  | sparse_recycle_state.recycle_allocated |
+| scifort_sparse_recycle_state_bridge | recycle_clear |  |  | scifort_sparse_recycle_clear |  | sparse_recycle_state.recycle_clear |
+| scifort_sparse_recycle_state_bridge | recycle_from_vectors |  |  | scifort_sparse_recycle_from_vectors |  | sparse_recycle_state.recycle_from_vectors |
+| scifort_sparse_recycle_state_bridge | recycle_valid |  |  | scifort_sparse_recycle_valid |  | sparse_recycle_state.recycle_valid |
+| scifort_sparse_recycle_state_bridge | recycle_vectors |  |  | scifort_sparse_recycle_vectors |  | sparse_recycle_state.recycle_vectors |
+| scifort_sparse_recycled_bridge | gcrotmk |  |  | scifort_sparse_gcrotmk |  | sparse_recycled.gcrotmk |
+| scifort_sparse_recycled_bridge | gcrotmk_ilu |  |  | scifort_sparse_gcrotmk_ilu |  | sparse_recycled.gcrotmk_ilu |
+| scifort_sparse_recycled_bridge | gcrotmk_ilu_recycle |  |  | scifort_sparse_gcrotmk_ilu_recycle |  | sparse_recycled.gcrotmk_ilu_recycle |
+| scifort_sparse_recycled_bridge | gcrotmk_recycle |  |  | scifort_sparse_gcrotmk_recycle |  | sparse_recycled.gcrotmk_recycle |
+| scifort_sparse_recycled_bridge | lgmres |  |  | scifort_sparse_lgmres |  | sparse_recycled.lgmres |
+| scifort_sparse_recycled_bridge | lgmres_ilu |  |  | scifort_sparse_lgmres_ilu |  | sparse_recycled.lgmres_ilu |
+| scifort_sparse_recycled_bridge | lgmres_ilu_recycle |  |  | scifort_sparse_lgmres_ilu_recycle |  | sparse_recycled.lgmres_ilu_recycle |
+| scifort_sparse_recycled_bridge | lgmres_recycle |  |  | scifort_sparse_lgmres_recycle |  | sparse_recycled.lgmres_recycle |
 | scifort_sparse_spectral_bridge | eigs |  |  | scifort_sparse_eigs |  | sparse_spectral.eigs |
 | scifort_sparse_spectral_bridge | eigs_arnoldi |  |  | scifort_sparse_eigs_arnoldi |  | sparse_spectral.eigs_arnoldi |
 | scifort_sparse_spectral_bridge | eigsh |  |  | scifort_sparse_eigsh |  | sparse_spectral.eigsh |

@@ -200,6 +200,16 @@
           "type": "csr_matrix"
         }
       ]
+    },
+    "recycle": {
+      "source": "src/c_api/sparse_solver_state.f90",
+      "module": "scifort_sparse_solver_state",
+      "type": "sparse_recycle_state",
+      "create": "recycle_create",
+      "destroy": "recycle_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
     }
   },
   "output": "src/c_api/generated/sparse_ownership.f90"

@@ -1,3 +1,12 @@
+## 2026-12-14 - Generated persistent sparse solver bases
+
+- Add eight LGMRES/GCROT numerical entries with optional ILU and persistent
+  basis owners, plus seven state lifecycle/query/copy entries.
+- Preserve unallocated and allocated-empty states, copied vectors and exact
+  native convergence codes without exposing Fortran array descriptors to C.
+- Generate component forwarding and transaction checks from consumer policies;
+  retain the existing native numerical implementations.
+
 ## 2026-12-14 - Generated real sparse solver foreign interfaces
 
 - Add 61 generated solver entries and four shared LU/ILU lifecycle exports.

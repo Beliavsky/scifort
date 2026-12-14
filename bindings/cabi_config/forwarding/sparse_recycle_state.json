@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/sparse_solver_state.f90",
+  "native_module": "scifort_sparse_solver_state",
+  "module": "scifort_sparse_recycle_state_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "recycle_valid",
+      "target": "valid_recycle_state",
+      "description": "Check finite values in an unallocated, empty or populated solver basis.",
+      "shapes": {},
+      "argument_docs": {
+        "state": "live persistent solver basis owner",
+        "info": "zero success; transport allocation 8; invalid owner 9",
+        "values_out": "native predicate result"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "recycle",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "recycle_allocated",
+      "target": "recycle_state_allocated",
+      "description": "Distinguish an unallocated basis from an allocated empty matrix.",
+      "shapes": {},
+      "argument_docs": {
+        "state": "live persistent solver basis owner",
+        "info": "zero success; transport allocation 8; invalid owner 9",
+        "values_out": "native predicate result"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "recycle",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "recycle_clear",
+      "target": "clear_recycle_state",
+      "description": "Restore the unallocated initial solver basis.",
+      "shapes": {},
+      "argument_docs": {
+        "state": "live persistent solver basis owner",
+        "info": "zero success; transport allocation 8; invalid owner 9"
+      },
+      "owned_arguments": {
+        "state": {
+          "type": "recycle",
+          "access": "transactional"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_recycle_state_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json",
+  "value_constructors": [
+    {
+      "name": "recycle_from_vectors",
+      "type": "recycle",
+      "destination": "destination",
+      "components": {
+        "vectors": [
+          "n_vectors1",
+          "n_vectors2"
+        ]
+      },
+      "completion": {
+        "function": {
+          "source": "src/c_api/sparse_solver_state.f90",
+          "module": "scifort_sparse_solver_state",
+          "procedure": "valid_recycle_state"
+        },
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Copy a finite persistent sparse solver basis.",
+      "argument_docs": {
+        "vectors": "copied finite correction/search directions; any extents",
+        "destination": "distinct live destination; preserved on failure",
+        "info": "zero success; nonfinite values 1; allocation 8; invalid buffers 9"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "recycle_vectors",
+      "type": "recycle",
+      "component": "vectors",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1",
+        "n_values2"
+      ],
+      "sizes": [
+        "used_values1",
+        "used_values2"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy persistent sparse solver directions without borrowing storage.",
+      "argument_docs": {
+        "state": "live persistent solver basis owner",
+        "values": "copied basis matrix; zero extents if unallocated",
+        "used_values1": "required row count",
+        "used_values2": "required column count",
+        "info": "zero success; invalid owner/capacity 9"
+      }
+    }
+  ]
+}

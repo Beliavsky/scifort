@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 36,
+  "generated_symbol_count": 38,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -933,6 +933,11 @@
       "state": "excluded"
     },
     {
+      "procedure": "fb_owned_box_recycle",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
       "procedure": "fb_owned_type_bool_count",
       "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
@@ -1019,6 +1024,11 @@
     },
     {
       "procedure": "fb_owned_type_lu",
+      "reason": "Internal owned type; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_recycle",
       "reason": "Internal owned type; C uses opaque handles.",
       "state": "excluded"
     },
@@ -1261,9 +1271,69 @@
       "symbols": [
         "scifort_sparse_lu_destroy"
       ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_sparse_recycle_destroy",
+          "type": "sparse_recycle"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "recycle_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_recycle_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_sparse_recycle_destroy",
+          "type": "sparse_recycle"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "recycle_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_recycle_destroy"
+      ]
     }
   ],
-  "public_api_count": 72,
+  "public_api_count": 76,
   "source": "src/c_api/generated/sparse_ownership.f90",
-  "source_sha256": "fefd40f44758e4b9f06dd39e2b5d583f2d79c95cbdd5d40032c9540ee3bda786"
+  "source_sha256": "55bc2783581a23e6d0252bd4a64c5347bb91a6a0894524a291f2db1b5a55fc78"
 }

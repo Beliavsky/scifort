@@ -1,0 +1,223 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "state",
+        "values_out",
+        "info"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_recycle_destroy",
+          "type": "sparse_recycle"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "recycle_allocated",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_recycle_allocated"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "info"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_recycle_destroy",
+          "type": "sparse_recycle"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "recycle_clear",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_recycle_clear"
+      ]
+    },
+    {
+      "arguments": [
+        "vectors",
+        "destination",
+        "info"
+      ],
+      "dimension_order": [
+        "n_vectors1",
+        "n_vectors2"
+      ],
+      "dimensions": {
+        "n_vectors1": 0,
+        "n_vectors2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_recycle_destroy",
+          "type": "sparse_recycle"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "recycle_from_vectors",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_vectors1": {
+            "argument": "vectors",
+            "axis": 1
+          },
+          "n_vectors2": {
+            "argument": "vectors",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_vectors1": 0,
+          "n_vectors2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "vectors": [
+          "n_vectors1",
+          "n_vectors2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_recycle_from_vectors"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values_out",
+        "info"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_recycle_destroy",
+          "type": "sparse_recycle"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "recycle_valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_recycle_valid"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "used_values2",
+        "info"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_recycle_destroy",
+          "type": "sparse_recycle"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "recycle_vectors",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_recycle_vectors"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/generated/sparse_recycle_state_bridge.f90",
+  "source_sha256": "541e7a3dde1056a2f85e865a631770b253f7f8b18fdd751145da87f1ba650ca4"
+}

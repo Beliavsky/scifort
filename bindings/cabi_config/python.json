@@ -40356,6 +40356,77 @@
         }
       },
       "dimension_defaults": {}
+    },
+    "sparse_recycle_state": {
+      "manifests": [
+        "bindings/cabi_config/sparse_recycle_state.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "recycle_vectors": {
+          "n_values1": 0,
+          "n_values2": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_recycled": {
+      "manifests": [
+        "bindings/cabi_config/sparse_recycled.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "lgmres": {
+          "n_x1": 0
+        },
+        "lgmres_recycle": {
+          "n_x1": 0
+        },
+        "lgmres_ilu": {
+          "n_x1": 0
+        },
+        "lgmres_ilu_recycle": {
+          "n_x1": 0
+        },
+        "gcrotmk": {
+          "n_x1": 0
+        },
+        "gcrotmk_recycle": {
+          "n_x1": 0
+        },
+        "gcrotmk_ilu": {
+          "n_x1": 0
+        },
+        "gcrotmk_ilu_recycle": {
+          "n_x1": 0
+        }
+      },
+      "dimension_defaults": {
+        "lgmres": {
+          "n_x01": 0
+        },
+        "lgmres_recycle": {
+          "n_x01": 0
+        },
+        "lgmres_ilu": {
+          "n_x01": 0
+        },
+        "lgmres_ilu_recycle": {
+          "n_x01": 0
+        },
+        "gcrotmk": {
+          "n_x01": 0
+        },
+        "gcrotmk_recycle": {
+          "n_x01": 0
+        },
+        "gcrotmk_ilu": {
+          "n_x01": 0
+        },
+        "gcrotmk_ilu_recycle": {
+          "n_x01": 0
+        }
+      }
     }
   },
   "reduction_facades": {

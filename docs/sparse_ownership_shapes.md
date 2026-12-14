@@ -402,3 +402,25 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `sparse_lu` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_lu_destroy`; copied aliases become invalid.
+
+## recycle_create
+
+Manage an independently owned persistent sparse solver basis.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_recycle` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_recycle_destroy`; copied aliases become invalid.
+
+## recycle_destroy
+
+Manage an independently owned persistent sparse solver basis.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_recycle` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_recycle_destroy`; copied aliases become invalid.

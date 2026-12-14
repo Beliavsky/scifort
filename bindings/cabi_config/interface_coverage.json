@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5502,
+    "array_adapters": 5517,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6948,
-    "python": 6694,
+    "exports": 6965,
+    "python": 6709,
     "scalar": 1192
   },
   "procedures": [
@@ -41722,6 +41722,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_recycle",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_bool_count",
       "scalar_generated": false
     },
@@ -41845,6 +41852,13 @@
       "scalar_generated": false
     },
     {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_recycle",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_sparse_ilu_create",
       "module": "scifort_sparse_ownership",
       "procedure": "ilu_create",
@@ -41891,6 +41905,96 @@
       "module": "scifort_sparse_ownership",
       "procedure": "lu_destroy",
       "python": "sparse_ownership.lu_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_recycle_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "recycle_create",
+      "python": "sparse_ownership.recycle_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_recycle_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "recycle_destroy",
+      "python": "sparse_ownership.recycle_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_recycle_allocated",
+      "module": "scifort_sparse_recycle_state_bridge",
+      "procedure": "recycle_allocated",
+      "python": "sparse_recycle_state.recycle_allocated"
+    },
+    {
+      "array_adapter": "scifort_sparse_recycle_clear",
+      "module": "scifort_sparse_recycle_state_bridge",
+      "procedure": "recycle_clear",
+      "python": "sparse_recycle_state.recycle_clear"
+    },
+    {
+      "array_adapter": "scifort_sparse_recycle_from_vectors",
+      "module": "scifort_sparse_recycle_state_bridge",
+      "procedure": "recycle_from_vectors",
+      "python": "sparse_recycle_state.recycle_from_vectors"
+    },
+    {
+      "array_adapter": "scifort_sparse_recycle_valid",
+      "module": "scifort_sparse_recycle_state_bridge",
+      "procedure": "recycle_valid",
+      "python": "sparse_recycle_state.recycle_valid"
+    },
+    {
+      "array_adapter": "scifort_sparse_recycle_vectors",
+      "module": "scifort_sparse_recycle_state_bridge",
+      "procedure": "recycle_vectors",
+      "python": "sparse_recycle_state.recycle_vectors"
+    },
+    {
+      "array_adapter": "scifort_sparse_gcrotmk",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "gcrotmk",
+      "python": "sparse_recycled.gcrotmk"
+    },
+    {
+      "array_adapter": "scifort_sparse_gcrotmk_ilu",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "gcrotmk_ilu",
+      "python": "sparse_recycled.gcrotmk_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_gcrotmk_ilu_recycle",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "gcrotmk_ilu_recycle",
+      "python": "sparse_recycled.gcrotmk_ilu_recycle"
+    },
+    {
+      "array_adapter": "scifort_sparse_gcrotmk_recycle",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "gcrotmk_recycle",
+      "python": "sparse_recycled.gcrotmk_recycle"
+    },
+    {
+      "array_adapter": "scifort_sparse_lgmres",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "lgmres",
+      "python": "sparse_recycled.lgmres"
+    },
+    {
+      "array_adapter": "scifort_sparse_lgmres_ilu",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "lgmres_ilu",
+      "python": "sparse_recycled.lgmres_ilu"
+    },
+    {
+      "array_adapter": "scifort_sparse_lgmres_ilu_recycle",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "lgmres_ilu_recycle",
+      "python": "sparse_recycled.lgmres_ilu_recycle"
+    },
+    {
+      "array_adapter": "scifort_sparse_lgmres_recycle",
+      "module": "scifort_sparse_recycled_bridge",
+      "procedure": "lgmres_recycle",
+      "python": "sparse_recycled.lgmres_recycle"
     },
     {
       "array_adapter": "scifort_sparse_eigs",

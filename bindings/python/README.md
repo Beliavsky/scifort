@@ -6057,3 +6057,7 @@ groups retain the native one-based conventions and explicit capacity protocols.
 `api.sparse.linalg`: iterative and direct solves, owned LU/ILU factors,
 least squares, selected eigenpairs/singular triplets, matrix powers/inverses and
 norms. Numerical completion codes are retained separately from call-level errors.
+
+[Persistent sparse solver bases](../../docs/sparse_recycling_c_api.md) add
+`recycle_state()`, `lgmres` and `gcrotmk`, including ILU combinations, copied
+directions and transactional state updates.

@@ -43,7 +43,9 @@
     "fb_owned_type_lu": "Internal owned type; C uses opaque handles.",
     "fb_owned_box_lu": "Internal owned type; C uses opaque handles.",
     "fb_owned_type_ilu": "Internal owned type; C uses opaque handles.",
-    "fb_owned_box_ilu": "Internal owned type; C uses opaque handles."
+    "fb_owned_box_ilu": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_recycle": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_recycle": "Internal owned type; C uses opaque handles."
   },
   "subroutines": {
     "csr_create": {
@@ -795,6 +797,48 @@
         "handle": {
           "type": "sparse_ilu",
           "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "recycle_create": {
+      "symbol": "scifort_sparse_recycle_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage an independently owned persistent sparse solver basis.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_recycle",
+          "release_symbol": "scifort_sparse_recycle_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "recycle_destroy": {
+      "symbol": "scifort_sparse_recycle_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage an independently owned persistent sparse solver basis.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_recycle",
+          "release_symbol": "scifort_sparse_recycle_destroy"
         }
       },
       "argument_docs": {

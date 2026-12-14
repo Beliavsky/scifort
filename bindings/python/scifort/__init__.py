@@ -81,7 +81,7 @@ from .sparse import SPARSE_GROUPS, Sparse, SparseMatrix
 from .sparse_coo import COO_GROUPS, SparseND
 from .sparse_storage import STORAGE_GROUPS, SparseMask, SparseCounts, EditableSparseMatrix, GridLaplacian
 from .sparse_graph import GRAPH_GROUPS, Graphs, Graph, BipartiteGraph
-from .sparse_solvers import (SOLVER_GROUPS, SparseSolvers, SparseFactor, SparseSolveResult,
+from .sparse_solvers import (SOLVER_GROUPS, SparseSolvers, SparseFactor, SparseRecycle, SparseSolveResult,
                              SparseEigenResult, SparseSVDResult)
 
 
@@ -207,4 +207,4 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'FitpackTCK', 'FitpackContinuation', 'BivariateTCK', 'SphereSpline', 'AAA',
            'RegularGridInterpolator', 'SparseMatrix', 'SparseND', 'SparseMask', 'SparseCounts',
            'EditableSparseMatrix', 'GridLaplacian', 'Graphs', 'Graph', 'BipartiteGraph',
-           'SparseSolvers', 'SparseFactor', 'SparseSolveResult', 'SparseEigenResult', 'SparseSVDResult']
+           'SparseSolvers', 'SparseFactor', 'SparseRecycle', 'SparseSolveResult', 'SparseEigenResult', 'SparseSVDResult']

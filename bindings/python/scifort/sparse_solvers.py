@@ -2,10 +2,11 @@
 """Sparse solver conventions above the generated C ABI; all arrays are copies."""
 from dataclasses import dataclass
 import numpy as np
-from .sparse import SparseMatrix, _checked, _owner
+from .sparse import SparseMatrix, _checked, _owner, _capacity
 
 SOLVER_GROUPS = ('sparse_iterative', 'sparse_least_squares', 'sparse_spectral',
-                 'sparse_direct', 'sparse_factors', 'sparse_matrix_functions', 'sparse_norms')
+                 'sparse_direct', 'sparse_factors', 'sparse_matrix_functions', 'sparse_norms',
+                 'sparse_recycled', 'sparse_recycle_state')
 
 
 @dataclass(frozen=True)
@@ -102,6 +103,54 @@ class SparseFactor:
             self._handle, array, **extents))
 
 
+class SparseRecycle:
+    """Caller-owned persistent solver directions; allocation state is preserved."""
+    def __init__(self, groups, handle):
+        self._groups, self._handle = groups, handle
+    @property
+    def closed(self):
+        return self._handle.closed
+    @property
+    def allocated(self):
+        return bool(_checked(self._groups['sparse_recycle_state'].recycle_allocated(self._handle))['values_out'])
+    @property
+    def valid(self):
+        if self.closed:return False
+        return bool(_checked(self._groups['sparse_recycle_state'].recycle_valid(self._handle))['values_out'])
+    @property
+    def vectors(self):
+        with self._handle._lock:
+            return _capacity(self._groups['sparse_recycle_state'], 'recycle_vectors', self._handle)['values']
+    def update(self, vectors):
+        vectors = _real_array(vectors, 2)
+        _checked(self._groups['sparse_recycle_state'].recycle_from_vectors(vectors, destination=self._handle))
+        return self
+    def clear(self):
+        _checked(self._groups['sparse_recycle_state'].recycle_clear(self._handle))
+        return self
+    def copy(self):
+        with self._handle._lock:
+            result = SparseRecycle(self._groups, _owner(self._groups, 'recycle'))
+            try:
+                if self.allocated:result.update(self.vectors)
+            except BaseException:
+                result.close();raise
+            return result
+    def close(self):
+        self._handle.close()
+    def __enter__(self):
+        if self.closed:raise ValueError('recycle state is closed')
+        return self
+    def __exit__(self, *args):
+        self.close()
+    def __copy__(self):
+        raise TypeError('use the explicit recycle-state copy method')
+    def __deepcopy__(self, memo):
+        return self.__copy__()
+    def __reduce_ex__(self, protocol):
+        raise TypeError('native recycle states cannot be pickled')
+
+
 class SparseSolvers:
     """Real sparse systems, factorizations, least squares and selected spectra.
 
@@ -112,9 +161,11 @@ class SparseSolvers:
     def __init__(self, groups):
         self._groups = groups
 
-    def iterative(self, method, a, b, *, ilu=None, **options):
-        if method not in ('cg', 'bicg', 'cgs', 'qmr', 'tfqmr', 'bicgstab', 'gmres', 'minres'):
+    def iterative(self, method, a, b, *, ilu=None, recycle=None, **options):
+        if method not in ('cg', 'bicg', 'cgs', 'qmr', 'tfqmr', 'bicgstab', 'gmres', 'minres', 'lgmres', 'gcrotmk'):
             raise ValueError('unsupported iterative solver')
+        recycling = method in ('lgmres', 'gcrotmk')
+        state_argument = 'outer_v' if method == 'lgmres' else 'recycle_u'
         h = _matrix(a)
         b = _real_array(b, 1)
         if b.shape != (a.shape[0],):
@@ -122,13 +173,18 @@ class SparseSolvers:
         if options.get('x0') is not None:
             options['x0'] = _real_array(options['x0'], 1)
         if ilu is not None:
-            if method not in ('cgs', 'tfqmr', 'bicgstab', 'gmres'):
+            if method not in ('cgs', 'tfqmr', 'bicgstab', 'gmres', 'lgmres', 'gcrotmk'):
                 raise ValueError('this solver has no native ILU option')
             if not isinstance(ilu, SparseFactor) or ilu._label != 'ilu':
                 raise TypeError('expected a SciFort ILU factor')
             method += '_ilu'
             options['ilu'] = ilu._handle
-        return _solution(getattr(self._groups['sparse_iterative'], method)(
+        if recycle is not None:
+            if not recycling:raise ValueError('this solver has no persistent recycling option')
+            if not isinstance(recycle, SparseRecycle):raise TypeError('expected a SciFort recycle-state owner')
+            method += '_recycle'; options[state_argument] = recycle._handle
+        group = 'sparse_recycled' if recycling else 'sparse_iterative'
+        return _solution(getattr(self._groups[group], method)(
             h, b, n_x1=a.shape[1], **options))
 
     def cg(self, a, b, **options):
@@ -147,6 +203,17 @@ class SparseSolvers:
         return self.iterative('gmres', a, b, **options)
     def minres(self, a, b, **options):
         return self.iterative('minres', a, b, **options)
+    def lgmres(self, a, b, **options):
+        return self.iterative('lgmres', a, b, **options)
+    def gcrotmk(self, a, b, **options):
+        return self.iterative('gcrotmk', a, b, **options)
+    def recycle_state(self, vectors=None):
+        result = SparseRecycle(self._groups, _owner(self._groups, 'recycle'))
+        try:
+            if vectors is not None:result.update(vectors)
+        except BaseException:
+            result.close();raise
+        return result
 
     def least_squares(self, method, a, b, **options):
         if method not in ('lsmr', 'lsqr'):

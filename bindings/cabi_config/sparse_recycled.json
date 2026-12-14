@@ -1,0 +1,739 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_recycled_bridge.f90",
+  "module": "scifort_sparse_recycled_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_recycled",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_RECYCLED_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "lgmres": {
+      "symbol": "scifort_sparse_lgmres",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_inner_m": "zero absent; one present",
+        "has_outer_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "inner_m": "has_inner_m",
+        "outer_k": "has_outer_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "lgmres_recycle": {
+      "symbol": "scifort_sparse_lgmres_recycle",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "outer_v": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_inner_m": "zero absent; one present",
+        "has_outer_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "outer_v": {
+          "type": "sparse_recycle",
+          "release_symbol": "scifort_sparse_recycle_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "inner_m": "has_inner_m",
+        "outer_k": "has_outer_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "lgmres_ilu": {
+      "symbol": "scifort_sparse_lgmres_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_inner_m": "zero absent; one present",
+        "has_outer_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "inner_m": "has_inner_m",
+        "outer_k": "has_outer_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "lgmres_ilu_recycle": {
+      "symbol": "scifort_sparse_lgmres_ilu_recycle",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "outer_v": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_inner_m": "zero absent; one present",
+        "has_outer_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        },
+        "outer_v": {
+          "type": "sparse_recycle",
+          "release_symbol": "scifort_sparse_recycle_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "inner_m": "has_inner_m",
+        "outer_k": "has_outer_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "gcrotmk": {
+      "symbol": "scifort_sparse_gcrotmk",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_m": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "m": "has_m",
+        "k": "has_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "gcrotmk_recycle": {
+      "symbol": "scifort_sparse_gcrotmk_recycle",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "recycle_u": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_m": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "recycle_u": {
+          "type": "sparse_recycle",
+          "release_symbol": "scifort_sparse_recycle_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "m": "has_m",
+        "k": "has_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "gcrotmk_ilu": {
+      "symbol": "scifort_sparse_gcrotmk_ilu",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_m": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "m": "has_m",
+        "k": "has_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "gcrotmk_ilu_recycle": {
+      "symbol": "scifort_sparse_gcrotmk_ilu_recycle",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_x01",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "recycle_u": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_m": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "has_jacobi": "zero absent; one present",
+        "has_x0": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr",
+          "release_symbol": "scifort_sparse_csr_destroy"
+        },
+        "ilu": {
+          "type": "sparse_ilu",
+          "release_symbol": "scifort_sparse_ilu_destroy"
+        },
+        "recycle_u": {
+          "type": "sparse_recycle",
+          "release_symbol": "scifort_sparse_recycle_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "maxiter": "has_maxiter",
+        "m": "has_m",
+        "k": "has_k",
+        "jacobi": "has_jacobi"
+      },
+      "optional_arrays": {
+        "x0": "has_x0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "residual_norm"
+      ],
+      "logical_inputs": {
+        "jacobi": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_x1": "explicit buffer extent",
+    "n_x01": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_recycled_generated.f90",
+    "header": "include/scifort_generated_sparse_recycled.h",
+    "coverage": "bindings/cabi_config/sparse_recycled_coverage.json",
+    "shape_documentation": "docs/sparse_recycled_shapes.md"
+  }
+}

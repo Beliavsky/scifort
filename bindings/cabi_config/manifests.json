@@ -767,5 +767,7 @@
   "sparse_direct.json",
   "sparse_factors.json",
   "sparse_matrix_functions.json",
-  "sparse_norms.json"
+  "sparse_norms.json",
+  "sparse_recycle_state.json",
+  "sparse_recycled.json"
 ]

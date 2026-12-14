@@ -40,6 +40,8 @@ module scifort_c_api_generated_sparse_ownership
     use scifort_sparse_ownership, only : cg_native_33 => lil_destroy
     use scifort_sparse_ownership, only : cg_native_34 => lu_create
     use scifort_sparse_ownership, only : cg_native_35 => lu_destroy
+    use scifort_sparse_ownership, only : cg_native_36 => recycle_create
+    use scifort_sparse_ownership, only : cg_native_37 => recycle_destroy
     implicit none
     private
     public :: scifort_sparse_bool_count_create
@@ -78,6 +80,8 @@ module scifort_c_api_generated_sparse_ownership
     public :: scifort_sparse_lil_destroy
     public :: scifort_sparse_lu_create
     public :: scifort_sparse_lu_destroy
+    public :: scifort_sparse_recycle_create
+    public :: scifort_sparse_recycle_destroy
 contains
 
     recursive subroutine scifort_sparse_bool_count_create( &
@@ -691,5 +695,39 @@ contains
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_lu_destroy
+
+    recursive subroutine scifort_sparse_recycle_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_recycle_create")
+        !! Manage an independently owned persistent sparse solver basis.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_36( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_recycle_create
+
+    recursive subroutine scifort_sparse_recycle_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_recycle_destroy")
+        !! Manage an independently owned persistent sparse solver basis.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_37( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_recycle_destroy
 
 end module scifort_c_api_generated_sparse_ownership

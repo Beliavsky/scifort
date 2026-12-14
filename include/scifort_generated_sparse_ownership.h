@@ -304,6 +304,22 @@ void scifort_sparse_lu_create(void ** arg_handle, int *arg_status);
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_sparse_lu_destroy(void ** arg_handle, int *arg_status);
 
+/* Manage an independently owned persistent sparse solver basis.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_recycle_create(void ** arg_handle, int *arg_status);
+
+/* Manage an independently owned persistent sparse solver basis.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_recycle_destroy(void ** arg_handle, int *arg_status);
+
 #ifdef __cplusplus
 }
 #endif

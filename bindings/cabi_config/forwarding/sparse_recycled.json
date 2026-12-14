@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg.f90",
+  "native_module": "scifort_sparse_linalg",
+  "module": "scifort_sparse_recycled_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "lgmres",
+      "target": "lgmres",
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "omit_optional": {
+        "ilu": "This entry selects the native default without a caller-owned ILU factor.",
+        "outer_v": {
+          "type": "recycle",
+          "component": "vectors",
+          "reason": "This entry selects absent persistent basis storage."
+        }
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    },
+    {
+      "name": "lgmres_recycle",
+      "target": "lgmres",
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "outer_v": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "outer_v": {
+          "type": "recycle",
+          "component": "vectors",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "omit_optional": {
+        "ilu": "This entry selects the native default without a caller-owned ILU factor."
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    },
+    {
+      "name": "lgmres_ilu",
+      "target": "lgmres",
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "ilu": {
+          "type": "ilu",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "omit_optional": {
+        "outer_v": {
+          "type": "recycle",
+          "component": "vectors",
+          "reason": "This entry selects absent persistent basis storage."
+        }
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    },
+    {
+      "name": "lgmres_ilu_recycle",
+      "target": "lgmres",
+      "description": "Apply native lgmres with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "inner_m": "Krylov columns per cycle, default min(30,n).",
+        "outer_k": "Maximum retained corrections, default three.",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "outer_v": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "ilu": {
+          "type": "ilu",
+          "access": "read",
+          "promote_optional": true
+        },
+        "outer_v": {
+          "type": "recycle",
+          "component": "vectors",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    },
+    {
+      "name": "gcrotmk",
+      "target": "gcrotmk",
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "omit_optional": {
+        "ilu": "This entry selects the native default without a caller-owned ILU factor.",
+        "recycle_u": {
+          "type": "recycle",
+          "component": "vectors",
+          "reason": "This entry selects absent persistent basis storage."
+        }
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    },
+    {
+      "name": "gcrotmk_recycle",
+      "target": "gcrotmk",
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "recycle_u": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "recycle_u": {
+          "type": "recycle",
+          "component": "vectors",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "omit_optional": {
+        "ilu": "This entry selects the native default without a caller-owned ILU factor."
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    },
+    {
+      "name": "gcrotmk_ilu",
+      "target": "gcrotmk",
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "ilu": {
+          "type": "ilu",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "omit_optional": {
+        "recycle_u": {
+          "type": "recycle",
+          "component": "vectors",
+          "reason": "This entry selects absent persistent basis storage."
+        }
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    },
+    {
+      "name": "gcrotmk_ilu_recycle",
+      "target": "gcrotmk",
+      "description": "Apply native gcrotmk with reviewed preconditioner and basis ownership.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "x0": [
+          "n_x01"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix, n by n.",
+        "b": "Finite RHS vector of length n.",
+        "x": "Approximate solution, length n.",
+        "info": "zero transport success; negative native errors; allocation 8; invalid owner/capacity 9",
+        "rtol": "Relative true-residual tolerance, default 1e-5.",
+        "atol": "Absolute true-residual tolerance, default zero.",
+        "maxiter": "Maximum outer cycles, default max(1,10*n).",
+        "m": "GMRES columns per cycle, default min(20,n).",
+        "k": "Maximum recycled directions, default min(m,n-1).",
+        "x0": "Optional starting solution, length n.",
+        "jacobi": "Right diagonal preconditioner, default false.",
+        "iterations": "Total Arnoldi column evaluations.",
+        "residual_norm": "Norm2(b-A*x), unpreconditioned.",
+        "ilu": "Optional right ILU(0), exclusive with Jacobi.",
+        "recycle_u": "live persistent basis owner; preserved on failed transport/native calls",
+        "native_info": "exact native convergence code; read after successful transport",
+        "used_x1": "required solution extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "csr",
+          "access": "read"
+        },
+        "ilu": {
+          "type": "ilu",
+          "access": "read",
+          "promote_optional": true
+        },
+        "recycle_u": {
+          "type": "recycle",
+          "component": "vectors",
+          "access": "transactional",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "x": {
+          "sizes": [
+            "used_x1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      },
+      "notes": [
+        "n = size(b) = a%n_rows = a%n_cols; n >= 0.",
+        "An allocated persistent basis must have n rows; the native solver limits retained columns.",
+        "The output solution has n entries on usable completion; nonnegative native codes retain their meaning."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/sparse_recycled_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

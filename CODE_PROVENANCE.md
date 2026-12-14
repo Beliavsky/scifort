@@ -1,3 +1,12 @@
+## Persistent sparse solver bases (2026-12-14)
+
+The caller-owned state type, state predicates, forwarding/C policies, Python
+state facade and foreign-interface tests are original MIT integration code.
+They call the existing native LGMRES and GCROT implementations without changing
+their recurrences, truncation policies or stopping rules. Existing numerical
+provenance and applicable notices remain in place. No new third-party code or
+dependency is introduced.
+
 ## Real sparse solver foreign interfaces (2026-12-14)
 
 The reviewed forwarding/C policies, opaque LU/ILU lifecycle adapters, Python

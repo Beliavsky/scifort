@@ -536,6 +536,8 @@
     "sparse_matrix_functions",
     "sparse_norms",
     "sparse_ownership",
+    "sparse_recycle_state",
+    "sparse_recycled",
     "sparse_spectral",
     "sparse_storage_fields",
     "spatial_distance",
@@ -5109,6 +5111,7 @@
       "src/kinds.f90"
     ],
     "src/c_api/generated/sparse_ownership.f90": [
+      "src/c_api/sparse_solver_state.f90",
       "src/sparse.f90",
       "src/sparse_complex.f90",
       "src/sparse_constructors.f90",
@@ -5124,6 +5127,24 @@
     ],
     "src/c_api/generated/sparse_ownership_generated.f90": [
       "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_recycle_state_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/c_api/sparse_solver_state.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_recycle_state_generated.f90": [
+      "src/c_api/generated/sparse_recycle_state_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/sparse_recycled_bridge.f90": [
+      "src/c_api/generated/sparse_ownership.f90",
+      "src/kinds.f90",
+      "src/sparse_linalg.f90"
+    ],
+    "src/c_api/generated/sparse_recycled_generated.f90": [
+      "src/c_api/generated/sparse_recycled_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/sparse_spectral_bridge.f90": [
@@ -6185,6 +6206,9 @@
     "src/c_api/skewnorm_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/skewnorm.f90"
+    ],
+    "src/c_api/sparse_solver_state.f90": [
+      "src/kinds.f90"
     ],
     "src/c_api/spence_values_bridge.f90": [
       "src/kinds.f90",
@@ -10254,6 +10278,8 @@
     "scifort_c_api_generated_sparse_matrix_functions": "src/c_api/generated/sparse_matrix_functions_generated.f90",
     "scifort_c_api_generated_sparse_norms": "src/c_api/generated/sparse_norms_generated.f90",
     "scifort_c_api_generated_sparse_ownership": "src/c_api/generated/sparse_ownership_generated.f90",
+    "scifort_c_api_generated_sparse_recycle_state": "src/c_api/generated/sparse_recycle_state_generated.f90",
+    "scifort_c_api_generated_sparse_recycled": "src/c_api/generated/sparse_recycled_generated.f90",
     "scifort_c_api_generated_sparse_spectral": "src/c_api/generated/sparse_spectral_generated.f90",
     "scifort_c_api_generated_sparse_storage_fields": "src/c_api/generated/sparse_storage_fields_generated.f90",
     "scifort_c_api_generated_spatial_distance": "src/c_api/generated/spatial_distance_generated.f90",
@@ -11112,6 +11138,9 @@
     "scifort_sparse_matrix_functions_bridge": "src/c_api/generated/sparse_matrix_functions_bridge.f90",
     "scifort_sparse_norms_bridge": "src/c_api/generated/sparse_norms_bridge.f90",
     "scifort_sparse_ownership": "src/c_api/generated/sparse_ownership.f90",
+    "scifort_sparse_recycle_state_bridge": "src/c_api/generated/sparse_recycle_state_bridge.f90",
+    "scifort_sparse_recycled_bridge": "src/c_api/generated/sparse_recycled_bridge.f90",
+    "scifort_sparse_solver_state": "src/c_api/sparse_solver_state.f90",
     "scifort_sparse_spectral_bridge": "src/c_api/generated/sparse_spectral_bridge.f90",
     "scifort_sparse_storage_fields_bridge": "src/c_api/generated/sparse_storage_fields_bridge.f90",
     "scifort_spatial_convex_hull": "src/spatial_convex_hull.f90",
@@ -12315,8 +12344,12 @@
     "src/c_api/generated/sparse_matrix_functions_generated.f90": "6b2e713b7ce02ca6159c743860b979150182e433396e399938f88ada8bfbc0e2",
     "src/c_api/generated/sparse_norms_bridge.f90": "d2331345e30bd1f11445ccb762f0a1e201f0fdc30c3159441e8c1e0744f7d987",
     "src/c_api/generated/sparse_norms_generated.f90": "e1db219e7e4b5dbbf9bc3ab6f1ea1df7637a2877b557ae34bdc6b4f223571f0d",
-    "src/c_api/generated/sparse_ownership.f90": "fefd40f44758e4b9f06dd39e2b5d583f2d79c95cbdd5d40032c9540ee3bda786",
-    "src/c_api/generated/sparse_ownership_generated.f90": "1356f4ff1545679d28c7dcba46d85a58760f3cbfe657af6c24273c672fc2713a",
+    "src/c_api/generated/sparse_ownership.f90": "55bc2783581a23e6d0252bd4a64c5347bb91a6a0894524a291f2db1b5a55fc78",
+    "src/c_api/generated/sparse_ownership_generated.f90": "5cc092b711f77d0db8685e7160f10f8a93e016cd04c6a49f920b7b5a824cd49e",
+    "src/c_api/generated/sparse_recycle_state_bridge.f90": "541e7a3dde1056a2f85e865a631770b253f7f8b18fdd751145da87f1ba650ca4",
+    "src/c_api/generated/sparse_recycle_state_generated.f90": "bdfffd347b0724adc718a83b88732393cd9c67ef4040562da053f88cde46d21d",
+    "src/c_api/generated/sparse_recycled_bridge.f90": "eca60b2343492bf2d3f073c86a7c2fe4e0b44b25528837867adb201428a2ff5e",
+    "src/c_api/generated/sparse_recycled_generated.f90": "311c4befce817d593b516420b7658370ff6b6d1c05f6c6cf4f234f380b463dac",
     "src/c_api/generated/sparse_spectral_bridge.f90": "76628f58a96d0bc1a4e2fe96cdce8e6c6543cb2fe255320d3f64f0794f9f0af6",
     "src/c_api/generated/sparse_spectral_generated.f90": "8b81d0bcad32b6eeaaf2fbd18d4d2279760c05036ac76c5b7a224b8ba88f2e87",
     "src/c_api/generated/sparse_storage_fields_bridge.f90": "d71355e0afbb8df084e9ef74de419d50ef59a3ed9263cb20bc660c1cbd0d81f7",
@@ -12551,6 +12584,7 @@
     "src/c_api/skellam_probability_bridge.f90": "05fcf2c642143f7e4ee7161359191c05e34323922d5398be9b6c533e567f9061",
     "src/c_api/skewcauchy_probability_bridge.f90": "009a9f2eaa15b603890a05ed43e379d1c87c3be296e741d38ca9ffe600c14810",
     "src/c_api/skewnorm_probability_bridge.f90": "ddbfcf9067fe1a8cad9e7e77c8fe9b89ebad51cb7b5355f721eaa29cebeca908",
+    "src/c_api/sparse_solver_state.f90": "5be046f01edcce2146cf1f2a9b39daaec6520eadccb547025926e8f68401e4f2",
     "src/c_api/spence_values_bridge.f90": "ada1853b8ff1e23fc3b3b41105320cfbe37af2bce064cb561a4a65eef54bc0da",
     "src/c_api/spherical_bessel_values_bridge.f90": "f2e11c2064ca4e65c64d32529d49037bc71beb39a194864ba92477bb93ec2c90",
     "src/c_api/spheroidal_values_bridge.f90": "128b9b167ed6dd9e9f2939b5f0e64219b1417e72f06bf028757f3070f3ea7ab5",
@@ -14698,6 +14732,7 @@
     "src/c_api/generated/skellam_generated.f90",
     "src/c_api/generated/skewcauchy_generated.f90",
     "src/c_api/generated/skewnorm_generated.f90",
+    "src/c_api/sparse_solver_state.f90",
     "src/sparse.f90",
     "src/sparse_coo.f90",
     "src/sparse_coo_nd.f90",
@@ -14765,6 +14800,10 @@
     "src/c_api/generated/sparse_norms_bridge.f90",
     "src/c_api/generated/sparse_norms_generated.f90",
     "src/c_api/generated/sparse_ownership_generated.f90",
+    "src/c_api/generated/sparse_recycle_state_bridge.f90",
+    "src/c_api/generated/sparse_recycle_state_generated.f90",
+    "src/c_api/generated/sparse_recycled_bridge.f90",
+    "src/c_api/generated/sparse_recycled_generated.f90",
     "src/c_api/generated/sparse_spectral_bridge.f90",
     "src/c_api/generated/sparse_spectral_generated.f90",
     "src/c_api/generated/sparse_storage_fields_bridge.f90",
