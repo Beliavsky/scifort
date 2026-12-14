@@ -16363,6 +16363,17 @@ inversion check rigid behavior; exact index-coded layouts and all supported
 runtime input ranks check transport. The spline's published-formulation and
 native implementation provenance remain documented in its earlier record.
 
+## Transactional subroutine owned outputs (2026-12-14)
+
+The `access: "output"` ownership policy, staged-output completion checks and
+compiled counter fixtures in `test_owned_output_arguments.py` are original MIT
+generator/integration code. They allocate fresh reviewed native value records,
+validate completion and couple success-only commits to existing input and
+capacity protocols. No external numerical implementation, record layout or
+project-specific procedure name is embedded in the generator. The fixtures use
+simple original counter arithmetic and exact integer constants to check
+transport, failure preservation and ownership semantics.
+
 ## Sparse native re-entry declarations (2026-12-14)
 
 The sparse ABI's fifteen native provider modules add explicit `recursive`

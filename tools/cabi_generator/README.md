@@ -1121,6 +1121,58 @@ retain their previous behavior. `test_owned_value_states.py` checks required and
 optional state, absence, native/predicate/capacity failures, destination/state
 rollback, threads and C11/C++11/Python/direct-Fortran clients in checked/O3 builds.
 
+## Owned native subroutine outputs
+
+An `owned_arguments` rule may select a required scalar native `intent(out)`
+record with `access: "output"` and an explicit completion review:
+
+```json
+"owned_arguments": {
+  "result": {
+    "type": "model",
+    "access": "output",
+    "completion": {
+      "function": {
+        "source": "src/model_checks.f90",
+        "module": "model_checks",
+        "procedure": "valid_model"
+      },
+      "success": true,
+      "failure_status": 7
+    }
+  }
+}
+```
+
+The existing ownership review must approve the exact record provider and all
+nested allocatable values. The bridge argument is an input handle to a live
+caller-owned destination. C uses the ordinary matching `opaque_handles` policy;
+no native record or descriptor crosses the boundary. The generator allocates a
+fresh trial record without copying the old destination. Native `intent(out)`
+initialization and deallocation operate on that trial only.
+
+After the native call, a nonzero native status returns before completion
+predicates. Each staged output must then pass its reviewed status component,
+read-only status method or pure validity function. A native status argument is
+optional because completion is mandatory. Multiple outputs and transactional owned
+inputs commit together only after all
+completion and capacity checks succeed. Capacity-managed numeric side arrays
+copy after those checks; ordinary scalar/native outputs retain their existing
+error contract and should only be consumed on success.
+
+Output handles must be distinct from every other owned argument. Null, released
+or wrongly typed handles retain the existing transport rules. Failure preserves
+the old output records and transactional input records. This protocol rejects
+optional/promoted, allocated, pointer and array record outputs, function targets,
+competing record/result channels and preconditions on uninitialized outputs.
+Borrowed callbacks retain the existing snapshot-only restriction.
+
+`test_owned_output_arguments.py` compiles checked/O3 C11, C++11 and Python
+clients. It checks two output records and a transactional input, native and
+predicate failures, empty/short/padded side buffers, status-free native outputs,
+exact int64 scalar results, alias/null rejection, nested private storage and
+concurrent independent owners.
+
 ## Owned native function results
 
 An entry can assign a returned native value to a live caller-owned destination:
@@ -1707,6 +1759,7 @@ Entries select the reviewed native dummy and access contract:
 ```
 
 `read` requires a native required scalar `type`/`class` dummy with `intent(in)`.
+Required scalar `intent(out)` dummies use the [output protocol](#owned-native-subroutine-outputs).
 `transactional` requires `intent(inout)`. The bridge deep-copies the reviewed
 native value into an invocation-local allocation, calls the unchanged original
 procedure and commits with `move_alloc` only after native success and bridge

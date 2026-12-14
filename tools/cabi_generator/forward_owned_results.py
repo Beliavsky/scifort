@@ -137,6 +137,23 @@ def preconditions(entry, tree, config, root, types, objects):
     return output
 
 
+def output_completions(entry, node, tree, config, root, types, objects):
+    """Validate staged subroutine object outputs before capacities or commits."""
+    outputs=objects.get('output_completions',{})
+    if not outputs:return []
+    if (not isinstance(node,F.Subroutine_Subprogram)
+            or any(k in entry for k in ('owned_result','owned_array_output','result_record',
+                'output_record','result_argument','result_capacity','object_status'))
+            or set(outputs)&set(entry.get('object_preconditions',{}))):
+        raise ValueError('owned outputs require a subroutine without competing result protocols or output preconditions')
+    lines=['        if ('+config['status_argument']+'/=0) return']
+    for name,rule in outputs.items():
+        lines+=completion_lines(rule['completion'],rule['type'],tree,config,root,types,
+            actual=objects['actuals'][name],imports=objects.setdefault('completion_imports',{}))
+        lines.append('        if ('+config['status_argument']+'/=0) return')
+    return lines
+
+
 def prepare(policy, result, args, node, tree, config, root, types, objects):
     """Add one stable destination box; commit only after native completion."""
     if (not isinstance(policy, dict) or set(policy)-{'commit_inputs','side_outputs'} != {'argument','type','completion'}

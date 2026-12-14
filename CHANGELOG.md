@@ -1,3 +1,12 @@
+## 2026-12-14 - Generated transactional subroutine object outputs
+
+- Support reviewed scalar native record outputs through existing caller-owned
+  handles, with fresh trial allocation and mandatory completion validation.
+- Commit multiple owned outputs and transactional inputs after native status,
+  predicate and side-buffer checks; preserve prior records on any failure.
+- Exercise native status-free outputs, exact int64 side results and strict
+  checked/optimized C11, C++11 and Python clients.
+
 ## 2026-12-14 - Explicit sparse native re-entry
 
 - Mark 298 procedures in the 15 sparse ABI provider modules explicitly recursive,

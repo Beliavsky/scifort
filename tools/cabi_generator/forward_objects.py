@@ -93,7 +93,8 @@ def prepare(policies,config,root):
 
 
 def bind(mapping,args,node,tree,config,types):
-    model=dict(declarations=[],prepare=[],commit=[],actuals={},used=set(),mutable=False)
+    model=dict(declarations=[],prepare=[],commit=[],actuals={},used=set(),mutable=False,
+               output_completions={})
     if not isinstance(mapping,dict):
         raise ValueError('owned_arguments must map native scalar objects')
     if not mapping:return model
@@ -103,14 +104,18 @@ def bind(mapping,args,node,tree,config,types):
     imports=dict(discover.imports(module),**discover.imports(node));handles=[]
     status=config['status_argument']
     for name,rule in mapping.items():
-        if (not isinstance(rule,dict) or set(rule)-{'promote_optional'}!={'type','access'}
+        if (not isinstance(rule,dict) or set(rule)-{'promote_optional','completion'}!={'type','access'}
                 or not isinstance(rule['type'],str) or rule['type'] not in types):
             raise ValueError('owned argument requires a known type and access policy')
         access=rule['access']
-        if access not in ('read','snapshot','transactional'):
-            raise ValueError('owned access must be read, snapshot or transactional')
+        if access not in ('read','snapshot','transactional','output'):
+            raise ValueError('owned access must be read, snapshot, transactional or output')
+        if (('completion' in rule) != (access=='output')
+                or access=='output' and 'promote_optional' in rule):
+            raise ValueError('owned outputs require completion and cannot promote optional objects')
         info=native[name];attrs=set(info['attributes'])
-        expected='intent(in)' if access in ('read','snapshot') else 'intent(inout)'
+        expected=('intent(out)' if access=='output' else
+                  'intent(in)' if access in ('read','snapshot') else 'intent(inout)')
         promoted=rule.get('promote_optional',False)
         if ('promote_optional' in rule and (promoted is not True or not info['optional'])):
             raise ValueError('promote_optional must explicitly require an optional native object')
@@ -129,15 +134,19 @@ def bind(mapping,args,node,tree,config,types):
             '        if (.not.c_associated('+name+')) return','        call c_f_pointer('+name+','+pointer+')',
             '        if (.not.allocated('+pointer+'%value)) return']
         actual=pointer+'%value'
-        if access in ('snapshot','transactional'):
-            model['mutable']=access=='transactional' or model['mutable']
+        if access in ('snapshot','transactional','output'):
+            model['mutable']=access in ('transactional','output') or model['mutable']
             model['declarations']+=['        type('+entry['alias']+'), allocatable :: '+work,
                                      '        integer :: fb_allocation_'+name]
             model['prepare']+=['        '+status+'='+str(policy['allocation_status']),
-                '        allocate('+work+',source='+pointer+'%value,stat=fb_allocation_'+name+')',
+                '        allocate('+work+('' if access=='output' else ',source='+pointer+'%value')+
+                    ',stat=fb_allocation_'+name+')',
                 '        if (fb_allocation_'+name+'/=0) return']
             actual=work
-            if access=='transactional':model['commit']+=['        call move_alloc('+work+','+pointer+'%value)']
+            if access in ('transactional','output'):
+                model['commit']+=['        call move_alloc('+work+','+pointer+'%value)']
+            if access=='output':
+                model['output_completions'][name]=dict(type=rule['type'],completion=rule['completion'])
         model['actuals'][name]=actual
         info.update(type='type(c_ptr)',intent='in',attributes=['intent(in)'],optional=False,_owned=True)
     if len(handles)>1:

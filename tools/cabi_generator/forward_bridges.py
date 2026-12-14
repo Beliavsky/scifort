@@ -203,7 +203,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     args=forward_polymorphic.prepare(entry,args,config['kind_name'])
     owned=entry.get('owned_arguments',{})
     if 'owned_arguments' in entry and not owned:
-        raise ValueError('owned_arguments must review native object inputs')
+        raise ValueError('owned_arguments must review native scalar objects')
     objects=forward_objects.bind(owned,args,node,tree,config,owned_types or {})
     objects['integer_imports']=(forward_integer_kinds.prepare(entry['integer_kinds'],args,node,tree,config)
                                 if 'integer_kinds' in entry else {})
@@ -216,6 +216,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                               if 'value_arguments' in entry else {})
     forward_values.snapshots(args,config,objects)
     preconditions=forward_owned_results.preconditions(entry,tree,config,root,owned_types or {},objects)
+    owned_output_checks=forward_owned_results.output_completions(entry,node,tree,config,root,
+        owned_types or {},objects)
     text_buffers=forward_text_inputs.prepare(entry,args,config)
     native_names={a['name'] for a in args if not a.get('_owned_array_shape')}
     owned_array_output=None
@@ -675,6 +677,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         lines+=forward_character.finish(character_result,temporary,result['name'],status,config['invalid_status'])
     if callbacks['adapters']:
         lines+=['        if (fb_callback_failure/=0) then','            '+status+'=fb_callback_failure','            return','        end if']
+    lines+=owned_output_checks
     joint_capacity=result_capacity is not None and bool(capacity['actuals'])
     if joint_capacity:
         lines+=['        if ('+status+'/=0) return',
