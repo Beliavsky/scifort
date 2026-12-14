@@ -44,6 +44,7 @@ import forward_owned_array_output
 import forward_text_inputs
 import forward_automatic_results
 import forward_optional_ranks
+import forward_flat_shapes
 
 
 def comment(value):
@@ -116,7 +117,7 @@ def declaration(name,info,rank,kind,doc,shape=None,required=False):
 
 def procedure(config,entry,tree,source,root,owned_types=None):
     required={'name','target','shapes','description','argument_docs'}
-    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs','result_integer_kind','automatic_result','optional_rank_inputs'}!=required:
+    if not isinstance(entry,dict) or set(entry)-{'specific','ranks','rank_dispatch','result_argument','result_capacity','notes','result_record','output_record','omit_optional','callback_adapters','allocatable_outputs','initialize_inout','native_status_output','output_capacity','owned_arguments','method_receiver','object_status','character_result','polymorphic_inputs','owned_result','object_preconditions','copy_optional_arrays','dimension_minimums','argument_names','scalar_limits','logical_array_inputs','character_array_inputs','value_arguments','owned_array_arguments','integer_kinds','owned_array_output','text_inputs','result_integer_kind','automatic_result','optional_rank_inputs','flat_shape_inputs'}!=required:
         raise ValueError('bridge entry requires name/target/shapes/description/argument_docs')
     name,target=(generate.identifier(entry[k]) for k in ('name','target'))
     receiver=None
@@ -282,6 +283,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         if allocated:
             raise ValueError('mutable objects require bridge-validated capacities for allocated outputs')
     optional_ranks=forward_optional_ranks.prepare(entry,args,config)
+    flat_shapes=forward_flat_shapes.prepare(entry,args)
     dispatch=entry.get('rank_dispatch')
     dispatch_optional=set();dispatch_fixed={}
     dispatch_independent={}
@@ -606,6 +608,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     if optional_ranks:
         lines+=['        '+status+'='+str(config['invalid_status'])]
         lines+=forward_optional_ranks.checks(optional_ranks)
+    if flat_shapes:
+        lines+=['        '+status+'='+str(config['invalid_status'])]
+        lines+=forward_flat_shapes.checks(flat_shapes)
     if fixed_checks:lines+=['        '+status+'='+str(config['invalid_status'])]
     for arg,extents,optional in fixed_checks:
         indent='            ' if optional else '        '
@@ -832,7 +837,11 @@ def artifacts(config,root):
         lines+=['    use iso_c_binding, only: fb_text_c_char => c_char']
     if any('scalar_limits' in e for e in config['entries']):
         lines+=['    use, intrinsic :: ieee_arithmetic, only: ieee_is_finite']
-    runtime=any('rank_dispatch' in e or 'optional_rank_inputs' in e for e in config['entries'])
+    runtime=any(any(key in e for key in ('rank_dispatch','optional_rank_inputs','flat_shape_inputs'))
+                for e in config['entries'])
+    limited=any('maximum_nonzero_product' in rule for e in config['entries']
+                for key in ('optional_rank_inputs','flat_shape_inputs')
+                for rule in e.get(key,{}).values())
     if owned_types:
         lines+=['    use iso_c_binding, only: c_loc,c_f_pointer,c_ptr,c_associated,c_null_ptr'+(',c_size_t' if runtime else '')]
         for label,spec in owned_types.items():
@@ -879,6 +888,7 @@ def artifacts(config,root):
     for key in sorted(interfaces):lines+=interfaces[key]
     lines+=['contains',*factory_bodies,*bodies]
     if runtime:lines+=shape_helper()
+    if limited:lines+=forward_flat_shapes.helper()
     lines+=['end module '+config['module'],'']
     lines=fortran_lines.fold(lines)
     return {**registry_outputs,output:'\n'.join(lines)}

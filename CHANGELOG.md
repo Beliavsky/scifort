@@ -1,3 +1,10 @@
+## 2026-12-14 - Reviewed flat-grid metadata
+
+- Validate native shape vectors against a selected input axis, including scalar,
+  empty and higher-dimensional flat grids.
+- Add explicit nonzero-extent product limits to flat-grid and optional-rank
+  policies, preventing native integer-product overflow before dispatch.
+
 ## 2026-12-14 - Independent optional input ranks
 
 - Generate independently ranked optional real, complex and integer inputs without

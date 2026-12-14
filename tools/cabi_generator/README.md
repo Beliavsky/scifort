@@ -1,5 +1,39 @@
 # C ABI generator prototype
 
+## Native flat-grid shape metadata
+
+A `flat_shape_inputs` entry can validate a required native shape vector against
+one extent of a required numeric input array before invoking the provider:
+
+```json
+"flat_shape_inputs": {
+  "points": {
+    "shape": "grid_shape", "axis": 1,
+    "minimum_rank": 0, "maximum_rank": 32,
+    "maximum_nonzero_product": 2147483647
+  }
+}
+```
+
+Both arguments already belong to the native procedure. `grid_shape` must be a
+required default-integer input vector; `points` must be a required numeric input
+array with a fixed rank and the selected one-based axis. The generator checks
+the metadata length interval, nonnegative extents and agreement between their
+product and `size(points,axis)`, including a scalar grid (empty shape, product
+one) and empty grids. It also checks descriptor byte-stride representability.
+Metadata length can exceed fifteen: this policy describes a flat grid and does
+not reconstruct an array descriptor of that rank. Actual assumed-rank input
+reconstruction retains the separate Fortran rank limit of fifteen.
+
+The optional `maximum_nonzero_product` rule bounds the product of `max(1,extent)`
+by an explicitly reviewed positive default-integer limit. Division guards each
+multiplication, so neither zero extents nor invalid large grids can hide an
+intermediate overflow. Use it only when the native implementation has that
+arithmetic constraint. The same rule is available per `optional_rank_inputs`
+member, where it is applied only to present inputs. It does not infer broadcasting
+rules. Existing buffer and error contracts apply when validation returns the
+configured adapter status before the native call.
+
 ## Independently ranked optional input arrays
 
 The `optional_rank_inputs` entry policy preserves absence and independently

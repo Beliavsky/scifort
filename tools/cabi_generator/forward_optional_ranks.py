@@ -2,6 +2,7 @@
 """Independently ranked optional inputs, without a required runtime-rank anchor."""
 import generate
 import forward_dispatch
+import forward_flat_shapes
 
 
 def prepare(entry,args,config):
@@ -19,13 +20,14 @@ def prepare(entry,args,config):
     shapes=set()
     for name,rule in rules.items():
         arg=native[name]
-        if (not isinstance(rule,dict) or set(rule)!={'shape','minimum_rank','maximum_rank'}
+        if (not isinstance(rule,dict) or set(rule)-{'maximum_nonzero_product'}!={'shape','minimum_rank','maximum_rank'}
                 or any(type(rule[k]) is not int for k in ('minimum_rank','maximum_rank'))
                 or not 0<=rule['minimum_rank']<=rule['maximum_rank']<=15
                 or not arg['optional'] or 'intent(in)' not in arg['attributes']
                 or set(arg['attributes'])-{'intent(in)','optional','contiguous','target'}
                 or not arg['type'].startswith(('real','complex','integer'))):
             raise ValueError('optional rank inputs require numeric optional intent(in) arrays and ranks in 0..15')
+        forward_flat_shapes.validate_limit(rule)
         shape=generate.identifier(rule['shape'])
         if shape in reserved or shape in shapes or shape.startswith('fb_'):
             raise ValueError('optional rank shape arguments must have unique nonreserved names')
@@ -62,7 +64,8 @@ def checks(rules):
             '            if (size('+shape+')<'+str(rule['minimum_rank'])+
                 '.or.size('+shape+')>'+str(rule['maximum_rank'])+') return',
             '            if (.not.fb_valid_shape('+shape+',size('+name+'),'+
-                'storage_size('+dummy+')/8)) return',
+            'storage_size('+dummy+')/8)) return',
+            *forward_flat_shapes.limit_check(rule,shape,'            '),
             '            '+dummy+'=0',
             '            '+address+'=c_loc('+dummy+')',
             '            if (size('+name+')>0) '+address+'=c_loc('+name+')',
