@@ -110,16 +110,22 @@ module scifort_sparse_linalg
     ! must fill its same-shaped result.  status=0 indicates success.
     abstract interface
         recursive subroutine dense_matrix_function(matrix, value, status)
+            !! Evaluate the requested matrix function on a small square real projection.
+            !! q = size(matrix,1) = size(matrix,2), q >= 1.
             import dp
-            real(dp), intent(in) :: matrix(:,:) !! Dense square argument to f.
-            real(dp), intent(out) :: value(:,:) !! f(matrix), same square shape.
+            implicit none
+            real(dp), intent(in) :: matrix(:,:) !! shape (q,q); Dense square argument to f.
+            real(dp), intent(out) :: value(:,:) !! shape (q,q); f(matrix), same square shape.
             integer, intent(out) :: status !! Zero on success, nonzero on failure.
         end subroutine dense_matrix_function
 
         recursive subroutine real_matvec_operator(x, y)
+            !! Apply the fixed square real operator to one vector.
+            !! n = size(x), n >= 0; the captured or caller-specified operator has order n.
             import dp
-            real(dp), intent(in) :: x(:) !! Vector to which A is applied, length n.
-            real(dp), intent(out) :: y(:) !! A*x, length n.
+            implicit none
+            real(dp), intent(in) :: x(:) !! shape (n); Vector to which A is applied, length n.
+            real(dp), intent(out) :: y(:) !! shape (n); A*x, length n.
         end subroutine real_matvec_operator
     end interface
 
@@ -5374,6 +5380,7 @@ contains
     end subroutine csr_block_product
 
     recursive pure subroutine csr_shift_infinity_norm(a, mu, operator_norm, info)
+        !! Compute the maximum absolute row sum after a scalar diagonal shift.
         type(csr_matrix), intent(in) :: a !! Prevalidated real CSR input.
         real(dp), intent(in) :: mu !! Scalar diagonal shift.
         real(dp), intent(out) :: operator_norm !! Infinity norm of A - mu*I.
@@ -5410,10 +5417,13 @@ contains
     recursive subroutine funm_multiply_krylov_csr(a, b, f, y, info, t, rtol, atol, &
                                        restart_every_m, max_restarts, assume_hermitian, &
                                        cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through restarted real Krylov projections.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! Output shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_matrix), intent(in) :: a !! Finite square, canonical CSR matrix.
-        real(dp), intent(in) :: b(:) !! Vector of length a%n_rows.
+        real(dp), intent(in) :: b(:) !! shape (n); Vector of length a%n_rows.
         procedure(dense_matrix_function) :: f !! Callable f for a small dense square matrix.
-        real(dp), allocatable, intent(out) :: y(:) !! Approximation to f(t*A)*b.
+        real(dp), allocatable, intent(out) :: y(:) !! shape (n); Approximation to f(t*A)*b.
         integer, intent(out) :: info !! 0 success, positive unconverged cycles, negative error.
         real(dp), intent(in), optional :: t !! Matrix scaling t, default 1.
         real(dp), intent(in), optional :: rtol !! Relative update tolerance, default 1e-6.
@@ -5446,8 +5456,10 @@ contains
             cycles, products, update_norm)
     contains
         recursive subroutine csr_apply(x, result)
-            real(dp), intent(in) :: x(:) !! Candidate Krylov vector.
-            real(dp), intent(out) :: result(:) !! Sparse matrix-vector result.
+            !! Apply the fixed square real operator to one vector.
+            !! n = size(x), n >= 0; the captured or caller-specified operator has order n.
+            real(dp), intent(in) :: x(:) !! shape (n); Candidate Krylov vector.
+            real(dp), intent(out) :: result(:) !! shape (n); Sparse matrix-vector result.
             call csr_product(a, x, result)
         end subroutine csr_apply
     end subroutine funm_multiply_krylov_csr
@@ -5464,11 +5476,14 @@ contains
     recursive subroutine funm_multiply_krylov_operator(n, b, matvec, f, y, info, t, rtol, atol, &
                                             restart_every_m, max_restarts, assume_hermitian, &
                                             cycles, products, update_norm)
+        !! Evaluate an analytic matrix-function action through restarted real Krylov projections.
+        !! n = size(b,1), n >= 0; empty systems are permitted.
+        !! Output shapes describe usable completion; failure exits may return empty allocated arrays.
         integer, intent(in) :: n !! Square operator order, >=0.
-        real(dp), intent(in) :: b(:) !! Finite right-hand vector of length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite right-hand vector of length n.
         procedure(real_matvec_operator) :: matvec !! Real matrix-free x -> A*x.
         procedure(dense_matrix_function) :: f !! Dense f(H) evaluator, status=0 when valid.
-        real(dp), allocatable, intent(out) :: y(:) !! Krylov approximation, shape (n).
+        real(dp), allocatable, intent(out) :: y(:) !! shape (n); Krylov approximation, shape (n).
         integer, intent(out) :: info !! 0 converged; >0 budget exceeded; <0 invalid/breakdown.
         real(dp), intent(in), optional :: t !! Real time/argument scale, default 1.
         real(dp), intent(in), optional :: rtol !! Relative update tolerance, default 1e-6.
@@ -5619,11 +5634,14 @@ contains
     ! the preceding coupling h(base+1,base) is retained in the global H.
     recursive subroutine funm_krylov_cycle(n, matvec, seed, v, h, base, m, symmetric, &
                                 used, happy, nproducts, info)
+        !! Extend one Arnoldi/Lanczos block and accumulate its extended Hessenberg entries.
+        !! n = size(seed) >= 1; 1 <= m <= n; base >= 0.
+        !! p = size(v,2) >= m+1; r = size(h,1) >= base+m+1; c = size(h,2) >= base+m.
         integer, intent(in) :: n !! Number of rows of the operator.
         procedure(real_matvec_operator) :: matvec !! Sparse or matrix-free operator.
-        real(dp), intent(in) :: seed(:) !! Start vector, usually already unit-norm.
-        real(dp), intent(out) :: v(:,:) !! Local n-by-(m+1) Krylov basis.
-        real(dp), intent(inout) :: h(:,:) !! Global extended Hessenberg matrix.
+        real(dp), intent(in) :: seed(:) !! shape (n); Start vector, usually already unit-norm.
+        real(dp), intent(out) :: v(:,:) !! shape (n,p); Local n-by-(m+1) Krylov basis.
+        real(dp), intent(inout) :: h(:,:) !! shape (r,c); Global extended Hessenberg matrix.
         integer, intent(in) :: base !! Number of columns in preceding blocks.
         integer, intent(in) :: m !! Maximum local Krylov order.
         logical, intent(in) :: symmetric !! Whether Lanczos is valid for A.
@@ -5679,6 +5697,7 @@ contains
     end subroutine funm_krylov_cycle
 
     recursive subroutine expm_shift_norm(a, tracea, mu, operator_norm, info)
+        !! Choose a trace-based diagonal shift and bound its sparse infinity norm.
         type(csr_matrix), intent(in) :: a !! Prevalidated square CSR input.
         real(dp), intent(in), optional :: tracea !! Optional candidate trace shift.
         real(dp), intent(out) :: mu !! Selected shift, usually trace(A)/n.
@@ -5734,9 +5753,13 @@ contains
 
     recursive subroutine expm_multiply_matrix(a, b, y, info, t, tracea, tol, &
                                     scaling_steps, products)
+        !! Evaluate a real exponential action with a bounded trace-shifted Taylor expansion.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; zero-column blocks are permitted.
+        !! Output shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_matrix), intent(in) :: a !! Square, real, canonical CSR matrix.
-        real(dp), intent(in) :: b(:,:) !! Finite RHS block, shape (n,nrhs).
-        real(dp), allocatable, intent(out) :: y(:,:) !! exp(t*A)*b, shape (n,nrhs).
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS block, shape (n,nrhs).
+        real(dp), allocatable, intent(out) :: y(:,:) !! shape (n,nrhs); exp(t*A)*b, shape (n,nrhs).
         integer, intent(out) :: info !! 0 success; -1 invalid; -2 overflow; 1 no Taylor convergence.
         real(dp), intent(in), optional :: t !! Scalar time, default 1.
         real(dp), intent(in), optional :: tracea !! Trace for shifting, default exact trace.
@@ -5854,9 +5877,12 @@ contains
 
     recursive subroutine expm_multiply_vector(a, b, y, info, t, tracea, tol, &
                                     scaling_steps, products)
+        !! Evaluate a real exponential action with a bounded trace-shifted Taylor expansion.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! Output shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_matrix), intent(in) :: a !! Square, real, canonical CSR matrix.
-        real(dp), intent(in) :: b(:) !! Finite input vector of length n.
-        real(dp), allocatable, intent(out) :: y(:) !! exp(t*A)*b, length n.
+        real(dp), intent(in) :: b(:) !! shape (n); Finite input vector of length n.
+        real(dp), allocatable, intent(out) :: y(:) !! shape (n); exp(t*A)*b, length n.
         integer, intent(out) :: info !! 0 success; -1 invalid; -2 overflow; 1 nonconvergence.
         real(dp), intent(in), optional :: t !! Scalar time, default 1.
         real(dp), intent(in), optional :: tracea !! Optional exact or approximate trace.
@@ -5877,12 +5903,17 @@ contains
 
     recursive subroutine expm_multiply_interval_matrix(a, b, start, stop, num, y, info, &
                                               endpoint, tracea, tol, products)
+        !! Evaluate real exponential actions on an evenly spaced time grid.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! nrhs = size(b,2), nrhs >= 0; zero-column blocks are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Output shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_matrix), intent(in) :: a !! Square real CSR coefficient matrix.
-        real(dp), intent(in) :: b(:,:) !! RHS block (n,nrhs).
+        real(dp), intent(in) :: b(:,:) !! shape (n,nrhs); RHS block (n,nrhs).
         real(dp), intent(in) :: start !! First time in the grid.
         real(dp), intent(in) :: stop !! Last bound of the grid.
         integer, intent(in) :: num !! Number of grid samples, at least one.
-        real(dp), allocatable, intent(out) :: y(:,:,:) !! Shape (n,nrhs,num).
+        real(dp), allocatable, intent(out) :: y(:,:,:) !! shape (n,nrhs,num); Shape (n,nrhs,num).
         integer, intent(out) :: info !! Zero if all requested actions succeed.
         logical, intent(in), optional :: endpoint !! Include stop in the grid, default true.
         real(dp), intent(in), optional :: tracea !! Optional trace for scalar shifting.
@@ -5955,12 +5986,16 @@ contains
 
     recursive subroutine expm_multiply_interval_vector(a, b, start, stop, num, y, info, &
                                               endpoint, tracea, tol, products)
+        !! Evaluate real exponential actions on an evenly spaced time grid.
+        !! n = a%n_rows = a%n_cols; n = size(b,1), n >= 0; empty systems are permitted.
+        !! num >= 1; the final result extent is the requested sample count.
+        !! Output shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_matrix), intent(in) :: a !! Square real CSR coefficient matrix.
-        real(dp), intent(in) :: b(:) !! RHS vector of length n.
+        real(dp), intent(in) :: b(:) !! shape (n); RHS vector of length n.
         real(dp), intent(in) :: start !! First requested time.
         real(dp), intent(in) :: stop !! Last requested bound.
         integer, intent(in) :: num !! Requested number of output times.
-        real(dp), allocatable, intent(out) :: y(:,:) !! Shape (n,num).
+        real(dp), allocatable, intent(out) :: y(:,:) !! shape (n,num); Shape (n,num).
         integer, intent(out) :: info !! Zero if all time points succeed.
         logical, intent(in), optional :: endpoint !! Include stop, default true.
         real(dp), intent(in), optional :: tracea !! Optional trace for scalar shifting.
@@ -5986,11 +6021,14 @@ contains
     ! For a materialized CSR input the exact norm can also be found in O(nnz),
     ! but this estimator is groundwork for future matrix-free operators.
     recursive function onenormest(a, t, itmax, v, w, info) result(estimate)
+        !! Estimate the induced one-norm with deterministic signed/adjoint probes and optional witnesses.
+        !! n = a%n_rows = a%n_cols, n >= 0; empty systems return empty witnesses.
+        !! Output shapes describe usable completion; failure exits may return empty allocated arrays.
         type(csr_matrix), intent(in) :: a !! Square, real, canonical one-based CSR matrix.
         integer, intent(in), optional :: t !! Number of probe vectors, default 2, >= 1.
         integer, intent(in), optional :: itmax !! Sign/adjoint iterations, default 5, >= 1.
-        real(dp), allocatable, intent(out), optional :: v(:) !! Witness with ||v||_1=1.
-        real(dp), allocatable, intent(out), optional :: w(:) !! A*v; ||w||_1=estimate.
+        real(dp), allocatable, intent(out), optional :: v(:) !! shape (n); Witness with ||v||_1=1.
+        real(dp), allocatable, intent(out), optional :: w(:) !! shape (n); A*v; ||w||_1=estimate.
         integer, intent(out), optional :: info !! 0 success, negative invalid input/breakdown.
         real(dp) :: estimate
         real(dp), allocatable :: x(:,:), y(:,:), signs(:,:), z(:,:), h(:), best_v(:), best_w(:)
@@ -6131,6 +6169,7 @@ contains
     ! sparse expm this is not a rational Pade method; the result may have
     ! significant fill-in and cost O(n) exponential actions.
     recursive function expm(a, info, drop_tol, block_size, tol) result(result)
+        !! Construct a sparse exponential through bounded Taylor actions on identity-column blocks.
         type(csr_matrix), intent(in) :: a !! Square one-based real CSR operator.
         integer, intent(out), optional :: info !! 0 success; -1 invalid; -2 overflow; 1 no convergence.
         real(dp), intent(in), optional :: drop_tol !! Absolute sparsification cutoff, default 0.
