@@ -163,8 +163,20 @@ def prepare(policy, result, args, node, tree, config, root, types, objects):
                                  and not a.get('_native_completion_output')
                                  for a in args):
         raise ValueError('owned result functions currently require read-only native inputs')
-    finish = completion_lines(policy['completion'],label,tree,config,root,types,
-                              imports=objects.setdefault('completion_imports', {}))
+    if policy['completion'] is None:
+        # Explicitly reviewed pure value construction has no native failure channel.
+        # Inspect original dummies: promoted/omitted outputs must not bypass review.
+        prefix = str(node.content[0].items[0] or '').lower()
+        native = audit_parser.arguments(node, discover.arguments)
+        if (not re.search(r'\b(?:pure|elemental)\b', prefix)
+                or re.search(r'\bimpure\b', prefix)
+                or any('intent(in)' not in a['attributes'] for a in native)
+                or objects['mutable'] or 'side_outputs' in policy or commit_inputs):
+            raise ValueError('unconditional owned values require a pure function with only read-only inputs')
+        finish = ['        '+config['status_argument']+'=0']
+    else:
+        finish = completion_lines(policy['completion'],label,tree,config,root,types,
+                                  imports=objects.setdefault('completion_imports', {}))
     pointer = 'fb_result_destination'
     objects['declarations'] += ['        type('+spec['box']+'), pointer :: '+pointer,
         '        type('+spec['alias']+'), allocatable :: fb_result',

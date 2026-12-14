@@ -212,6 +212,34 @@ rejections, variable/empty/strided/endian results, reused foreign storage,
 capacity errors, null/negative results, exception identity, reentry and threads
 with checked/optimized Fortran and C11/C++11/Python clients.
 
+## Pure value constructors without a completion channel
+
+An explicitly reviewed `owned_result` may use `"completion": null` when its
+native constructor is pure (including implicitly pure elemental functions) and
+has only read-only input dummies. The generator examines the original signature,
+so omitted/promoted outputs cannot evade this rule. Mutable owned inputs,
+`side_outputs` and `commit_inputs` are rejected. Ordinary type-provider and
+allocatable-value ownership reviews still apply, including private components.
+
+This policy transfers the returned value without claiming numerical validity.
+It suits opaque selector/descriptor constructors whose values are interpreted
+and validated by subsequent operations. Impure constructors and functions with
+native failure/output channels must retain an explicit completion policy.
+Destination type, lifetime, distinct-owner and transactional allocation checks
+are unchanged. Transport success is zero after the native function returns.
+
+Read-only default-kind scalar character inputs may also retain a positive
+literal native length (for example `character(len=1)`). Configure the ordinary
+C `character_inputs` enum; every choice must have exactly that native length.
+Optional presence remains independent. Expressions, other character kinds,
+arrays and output/ownership attributes are not enabled by this scalar rule.
+
+`test_forward_pure_owned_values.py` checks status-free constructors, optional
+fixed-character inputs, nested copied private values, alias/lifetime failures,
+threads and rejection metadata through checked/optimized C11/C++11/Python clients.
+Local checks used GNU Fortran 16.2.0 and GNU Fortran 17.0.0 20261129. Consumer
+names and selector meanings remain outside the generator.
+
 ## Reviewed assumed-shape owned-result side outputs
 
 `owned_result.side_outputs` supports a distinct `"required_array"` action for a

@@ -63,6 +63,10 @@ def dtype(info,kind):
     value=info['type'].replace(' ','')
     if value in ('integer','logical','character(*)','character(len=*)'):
         return value
+    if (re.fullmatch(r'character\((?:len=)?[1-9][0-9]*\)',value)
+            and not info['rank'] and 'intent(in)' in info['attributes']
+            and not set(info['attributes'])-{'intent(in)','optional'}):
+        return value
     if value in tuple(f'{cat}({k})' for cat in ('real','complex') for k in (kind,'kind='+kind)):
         return value
     raise ValueError('forwarding supports configured real/complex kind and default integer/logical/character')

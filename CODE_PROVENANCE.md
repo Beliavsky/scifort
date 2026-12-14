@@ -1,3 +1,12 @@
+## Pure opaque value constructors (2026-12-13)
+
+The reviewed unconditional pure-result policy, fixed-length character forwarding
+and standalone compiled fixtures are original MIT code. They extend existing
+value ownership and integer-enum transport without adding numerical algorithms,
+third-party code or dependencies. Unconditional transfer does not assert numerical
+validity. Private storage and allocation ownership retain their existing reviews;
+consumer-specific selector meanings and failure conventions remain outside the tool.
+
 ## Core sparse foreign interfaces (2026-12-13)
 
 The sparse ownership/forwarding/C/Python policies, generated adapters, Python

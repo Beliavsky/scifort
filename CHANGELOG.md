@@ -1,3 +1,13 @@
+## 2026-12-13 - Pure opaque value constructors
+
+- Permit explicitly reviewed status-free pure constructors to transfer owned
+  values without inventing a numerical completion predicate. Reject output
+  channels, impure functions and mutable owned inputs under this policy.
+- Preserve positive literal lengths for read-only scalar character inputs and
+  enforce exact-length C enum choices, including optional presence.
+- Check copied private components, destination preservation, lifetime, threads
+  and strict C/C++/Python clients in checked and optimized builds.
+
 ## 2026-12-13 - Core sparse foreign interfaces
 
 - Add 135 generated C/Python entries for seven owned sparse records, all public
