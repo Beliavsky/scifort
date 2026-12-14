@@ -1,0 +1,412 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "f",
+        "f_context",
+        "lower",
+        "upper",
+        "has_xatol",
+        "xatol",
+        "has_maxiter",
+        "maxiter",
+        "native_status",
+        "x",
+        "fun",
+        "iterations",
+        "function_calls",
+        "success",
+        "flag_code",
+        "method_used",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "xatol": "has_xatol"
+      },
+      "procedure": "bounded",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_scalar_minimize_bounded_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "f_context",
+        "has_xa",
+        "xa",
+        "has_xb",
+        "xb",
+        "has_grow_limit",
+        "grow_limit",
+        "has_maxiter",
+        "maxiter",
+        "native_status",
+        "result_xa",
+        "result_xb",
+        "xc",
+        "fa",
+        "fb",
+        "fc",
+        "function_calls",
+        "iterations",
+        "success",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "grow_limit": "has_grow_limit",
+        "maxiter": "has_maxiter",
+        "xa": "has_xa",
+        "xb": "has_xb"
+      },
+      "procedure": "bracket",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_scalar_minimize_bracket_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "f_context",
+        "xm0",
+        "has_xl0",
+        "xl0",
+        "has_xr0",
+        "xr0",
+        "has_xmin",
+        "xmin",
+        "has_xmax",
+        "xmax",
+        "has_factor",
+        "factor",
+        "has_maxiter",
+        "maxiter",
+        "native_status",
+        "xl",
+        "xm",
+        "xr",
+        "fl",
+        "fm",
+        "fr",
+        "nit",
+        "nfev",
+        "success",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "factor": "has_factor",
+        "maxiter": "has_maxiter",
+        "xl0": "has_xl0",
+        "xmax": "has_xmax",
+        "xmin": "has_xmin",
+        "xr0": "has_xr0"
+      },
+      "procedure": "bracket_minimum",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_scalar_minimize_bracket_minimum_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "f_context",
+        "has_bracket",
+        "bracket",
+        "has_xtol",
+        "xtol",
+        "has_maxiter",
+        "maxiter",
+        "native_status",
+        "x",
+        "fun",
+        "iterations",
+        "function_calls",
+        "success",
+        "flag_code",
+        "method_used",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "n_bracket"
+      ],
+      "dimensions": {
+        "n_bracket": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "bracket": "has_bracket"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "xtol": "has_xtol"
+      },
+      "procedure": "brent",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bracket": {
+            "argument": "bracket",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bracket": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_scalar_minimize_brent_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "f_context",
+        "has_bracket",
+        "bracket",
+        "has_xtol",
+        "xtol",
+        "has_maxiter",
+        "maxiter",
+        "native_status",
+        "x",
+        "fun",
+        "iterations",
+        "function_calls",
+        "success",
+        "flag_code",
+        "method_used",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "n_bracket"
+      ],
+      "dimensions": {
+        "n_bracket": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "bracket": "has_bracket"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "xtol": "has_xtol"
+      },
+      "procedure": "golden",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bracket": {
+            "argument": "bracket",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bracket": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_scalar_minimize_golden_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "f_context",
+        "has_method",
+        "method",
+        "has_bracket",
+        "bracket",
+        "has_bounds",
+        "bounds",
+        "has_tol",
+        "tol",
+        "has_xtol",
+        "xtol",
+        "has_xatol",
+        "xatol",
+        "has_maxiter",
+        "maxiter",
+        "native_status",
+        "x",
+        "fun",
+        "iterations",
+        "function_calls",
+        "success",
+        "flag_code",
+        "method_used",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "character_inputs": {
+        "method": {
+          " ": 0,
+          "bounded": 1,
+          "brent": 2,
+          "golden": 3
+        }
+      },
+      "dimension_order": [
+        "n_bracket",
+        "n_bounds"
+      ],
+      "dimensions": {
+        "n_bounds": 0,
+        "n_bracket": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "bounds": "has_bounds",
+        "bracket": "has_bracket"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "method": "has_method",
+        "tol": "has_tol",
+        "xatol": "has_xatol",
+        "xtol": "has_xtol"
+      },
+      "procedure": "minimize_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_bounds": {
+            "argument": "bounds",
+            "axis": 1
+          },
+          "n_bracket": {
+            "argument": "bracket",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_bounds": 0,
+          "n_bracket": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bounds": [
+          "n_bounds"
+        ],
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_scalar_minimize_minimize_scalar_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/scalar_minimize_bridge.f90",
+  "source_sha256": "6c499dcc8049bb01526ff16d50c18e8be13c53988669a24b1bef54177ea0b818"
+}

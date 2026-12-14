@@ -1,0 +1,847 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/root_scalar.f90",
+  "native_module": "scifort_optimize_root_scalar",
+  "module": "scifort_scalar_roots_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "root_scalar",
+      "target": "root_scalar",
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "description": "Forward native root_scalar with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "method": "solver method",
+        "bracket": "sign-changing interval",
+        "x0": "initial point for open methods",
+        "x1": "second point for the secant method",
+        "fprime": "first derivative",
+        "fprime2": "second derivative",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "k": "TOMS748 Newton-quadratic steps",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "root": {
+            "argument": "root",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "converged": {
+            "argument": "converged",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "converged": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "sign error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bisect": 1,
+              "brentq": 2,
+              "brenth": 3,
+              "ridder": 4,
+              "toms748": 5,
+              "newton": 6,
+              "secant": 7,
+              "halley": 8
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        },
+        "fprime": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        },
+        "fprime2": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "bisect",
+      "target": "bisect",
+      "shapes": {},
+      "description": "Forward native bisect with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "root": {
+            "argument": "root",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "converged": {
+            "argument": "converged",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "converged": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "sign error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bisect": 1,
+              "brentq": 2,
+              "brenth": 3,
+              "ridder": 4,
+              "toms748": 5,
+              "newton": 6,
+              "secant": 7,
+              "halley": 8
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "brentq",
+      "target": "brentq",
+      "shapes": {},
+      "description": "Forward native brentq with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "root": {
+            "argument": "root",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "converged": {
+            "argument": "converged",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "converged": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "sign error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bisect": 1,
+              "brentq": 2,
+              "brenth": 3,
+              "ridder": 4,
+              "toms748": 5,
+              "newton": 6,
+              "secant": 7,
+              "halley": 8
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "brenth",
+      "target": "brenth",
+      "shapes": {},
+      "description": "Forward native brenth with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "root": {
+            "argument": "root",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "converged": {
+            "argument": "converged",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "converged": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "sign error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bisect": 1,
+              "brentq": 2,
+              "brenth": 3,
+              "ridder": 4,
+              "toms748": 5,
+              "newton": 6,
+              "secant": 7,
+              "halley": 8
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "ridder",
+      "target": "ridder",
+      "shapes": {},
+      "description": "Forward native ridder with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "root": {
+            "argument": "root",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "converged": {
+            "argument": "converged",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "converged": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "sign error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bisect": 1,
+              "brentq": 2,
+              "brenth": 3,
+              "ridder": 4,
+              "toms748": 5,
+              "newton": 6,
+              "secant": 7,
+              "halley": 8
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "toms748",
+      "target": "toms748",
+      "shapes": {},
+      "description": "Forward native toms748 with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "k": "Newton-quadratic steps per substep",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "root": {
+            "argument": "root",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "converged": {
+            "argument": "converged",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "converged": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "sign error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bisect": 1,
+              "brentq": 2,
+              "brenth": 3,
+              "ridder": 4,
+              "toms748": 5,
+              "newton": 6,
+              "secant": 7,
+              "halley": 8
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "newton",
+      "target": "newton",
+      "shapes": {},
+      "description": "Forward native newton with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "x0": "starting point",
+        "fprime": "first derivative",
+        "fprime2": "second derivative",
+        "x1": "second point for secant mode",
+        "tol": "absolute step tolerance",
+        "rtol": "relative step tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "root": {
+            "argument": "root",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "converged": {
+            "argument": "converged",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "converged": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "sign error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bisect": 1,
+              "brentq": 2,
+              "brenth": 3,
+              "ridder": 4,
+              "toms748": 5,
+              "newton": 6,
+              "secant": 7,
+              "halley": 8
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        },
+        "fprime": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        },
+        "fprime2": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "bracket_root",
+      "target": "bracket_root",
+      "shapes": {},
+      "description": "Forward native bracket_root with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar real-valued function",
+        "xl0": "initial left search endpoint",
+        "xr0": "initial right endpoint, default xl0 + 1",
+        "xmin": "allowable lower search bound",
+        "xmax": "allowable upper search bound",
+        "factor": "expansion factor, default 2, must exceed 1",
+        "maxiter": "maximum expansion iterations, default 1000",
+        "xl": "left endpoint of the discovered or searched interval",
+        "xr": "right endpoint of the discovered or searched interval",
+        "fl": "objective value at xl",
+        "fr": "objective value at xr",
+        "nfev": "number of function evaluations",
+        "nit": "number of expansion iterations",
+        "success": "true if an endpoint vanishes or signs differ; zero false, one true",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "bracket_root_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "xl": {
+            "argument": "xl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xr": {
+            "argument": "xr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fl": {
+            "argument": "fl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fr": {
+            "argument": "fr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nfev": {
+            "argument": "nfev",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nit": {
+            "argument": "nit",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      },
+      "specific": "bracket_root_scalar"
+    }
+  ],
+  "output": "src/c_api/generated/scalar_roots_bridge.f90"
+}

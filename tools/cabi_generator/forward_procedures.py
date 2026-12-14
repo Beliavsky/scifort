@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Forward reviewed synchronous in-place callbacks through paired arrays.
+"""Forward reviewed synchronous callbacks with explicit native interfaces.
 
 Only interface declarations are inspected; native numerical bodies stay native.
 """

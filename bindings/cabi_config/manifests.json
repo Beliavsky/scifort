@@ -787,5 +787,7 @@
   "sparse_real_funm.json",
   "sparse_real_norm_estimator.json",
   "sparse_real_exponential.json",
-  "aggregate_scores.json"
+  "aggregate_scores.json",
+  "scalar_roots.json",
+  "scalar_minimize.json"
 ]

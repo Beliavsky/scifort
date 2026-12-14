@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/minimize_scalar.f90",
+  "native_module": "scifort_optimize_minimize_scalar",
+  "module": "scifort_scalar_minimize_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "minimize_scalar",
+      "target": "minimize_scalar",
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ],
+        "bounds": [
+          "n_bounds"
+        ]
+      },
+      "description": "Forward native minimize_scalar with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "method": "brent, bounded, or golden",
+        "bracket": "bracket data",
+        "bounds": "finite bounded-method limits",
+        "tol": "SciPy-style generic x tolerance",
+        "xtol": "relative x tolerance for brent or golden",
+        "xatol": "absolute x tolerance for bounded method",
+        "maxiter": "maximum solver iterations or calls",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "minimize_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "x": {
+            "argument": "x",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fun": {
+            "argument": "fun",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "bracket error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bounded": 1,
+              "brent": 2,
+              "golden": 3
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "scalar_objective_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "bounded",
+      "target": "bounded",
+      "shapes": {},
+      "description": "Forward native bounded with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "lower": "finite lower optimization bound",
+        "upper": "finite upper optimization bound",
+        "xatol": "absolute x tolerance, default 1e-5",
+        "maxiter": "function-call cap, default 500",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "minimize_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "x": {
+            "argument": "x",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fun": {
+            "argument": "fun",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "bracket error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bounded": 1,
+              "brent": 2,
+              "golden": 3
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "scalar_objective_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "brent",
+      "target": "brent",
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "description": "Forward native brent with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "bracket": "optional bracket",
+        "xtol": "relative x tolerance, default 1.48e-8",
+        "maxiter": "iteration cap, default 500",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "minimize_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "x": {
+            "argument": "x",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fun": {
+            "argument": "fun",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "bracket error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bounded": 1,
+              "brent": 2,
+              "golden": 3
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "scalar_objective_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "golden",
+      "target": "golden",
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "description": "Forward native golden with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "bracket": "optional bracket",
+        "xtol": "relative x tolerance, default sqrt(epsilon)",
+        "maxiter": "iteration cap, default 5000",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "minimize_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "x": {
+            "argument": "x",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fun": {
+            "argument": "fun",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "flag": {
+            "argument": "flag_code",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "method": {
+            "argument": "method_used",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          },
+          "flag": {
+            "choices": {
+              "converged": 0,
+              "bracket error": -1,
+              "convergence error": -2,
+              "value error": -3,
+              "invalid input": -5
+            }
+          },
+          "method": {
+            "choices": {
+              "": 0,
+              "bounded": 1,
+              "brent": 2,
+              "golden": 3
+            }
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "scalar_objective_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "bracket",
+      "target": "bracket",
+      "shapes": {},
+      "description": "Forward native bracket with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "xa": "first trial point, default 0",
+        "xb": "second trial point, default 1",
+        "grow_limit": "maximum parabolic expansion factor",
+        "maxiter": "maximum expansion iterations",
+        "result_xa": "first point in the downhill bracket",
+        "result_xb": "middle point with the lowest sampled objective",
+        "xc": "third point in the downhill bracket",
+        "fa": "objective at xa",
+        "fb": "objective at xb",
+        "fc": "objective at xc",
+        "function_calls": "number of objective evaluations",
+        "iterations": "iterations of bracket expansion",
+        "success": "true when the three points form a valid bracket; zero false, one true",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "bracket_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "xa": {
+            "argument": "result_xa",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xb": {
+            "argument": "result_xb",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xc": {
+            "argument": "xc",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fa": {
+            "argument": "fa",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fb": {
+            "argument": "fb",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fc": {
+            "argument": "fc",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "function_calls": {
+            "argument": "function_calls",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "iterations": {
+            "argument": "iterations",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "scalar_objective_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    },
+    {
+      "name": "bracket_minimum",
+      "target": "bracket_minimum",
+      "shapes": {},
+      "description": "Forward native bracket_minimum with complete scalar result fields.",
+      "argument_docs": {
+        "f": "real scalar objective to bracket",
+        "xm0": "initial middle point",
+        "xl0": "initial left point (default xm0-0.5)",
+        "xr0": "initial right point (default xm0+0.5)",
+        "xmin": "left search limit, inclusive",
+        "xmax": "right search limit, inclusive",
+        "factor": "expansion factor greater than 1 (default 2)",
+        "maxiter": "maximum expansion steps (default 1000)",
+        "xl": "leftmost bracket endpoint",
+        "xm": "middle bracket point",
+        "xr": "rightmost bracket endpoint",
+        "fl": "objective value at xl",
+        "fm": "objective value at xm",
+        "fr": "objective value at xr",
+        "nit": "number of bracket expansion iterations",
+        "nfev": "number of scalar objective evaluations",
+        "success": "true if the triple brackets a minimum; zero false, one true",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label"
+      },
+      "result_record": {
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "bracket_minimum_result",
+        "status": "status",
+        "status_output": "native_status",
+        "fields": {
+          "xl": {
+            "argument": "xl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xm": {
+            "argument": "xm",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xr": {
+            "argument": "xr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fl": {
+            "argument": "fl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fm": {
+            "argument": "fm",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fr": {
+            "argument": "fr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nit": {
+            "argument": "nit",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nfev": {
+            "argument": "nfev",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "scalar_objective_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      },
+      "specific": "bracket_minimum_scalar"
+    }
+  ],
+  "output": "src/c_api/generated/scalar_minimize_bridge.f90"
+}

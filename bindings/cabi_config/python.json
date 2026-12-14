@@ -41415,6 +41415,35 @@
           "lambda": "lambda_"
         }
       }
+    },
+    "scalar_roots": {
+      "manifests": [
+        "bindings/cabi_config/scalar_roots.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "root_scalar": {
+          "n_bracket": 0
+        }
+      }
+    },
+    "scalar_minimize": {
+      "manifests": [
+        "bindings/cabi_config/scalar_minimize.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "minimize_scalar": {
+          "n_bracket": 0,
+          "n_bounds": 0
+        },
+        "brent": {
+          "n_bracket": 0
+        },
+        "golden": {
+          "n_bracket": 0
+        }
+      }
     }
   },
   "reduction_facades": {

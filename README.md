@@ -248,6 +248,9 @@ selected eigenpairs/SVD, shift caches and callback-driven matrix actions.
 [Real sparse actions](docs/sparse_real_actions_c_api.md) add exponential and
 analytic Krylov actions, norm witnesses and owned sparse exponentials.
 
+[Scalar solver interfaces](docs/scalar_solvers_c_api.md) provide root finding,
+minimization and bracket search with Python callbacks and native result records.
+
 [Aggregate distribution scores](docs/aggregate_scores_c_api.md) expose native
 log-likelihood gradients for all 130 families, with named component order.
 Generated wrappers and a module-ordered development build plan are checked in;

@@ -1,3 +1,15 @@
+## Scalar solver foreign interfaces (2026-12-14)
+
+The scalar root/minimization policies, generated forwarding/C adapters, Python
+result facade and integration fixtures are original MIT interface code. They
+call existing native solvers without copying or modifying their algorithms.
+The native root/minimization sources retain their BSD-3-Clause notices and the
+previously recorded SciPy and roots-fortran provenance. New native-source edits
+describe procedure purposes and array shapes; their numerical syntax trees are
+unchanged. Reference fixtures call the native solvers on elementary polynomial
+objectives and use installed SciPy for independent development-time checks.
+No additional implementation or dependency is imported.
+
 ## Aggregate distribution-score foreign interfaces (2026-12-14)
 
 The aggregate-score forwarding/C policies, Python facade, component metadata

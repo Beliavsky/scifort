@@ -39,6 +39,14 @@
 - Project scalar logical components into integer vectors and validate every
   capacity before publishing numeric or logical record data.
 
+## 2026-12-14 - Scalar root and minimization interfaces
+
+- Generate eight root-finding and six scalar-minimization C/Python adapters,
+  preserving native options, callback presence, scalar result fields and errors.
+- Add `api.optimize`, string method selection and immutable native result records.
+- Document constrained assumed-shape brackets/bounds and private bracket inputs
+  without changing numerical statements; compare 46 calls with native records.
+
 ## 2026-12-14 - Generated scalar function forwarding
 
 - Forward reviewed scalar-real callbacks, including imported interface aliases
