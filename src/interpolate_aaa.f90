@@ -85,28 +85,33 @@ module scifort_interpolate_aaa
     end interface aaa
 contains
     pure elemental logical function finite(z) result(ok)
-        implicit none
+        !! Test both components of a complex value for finiteness.
         complex(dp), intent(in) :: z !! complex value to check
         ok=ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite
 
     pure complex(dp) function nan_value() result(v)
-        implicit none
+        !! Return a quiet complex NaN.
         v=cmplx(ieee_value(0.0_dp,ieee_quiet_nan),ieee_value(0.0_dp,ieee_quiet_nan),dp)
     end function nan_value
 
     pure logical function less(a,b) result(ok)
-        implicit none
-        complex(dp), intent(in) :: a,b !! finite coordinates in lexicographic order
+        !! Compare finite complex coordinates lexicographically.
+        complex(dp), intent(in) :: a !! first finite coordinate
+        complex(dp), intent(in) :: b !! second finite coordinate
         ok=real(a,dp)<real(b,dp)
         if (real(a,dp)==real(b,dp)) ok=aimag(a)<aimag(b)
     end function less
 
     recursive subroutine sort_indices(x,index,work,lo,hi)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite sample coordinates
-        integer, intent(inout) :: index(:),work(:) !! stable permutation and merge workspace
-        integer, intent(in) :: lo,hi !! inclusive permutation range
+        !! Stably sort a permutation subrange by finite lexicographic coordinates.
+        !! n=size(x)>=1; 1<=lo<=hi, size(index)>=hi, size(work)>=hi.
+        !! Only index(lo:hi) must contain valid indices in 1:n; unused capacity is unrestricted.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite coordinates
+        integer, intent(inout) :: index(:) !! shape (p); permutation; p>=hi
+        integer, intent(inout) :: work(:) !! shape (q); merge workspace; q>=hi
+        integer, intent(in) :: lo !! first permutation position, >=1
+        integer, intent(in) :: hi !! last permutation position, >=lo
         integer :: mid,i,j,k
         if (hi<=lo) return
         mid=lo+(hi-lo)/2
@@ -133,8 +138,12 @@ contains
     end subroutine sort_indices
 
     subroutine build(x,y,core,status,rtol,max_terms,clean_up,clean_up_tol)
-        implicit none
-        complex(dp), intent(in) :: x(:),y(:) !! coordinates and scalar samples, equal length
+        !! Build a normalized adaptive barycentric rational representation.
+        !! n=size(x)>=1; size(y)=n. Nonfinite samples are discarded; at least one finite sample remains.
+        !! Coordinates are finite; duplicates retain their first finite sample after stable sorting.
+        !! A valid returned representation may have nonzero fit or automatic-cleanup diagnostics.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); paired samples; nonfinite samples are discarded
         type(aaa_core), intent(out) :: core !! fitted normalized representation
         integer, intent(out) :: status !! aaa_* construction outcome
         real(dp), intent(in), optional :: rtol !! finite nonnegative tolerance, default eps**0.75
@@ -266,10 +275,14 @@ contains
     end subroutine build
 
     subroutine fit_weights(z,f,s,v,w,status)
-        implicit none
-        complex(dp), intent(in) :: z(:),f(:) !! normalized data coordinates and samples
-        complex(dp), intent(in) :: s(:),v(:) !! selected support coordinates and samples
-        complex(dp), allocatable, intent(out) :: w(:) !! normalized barycentric weights
+        !! Fit barycentric weights from the Loewner matrix using a scaled SVD.
+        !! n=size(z)>=1, m=size(s)>=1; size(f)=n and size(v)=m.
+        !! The distinct support sites are selected from z; m<=n. On success w has size m.
+        complex(dp), intent(in) :: z(:) !! shape (n); normalized sample coordinates
+        complex(dp), intent(in) :: f(:) !! shape (n); normalized sample values
+        complex(dp), intent(in) :: s(:) !! shape (m); selected support coordinates
+        complex(dp), intent(in) :: v(:) !! shape (m); normalized support values
+        complex(dp), allocatable, intent(out) :: w(:) !! shape (m) on success; allocated normalized barycentric weights
         integer, intent(out) :: status !! zero on successful SVD fit
         complex(dp), allocatable :: a(:,:),u(:,:),vh(:,:)
         real(dp), allocatable :: sigma(:),col_norm(:)
@@ -352,8 +365,9 @@ contains
     end subroutine fit_weights
 
     function divide_value(num,den,status) result(value)
-        implicit none
-        complex(dp), intent(in) :: num,den !! finite numerator and nonzero denominator
+        !! Divide finite complex values with componentwise overflow/underflow safeguards.
+        complex(dp), intent(in) :: num !! finite numerator
+        complex(dp), intent(in) :: den !! finite nonzero denominator
         integer, intent(out) :: status !! zero if the quotient is representable
         complex(dp) :: value,q
         real(dp) :: sn,sd,factor,parts(2),e,logs
@@ -399,8 +413,12 @@ contains
     end function divide_value
 
     function bary_value(s,v,w,q,status) result(value)
-        implicit none
-        complex(dp), intent(in) :: s(:),v(:),w(:) !! support points, normalized values, weights
+        !! Evaluate a normalized barycentric quotient with guarded arithmetic.
+        !! m=size(s)>=1; size(v)=size(w)=m; supports are distinct and at least one weight is nonzero.
+        !! NaN queries return status 1; infinite queries use the leading-coefficient ratio when resolved.
+        complex(dp), intent(in) :: s(:) !! shape (m); distinct support coordinates
+        complex(dp), intent(in) :: v(:) !! shape (m); normalized support values
+        complex(dp), intent(in) :: w(:) !! shape (m); barycentric weights, not all zero
         complex(dp), intent(in) :: q !! scalar query coordinate, possibly infinite or NaN
         integer, intent(out) :: status !! zero on finite evaluation, otherwise aaa_* error
         complex(dp) :: value,num,den
@@ -448,8 +466,9 @@ contains
     end function bary_value
 
     pure real(dp) function absolute_error(error,scale) result(value)
-        implicit none
-        real(dp), intent(in) :: error,scale !! nonnegative normalized error and positive data scale
+        !! Convert normalized maximum error to physical scale, allowing deliberate overflow to infinity.
+        real(dp), intent(in) :: error !! nonnegative normalized error
+        real(dp), intent(in) :: scale !! positive physical data scale
         value=ieee_value(0.0_dp,ieee_positive_inf)
         if (.not.ieee_is_finite(error)) return
         if (scale>1.0_dp) then
@@ -459,7 +478,7 @@ contains
     end function absolute_error
 
     function scale_value(value,scale,status) result(out)
-        implicit none
+        !! Rescale a complex value when its physical components are representable.
         complex(dp), intent(in) :: value !! normalized value to convert to physical units
         real(dp), intent(in) :: scale !! finite positive scale
         integer, intent(out) :: status !! zero if the result is representable
@@ -475,8 +494,9 @@ contains
     end function scale_value
 
     function add_value(a,b,status) result(value)
-        implicit none
-        complex(dp), intent(in) :: a,b !! finite complex summands
+        !! Add complex values with guarded componentwise overflow checks.
+        complex(dp), intent(in) :: a !! first finite complex summand
+        complex(dp), intent(in) :: b !! second finite complex summand
         integer, intent(out) :: status !! zero if both result components are representable
         complex(dp) :: value
         real(dp) :: aa(2),bb(2)
@@ -498,9 +518,10 @@ contains
     end function add_value
 
     function scale_two(value,first,second,status) result(out)
-        implicit none
+        !! Apply two real scale factors using guarded direct or logarithmic rescaling.
         complex(dp), intent(in) :: value !! normalized value
-        real(dp), intent(in) :: first,second !! positive physical scale factors
+        real(dp), intent(in) :: first !! first positive physical scale factor
+        real(dp), intent(in) :: second !! second positive physical scale factor
         integer, intent(out) :: status !! zero for a representable result
         complex(dp) :: out
         real(dp) :: factor,small,large,parts(2),e
@@ -536,7 +557,7 @@ contains
     end function scale_two
 
     function evaluate(core,q,status) result(value)
-        implicit none
+        !! Evaluate one physical coordinate, retaining exact supplied support values.
         type(aaa_core), intent(in) :: core !! retained fit
         complex(dp), intent(in) :: q !! physical query coordinate
         integer, intent(out) :: status !! scalar evaluation outcome
@@ -568,7 +589,8 @@ contains
     end function evaluate
 
     function spectrum(core,zeros,status,normalized) result(values)
-        implicit none
+        !! Compute finite physical or normalized poles/zeros from the retained representation.
+        !! Undefined zero-function roots return status 6; unavailable spectral work returns its diagnostic.
         type(aaa_core), intent(in) :: core !! retained fit
         logical, intent(in) :: zeros !! numerator zeros if true; denominator poles otherwise
         integer, intent(out) :: status !! zero, invalid object, size limit, or numerical failure
@@ -669,14 +691,14 @@ contains
     end function spectrum
 
     pure integer function size_if_valid(core) result(n)
-        implicit none
+        !! Return the retained support count, or zero when weights are unallocated.
         type(aaa_core), intent(in) :: core !! fitted object, possibly uninitialized
         n=0
         if (allocated(core%w)) n=size(core%w)
     end function size_if_valid
 
     function residue_values(core,status,normalized) result(values)
-        implicit none
+        !! Compute residues aligned with the native pole ordering.
         type(aaa_core), intent(in) :: core !! retained fit with simple finite poles
         integer, intent(out) :: status !! zero or spectral/numerical failure
         logical, intent(in), optional :: normalized !! keep normalized residues, default false
@@ -714,7 +736,8 @@ contains
     end function residue_values
 
     integer function cleanup(core,tolerance,status) result(removed)
-        implicit none
+        !! Remove weak pole-zero doublets and refit before committing a changed representation.
+        !! Failures preserve representation arrays and update cleanup_status; successful cleanup updates fit diagnostics.
         type(aaa_core), intent(inout) :: core !! fit changed only after a successful refit
         real(dp), intent(in) :: tolerance !! finite nonnegative relative residue threshold
         integer, intent(out) :: status !! zero or cleanup failure, retained on the object
@@ -799,9 +822,13 @@ contains
     end function cleanup
 
     function construct_rr(x,y,rtol,max_terms,clean_up,clean_up_tol,status) result(res)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite sample coordinates, nonempty
-        real(dp), intent(in) :: y(:) !! scalar function samples, same length as x
+        !! Construct an adaptive real/complex rational approximation from paired scalar samples.
+        !! n=size(x)>=1; size(y)=n; finite coordinates are required.
+        !! Nonfinite samples are discarded; duplicates keep the first finite sample. At least one sample remains.
+        !! rtol defaults epsilon(1.0_dp)**0.75; max_terms defaults 100; cleanup defaults true.
+        !! Inspect validity, fit_status and cleanup_status separately from constructor status.
+        real(dp), intent(in) :: x(:) !! shape (n); finite sample coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); scalar samples; nonfinite values are discarded
         real(dp), intent(in), optional :: rtol !! nonnegative relative tolerance, default eps**0.75
         integer, intent(in), optional :: max_terms !! positive support budget, default 100
         logical, intent(in), optional :: clean_up !! remove spurious pole-zero pairs, default true
@@ -816,9 +843,13 @@ contains
     end function construct_rr
 
     function construct_rc(x,y,rtol,max_terms,clean_up,clean_up_tol,status) result(res)
-        implicit none
-        real(dp), intent(in) :: x(:) !! finite sample coordinates, nonempty
-        complex(dp), intent(in) :: y(:) !! scalar function samples, same length as x
+        !! Construct an adaptive real/complex rational approximation from paired scalar samples.
+        !! n=size(x)>=1; size(y)=n; finite coordinates are required.
+        !! Nonfinite samples are discarded; duplicates keep the first finite sample. At least one sample remains.
+        !! rtol defaults epsilon(1.0_dp)**0.75; max_terms defaults 100; cleanup defaults true.
+        !! Inspect validity, fit_status and cleanup_status separately from constructor status.
+        real(dp), intent(in) :: x(:) !! shape (n); finite sample coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); scalar samples; nonfinite values are discarded
         real(dp), intent(in), optional :: rtol !! nonnegative relative tolerance, default eps**0.75
         integer, intent(in), optional :: max_terms !! positive support budget, default 100
         logical, intent(in), optional :: clean_up !! remove spurious pole-zero pairs, default true
@@ -832,9 +863,13 @@ contains
     end function construct_rc
 
     function construct_cr(x,y,rtol,max_terms,clean_up,clean_up_tol,status) result(res)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite sample coordinates, nonempty
-        real(dp), intent(in) :: y(:) !! scalar function samples, same length as x
+        !! Construct an adaptive real/complex rational approximation from paired scalar samples.
+        !! n=size(x)>=1; size(y)=n; finite coordinates are required.
+        !! Nonfinite samples are discarded; duplicates keep the first finite sample. At least one sample remains.
+        !! rtol defaults epsilon(1.0_dp)**0.75; max_terms defaults 100; cleanup defaults true.
+        !! Inspect validity, fit_status and cleanup_status separately from constructor status.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite sample coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); scalar samples; nonfinite values are discarded
         real(dp), intent(in), optional :: rtol !! nonnegative relative tolerance, default eps**0.75
         integer, intent(in), optional :: max_terms !! positive support budget, default 100
         logical, intent(in), optional :: clean_up !! remove spurious pole-zero pairs, default true
@@ -848,9 +883,13 @@ contains
     end function construct_cr
 
     function construct_cc(x,y,rtol,max_terms,clean_up,clean_up_tol,status) result(res)
-        implicit none
-        complex(dp), intent(in) :: x(:) !! finite sample coordinates, nonempty
-        complex(dp), intent(in) :: y(:) !! scalar function samples, same length as x
+        !! Construct an adaptive real/complex rational approximation from paired scalar samples.
+        !! n=size(x)>=1; size(y)=n; finite coordinates are required.
+        !! Nonfinite samples are discarded; duplicates keep the first finite sample. At least one sample remains.
+        !! rtol defaults epsilon(1.0_dp)**0.75; max_terms defaults 100; cleanup defaults true.
+        !! Inspect validity, fit_status and cleanup_status separately from constructor status.
+        complex(dp), intent(in) :: x(:) !! shape (n); finite sample coordinates
+        complex(dp), intent(in) :: y(:) !! shape (n); scalar samples; nonfinite values are discarded
         real(dp), intent(in), optional :: rtol !! nonnegative relative tolerance, default eps**0.75
         integer, intent(in), optional :: max_terms !! positive support budget, default 100
         logical, intent(in), optional :: clean_up !! remove spurious pole-zero pairs, default true
@@ -864,39 +903,39 @@ contains
     end function construct_cc
 
     logical function real_valid(self) result(ok)
-        implicit none
+        !! Report whether a retained rational representation is available.
         class(aaa_type), intent(in) :: self !! approximation object
         ok=.false.
         if (allocated(self%core%w)) ok=size(self%core%w)>0
     end function real_valid
 
     logical function real_converged(self) result(ok)
-        implicit none
+        !! Report whether the valid retained representation met its sample tolerance.
         class(aaa_type), intent(in) :: self !! approximation object
         ok=self%core%converged .and. self%valid()
     end function real_converged
 
     integer function real_fit_status(self) result(code)
-        implicit none
+        !! Return the stored fit/convergence diagnostic.
         class(aaa_type), intent(in) :: self !! approximation object
         code=self%core%fit_status
     end function real_fit_status
 
     integer function real_cleanup_status(self) result(code)
-        implicit none
+        !! Return the diagnostic of the most recent cleanup attempt.
         class(aaa_type), intent(in) :: self !! approximation object
         code=self%core%cleanup_status
     end function real_cleanup_status
 
     real(dp) function real_max_error(self) result(error)
-        implicit none
+        !! Return physical maximum sample error; NaN before a fit.
         class(aaa_type), intent(in) :: self !! approximation object
         error=ieee_value(0.0_dp,ieee_quiet_nan)
         if (self%valid()) error=self%core%error
     end function real_max_error
 
     function real_support_points(self) result(values)
-        implicit none
+        !! Copy retained support coordinates in greedy selection order.
         class(aaa_type), intent(in) :: self !! approximation object
         real(dp), allocatable :: values(:)
         if (self%valid()) then
@@ -907,7 +946,7 @@ contains
     end function real_support_points
 
     function real_support_values(self) result(values)
-        implicit none
+        !! Copy exact retained physical sample values at support points.
         class(aaa_type), intent(in) :: self !! approximation object
         real(dp), allocatable :: values(:)
         if (self%valid()) then
@@ -918,7 +957,7 @@ contains
     end function real_support_values
 
     function real_weights(self) result(values)
-        implicit none
+        !! Copy normalized barycentric weights aligned with support points.
         class(aaa_type), intent(in) :: self !! approximation object
         real(dp), allocatable :: values(:)
         if (self%valid()) then
@@ -929,7 +968,7 @@ contains
     end function real_weights
 
     function real_errors(self) result(values)
-        implicit none
+        !! Copy the pre-cleanup physical sample-error history.
         class(aaa_type), intent(in) :: self !! approximation object
         real(dp), allocatable :: values(:)
         allocate(values(0))
@@ -937,7 +976,7 @@ contains
     end function real_errors
 
     function real_value_real(self,q,status) result(value)
-        implicit none
+        !! Evaluate one real query coordinate with a separate native diagnostic.
         class(aaa_type), intent(in) :: self !! approximation object
         real(dp), intent(in) :: q !! scalar query coordinate
         integer, intent(out), optional :: status !! aaa_* evaluation outcome
@@ -950,9 +989,11 @@ contains
     end function real_value_real
 
     function real_values_real(self,q,status) result(values)
-        implicit none
+        !! Evaluate real query coordinates in their input order.
+        !! n=size(q)>=0; result size is n. Each failed query retains its NaN slot; status reports the first error.
+        !! Empty queries succeed for a valid representation; an unfilled object reports invalid input.
         class(aaa_type), intent(in) :: self !! approximation object
-        real(dp), intent(in) :: q(:) !! query coordinates, in any order
+        real(dp), intent(in) :: q(:) !! shape (n); query coordinates in arbitrary order; empty permitted
         integer, intent(out), optional :: status !! zero on success; first query error otherwise
         real(dp), allocatable :: values(:)
         integer :: i,info,code
@@ -967,7 +1008,7 @@ contains
     end function real_values_real
 
     function real_value_complex(self,q,status) result(value)
-        implicit none
+        !! Evaluate one complex query coordinate with a separate native diagnostic.
         class(aaa_type), intent(in) :: self !! approximation object
         complex(dp), intent(in) :: q !! scalar query coordinate
         integer, intent(out), optional :: status !! aaa_* evaluation outcome
@@ -980,9 +1021,11 @@ contains
     end function real_value_complex
 
     function real_values_complex(self,q,status) result(values)
-        implicit none
+        !! Evaluate complex query coordinates in their input order.
+        !! n=size(q)>=0; result size is n. Each failed query retains its NaN slot; status reports the first error.
+        !! Empty queries succeed for a valid representation; an unfilled object reports invalid input.
         class(aaa_type), intent(in) :: self !! approximation object
-        complex(dp), intent(in) :: q(:) !! query coordinates, in any order
+        complex(dp), intent(in) :: q(:) !! shape (n); query coordinates in arbitrary order; empty permitted
         integer, intent(out), optional :: status !! zero on success; first query error otherwise
         complex(dp), allocatable :: values(:)
         integer :: i,info,code
@@ -997,7 +1040,7 @@ contains
     end function real_values_complex
 
     function real_poles(self,status) result(values)
-        implicit none
+        !! Return finite physical poles and a separate spectral diagnostic.
         class(aaa_type), intent(in) :: self !! approximation object
         integer, intent(out), optional :: status !! aaa_* spectral calculation outcome
         complex(dp), allocatable :: values(:)
@@ -1007,7 +1050,7 @@ contains
     end function real_poles
 
     function real_roots(self,status) result(values)
-        implicit none
+        !! Return finite physical zeros; an identically zero function reports undefined roots.
         class(aaa_type), intent(in) :: self !! approximation object
         integer, intent(out), optional :: status !! aaa_* spectral calculation outcome
         complex(dp), allocatable :: values(:)
@@ -1017,7 +1060,7 @@ contains
     end function real_roots
 
     function real_residues(self,status) result(values)
-        implicit none
+        !! Return physical residues aligned with native pole order.
         class(aaa_type), intent(in) :: self !! approximation object
         integer, intent(out), optional :: status !! aaa_* spectral calculation outcome
         complex(dp), allocatable :: values(:)
@@ -1027,7 +1070,7 @@ contains
     end function real_residues
 
     integer function real_clean_up(self,cleanup_tol,status) result(removed)
-        implicit none
+        !! Attempt cleanup, preserving representation on failure while updating its diagnostic.
         class(aaa_type), intent(inout) :: self !! fit updated only on successful cleanup
         real(dp), intent(in), optional :: cleanup_tol !! nonnegative threshold, default 1e-13
         integer, intent(out), optional :: status !! aaa_* cleanup outcome
@@ -1040,39 +1083,39 @@ contains
     end function real_clean_up
 
     logical function complex_valid(self) result(ok)
-        implicit none
+        !! Report whether a retained rational representation is available.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         ok=.false.
         if (allocated(self%core%w)) ok=size(self%core%w)>0
     end function complex_valid
 
     logical function complex_converged(self) result(ok)
-        implicit none
+        !! Report whether the valid retained representation met its sample tolerance.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         ok=self%core%converged .and. self%valid()
     end function complex_converged
 
     integer function complex_fit_status(self) result(code)
-        implicit none
+        !! Return the stored fit/convergence diagnostic.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         code=self%core%fit_status
     end function complex_fit_status
 
     integer function complex_cleanup_status(self) result(code)
-        implicit none
+        !! Return the diagnostic of the most recent cleanup attempt.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         code=self%core%cleanup_status
     end function complex_cleanup_status
 
     real(dp) function complex_max_error(self) result(error)
-        implicit none
+        !! Return physical maximum sample error; NaN before a fit.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         error=ieee_value(0.0_dp,ieee_quiet_nan)
         if (self%valid()) error=self%core%error
     end function complex_max_error
 
     function complex_support_points(self) result(values)
-        implicit none
+        !! Copy retained support coordinates in greedy selection order.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         complex(dp), allocatable :: values(:)
         if (self%valid()) then
@@ -1083,7 +1126,7 @@ contains
     end function complex_support_points
 
     function complex_support_values(self) result(values)
-        implicit none
+        !! Copy exact retained physical sample values at support points.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         complex(dp), allocatable :: values(:)
         if (self%valid()) then
@@ -1094,7 +1137,7 @@ contains
     end function complex_support_values
 
     function complex_weights(self) result(values)
-        implicit none
+        !! Copy normalized barycentric weights aligned with support points.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         complex(dp), allocatable :: values(:)
         if (self%valid()) then
@@ -1105,7 +1148,7 @@ contains
     end function complex_weights
 
     function complex_errors(self) result(values)
-        implicit none
+        !! Copy the pre-cleanup physical sample-error history.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         real(dp), allocatable :: values(:)
         allocate(values(0))
@@ -1113,7 +1156,7 @@ contains
     end function complex_errors
 
     function complex_value_real(self,q,status) result(value)
-        implicit none
+        !! Evaluate one real query coordinate with a separate native diagnostic.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         real(dp), intent(in) :: q !! scalar query coordinate
         integer, intent(out), optional :: status !! aaa_* evaluation outcome
@@ -1126,9 +1169,11 @@ contains
     end function complex_value_real
 
     function complex_values_real(self,q,status) result(values)
-        implicit none
+        !! Evaluate real query coordinates in their input order.
+        !! n=size(q)>=0; result size is n. Each failed query retains its NaN slot; status reports the first error.
+        !! Empty queries succeed for a valid representation; an unfilled object reports invalid input.
         class(complex_aaa_type), intent(in) :: self !! approximation object
-        real(dp), intent(in) :: q(:) !! query coordinates, in any order
+        real(dp), intent(in) :: q(:) !! shape (n); query coordinates in arbitrary order; empty permitted
         integer, intent(out), optional :: status !! zero on success; first query error otherwise
         complex(dp), allocatable :: values(:)
         integer :: i,info,code
@@ -1143,7 +1188,7 @@ contains
     end function complex_values_real
 
     function complex_value_complex(self,q,status) result(value)
-        implicit none
+        !! Evaluate one complex query coordinate with a separate native diagnostic.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         complex(dp), intent(in) :: q !! scalar query coordinate
         integer, intent(out), optional :: status !! aaa_* evaluation outcome
@@ -1156,9 +1201,11 @@ contains
     end function complex_value_complex
 
     function complex_values_complex(self,q,status) result(values)
-        implicit none
+        !! Evaluate complex query coordinates in their input order.
+        !! n=size(q)>=0; result size is n. Each failed query retains its NaN slot; status reports the first error.
+        !! Empty queries succeed for a valid representation; an unfilled object reports invalid input.
         class(complex_aaa_type), intent(in) :: self !! approximation object
-        complex(dp), intent(in) :: q(:) !! query coordinates, in any order
+        complex(dp), intent(in) :: q(:) !! shape (n); query coordinates in arbitrary order; empty permitted
         integer, intent(out), optional :: status !! zero on success; first query error otherwise
         complex(dp), allocatable :: values(:)
         integer :: i,info,code
@@ -1173,7 +1220,7 @@ contains
     end function complex_values_complex
 
     function complex_poles(self,status) result(values)
-        implicit none
+        !! Return finite physical poles and a separate spectral diagnostic.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         integer, intent(out), optional :: status !! aaa_* spectral calculation outcome
         complex(dp), allocatable :: values(:)
@@ -1183,7 +1230,7 @@ contains
     end function complex_poles
 
     function complex_roots(self,status) result(values)
-        implicit none
+        !! Return finite physical zeros; an identically zero function reports undefined roots.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         integer, intent(out), optional :: status !! aaa_* spectral calculation outcome
         complex(dp), allocatable :: values(:)
@@ -1193,7 +1240,7 @@ contains
     end function complex_roots
 
     function complex_residues(self,status) result(values)
-        implicit none
+        !! Return physical residues aligned with native pole order.
         class(complex_aaa_type), intent(in) :: self !! approximation object
         integer, intent(out), optional :: status !! aaa_* spectral calculation outcome
         complex(dp), allocatable :: values(:)
@@ -1203,7 +1250,7 @@ contains
     end function complex_residues
 
     integer function complex_clean_up(self,cleanup_tol,status) result(removed)
-        implicit none
+        !! Attempt cleanup, preserving representation on failure while updating its diagnostic.
         class(complex_aaa_type), intent(inout) :: self !! fit updated only on successful cleanup
         real(dp), intent(in), optional :: cleanup_tol !! nonnegative threshold, default 1e-13
         integer, intent(out), optional :: status !! aaa_* cleanup outcome

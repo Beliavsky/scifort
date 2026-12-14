@@ -16,6 +16,38 @@ extern "C" {
  * Invalid individual values follow the native function's behavior.
  * The status pointer must always be valid. */
 
+/* Manage caller-owned native aaa_complex values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_aaa_complex_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native aaa_complex values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_aaa_complex_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native aaa_real values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_aaa_real_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native aaa_real values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_interpolate_aaa_real_destroy(void ** arg_handle, int *arg_status);
+
 /* Manage caller-owned native bpoly_complex values.
  * All scalar output pointers must also be valid and non-NULL.
  * Opaque inputs must be live handles of the reviewed type, or NULL where documented.

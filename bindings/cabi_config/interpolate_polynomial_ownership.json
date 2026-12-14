@@ -37,7 +37,11 @@
     "fb_owned_type_tck_bivariate": "Internal owner; C uses opaque handles.",
     "fb_owned_box_tck_bivariate": "Internal owner; C uses opaque handles.",
     "fb_owned_type_sphere": "Internal owner; C uses opaque handles.",
-    "fb_owned_box_sphere": "Internal owner; C uses opaque handles."
+    "fb_owned_box_sphere": "Internal owner; C uses opaque handles.",
+    "fb_owned_type_aaa_real": "Internal owner; C uses opaque handles.",
+    "fb_owned_box_aaa_real": "Internal owner; C uses opaque handles.",
+    "fb_owned_type_aaa_complex": "Internal owner; C uses opaque handles.",
+    "fb_owned_box_aaa_complex": "Internal owner; C uses opaque handles."
   },
   "subroutines": {
     "cubic_scalar_create": {
@@ -663,6 +667,90 @@
         "handle": {
           "type": "interpolate_sphere",
           "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "aaa_real_create": {
+      "symbol": "scifort_interpolate_aaa_real_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native aaa_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "aaa_real_destroy": {
+      "symbol": "scifort_interpolate_aaa_real_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native aaa_real values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "aaa_complex_create": {
+      "symbol": "scifort_interpolate_aaa_complex_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native aaa_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_aaa_complex",
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "aaa_complex_destroy": {
+      "symbol": "scifort_interpolate_aaa_complex_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native aaa_complex values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "interpolate_aaa_complex",
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy"
         }
       },
       "argument_docs": {

@@ -1,5 +1,8 @@
 # SciFort Python interface
 
+Owned [AAA rational approximation interfaces](../../docs/interpolate_aaa_c_api.md)
+cover real/complex construction, queries, spectra, cleanup and native diagnostics.
+
 Owned [bivariate and spherical spline interfaces](../../docs/interpolate_bivariate_c_api.md)
 cover supplied tuples, rectangular fitting, calculus, scattered spherical fits,
 pole options and rank diagnostics through 30 generated entry points.

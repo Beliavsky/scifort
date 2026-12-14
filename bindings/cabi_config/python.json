@@ -39143,6 +39143,193 @@
           "self": "spline"
         }
       }
+    },
+    "interpolate_aaa": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_aaa.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "interpolate_aaa_real": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_aaa_real.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "support_points": {
+          "n_values1": 0
+        },
+        "support_values": {
+          "n_values1": 0
+        },
+        "weights": {
+          "n_values1": 0
+        },
+        "errors": {
+          "n_values1": 0
+        },
+        "poles": {
+          "n_values1": 0
+        },
+        "roots": {
+          "n_values1": 0
+        },
+        "residues": {
+          "n_values1": 0
+        },
+        "values_real": {
+          "n_values1": 0
+        },
+        "values_complex": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "approximation"
+        },
+        "converged": {
+          "self": "approximation"
+        },
+        "fit_status": {
+          "self": "approximation"
+        },
+        "cleanup_status": {
+          "self": "approximation"
+        },
+        "max_error": {
+          "self": "approximation"
+        },
+        "support_points": {
+          "self": "approximation"
+        },
+        "support_values": {
+          "self": "approximation"
+        },
+        "weights": {
+          "self": "approximation"
+        },
+        "errors": {
+          "self": "approximation"
+        },
+        "poles": {
+          "self": "approximation"
+        },
+        "roots": {
+          "self": "approximation"
+        },
+        "residues": {
+          "self": "approximation"
+        },
+        "clean_up": {
+          "self": "approximation"
+        },
+        "value_real": {
+          "self": "approximation"
+        },
+        "value_complex": {
+          "self": "approximation"
+        },
+        "values_real": {
+          "self": "approximation"
+        },
+        "values_complex": {
+          "self": "approximation"
+        }
+      }
+    },
+    "interpolate_aaa_complex": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_aaa_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "support_points": {
+          "n_values1": 0
+        },
+        "support_values": {
+          "n_values1": 0
+        },
+        "weights": {
+          "n_values1": 0
+        },
+        "errors": {
+          "n_values1": 0
+        },
+        "poles": {
+          "n_values1": 0
+        },
+        "roots": {
+          "n_values1": 0
+        },
+        "residues": {
+          "n_values1": 0
+        },
+        "values_real": {
+          "n_values1": 0
+        },
+        "values_complex": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "approximation"
+        },
+        "converged": {
+          "self": "approximation"
+        },
+        "fit_status": {
+          "self": "approximation"
+        },
+        "cleanup_status": {
+          "self": "approximation"
+        },
+        "max_error": {
+          "self": "approximation"
+        },
+        "support_points": {
+          "self": "approximation"
+        },
+        "support_values": {
+          "self": "approximation"
+        },
+        "weights": {
+          "self": "approximation"
+        },
+        "errors": {
+          "self": "approximation"
+        },
+        "poles": {
+          "self": "approximation"
+        },
+        "roots": {
+          "self": "approximation"
+        },
+        "residues": {
+          "self": "approximation"
+        },
+        "clean_up": {
+          "self": "approximation"
+        },
+        "value_real": {
+          "self": "approximation"
+        },
+        "value_complex": {
+          "self": "approximation"
+        },
+        "values_real": {
+          "self": "approximation"
+        },
+        "values_complex": {
+          "self": "approximation"
+        }
+      }
     }
   },
   "reduction_facades": {

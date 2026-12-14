@@ -1,0 +1,331 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_rtol",
+        "rtol",
+        "has_max_terms",
+        "max_terms",
+        "has_clean_up",
+        "clean_up",
+        "has_clean_up_tol",
+        "clean_up_tol",
+        "status",
+        "native_code",
+        "destination"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy",
+          "type": "interpolate_aaa_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol",
+        "max_terms": "has_max_terms",
+        "rtol": "has_rtol"
+      },
+      "procedure": "cc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_cc"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_rtol",
+        "rtol",
+        "has_max_terms",
+        "max_terms",
+        "has_clean_up",
+        "clean_up",
+        "has_clean_up_tol",
+        "clean_up_tol",
+        "status",
+        "native_code",
+        "destination"
+      ],
+      "complex_arrays": {
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy",
+          "type": "interpolate_aaa_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol",
+        "max_terms": "has_max_terms",
+        "rtol": "has_rtol"
+      },
+      "procedure": "cr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_cr"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_rtol",
+        "rtol",
+        "has_max_terms",
+        "max_terms",
+        "has_clean_up",
+        "clean_up",
+        "has_clean_up_tol",
+        "clean_up_tol",
+        "status",
+        "native_code",
+        "destination"
+      ],
+      "complex_arrays": {
+        "y": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy",
+          "type": "interpolate_aaa_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol",
+        "max_terms": "has_max_terms",
+        "rtol": "has_rtol"
+      },
+      "procedure": "rc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_rc"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "has_rtol",
+        "rtol",
+        "has_max_terms",
+        "max_terms",
+        "has_clean_up",
+        "clean_up",
+        "has_clean_up_tol",
+        "clean_up_tol",
+        "status",
+        "native_code",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_aaa_real_destroy",
+          "type": "interpolate_aaa_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol",
+        "max_terms": "has_max_terms",
+        "rtol": "has_rtol"
+      },
+      "procedure": "rr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_rr"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/interpolate_aaa_bridge.f90",
+  "source_sha256": "fedea8fe93b63eca34b57d08509f1fb5ad4b6b5f3a5903db8c73112d936e15c1"
+}

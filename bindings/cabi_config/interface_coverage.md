@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6374 |
+| exports | 6420 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4980 |
+| array_adapters | 5022 |
 | elementwise | 1192 |
-| python | 6172 |
+| python | 6214 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2782,6 +2782,44 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_integrals_bridge | integrals_shichi_array |  |  | scifort_shichi_array_f64 |  | integrals.shichi_array |
 | scifort_integrals_bridge | integrals_sici |  |  | scifort_sici_f64 |  | integrals.sici |
 | scifort_integrals_bridge | integrals_sici_array |  |  | scifort_sici_array_f64 |  | integrals.sici_array |
+| scifort_interpolate_aaa_bridge | cc |  |  | scifort_interpolate_aaa_cc |  | interpolate_aaa.cc |
+| scifort_interpolate_aaa_bridge | cr |  |  | scifort_interpolate_aaa_cr |  | interpolate_aaa.cr |
+| scifort_interpolate_aaa_bridge | rc |  |  | scifort_interpolate_aaa_rc |  | interpolate_aaa.rc |
+| scifort_interpolate_aaa_bridge | rr |  |  | scifort_interpolate_aaa_rr |  | interpolate_aaa.rr |
+| scifort_interpolate_aaa_complex_bridge | clean_up |  |  | scifort_interpolate_aaa_complex_clean_up |  | interpolate_aaa_complex.clean_up |
+| scifort_interpolate_aaa_complex_bridge | cleanup_status |  |  | scifort_interpolate_aaa_complex_cleanup_status |  | interpolate_aaa_complex.cleanup_status |
+| scifort_interpolate_aaa_complex_bridge | converged |  |  | scifort_interpolate_aaa_complex_converged |  | interpolate_aaa_complex.converged |
+| scifort_interpolate_aaa_complex_bridge | errors |  |  | scifort_interpolate_aaa_complex_errors |  | interpolate_aaa_complex.errors |
+| scifort_interpolate_aaa_complex_bridge | fit_status |  |  | scifort_interpolate_aaa_complex_fit_status |  | interpolate_aaa_complex.fit_status |
+| scifort_interpolate_aaa_complex_bridge | max_error |  |  | scifort_interpolate_aaa_complex_max_error |  | interpolate_aaa_complex.max_error |
+| scifort_interpolate_aaa_complex_bridge | poles |  |  | scifort_interpolate_aaa_complex_poles |  | interpolate_aaa_complex.poles |
+| scifort_interpolate_aaa_complex_bridge | residues |  |  | scifort_interpolate_aaa_complex_residues |  | interpolate_aaa_complex.residues |
+| scifort_interpolate_aaa_complex_bridge | roots |  |  | scifort_interpolate_aaa_complex_roots |  | interpolate_aaa_complex.roots |
+| scifort_interpolate_aaa_complex_bridge | support_points |  |  | scifort_interpolate_aaa_complex_support_points |  | interpolate_aaa_complex.support_points |
+| scifort_interpolate_aaa_complex_bridge | support_values |  |  | scifort_interpolate_aaa_complex_support_values |  | interpolate_aaa_complex.support_values |
+| scifort_interpolate_aaa_complex_bridge | valid |  |  | scifort_interpolate_aaa_complex_valid |  | interpolate_aaa_complex.valid |
+| scifort_interpolate_aaa_complex_bridge | value_complex |  |  | scifort_interpolate_aaa_complex_value_complex |  | interpolate_aaa_complex.value_complex |
+| scifort_interpolate_aaa_complex_bridge | value_real |  |  | scifort_interpolate_aaa_complex_value_real |  | interpolate_aaa_complex.value_real |
+| scifort_interpolate_aaa_complex_bridge | values_complex |  |  | scifort_interpolate_aaa_complex_values_complex |  | interpolate_aaa_complex.values_complex |
+| scifort_interpolate_aaa_complex_bridge | values_real |  |  | scifort_interpolate_aaa_complex_values_real |  | interpolate_aaa_complex.values_real |
+| scifort_interpolate_aaa_complex_bridge | weights |  |  | scifort_interpolate_aaa_complex_weights |  | interpolate_aaa_complex.weights |
+| scifort_interpolate_aaa_real_bridge | clean_up |  |  | scifort_interpolate_aaa_real_clean_up |  | interpolate_aaa_real.clean_up |
+| scifort_interpolate_aaa_real_bridge | cleanup_status |  |  | scifort_interpolate_aaa_real_cleanup_status |  | interpolate_aaa_real.cleanup_status |
+| scifort_interpolate_aaa_real_bridge | converged |  |  | scifort_interpolate_aaa_real_converged |  | interpolate_aaa_real.converged |
+| scifort_interpolate_aaa_real_bridge | errors |  |  | scifort_interpolate_aaa_real_errors |  | interpolate_aaa_real.errors |
+| scifort_interpolate_aaa_real_bridge | fit_status |  |  | scifort_interpolate_aaa_real_fit_status |  | interpolate_aaa_real.fit_status |
+| scifort_interpolate_aaa_real_bridge | max_error |  |  | scifort_interpolate_aaa_real_max_error |  | interpolate_aaa_real.max_error |
+| scifort_interpolate_aaa_real_bridge | poles |  |  | scifort_interpolate_aaa_real_poles |  | interpolate_aaa_real.poles |
+| scifort_interpolate_aaa_real_bridge | residues |  |  | scifort_interpolate_aaa_real_residues |  | interpolate_aaa_real.residues |
+| scifort_interpolate_aaa_real_bridge | roots |  |  | scifort_interpolate_aaa_real_roots |  | interpolate_aaa_real.roots |
+| scifort_interpolate_aaa_real_bridge | support_points |  |  | scifort_interpolate_aaa_real_support_points |  | interpolate_aaa_real.support_points |
+| scifort_interpolate_aaa_real_bridge | support_values |  |  | scifort_interpolate_aaa_real_support_values |  | interpolate_aaa_real.support_values |
+| scifort_interpolate_aaa_real_bridge | valid |  |  | scifort_interpolate_aaa_real_valid |  | interpolate_aaa_real.valid |
+| scifort_interpolate_aaa_real_bridge | value_complex |  |  | scifort_interpolate_aaa_real_value_complex |  | interpolate_aaa_real.value_complex |
+| scifort_interpolate_aaa_real_bridge | value_real |  |  | scifort_interpolate_aaa_real_value_real |  | interpolate_aaa_real.value_real |
+| scifort_interpolate_aaa_real_bridge | values_complex |  |  | scifort_interpolate_aaa_real_values_complex |  | interpolate_aaa_real.values_complex |
+| scifort_interpolate_aaa_real_bridge | values_real |  |  | scifort_interpolate_aaa_real_values_real |  | interpolate_aaa_real.values_real |
+| scifort_interpolate_aaa_real_bridge | weights |  |  | scifort_interpolate_aaa_real_weights |  | interpolate_aaa_real.weights |
 | scifort_interpolate_barycentric_bridge | barycentric_complex_matrix |  |  | scifort_interpolate_barycentric_barycentric_complex_matrix |  | interpolate_barycentric.barycentric_complex_matrix |
 | scifort_interpolate_barycentric_bridge | barycentric_complex_vector |  |  | scifort_interpolate_barycentric_barycentric_complex_vector |  | interpolate_barycentric.barycentric_complex_vector |
 | scifort_interpolate_barycentric_bridge | barycentric_interpolate_complex |  |  | scifort_interpolate_barycentric_barycentric_interpolate_complex |  | interpolate_barycentric.barycentric_interpolate_complex |
@@ -3048,6 +3086,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_nearest_real_bridge | value |  |  | scifort_interpolate_nearest_real_value |  | interpolate_nearest_real.value |
 | scifort_interpolate_piecewise_callbacks_bridge | roots_with_solver |  |  | scifort_interpolate_piecewise_callbacks_roots_with_solver |  | interpolate_piecewise_callbacks.roots_with_solver |
 | scifort_interpolate_piecewise_callbacks_bridge | solve_with_solver |  |  | scifort_interpolate_piecewise_callbacks_solve_with_solver |  | interpolate_piecewise_callbacks.solve_with_solver |
+| scifort_interpolate_polynomial_ownership | aaa_complex_create |  |  | scifort_interpolate_aaa_complex_create |  | interpolate_polynomial_ownership.aaa_complex_create |
+| scifort_interpolate_polynomial_ownership | aaa_complex_destroy |  |  | scifort_interpolate_aaa_complex_destroy |  | interpolate_polynomial_ownership.aaa_complex_destroy |
+| scifort_interpolate_polynomial_ownership | aaa_real_create |  |  | scifort_interpolate_aaa_real_create |  | interpolate_polynomial_ownership.aaa_real_create |
+| scifort_interpolate_polynomial_ownership | aaa_real_destroy |  |  | scifort_interpolate_aaa_real_destroy |  | interpolate_polynomial_ownership.aaa_real_destroy |
 | scifort_interpolate_polynomial_ownership | bpoly_complex_create |  |  | scifort_interpolate_bpoly_complex_create |  | interpolate_polynomial_ownership.bpoly_complex_create |
 | scifort_interpolate_polynomial_ownership | bpoly_complex_destroy |  |  | scifort_interpolate_bpoly_complex_destroy |  | interpolate_polynomial_ownership.bpoly_complex_destroy |
 | scifort_interpolate_polynomial_ownership | bpoly_real_create |  |  | scifort_interpolate_bpoly_real_create |  | interpolate_polynomial_ownership.bpoly_real_create |
@@ -3060,6 +3102,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | cubic_channels_destroy |  |  | scifort_interpolate_cubic_channels_destroy |  | interpolate_polynomial_ownership.cubic_channels_destroy |
 | scifort_interpolate_polynomial_ownership | cubic_scalar_create |  |  | scifort_interpolate_cubic_scalar_create |  | interpolate_polynomial_ownership.cubic_scalar_create |
 | scifort_interpolate_polynomial_ownership | cubic_scalar_destroy |  |  | scifort_interpolate_cubic_scalar_destroy |  | interpolate_polynomial_ownership.cubic_scalar_destroy |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_aaa_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_aaa_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_bpoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_bpoly_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_bspline_channels |  |  |  |  |  |
@@ -3075,6 +3119,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_parametric |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_state |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_aaa_complex |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_aaa_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bpoly_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_bspline_channels |  |  |  |  |  |

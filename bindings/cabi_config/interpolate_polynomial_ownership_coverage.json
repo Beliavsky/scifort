@@ -1,7 +1,127 @@
 {
-  "generated_symbol_count": 30,
+  "generated_symbol_count": 34,
   "generator_version": "0.3.0",
   "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy",
+          "type": "interpolate_aaa_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "aaa_complex_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_complex_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy",
+          "type": "interpolate_aaa_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "aaa_complex_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_complex_destroy"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_aaa_real_destroy",
+          "type": "interpolate_aaa_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "aaa_real_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_real_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_interpolate_aaa_real_destroy",
+          "type": "interpolate_aaa_real"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "aaa_real_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_aaa_real_destroy"
+      ]
+    },
     {
       "arguments": [
         "handle",
@@ -363,6 +483,16 @@
       ]
     },
     {
+      "procedure": "fb_owned_box_aaa_complex",
+      "reason": "Internal owner; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_box_aaa_real",
+      "reason": "Internal owner; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
       "procedure": "fb_owned_box_bpoly_complex",
       "reason": "Internal owner; C uses opaque handles.",
       "state": "excluded"
@@ -434,6 +564,16 @@
     },
     {
       "procedure": "fb_owned_box_tck_state",
+      "reason": "Internal owner; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_aaa_complex",
+      "reason": "Internal owner; C uses opaque handles.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_aaa_real",
       "reason": "Internal owner; C uses opaque handles.",
       "state": "excluded"
     },
@@ -1053,7 +1193,7 @@
       ]
     }
   ],
-  "public_api_count": 60,
+  "public_api_count": 68,
   "source": "src/c_api/generated/interpolate_polynomial_ownership.f90",
-  "source_sha256": "b2df1c066efc62783f0fe4f2bf2d71a50a18a07f6e6d230ccc851bf2018edcb3"
+  "source_sha256": "c16f95a8f4522a86f5f6ddccec324a62b52f477ada59523f48514f5b9f1490c1"
 }

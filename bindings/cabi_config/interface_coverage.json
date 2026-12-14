@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 4980,
+    "array_adapters": 5022,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 6374,
-    "python": 6172,
+    "exports": 6420,
+    "python": 6214,
     "scalar": 1192
   },
   "procedures": [
@@ -19020,6 +19020,234 @@
       "python": "integrals.sici_array"
     },
     {
+      "array_adapter": "scifort_interpolate_aaa_cc",
+      "module": "scifort_interpolate_aaa_bridge",
+      "procedure": "cc",
+      "python": "interpolate_aaa.cc"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_cr",
+      "module": "scifort_interpolate_aaa_bridge",
+      "procedure": "cr",
+      "python": "interpolate_aaa.cr"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_rc",
+      "module": "scifort_interpolate_aaa_bridge",
+      "procedure": "rc",
+      "python": "interpolate_aaa.rc"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_rr",
+      "module": "scifort_interpolate_aaa_bridge",
+      "procedure": "rr",
+      "python": "interpolate_aaa.rr"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_clean_up",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "clean_up",
+      "python": "interpolate_aaa_complex.clean_up"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_cleanup_status",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "cleanup_status",
+      "python": "interpolate_aaa_complex.cleanup_status"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_converged",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "converged",
+      "python": "interpolate_aaa_complex.converged"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_errors",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "errors",
+      "python": "interpolate_aaa_complex.errors"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_fit_status",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "fit_status",
+      "python": "interpolate_aaa_complex.fit_status"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_max_error",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "max_error",
+      "python": "interpolate_aaa_complex.max_error"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_poles",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "poles",
+      "python": "interpolate_aaa_complex.poles"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_residues",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "residues",
+      "python": "interpolate_aaa_complex.residues"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_roots",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "roots",
+      "python": "interpolate_aaa_complex.roots"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_support_points",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "support_points",
+      "python": "interpolate_aaa_complex.support_points"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_support_values",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "support_values",
+      "python": "interpolate_aaa_complex.support_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_valid",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "valid",
+      "python": "interpolate_aaa_complex.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_value_complex",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "value_complex",
+      "python": "interpolate_aaa_complex.value_complex"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_value_real",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "value_real",
+      "python": "interpolate_aaa_complex.value_real"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_values_complex",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "values_complex",
+      "python": "interpolate_aaa_complex.values_complex"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_values_real",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "values_real",
+      "python": "interpolate_aaa_complex.values_real"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_weights",
+      "module": "scifort_interpolate_aaa_complex_bridge",
+      "procedure": "weights",
+      "python": "interpolate_aaa_complex.weights"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_clean_up",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "clean_up",
+      "python": "interpolate_aaa_real.clean_up"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_cleanup_status",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "cleanup_status",
+      "python": "interpolate_aaa_real.cleanup_status"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_converged",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "converged",
+      "python": "interpolate_aaa_real.converged"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_errors",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "errors",
+      "python": "interpolate_aaa_real.errors"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_fit_status",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "fit_status",
+      "python": "interpolate_aaa_real.fit_status"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_max_error",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "max_error",
+      "python": "interpolate_aaa_real.max_error"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_poles",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "poles",
+      "python": "interpolate_aaa_real.poles"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_residues",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "residues",
+      "python": "interpolate_aaa_real.residues"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_roots",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "roots",
+      "python": "interpolate_aaa_real.roots"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_support_points",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "support_points",
+      "python": "interpolate_aaa_real.support_points"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_support_values",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "support_values",
+      "python": "interpolate_aaa_real.support_values"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_valid",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "valid",
+      "python": "interpolate_aaa_real.valid"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_value_complex",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "value_complex",
+      "python": "interpolate_aaa_real.value_complex"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_value_real",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "value_real",
+      "python": "interpolate_aaa_real.value_real"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_values_complex",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "values_complex",
+      "python": "interpolate_aaa_real.values_complex"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_values_real",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "values_real",
+      "python": "interpolate_aaa_real.values_real"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_weights",
+      "module": "scifort_interpolate_aaa_real_bridge",
+      "procedure": "weights",
+      "python": "interpolate_aaa_real.weights"
+    },
+    {
       "array_adapter": "scifort_interpolate_barycentric_barycentric_complex_matrix",
       "module": "scifort_interpolate_barycentric_bridge",
       "procedure": "barycentric_complex_matrix",
@@ -20628,6 +20856,30 @@
       "python": "interpolate_piecewise_callbacks.solve_with_solver"
     },
     {
+      "array_adapter": "scifort_interpolate_aaa_complex_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "aaa_complex_create",
+      "python": "interpolate_polynomial_ownership.aaa_complex_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_complex_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "aaa_complex_destroy",
+      "python": "interpolate_polynomial_ownership.aaa_complex_destroy"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_create",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "aaa_real_create",
+      "python": "interpolate_polynomial_ownership.aaa_real_create"
+    },
+    {
+      "array_adapter": "scifort_interpolate_aaa_real_destroy",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "aaa_real_destroy",
+      "python": "interpolate_polynomial_ownership.aaa_real_destroy"
+    },
+    {
       "array_adapter": "scifort_interpolate_bpoly_complex_create",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "bpoly_complex_create",
@@ -20698,6 +20950,20 @@
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "cubic_scalar_destroy",
       "python": "interpolate_polynomial_ownership.cubic_scalar_destroy"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_aaa_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_box_aaa_real",
+      "scalar_generated": false
     },
     {
       "bulk_generated": false,
@@ -20802,6 +21068,20 @@
       "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
       "module": "scifort_interpolate_polynomial_ownership",
       "procedure": "fb_owned_box_tck_state",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_aaa_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses opaque handles.",
+      "module": "scifort_interpolate_polynomial_ownership",
+      "procedure": "fb_owned_type_aaa_real",
       "scalar_generated": false
     },
     {

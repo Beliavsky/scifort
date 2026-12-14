@@ -17,8 +17,14 @@ module scifort_interpolate_polynomial_ownership
     use scifort_interpolate_fitpack_compat, only: fb_owned_type_tck_state => fitpack_continuation_type
     use scifort_interpolate_fitpack_bivariate, only: fb_owned_type_tck_bivariate => fitpack_bivariate_tck_type
     use scifort_interpolate_sphere, only: fb_owned_type_sphere => sphere_bivariate_spline_type
+    use scifort_interpolate_aaa, only: fb_owned_type_aaa_real => aaa_type
+    use scifort_interpolate_aaa, only: fb_owned_type_aaa_complex => complex_aaa_type
     implicit none
     private
+    public :: aaa_complex_create
+    public :: aaa_complex_destroy
+    public :: aaa_real_create
+    public :: aaa_real_destroy
     public :: bpoly_complex_create
     public :: bpoly_complex_destroy
     public :: bpoly_real_create
@@ -31,6 +37,8 @@ module scifort_interpolate_polynomial_ownership
     public :: cubic_channels_destroy
     public :: cubic_scalar_create
     public :: cubic_scalar_destroy
+    public :: fb_owned_box_aaa_complex
+    public :: fb_owned_box_aaa_real
     public :: fb_owned_box_bpoly_complex
     public :: fb_owned_box_bpoly_real
     public :: fb_owned_box_bspline_channels
@@ -46,6 +54,8 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_box_tck_parametric
     public :: fb_owned_box_tck_scalar
     public :: fb_owned_box_tck_state
+    public :: fb_owned_type_aaa_complex
+    public :: fb_owned_type_aaa_real
     public :: fb_owned_type_bpoly_complex
     public :: fb_owned_type_bpoly_real
     public :: fb_owned_type_bspline_channels
@@ -124,6 +134,12 @@ module scifort_interpolate_polynomial_ownership
     type :: fb_owned_box_sphere
         type(fb_owned_type_sphere), allocatable :: value
     end type fb_owned_box_sphere
+    type :: fb_owned_box_aaa_real
+        type(fb_owned_type_aaa_real), allocatable :: value
+    end type fb_owned_box_aaa_real
+    type :: fb_owned_box_aaa_complex
+        type(fb_owned_type_aaa_complex), allocatable :: value
+    end type fb_owned_box_aaa_complex
 contains
     recursive subroutine cubic_scalar_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -575,4 +591,64 @@ contains
         end if
         status=0
     end subroutine sphere_destroy
+    recursive subroutine aaa_real_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_aaa_real), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine aaa_real_create
+    recursive subroutine aaa_real_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_aaa_real), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine aaa_real_destroy
+    recursive subroutine aaa_complex_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_aaa_complex), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine aaa_complex_create
+    recursive subroutine aaa_complex_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_aaa_complex), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine aaa_complex_destroy
 end module scifort_interpolate_polynomial_ownership

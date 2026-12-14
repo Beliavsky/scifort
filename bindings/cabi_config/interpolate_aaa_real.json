@@ -1,0 +1,524 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_aaa_real_bridge.f90",
+  "module": "scifort_interpolate_aaa_real_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_aaa_real",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_AAA_REAL_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid": {
+      "symbol": "scifort_interpolate_aaa_real_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA valid.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "converged": {
+      "symbol": "scifort_interpolate_aaa_real_converged",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA converged.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "fit_status": {
+      "symbol": "scifort_interpolate_aaa_real_fit_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA fit status.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "cleanup_status": {
+      "symbol": "scifort_interpolate_aaa_real_cleanup_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA cleanup status.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "max_error": {
+      "symbol": "scifort_interpolate_aaa_real_max_error",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA max error.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "support_points": {
+      "symbol": "scifort_interpolate_aaa_real_support_points",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA support points.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "support_values": {
+      "symbol": "scifort_interpolate_aaa_real_support_values",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA support values.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "weights": {
+      "symbol": "scifort_interpolate_aaa_real_weights",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA weights.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "errors": {
+      "symbol": "scifort_interpolate_aaa_real_errors",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Query native AAA errors.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "poles": {
+      "symbol": "scifort_interpolate_aaa_real_poles",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Return native finite poles with a separate algorithm status.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "roots": {
+      "symbol": "scifort_interpolate_aaa_real_roots",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Return native finite roots with a separate algorithm status.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "residues": {
+      "symbol": "scifort_interpolate_aaa_real_residues",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Return native finite residues with a separate algorithm status.",
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "clean_up": {
+      "symbol": "scifort_interpolate_aaa_real_clean_up",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Attempt native cleanup and preserve its representation and diagnostic semantics.",
+      "argument_docs": {
+        "self": "fit updated only on successful cleanup",
+        "cleanup_tol": "nonnegative threshold, default 1e-13",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one",
+        "has_cleanup_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "cleanup_tol": "has_cleanup_tol"
+      }
+    },
+    "value_real": {
+      "symbol": "scifort_interpolate_aaa_real_value_real",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate one query coordinate with a separate native algorithm status.",
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "scalar query coordinate",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "value_complex": {
+      "symbol": "scifort_interpolate_aaa_real_value_complex",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate one query coordinate with a separate native algorithm status.",
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "scalar query coordinate",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "values_real": {
+      "symbol": "scifort_interpolate_aaa_real_values_real",
+      "dimensions": [
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate paired query coordinates and retain every native result slot.",
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "query coordinates in arbitrary order; empty permitted",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    },
+    "values_complex": {
+      "symbol": "scifort_interpolate_aaa_real_values_complex",
+      "dimensions": [
+        {
+          "name": "n_q1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate paired query coordinates and retain every native result slot.",
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "query coordinates in arbitrary order; empty permitted",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_values1": "explicit buffer extent",
+    "n_q1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_aaa_real_generated.f90",
+    "header": "include/scifort_generated_interpolate_aaa_real.h",
+    "coverage": "bindings/cabi_config/interpolate_aaa_real_coverage.json",
+    "shape_documentation": "docs/interpolate_aaa_real_shapes.md"
+  }
+}

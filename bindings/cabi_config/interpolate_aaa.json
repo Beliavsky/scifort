@@ -1,0 +1,262 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_aaa_bridge.f90",
+  "module": "scifort_interpolate_aaa_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_aaa",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_AAA_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "rr": {
+      "symbol": "scifort_interpolate_aaa_rr",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one",
+        "has_rtol": "zero absent; one present",
+        "has_max_terms": "zero absent; one present",
+        "has_clean_up": "zero absent; one present",
+        "has_clean_up_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_aaa_real",
+          "release_symbol": "scifort_interpolate_aaa_real_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "max_terms": "has_max_terms",
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol"
+      },
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "rc": {
+      "symbol": "scifort_interpolate_aaa_rc",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one",
+        "has_rtol": "zero absent; one present",
+        "has_max_terms": "zero absent; one present",
+        "has_clean_up": "zero absent; one present",
+        "has_clean_up_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_aaa_complex",
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "max_terms": "has_max_terms",
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol"
+      },
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cr": {
+      "symbol": "scifort_interpolate_aaa_cr",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one",
+        "has_rtol": "zero absent; one present",
+        "has_max_terms": "zero absent; one present",
+        "has_clean_up": "zero absent; one present",
+        "has_clean_up_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_aaa_complex",
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "max_terms": "has_max_terms",
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol"
+      },
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "cc": {
+      "symbol": "scifort_interpolate_aaa_cc",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one",
+        "has_rtol": "zero absent; one present",
+        "has_max_terms": "zero absent; one present",
+        "has_clean_up": "zero absent; one present",
+        "has_clean_up_tol": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_aaa_complex",
+          "release_symbol": "scifort_interpolate_aaa_complex_destroy"
+        }
+      },
+      "optional_scalars": {
+        "rtol": "has_rtol",
+        "max_terms": "has_max_terms",
+        "clean_up": "has_clean_up",
+        "clean_up_tol": "has_clean_up_tol"
+      },
+      "logical_inputs": {
+        "clean_up": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_aaa_generated.f90",
+    "header": "include/scifort_generated_interpolate_aaa.h",
+    "coverage": "bindings/cabi_config/interpolate_aaa_coverage.json",
+    "shape_documentation": "docs/interpolate_aaa_shapes.md"
+  }
+}

@@ -1,3 +1,16 @@
+## AAA foreign interfaces (2026-12-13)
+
+The ownership/forwarding/C/Python policies, generated adapters, object facade
+and integration tests are original MIT code. They use existing project-independent
+ownership, private nested component, native-status and transactional facilities.
+No external implementation or dependency is imported. Native AAA changes add
+procedure descriptions, argument/shape comments and remove redundant contained
+implicit none statements; executable numerical expressions are unchanged.
+Existing SciPy/Chebfun and Reference-LAPACK adaptations and all applicable
+BSD notices remain in place, including `LICENSES/scipy-aaa-BSD-3-Clause.txt`
+and `LICENSES/lapack-BSD-3-Clause.txt`. Installed SciPy 1.15.3 provides black-box
+reference results; its implementation is not copied into these adapters.
+
 ## Bivariate and spherical spline foreign interfaces (2026-12-13)
 
 The ownership/forwarding/C/Python policies, generated adapters, object facades

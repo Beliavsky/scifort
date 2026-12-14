@@ -179,8 +179,9 @@ cleanup paths from SciPy. The spectral backend is separately validated
 against SciPy and analytic roots through 512 supports; larger public real and
 complex fits also cover residues and actual cleanup removal. See the
 [larger-spectrum validation record](../validation/aaa_large_2026-11-13.md).
-Native status diagnostics replace Python warnings/exceptions. C ABI and
-wrapper expansion remain deferred.
+Native status diagnostics are preserved by the generated
+[C and Python interfaces](interpolate_aaa_c_api.md), which expose construction,
+evaluation, spectra, cleanup and copied diagnostics for real and complex models.
 
 ## References
 

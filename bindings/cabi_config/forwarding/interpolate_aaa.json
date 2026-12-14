@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_aaa.f90",
+  "native_module": "scifort_interpolate_aaa",
+  "module": "scifort_interpolate_aaa_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "rr",
+      "target": "aaa",
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "construct_rr",
+      "owned_result": {
+        "argument": "destination",
+        "type": "aaa_real",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "n=size(x)>=1; size(y)=n. Coordinates are finite; nonfinite samples are discarded.",
+        "At least one finite sample must remain; duplicate coordinates retain the first finite value.",
+        "Known native codes 0..6 are reported separately; protocol 1 rejects an unusable model.",
+        "A valid model is retained after nonconvergence or automatic-cleanup failure.",
+        "rtol>=0, max_terms>=1, clean_up_tol>=0; native defaults and cleanup presence are preserved."
+      ]
+    },
+    {
+      "name": "rc",
+      "target": "aaa",
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "construct_rc",
+      "owned_result": {
+        "argument": "destination",
+        "type": "aaa_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "n=size(x)>=1; size(y)=n. Coordinates are finite; nonfinite samples are discarded.",
+        "At least one finite sample must remain; duplicate coordinates retain the first finite value.",
+        "Known native codes 0..6 are reported separately; protocol 1 rejects an unusable model.",
+        "A valid model is retained after nonconvergence or automatic-cleanup failure.",
+        "rtol>=0, max_terms>=1, clean_up_tol>=0; native defaults and cleanup presence are preserved."
+      ]
+    },
+    {
+      "name": "cr",
+      "target": "aaa",
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "construct_cr",
+      "owned_result": {
+        "argument": "destination",
+        "type": "aaa_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "n=size(x)>=1; size(y)=n. Coordinates are finite; nonfinite samples are discarded.",
+        "At least one finite sample must remain; duplicate coordinates retain the first finite value.",
+        "Known native codes 0..6 are reported separately; protocol 1 rejects an unusable model.",
+        "A valid model is retained after nonconvergence or automatic-cleanup failure.",
+        "rtol>=0, max_terms>=1, clean_up_tol>=0; native defaults and cleanup presence are preserved."
+      ]
+    },
+    {
+      "name": "cc",
+      "target": "aaa",
+      "description": "Construct an AAA representation from paired scalar samples.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite sample coordinates",
+        "y": "scalar samples; nonfinite values are discarded",
+        "rtol": "nonnegative relative tolerance, default eps**0.75",
+        "max_terms": "positive support budget, default 100",
+        "clean_up": "remove spurious pole-zero pairs, default true",
+        "clean_up_tol": "cleanup threshold, default 1e-13",
+        "status": "zero completed transfer; unusable model 1; transport allocation 8; invalid handle 9; inspect native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "construct_cc",
+      "owned_result": {
+        "argument": "destination",
+        "type": "aaa_complex",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "n=size(x)>=1; size(y)=n. Coordinates are finite; nonfinite samples are discarded.",
+        "At least one finite sample must remain; duplicate coordinates retain the first finite value.",
+        "Known native codes 0..6 are reported separately; protocol 1 rejects an unusable model.",
+        "A valid model is retained after nonconvergence or automatic-cleanup failure.",
+        "rtol>=0, max_terms>=1, clean_up_tol>=0; native defaults and cleanup presence are preserved."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_aaa_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

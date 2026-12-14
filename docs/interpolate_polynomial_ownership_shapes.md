@@ -7,6 +7,50 @@ Source: `src/c_api/generated/interpolate_polynomial_ownership.f90`; module: `sci
 These declared contracts are checked against reviewed C adapter policies.
 They do not prove that the numerical implementation obeys the contract.
 
+## aaa_complex_create
+
+Manage caller-owned native aaa_complex values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_aaa_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_aaa_complex_destroy`; copied aliases become invalid.
+
+## aaa_complex_destroy
+
+Manage caller-owned native aaa_complex values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_aaa_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_aaa_complex_destroy`; copied aliases become invalid.
+
+## aaa_real_create
+
+Manage caller-owned native aaa_real values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_aaa_real` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_aaa_real_destroy`; copied aliases become invalid.
+
+## aaa_real_destroy
+
+Manage caller-owned native aaa_real values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_aaa_real` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_aaa_real_destroy`; copied aliases become invalid.
+
 ## bpoly_complex_create
 
 Manage caller-owned native bpoly_complex values.

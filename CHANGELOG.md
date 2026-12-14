@@ -1,3 +1,12 @@
+## 2026-12-13 - AAA rational approximation foreign interfaces
+
+- Add 42 generated C/Python entry points for real/complex AAA construction,
+  evaluation, copied fields, diagnostics, spectra, cleanup and owner lifetimes.
+- Preserve usable nonconverged models, partial query results, native algorithm
+  status and cleanup diagnostic updates independently of transport errors.
+- Document native array constraints and add owned Python models with shaped
+  queries and single-eigensolve spectral buffers; numerical expressions are unchanged.
+
 ## 2026-12-13 - Bivariate and spherical spline foreign interfaces
 
 - Add 30 generated C/Python entries for copied bivariate tuples, rectangular

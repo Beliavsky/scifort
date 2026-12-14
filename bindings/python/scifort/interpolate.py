@@ -203,6 +203,9 @@ class Interpolation:
     def bivariate_tck(self, tx, ty, c, kx, ky):
         return BivariateTCK(self._groups, tx, ty, c, kx, ky)
 
+    def aaa(self, x, y, **options):
+        return AAA(self._groups, x, y, **options)
+
     def rect_bivariate_spline(self, x, y, z, **options):
         """Native exact rectangular-grid fit; no smoothing parameter is accepted."""
         return BivariateTCK.from_grid(self._groups, x, y, z, **options)
@@ -338,3 +341,5 @@ from ._fitpack import FITPACK_GROUPS, FitpackTCK, FitpackContinuation, fit_tuple
 INTERPOLATE_GROUPS += FITPACK_GROUPS
 from ._bivariate import BIVARIATE_GROUPS, BivariateTCK, SphereSpline
 INTERPOLATE_GROUPS += BIVARIATE_GROUPS
+from ._aaa import AAA_GROUPS, AAA
+INTERPOLATE_GROUPS += AAA_GROUPS

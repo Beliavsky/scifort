@@ -208,6 +208,38 @@
           "type": "fitpack_bivariate_tck_type"
         }
       ]
+    },
+    "aaa_real": {
+      "source": "src/interpolate_aaa.f90",
+      "module": "scifort_interpolate_aaa",
+      "type": "aaa_type",
+      "create": "aaa_real_create",
+      "destroy": "aaa_real_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_aaa.f90",
+          "module": "scifort_interpolate_aaa",
+          "type": "aaa_core"
+        }
+      ]
+    },
+    "aaa_complex": {
+      "source": "src/interpolate_aaa.f90",
+      "module": "scifort_interpolate_aaa",
+      "type": "complex_aaa_type",
+      "create": "aaa_complex_create",
+      "destroy": "aaa_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/interpolate_aaa.f90",
+          "module": "scifort_interpolate_aaa",
+          "type": "aaa_core"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/interpolate_polynomial_ownership.f90"

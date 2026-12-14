@@ -1,0 +1,622 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_aaa.f90",
+  "native_module": "scifort_interpolate_aaa",
+  "module": "scifort_interpolate_aaa_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Query native AAA valid.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions."
+      ]
+    },
+    {
+      "name": "converged",
+      "target": "converged",
+      "description": "Query native AAA converged.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions."
+      ]
+    },
+    {
+      "name": "fit_status",
+      "target": "fit_status",
+      "description": "Query native AAA fit status.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions."
+      ]
+    },
+    {
+      "name": "cleanup_status",
+      "target": "cleanup_status",
+      "description": "Query native AAA cleanup status.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions."
+      ]
+    },
+    {
+      "name": "max_error",
+      "target": "max_error",
+      "description": "Query native AAA max error.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions."
+      ]
+    },
+    {
+      "name": "support_points",
+      "target": "support_points",
+      "description": "Query native AAA support points.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions.",
+        "Successful transfer requires size(values)>=used_values1; capacity status 9 publishes the required count."
+      ]
+    },
+    {
+      "name": "support_values",
+      "target": "support_values",
+      "description": "Query native AAA support values.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions.",
+        "Successful transfer requires size(values)>=used_values1; capacity status 9 publishes the required count."
+      ]
+    },
+    {
+      "name": "weights",
+      "target": "weights",
+      "description": "Query native AAA weights.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions.",
+        "Successful transfer requires size(values)>=used_values1; capacity status 9 publishes the required count."
+      ]
+    },
+    {
+      "name": "errors",
+      "target": "errors",
+      "description": "Query native AAA errors.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero successful query; invalid owner/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "An unfilled live owner retains native diagnostic and empty-array conventions.",
+        "Successful transfer requires size(values)>=used_values1; capacity status 9 publishes the required count."
+      ]
+    },
+    {
+      "name": "poles",
+      "target": "poles",
+      "description": "Return native finite poles with a separate algorithm status.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "Successful transfer requires size(values)>=used_values1; required capacity is reported on status 9.",
+        "On native failure the native allocated result is retained, normally an empty array; inspect native_code.",
+        "A spectrum contains at most m-1 entries, where m is the support count."
+      ]
+    },
+    {
+      "name": "roots",
+      "target": "roots",
+      "description": "Return native finite roots with a separate algorithm status.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "Successful transfer requires size(values)>=used_values1; required capacity is reported on status 9.",
+        "On native failure the native allocated result is retained, normally an empty array; inspect native_code.",
+        "A spectrum contains at most m-1 entries, where m is the support count."
+      ]
+    },
+    {
+      "name": "residues",
+      "target": "residues",
+      "description": "Return native finite residues with a separate algorithm status.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "Successful transfer requires size(values)>=used_values1; required capacity is reported on status 9.",
+        "On native failure the native allocated result is retained, normally an empty array; inspect native_code.",
+        "A spectrum contains at most m-1 entries, where m is the support count."
+      ]
+    },
+    {
+      "name": "clean_up",
+      "target": "clean_up",
+      "description": "Attempt native cleanup and preserve its representation and diagnostic semantics.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "fit updated only on successful cleanup",
+        "cleanup_tol": "nonnegative threshold, default 1e-13",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "transactional"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "A transactional copy is committed for all returned native codes 0..6.",
+        "On algorithm failure native representation data remain unchanged but cleanup_status is updated.",
+        "Read native_code; protocol zero means completed transfer, not algorithm success."
+      ]
+    },
+    {
+      "name": "value_real",
+      "target": "value",
+      "description": "Evaluate one query coordinate with a separate native algorithm status.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "scalar query coordinate",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "value_real",
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "NaN/infinity and unresolved arithmetic follow the unchanged native evaluator.",
+        "Read native_code even when protocol status is zero."
+      ]
+    },
+    {
+      "name": "value_complex",
+      "target": "value",
+      "description": "Evaluate one query coordinate with a separate native algorithm status.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "scalar query coordinate",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "value_complex",
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "NaN/infinity and unresolved arithmetic follow the unchanged native evaluator.",
+        "Read native_code even when protocol status is zero."
+      ]
+    },
+    {
+      "name": "values_real",
+      "target": "values",
+      "description": "Evaluate paired query coordinates and retain every native result slot.",
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "query coordinates in arbitrary order; empty permitted",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "values_real",
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "n=size(q)>=0; successful transfer requires size(values)>=n.",
+        "native_code reports the first query error, including NaN slots; protocol zero does not imply algorithm success."
+      ]
+    },
+    {
+      "name": "values_complex",
+      "target": "values",
+      "description": "Evaluate paired query coordinates and retain every native result slot.",
+      "shapes": {
+        "q": [
+          "n_q1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "approximation object",
+        "q": "query coordinates in arbitrary order; empty permitted",
+        "status": "zero completed transfer; invalid owner/capacity 9; inspect native_code",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "native_code": "native algorithm diagnostic 0..6; readable with protocol zero, or constructor protocol one"
+      },
+      "specific": "values_complex",
+      "owned_arguments": {
+        "self": {
+          "type": "aaa_complex",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "notes": [
+        "n=size(q)>=0; successful transfer requires size(values)>=n.",
+        "native_code reports the first query error, including NaN slots; protocol zero does not imply algorithm success."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_aaa_complex_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

@@ -728,5 +728,8 @@
   "interpolate_tck_parametric.json",
   "interpolate_tck_state.json",
   "interpolate_tck_bivariate.json",
-  "interpolate_sphere.json"
+  "interpolate_sphere.json",
+  "interpolate_aaa.json",
+  "interpolate_aaa_real.json",
+  "interpolate_aaa_complex.json"
 ]
