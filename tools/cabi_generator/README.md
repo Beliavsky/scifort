@@ -14,9 +14,10 @@ still needs a `fields` entry. Add a `field_encodings` mapping alongside it:
 ```
 
 Logical codes must be distinct signed 32-bit integers. Text choices must be
-distinct, nonempty printable ASCII strings without trailing blanks, fit the
+distinct printable ASCII strings without trailing blanks, fit the
 native fixed length, and map to distinct signed 32-bit integers. Comparison
-uses `trim` and preserves case. These rules are consuming-project policies;
+uses `trim` and preserves case. An explicit empty-string choice represents an
+all-blank record field. These rules are consuming-project policies;
 the generator does not infer solver names, success states or numerical codes.
 
 The bridge validates every selected text value and every result capacity before
@@ -26,6 +27,17 @@ record storage and logical representation stay inside Fortran. Numeric fields
 keep their existing contracts. Encodings currently support scalar fields of
 scalar record results; record arrays and allocated logical/text fields require
 separate reviewed support. Omitting an encoding does not silently drop a field.
+
+By default, the record's integer `status` field retains its existing completion
+behavior: nonzero status stops result publication. A record policy can instead
+set `"status_output": "solver_status"`, using a fresh output name, to copy that
+native code alongside all other reviewed fields. In this mode the bridge status
+reports transport and validation errors; a zero bridge status can accompany a
+negative or positive native solver status. This preserves failure diagnostics,
+iteration counts and last iterates. It does not turn numerical failure into
+convergence. Capacity and unknown-label failures still prevent field publication.
+`status_output` requires a scalar native integer status component and cannot be
+combined with `"status": null`.
 
 Compiled regression fixtures exercise C11, C++11 and generated Python in checked
 and optimized profiles, including unknown-label rollback and concurrent calls.

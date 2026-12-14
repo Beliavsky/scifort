@@ -3,7 +3,7 @@
 import re
 
 
-def prepare(policy, result):
+def prepare(policy, result, *, allow_empty=False):
     if not isinstance(policy, dict) or set(policy) != {'choices'}:
         raise ValueError('character_result requires exactly choices')
     native_type = result['type'].replace(' ', '')
@@ -11,7 +11,7 @@ def prepare(policy, result):
     choices = policy['choices']
     if (not match or result['rank'] or result['attributes']
             or not isinstance(choices, dict) or not choices
-            or any(not isinstance(key, str) or not key or key != key.rstrip()
+            or any(not isinstance(key, str) or (not key and not allow_empty) or key != key.rstrip()
                    or len(key) > int(match[1])
                    or any(ord(c) < 32 or ord(c) > 126 for c in key)
                    or type(code) is not int or not -(2**31) <= code < 2**31

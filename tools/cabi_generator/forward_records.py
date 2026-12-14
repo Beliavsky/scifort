@@ -13,13 +13,18 @@ import forward_record_encodings
 
 def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types=None,objects=None):
     required={'source','module','type','status','fields'}
-    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size','field_encodings'}!=required:
+    if not isinstance(policy,dict) or set(policy)-{'owned_fields','array_size','field_encodings','status_output'}!=required:
         raise ValueError('result_record requires source/module/type/status/fields')
     if not isinstance(policy['source'],str) or not policy['source']:
         raise ValueError('record source must name a plain Fortran source file')
     for key in ('module','type'):generate.identifier(policy[key])
     external_status=policy['status'] is None
     if not external_status:generate.identifier(policy['status'])
+    detached_status=policy.get('status_output')
+    if 'status_output' in policy:
+        generate.identifier(detached_status)
+        if external_status:
+            raise ValueError('status_output requires a native integer record status field')
     array_size=policy.get('array_size')
     if 'array_size' in policy:generate.identifier(array_size)
     typename=policy['type'];module=policy['module']
@@ -93,6 +98,13 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
     if set(encodings)-set(fields):
         raise ValueError('field_encodings must name reviewed non-status result fields')
     reserved=set(names)|{status};args=[];initial=[];checks=[];copies=[];metadata=[]
+    if detached_status:
+        if detached_status in reserved or detached_status.startswith('fb_'):
+            raise ValueError('status_output must be a unique nonreserved output name')
+        reserved.add(detached_status)
+        args.append(dict(name=detached_status,type='integer',rank=0,shape=None,intent='out',
+                         attributes=['intent(out)'],optional=False))
+        initial.append('        '+detached_status+'=0')
     if array_size:
         if array_size in reserved or array_size.startswith('fb_'):
             raise ValueError('record array size must be a new nonreserved name')
@@ -155,8 +167,10 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             section=','.join('1:'+size for size in sizes)
             copies+=['        if (allocated('+member+')) '+name+'('+section+')='+member]
         else:copies+=['        '+name+'='+member]
-    finish=([] if external_status else ['        '+status+'=fb_result%'+native_status])+['        if ('+status+'/=0) return',
+    finish=([] if external_status or detached_status else ['        '+status+'=fb_result%'+native_status])+['        if ('+status+'/=0) return',
             *nested['checks'],'        '+status+'='+str(config['invalid_status']),
-            *metadata,*checks,*nested['copies'],*copies,'        '+status+'=0']
+            *metadata,*checks,*nested['copies'],*copies,
+            *(['        '+detached_status+'=fb_result%'+native_status] if detached_status else []),
+            '        '+status+'=0']
     return dict(arguments=args,declarations=['        type('+alias+')'+(', allocatable' if array_size else '')+' :: fb_result'+('(:)' if array_size else '')],
                 initial=initial,finish=finish,module=module,typename=typename,alias=alias)

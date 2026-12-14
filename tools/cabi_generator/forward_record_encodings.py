@@ -17,7 +17,7 @@ def prepare(rule, info):
             raise ValueError('logical record encoding needs distinct C integer false/true values')
         return dict(category='logical', **rule)
     if info['type'].startswith('character'):
-        return dict(category='character', **forward_character.prepare(rule, info))
+        return dict(category='character', **forward_character.prepare(rule, info, allow_empty=True))
     raise ValueError('record field encodings require logical or fixed-length character fields')
 
 

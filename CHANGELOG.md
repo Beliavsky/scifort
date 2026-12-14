@@ -1,3 +1,10 @@
+## 2026-12-14 - Preserve native record completion details
+
+- Allow an explicit separate output for native numerical completion codes while
+  adapter status continues to report transport and validation errors.
+- Support reviewed blank text labels in scalar record encodings, retaining the
+  existing standalone character-result restrictions.
+
 ## 2026-12-14 - Reviewed record field encodings
 
 - Generate integer transport for reviewed scalar logical and fixed-text record
