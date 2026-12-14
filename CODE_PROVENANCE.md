@@ -1,3 +1,10 @@
+## Open-ended native completion codes (2026-12-14)
+
+The generic nonnegative-completion selector and its independent compiled
+counter fixture are original MIT code. This is an interface policy extension,
+not a numerical implementation or adaptation. No dependency is added. Native
+completion-code meanings remain reviewed consumer configuration.
+
 ## Intrinsic-safe output aliases (2026-12-13)
 
 The numeric output-alias review, intrinsic-name guards and standalone compiled

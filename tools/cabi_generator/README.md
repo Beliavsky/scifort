@@ -1954,6 +1954,28 @@ argument. Read completion metadata only when the final C call status is zero;
 transport, capacity or callback errors can prevent result publication.
 Choosing which native codes have valid data belongs to the consuming project.
 
+For a reviewed native contract in which every nonnegative status carries usable
+results, `"completed": "nonnegative"` accepts the entire nonnegative C-integer
+range. This supports iteration counts and other open-ended completion codes
+without enumerating them. Negative native codes remain call failures. The exact
+native code is retained; accepted codes still require successful result
+validation and sufficient output capacities before publication or owner commit.
+The generator assigns no mathematical meaning to the codes. The consumer must
+review the provider's contract before selecting this policy. Existing explicit
+code lists retain their behavior.
+
+`test_nonnegative_native_status.py` exercises zero, positive, maximum signed-int
+and negative boundary codes through checked/optimized Fortran, C11, C++11 and
+Python clients, including short-capacity rollback and empty results.
+
+Validation on Windows used GNU Fortran 16.2.0 (MinGW-UCRT r3) and GNU Fortran
+17.0.0 20261129, each with matching GCC/G++. With the selected compiler directory
+first on `PATH` and the generator/test directories on `PYTHONPATH`, the command
+was `python -m unittest test_nonnegative_native_status -v`. Both compiler runs
+passed. The fixture compiles with `-std=f2018 -fimplicit-none
+-Werror=implicit-interface` and both `-O0 -g -fcheck=all -ftrapv` and `-O3`;
+its C11/C++11 clients use `-pedantic-errors -Wall -Wextra -Werror`.
+
 Forwarded scalar functions may declare their intrinsic result type in the
 function prefix instead of a separate local declaration. The supported types
 remain the configured real/complex kind, default integer and default logical.

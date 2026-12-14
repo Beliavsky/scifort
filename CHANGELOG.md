@@ -1,3 +1,10 @@
+## 2026-12-14 - Open-ended native completion codes
+
+- Allow reviewed forwarding entries to accept all nonnegative native completion
+  codes while preserving the exact code separately from transport status.
+- Preserve negative-error and short-capacity rollback behavior, including
+  transactional owners and allocated outputs.
+
 ## 2026-12-14 - Generated sparse graph foreign interfaces
 
 - Expose all 34 public graph procedures through 56 generated entries, including

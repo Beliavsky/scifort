@@ -351,11 +351,14 @@ def procedure(config,entry,tree,source,root,owned_types=None):
                                                   owned_types or {},objects)
     completion=entry.get('native_status_output')
     if 'native_status_output' in entry:
+        completed=completion.get('completed') if isinstance(completion,dict) else None
+        nonnegative=isinstance(completed,str) and completed=='nonnegative'
+        finite_codes=(isinstance(completed,list) and bool(completed)
+            and all(type(v) is int and 0<=v<2**31 for v in completed)
+            and len(set(completed))==len(completed) and 0 in completed)
         if (not isinstance(completion,dict) or set(completion)!={'argument','completed'} or not native_status
-                or not isinstance(completion['completed'],list) or not completion['completed']
-                or any(type(v) is not int or not 0<=v<2**31 for v in completion['completed'])
-                or len(set(completion['completed']))!=len(completion['completed']) or 0 not in completion['completed']):
-            raise ValueError('native_status_output needs a native status and distinct completed codes including zero')
+                or not (nonnegative or finite_codes)):
+            raise ValueError('native_status_output needs a native status and completed codes including zero or nonnegative')
         output=generate.identifier(completion['argument'])
         if output.startswith('fb_') or output in {a['name'] for a in args}:
             raise ValueError('native status output must name a new bridge argument')
@@ -664,8 +667,9 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         for i,arg in enumerate(actuals):lines+=['            '+arg+(', &' if i<len(actuals)-1 else ')')]
     lines+=object_status
     if completion:
-        codes=','.join(str(v) for v in completion['completed'])
-        lines+=['        '+completion['argument']+'='+status,'        if (any('+status+'==['+codes+'])) '+status+'=0']
+        condition=(status+'>=0' if completion['completed']=='nonnegative' else
+            'any('+status+'==['+','.join(str(v) for v in completion['completed'])+'])')
+        lines+=['        '+completion['argument']+'='+status,'        if ('+condition+') '+status+'=0']
     if result and result['rank'] and not result_capacity:
         status_code=str(config['invalid_status'])
         lines+=['        if ('+status+'/=0) return',
