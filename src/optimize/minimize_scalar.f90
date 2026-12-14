@@ -2398,10 +2398,16 @@ contains
 
     function minimize_scalar(f, method, bracket, bounds, tol, xtol, xatol, &
             maxiter) result(res)
+        !! Minimize a scalar objective with Brent, bounded Brent, or golden section search.
+        !! n_bracket = size(bracket) and n_bounds = size(bounds) when present.
+        !! Brent/golden require n_bracket = 2 or 3 when bracket is present.
+        !! Bounded search requires n_bounds = 2 and does not use bracket.
+        !! Absent bracket data permit native bracket search. Bounds select the
+        !! bounded method by default and cannot be combined with Brent or golden.
         procedure(scalar_objective_function) :: f !! scalar objective function
         character(len=*), intent(in), optional :: method !! brent, bounded, or golden
-        real(dp), intent(in), optional :: bracket(:) !! two- or three-point bracket data
-        real(dp), intent(in), optional :: bounds(:) !! two finite bounds for bounded method
+        real(dp), intent(in), optional :: bracket(:) !! shape (n_bracket); bracket data
+        real(dp), intent(in), optional :: bounds(:) !! shape (n_bounds); finite bounded-method limits
         real(dp), intent(in), optional :: tol !! SciPy-style generic x tolerance
         real(dp), intent(in), optional :: xtol !! relative x tolerance for brent or golden
         real(dp), intent(in), optional :: xatol !! absolute x tolerance for bounded method
@@ -2621,8 +2627,11 @@ contains
     end function bounded
 
     function brent(f, bracket, xtol, maxiter) result(res)
+        !! Minimize a scalar objective using Brent's safeguarded parabolic search.
+        !! n_bracket = size(bracket) when present; valid bracket lengths are 2 or 3.
+        !! An absent bracket requests native bracket search from default trial points.
         procedure(scalar_objective_function) :: f !! scalar objective function
-        real(dp), intent(in), optional :: bracket(:) !! optional two- or three-point bracket
+        real(dp), intent(in), optional :: bracket(:) !! shape (n_bracket); optional bracket
         real(dp), intent(in), optional :: xtol !! relative x tolerance, default 1.48e-8
         integer, intent(in), optional :: maxiter !! iteration cap, default 500
         type(minimize_result) :: res
@@ -2795,9 +2804,12 @@ contains
     end function brent
 
     function golden(f, bracket, xtol, maxiter) result(res)
+        !! Minimize a scalar objective using golden section search.
+        !! n_bracket = size(bracket) when present; valid bracket lengths are 2 or 3.
+        !! An absent bracket requests native bracket search from default trial points.
         procedure(scalar_objective_function) :: f !! scalar objective function
-        real(dp), intent(in), optional :: bracket(:) !! optional two- or three-point bracket
-        real(dp), intent(in), optional :: xtol !! relative x tolerance, default epsilon
+        real(dp), intent(in), optional :: bracket(:) !! shape (n_bracket); optional bracket
+        real(dp), intent(in), optional :: xtol !! relative x tolerance, default sqrt(epsilon)
         integer, intent(in), optional :: maxiter !! iteration cap, default 5000
         type(minimize_result) :: res
 
@@ -2913,8 +2925,11 @@ contains
     end function golden
 
     subroutine prepare_bracket(f, points, br)
+        !! Expand two trial points or validate an already supplied downhill triple.
+        !! n_points = size(points); valid lengths are 2 or 3. Other lengths,
+        !! including an empty array, return an invalid-input bracket state.
         procedure(scalar_objective_function) :: f !! scalar objective function
-        real(dp), intent(in) :: points(:) !! two initial points or a valid three-point bracket
+        real(dp), intent(in) :: points(:) !! shape (n_points); trial pair or downhill triple
         type(bracket_state), intent(out) :: br !! prepared bracket and objective values
 
         real(dp) :: xa

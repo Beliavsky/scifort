@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5751,
+    "array_adapters": 5765,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7205,
-    "python": 6943,
+    "exports": 7219,
+    "python": 6957,
     "scalar": 1192
   },
   "procedures": [
@@ -33789,6 +33789,90 @@
       "module": "scifort_sampling_nd_bridge",
       "procedure": "sample_zipfian_nd",
       "python": "sampling_nd.zipfian_nd"
+    },
+    {
+      "array_adapter": "scifort_scalar_minimize_bounded_f64",
+      "module": "scifort_scalar_minimize_bridge",
+      "procedure": "bounded",
+      "python": "scalar_minimize.bounded"
+    },
+    {
+      "array_adapter": "scifort_scalar_minimize_bracket_f64",
+      "module": "scifort_scalar_minimize_bridge",
+      "procedure": "bracket",
+      "python": "scalar_minimize.bracket"
+    },
+    {
+      "array_adapter": "scifort_scalar_minimize_bracket_minimum_f64",
+      "module": "scifort_scalar_minimize_bridge",
+      "procedure": "bracket_minimum",
+      "python": "scalar_minimize.bracket_minimum"
+    },
+    {
+      "array_adapter": "scifort_scalar_minimize_brent_f64",
+      "module": "scifort_scalar_minimize_bridge",
+      "procedure": "brent",
+      "python": "scalar_minimize.brent"
+    },
+    {
+      "array_adapter": "scifort_scalar_minimize_golden_f64",
+      "module": "scifort_scalar_minimize_bridge",
+      "procedure": "golden",
+      "python": "scalar_minimize.golden"
+    },
+    {
+      "array_adapter": "scifort_scalar_minimize_minimize_scalar_f64",
+      "module": "scifort_scalar_minimize_bridge",
+      "procedure": "minimize_scalar",
+      "python": "scalar_minimize.minimize_scalar"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_bisect_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "bisect",
+      "python": "scalar_roots.bisect"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_bracket_root_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "bracket_root",
+      "python": "scalar_roots.bracket_root"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_brenth_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "brenth",
+      "python": "scalar_roots.brenth"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_brentq_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "brentq",
+      "python": "scalar_roots.brentq"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_newton_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "newton",
+      "python": "scalar_roots.newton"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_ridder_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "ridder",
+      "python": "scalar_roots.ridder"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_root_scalar_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "root_scalar",
+      "python": "scalar_roots.root_scalar"
+    },
+    {
+      "array_adapter": "scifort_scalar_roots_toms748_f64",
+      "module": "scifort_scalar_roots_bridge",
+      "procedure": "toms748",
+      "python": "scalar_roots.toms748"
     },
     {
       "array_adapter": "scifort_schur_factors_complex_reorder_complex_f64",

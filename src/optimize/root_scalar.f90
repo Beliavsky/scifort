@@ -2346,9 +2346,13 @@ contains
 
     function root_scalar(f, method, bracket, x0, x1, fprime, fprime2, xtol, rtol, &
             maxiter, k) result(res)
+        !! Solve one scalar equation with an automatic or explicitly selected method.
+        !! When bracket is present, n_bracket = size(bracket). Bracketing methods
+        !! require n_bracket >= 2 and use only the first two endpoints.
+        !! Explicitly selected open methods do not use bracket.
         procedure(scalar_root_function) :: f !! scalar objective function
         character(len=*), intent(in), optional :: method !! solver method
-        real(dp), intent(in), optional :: bracket(:) !! two-element sign-changing interval
+        real(dp), intent(in), optional :: bracket(:) !! shape (n_bracket); sign-changing interval
         real(dp), intent(in), optional :: x0 !! initial point for open methods
         real(dp), intent(in), optional :: x1 !! second point for the secant method
         procedure(scalar_root_function), optional :: fprime !! first derivative

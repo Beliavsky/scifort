@@ -574,6 +574,8 @@
 #include "scifort_generated_rq_real_batch.h"
 #include "scifort_generated_sampling.h"
 #include "scifort_generated_sampling_nd.h"
+#include "scifort_generated_scalar_minimize.h"
+#include "scifort_generated_scalar_roots.h"
 #include "scifort_generated_schur_complex.h"
 #include "scifort_generated_schur_factors_complex.h"
 #include "scifort_generated_schur_factors_real.h"

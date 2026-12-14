@@ -1,0 +1,448 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/scalar_roots_bridge.f90",
+  "module": "scifort_scalar_roots_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_scalar_roots",
+  "header_guard": "SCIFORT_GENERATED_SCALAR_ROOTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "root_scalar": {
+      "symbol": "scifort_scalar_roots_root_scalar_f64",
+      "dimensions": [
+        {
+          "name": "n_bracket",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native root_scalar with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "method": "solver method",
+        "bracket": "sign-changing interval",
+        "x0": "initial point for open methods",
+        "x1": "second point for the secant method",
+        "fprime": "first derivative",
+        "fprime2": "second derivative",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "k": "TOMS748 Newton-quadratic steps",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_method": "zero absent; one present",
+        "has_x0": "zero absent; one present",
+        "has_x1": "zero absent; one present",
+        "has_xtol": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "has_bracket": "zero absent; one present",
+        "f_context": "borrowed scalar callback context",
+        "fprime_context": "borrowed scalar callback context",
+        "fprime2_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        },
+        "fprime": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "fprime_context"
+        },
+        "fprime2": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "fprime2_context"
+        }
+      },
+      "nullable_callbacks": [
+        "fprime",
+        "fprime2"
+      ],
+      "optional_scalars": {
+        "method": "has_method",
+        "x0": "has_x0",
+        "x1": "has_x1",
+        "xtol": "has_xtol",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter",
+        "k": "has_k"
+      },
+      "optional_arrays": {
+        "bracket": "has_bracket"
+      },
+      "character_inputs": {
+        "method": {
+          " ": 0,
+          "bisect": 1,
+          "brentq": 2,
+          "brenth": 3,
+          "ridder": 4,
+          "toms748": 5,
+          "newton": 6,
+          "secant": 7,
+          "halley": 8
+        }
+      }
+    },
+    "bisect": {
+      "symbol": "scifort_scalar_roots_bisect_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native bisect with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xtol": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter"
+      }
+    },
+    "brentq": {
+      "symbol": "scifort_scalar_roots_brentq_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native brentq with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xtol": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter"
+      }
+    },
+    "brenth": {
+      "symbol": "scifort_scalar_roots_brenth_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native brenth with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xtol": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter"
+      }
+    },
+    "ridder": {
+      "symbol": "scifort_scalar_roots_ridder_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native ridder with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xtol": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter"
+      }
+    },
+    "toms748": {
+      "symbol": "scifort_scalar_roots_toms748_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native toms748 with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "a": "lower endpoint",
+        "b": "upper endpoint",
+        "xtol": "absolute tolerance",
+        "rtol": "relative tolerance",
+        "maxiter": "maximum iterations",
+        "k": "Newton-quadratic steps per substep",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xtol": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_k": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter",
+        "k": "has_k"
+      }
+    },
+    "newton": {
+      "symbol": "scifort_scalar_roots_newton_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native newton with complete scalar result fields.",
+      "argument_docs": {
+        "f": "objective function",
+        "x0": "starting point",
+        "fprime": "first derivative",
+        "fprime2": "second derivative",
+        "x1": "second point for secant mode",
+        "tol": "absolute step tolerance",
+        "rtol": "relative step tolerance",
+        "maxiter": "maximum iterations",
+        "root": "approximate root",
+        "iterations": "iterations performed",
+        "function_calls": "objective/derivative evaluations",
+        "converged": "true when the requested stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_x1": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context",
+        "fprime_context": "borrowed scalar callback context",
+        "fprime2_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        },
+        "fprime": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "fprime_context"
+        },
+        "fprime2": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "fprime2_context"
+        }
+      },
+      "nullable_callbacks": [
+        "fprime",
+        "fprime2"
+      ],
+      "scalar_only": true,
+      "optional_scalars": {
+        "x1": "has_x1",
+        "tol": "has_tol",
+        "rtol": "has_rtol",
+        "maxiter": "has_maxiter"
+      }
+    },
+    "bracket_root": {
+      "symbol": "scifort_scalar_roots_bracket_root_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native bracket_root with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar real-valued function",
+        "xl0": "initial left search endpoint",
+        "xr0": "initial right endpoint, default xl0 + 1",
+        "xmin": "allowable lower search bound",
+        "xmax": "allowable upper search bound",
+        "factor": "expansion factor, default 2, must exceed 1",
+        "maxiter": "maximum expansion iterations, default 1000",
+        "xl": "left endpoint of the discovered or searched interval",
+        "xr": "right endpoint of the discovered or searched interval",
+        "fl": "objective value at xl",
+        "fr": "objective value at xr",
+        "nfev": "number of function evaluations",
+        "nit": "number of expansion iterations",
+        "success": "true if an endpoint vanishes or signs differ; zero false, one true",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xr0": "zero absent; one present",
+        "has_xmin": "zero absent; one present",
+        "has_xmax": "zero absent; one present",
+        "has_factor": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xr0": "has_xr0",
+        "xmin": "has_xmin",
+        "xmax": "has_xmax",
+        "factor": "has_factor",
+        "maxiter": "has_maxiter"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_bracket": "caller array extent, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/scalar_roots_generated.f90",
+    "header": "include/scifort_generated_scalar_roots.h",
+    "coverage": "bindings/cabi_config/scalar_roots_coverage.json"
+  }
+}

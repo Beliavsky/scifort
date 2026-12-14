@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7205 |
+| exports | 7219 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5751 |
+| array_adapters | 5765 |
 | elementwise | 1192 |
-| python | 6943 |
+| python | 6957 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -4946,6 +4946,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sampling_nd_bridge | sample_yulesimon_nd |  |  | scifort_yulesimon_rvs_nd_f64 |  | sampling_nd.yulesimon_nd |
 | scifort_sampling_nd_bridge | sample_zipf_nd |  |  | scifort_zipf_rvs_nd_f64 |  | sampling_nd.zipf_nd |
 | scifort_sampling_nd_bridge | sample_zipfian_nd |  |  | scifort_zipfian_rvs_nd_f64 |  | sampling_nd.zipfian_nd |
+| scifort_scalar_minimize_bridge | bounded |  |  | scifort_scalar_minimize_bounded_f64 |  | scalar_minimize.bounded |
+| scifort_scalar_minimize_bridge | bracket |  |  | scifort_scalar_minimize_bracket_f64 |  | scalar_minimize.bracket |
+| scifort_scalar_minimize_bridge | bracket_minimum |  |  | scifort_scalar_minimize_bracket_minimum_f64 |  | scalar_minimize.bracket_minimum |
+| scifort_scalar_minimize_bridge | brent |  |  | scifort_scalar_minimize_brent_f64 |  | scalar_minimize.brent |
+| scifort_scalar_minimize_bridge | golden |  |  | scifort_scalar_minimize_golden_f64 |  | scalar_minimize.golden |
+| scifort_scalar_minimize_bridge | minimize_scalar |  |  | scifort_scalar_minimize_minimize_scalar_f64 |  | scalar_minimize.minimize_scalar |
+| scifort_scalar_roots_bridge | bisect |  |  | scifort_scalar_roots_bisect_f64 |  | scalar_roots.bisect |
+| scifort_scalar_roots_bridge | bracket_root |  |  | scifort_scalar_roots_bracket_root_f64 |  | scalar_roots.bracket_root |
+| scifort_scalar_roots_bridge | brenth |  |  | scifort_scalar_roots_brenth_f64 |  | scalar_roots.brenth |
+| scifort_scalar_roots_bridge | brentq |  |  | scifort_scalar_roots_brentq_f64 |  | scalar_roots.brentq |
+| scifort_scalar_roots_bridge | newton |  |  | scifort_scalar_roots_newton_f64 |  | scalar_roots.newton |
+| scifort_scalar_roots_bridge | ridder |  |  | scifort_scalar_roots_ridder_f64 |  | scalar_roots.ridder |
+| scifort_scalar_roots_bridge | root_scalar |  |  | scifort_scalar_roots_root_scalar_f64 |  | scalar_roots.root_scalar |
+| scifort_scalar_roots_bridge | toms748 |  |  | scifort_scalar_roots_toms748_f64 |  | scalar_roots.toms748 |
 | scifort_schur_qz_bridge | reorder_complex |  |  | scifort_schur_factors_complex_reorder_complex_f64 |  | schur_factors_complex.reorder_complex |
 | scifort_schur_qz_bridge | reorder_real |  |  | scifort_schur_factors_real_reorder_real_f64 |  | schur_factors_real.reorder_real |
 | scifort_score_batch_bridge | gausshyper_logpdf_derivatives |  |  | scifort_gausshyper_logpdf_derivatives_batch_f64 |  | score_batch.gausshyper_logpdf_derivatives |

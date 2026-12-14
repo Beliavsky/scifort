@@ -1,0 +1,347 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/scalar_minimize_bridge.f90",
+  "module": "scifort_scalar_minimize_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_scalar_minimize",
+  "header_guard": "SCIFORT_GENERATED_SCALAR_MINIMIZE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "minimize_scalar": {
+      "symbol": "scifort_scalar_minimize_minimize_scalar_f64",
+      "dimensions": [
+        {
+          "name": "n_bracket",
+          "minimum": 0
+        },
+        {
+          "name": "n_bounds",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ],
+        "bounds": [
+          "n_bounds"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native minimize_scalar with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "method": "brent, bounded, or golden",
+        "bracket": "bracket data",
+        "bounds": "finite bounded-method limits",
+        "tol": "SciPy-style generic x tolerance",
+        "xtol": "relative x tolerance for brent or golden",
+        "xatol": "absolute x tolerance for bounded method",
+        "maxiter": "maximum solver iterations or calls",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_method": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_xtol": "zero absent; one present",
+        "has_xatol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_bracket": "zero absent; one present",
+        "has_bounds": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "tol": "has_tol",
+        "xtol": "has_xtol",
+        "xatol": "has_xatol",
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "bracket": "has_bracket",
+        "bounds": "has_bounds"
+      },
+      "character_inputs": {
+        "method": {
+          " ": 0,
+          "bounded": 1,
+          "brent": 2,
+          "golden": 3
+        }
+      }
+    },
+    "bounded": {
+      "symbol": "scifort_scalar_minimize_bounded_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native bounded with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "lower": "finite lower optimization bound",
+        "upper": "finite upper optimization bound",
+        "xatol": "absolute x tolerance, default 1e-5",
+        "maxiter": "function-call cap, default 500",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xatol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xatol": "has_xatol",
+        "maxiter": "has_maxiter"
+      }
+    },
+    "brent": {
+      "symbol": "scifort_scalar_minimize_brent_f64",
+      "dimensions": [
+        {
+          "name": "n_bracket",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native brent with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "bracket": "optional bracket",
+        "xtol": "relative x tolerance, default 1.48e-8",
+        "maxiter": "iteration cap, default 500",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_bracket": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "bracket": "has_bracket"
+      }
+    },
+    "golden": {
+      "symbol": "scifort_scalar_minimize_golden_f64",
+      "dimensions": [
+        {
+          "name": "n_bracket",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "bracket": [
+          "n_bracket"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native golden with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "bracket": "optional bracket",
+        "xtol": "relative x tolerance, default sqrt(epsilon)",
+        "maxiter": "iteration cap, default 5000",
+        "x": "approximate minimizer",
+        "fun": "objective value at x",
+        "iterations": "solver iterations performed",
+        "function_calls": "objective evaluations performed",
+        "success": "true when the stopping rule was met; zero false, one true",
+        "flag_code": "human-readable termination flag; reviewed integer label code",
+        "method_used": "solver method actually used; reviewed integer label code",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xtol": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_bracket": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "bracket": "has_bracket"
+      }
+    },
+    "bracket": {
+      "symbol": "scifort_scalar_minimize_bracket_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native bracket with complete scalar result fields.",
+      "argument_docs": {
+        "f": "scalar objective function",
+        "xa": "first trial point, default 0",
+        "xb": "second trial point, default 1",
+        "grow_limit": "maximum parabolic expansion factor",
+        "maxiter": "maximum expansion iterations",
+        "result_xa": "first point in the downhill bracket",
+        "result_xb": "middle point with the lowest sampled objective",
+        "xc": "third point in the downhill bracket",
+        "fa": "objective at xa",
+        "fb": "objective at xb",
+        "fc": "objective at xc",
+        "function_calls": "number of objective evaluations",
+        "iterations": "iterations of bracket expansion",
+        "success": "true when the three points form a valid bracket; zero false, one true",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xa": "zero absent; one present",
+        "has_xb": "zero absent; one present",
+        "has_grow_limit": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xa": "has_xa",
+        "xb": "has_xb",
+        "grow_limit": "has_grow_limit",
+        "maxiter": "has_maxiter"
+      }
+    },
+    "bracket_minimum": {
+      "symbol": "scifort_scalar_minimize_bracket_minimum_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native bracket_minimum with complete scalar result fields.",
+      "argument_docs": {
+        "f": "real scalar objective to bracket",
+        "xm0": "initial middle point",
+        "xl0": "initial left point (default xm0-0.5)",
+        "xr0": "initial right point (default xm0+0.5)",
+        "xmin": "left search limit, inclusive",
+        "xmax": "right search limit, inclusive",
+        "factor": "expansion factor greater than 1 (default 2)",
+        "maxiter": "maximum expansion steps (default 1000)",
+        "xl": "leftmost bracket endpoint",
+        "xm": "middle bracket point",
+        "xr": "rightmost bracket endpoint",
+        "fl": "objective value at xl",
+        "fm": "objective value at xm",
+        "fr": "objective value at xr",
+        "nit": "number of bracket expansion iterations",
+        "nfev": "number of scalar objective evaluations",
+        "success": "true if the triple brackets a minimum; zero false, one true",
+        "native_status": "native numerical completion code; independent of adapter status",
+        "status": "zero transport success; 9 invalid adapter input or result label",
+        "has_xl0": "zero absent; one present",
+        "has_xr0": "zero absent; one present",
+        "has_xmin": "zero absent; one present",
+        "has_xmax": "zero absent; one present",
+        "has_factor": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "f_context": "borrowed scalar callback context"
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "xl0": "has_xl0",
+        "xr0": "has_xr0",
+        "xmin": "has_xmin",
+        "xmax": "has_xmax",
+        "factor": "has_factor",
+        "maxiter": "has_maxiter"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_bracket": "caller array extent, >=0",
+    "n_bounds": "caller array extent, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/scalar_minimize_generated.f90",
+    "header": "include/scifort_generated_scalar_minimize.h",
+    "coverage": "bindings/cabi_config/scalar_minimize_coverage.json"
+  }
+}

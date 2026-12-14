@@ -42,6 +42,7 @@ from .probability import Probabilities
 from .multivariate_parameters import MultivariateParameters
 from .distribution_batch import PoissonBinomialBatch, NormalInverseGammaBatch
 from .score import Scores
+from .optimize import ScalarSolvers, SolverResult
 from .aggregate_scores import AggregateScores
 from .power_transform import PowerTransforms
 from .random import RandomState
@@ -120,6 +121,7 @@ class Scifort(API):
         self.poisson_binom_batch = PoissonBinomialBatch(self)
         self.normal_inverse_gamma_batch = NormalInverseGammaBatch(self)
         self.score = Scores(self)
+        self.optimize = ScalarSolvers(self)
         self.power_transform = PowerTransforms(self._library)
         self.parabolic_cylinder_sequences = ParabolicCylinderSequences(self.parabolic_cylinder_values)
         self.spheroidal_sequences = SpheroidalSequences(self.spheroidal_values)
@@ -213,4 +215,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'EditableSparseMatrix', 'GridLaplacian', 'Graphs', 'Graph', 'BipartiteGraph',
            'SparseSolvers', 'SparseFactor', 'SparseRecycle', 'SparseSolveResult',
            'SparseEigenResult', 'SparseSVDResult', 'ComplexSparseFactor', 'ComplexShiftCache',
-           'SparseActionResult', 'RealSparseActionResult', 'SparseNormEstimate']
+           'SparseActionResult', 'RealSparseActionResult', 'SparseNormEstimate',
+           'ScalarSolvers', 'SolverResult']

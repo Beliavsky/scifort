@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+[Scalar solver interfaces](../../docs/scalar_solvers_c_api.md) expose root finding,
+minimization and bracket search through `api.optimize`, preserving native failure
+diagnostics and accepting Python objective/derivative callbacks.
+
 Owned [regular-grid interfaces](../../docs/interpolate_regular_grid_c_api.md) cover
 real/complex models, scalar/channel queries, derivatives, bounds and `interpn`.
 
