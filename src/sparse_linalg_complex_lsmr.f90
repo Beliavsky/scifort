@@ -28,11 +28,13 @@ module scifort_sparse_linalg_complex_lsmr
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both real and imaginary parts are finite.
         complex(dp), intent(in) :: z !! Candidate complex value.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
-    pure real(dp) function complex_norm(z) result(value)
+    recursive pure real(dp) function complex_norm(z) result(value)
+        !! Measure a complex vector with a scaled Euclidean norm.
         complex(dp), intent(in) :: z(:) !! Complex input vector.
         real(dp) :: scale, ssq, component
         integer :: i, part
@@ -57,10 +59,12 @@ contains
         value = scale*sqrt(ssq)
     end function complex_norm
 
-    pure subroutine product(a,x,y)
+    recursive pure subroutine product(a,x,y)
+        !! Apply a prevalidated sparse operator.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
-        complex(dp), intent(in) :: x(:) !! Input, length a%n_cols.
-        complex(dp), intent(out) :: y(:) !! Output, length a%n_rows.
+        complex(dp), intent(in) :: x(:) !! shape (n); Input, length a%n_cols.
+        complex(dp), intent(out) :: y(:) !! shape (m); Output, length a%n_rows.
         integer :: i, p
         y = cmplx(0.0_dp,0.0_dp,dp)
         do i = 1,a%n_rows
@@ -70,7 +74,8 @@ contains
         end do
     end subroutine product
 
-    subroutine sym_ortho(a,b,c,s,r)
+    recursive subroutine sym_ortho(a,b,c,s,r)
+        !! Compute a real orthogonal rotation with scaled scalar arithmetic.
         real(dp), intent(in) :: a !! First Givens entry.
         real(dp), intent(in) :: b !! Second Givens entry.
         real(dp), intent(out) :: c !! Rotation cosine.
@@ -98,11 +103,14 @@ contains
         end if
     end subroutine sym_ortho
 
-    subroutine lsmr_complex_csc(a,b,x,istop,itn,normr,normar,norma,conda,normx, &
+    recursive subroutine lsmr_complex_csc(a,b,x,istop,itn,normr,normar,norma,conda,normx, &
             damp,atol,btol,conlim,maxiter,x0)
+        !! Solve a rectangular damped complex least-squares problem and retain its stopping code.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0. Empty matrix extents are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Canonical complex CSC matrix (m,n).
-        complex(dp), intent(in) :: b(:) !! Right-hand side, length m.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution, length n; empty on failure.
+        complex(dp), intent(in) :: b(:) !! shape (m); Right-hand side, length m.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution, length n; empty on failure.
         integer, intent(out) :: istop !! SciPy-style 0..7, or negative failure.
         integer, intent(out), optional :: itn !! Completed iterations.
         real(dp), intent(out), optional :: normr !! True augmented residual norm.
@@ -115,7 +123,7 @@ contains
         real(dp), intent(in), optional :: btol !! Right-hand-side tolerance, default 1e-6.
         real(dp), intent(in), optional :: conlim !! Condition threshold, default 1e8.
         integer, intent(in), optional :: maxiter !! Iteration cap, default min(m,n).
-        complex(dp), intent(in), optional :: x0(:) !! Initial iterate/regularization center.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial iterate/regularization center.
         type(csr_complex_matrix) :: csr
         integer :: status
 
@@ -135,11 +143,14 @@ contains
             damp,atol,btol,conlim,maxiter,x0)
     end subroutine lsmr_complex_csc
 
-    subroutine lsmr_complex_csr(a,b,x,istop,itn,normr,normar,norma,conda,normx, &
+    recursive subroutine lsmr_complex_csr(a,b,x,istop,itn,normr,normar,norma,conda,normx, &
             damp,atol,btol,conlim,maxiter,x0)
+        !! Solve a rectangular damped complex least-squares problem and retain its stopping code.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0. Empty matrix extents are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Canonical complex CSR matrix (m,n).
-        complex(dp), intent(in) :: b(:) !! Right-hand side, length m.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution, length n; empty on failure.
+        complex(dp), intent(in) :: b(:) !! shape (m); Right-hand side, length m.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution, length n; empty on failure.
         integer, intent(out) :: istop !! SciPy-style 0..7 or negative error.
         integer, intent(out), optional :: itn !! Completed bidiagonalization steps.
         real(dp), intent(out), optional :: normr !! True augmented residual norm.
@@ -152,7 +163,7 @@ contains
         real(dp), intent(in), optional :: btol !! Backward-error tolerance, default 1e-6.
         real(dp), intent(in), optional :: conlim !! Condition threshold, default 1e8 (zero disables).
         integer, intent(in), optional :: maxiter !! Iteration limit, default min(m,n).
-        complex(dp), intent(in), optional :: x0(:) !! Initial iterate and Tikhonov center.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial iterate and Tikhonov center.
 
         type(csr_complex_matrix) :: ah
         complex(dp), allocatable :: h(:), hbar(:), u(:), v(:), wm(:), wn(:), base(:), r(:), grad(:)

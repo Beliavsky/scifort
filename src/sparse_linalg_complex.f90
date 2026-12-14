@@ -43,12 +43,14 @@ module scifort_sparse_linalg_complex
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both real and imaginary parts are finite.
         complex(dp), intent(in) :: z !! Candidate complex scalar.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
     ! Scaled norm avoids overflow when forming abs(z)**2 for large components.
-    pure real(dp) function complex_norm(x) result(value)
+    recursive pure real(dp) function complex_norm(x) result(value)
+        !! Measure a complex vector with a scaled Euclidean norm.
         complex(dp), intent(in) :: x(:) !! Complex vector.
         real(dp) :: scale, ssq, a
         integer :: i, part
@@ -75,10 +77,12 @@ contains
     end function complex_norm
 
     ! Internal product assumes validated matrix/vector and avoids allocating.
-    subroutine product(a, x, y)
+    recursive subroutine product(a, x, y)
+        !! Apply a prevalidated sparse operator.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0.
         type(csr_complex_matrix), intent(in) :: a !! Prevalidated CSR matrix.
-        complex(dp), intent(in) :: x(:) !! Input vector of length n_cols.
-        complex(dp), intent(out) :: y(:) !! Result vector of length n_rows.
+        complex(dp), intent(in) :: x(:) !! shape (n); Input vector of length n_cols.
+        complex(dp), intent(out) :: y(:) !! shape (m); Result vector of length n_rows.
         integer :: i, k
 
         y = cmplx(0.0_dp,0.0_dp,dp)
@@ -89,18 +93,21 @@ contains
         end do
     end subroutine product
 
-    subroutine prepare(a, b, x, info, threshold, cap, invdiag, rtol, atol, maxiter, x0, jacobi, ilu)
+    recursive subroutine prepare(a, b, x, info, threshold, cap, invdiag, rtol, atol, maxiter, x0, jacobi, ilu)
+        !! Validate a square complex system and allocate its starting iterate/preconditioner.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Canonical square CSR matrix.
-        complex(dp), intent(in) :: b(:) !! Right hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Initial guess or zero vector.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Initial guess or zero vector.
         integer, intent(out) :: info !! Status code.
         real(dp), intent(out) :: threshold !! Absolute true residual threshold.
         integer, intent(out) :: cap !! Maximum iterations or restart cycles.
-        complex(dp), allocatable, intent(out) :: invdiag(:) !! Inverse Jacobi diagonal, or ones.
+        complex(dp), allocatable, intent(out) :: invdiag(:) !! shape (n); Inverse Jacobi diagonal, or ones.
         real(dp), intent(in), optional :: rtol !! Relative tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute tolerance, default 0.
         integer, intent(in), optional :: maxiter !! Iteration/cycle cap, default max(1,10*n).
-        complex(dp), intent(in), optional :: x0(:) !! Starting guess.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess.
         logical, intent(in), optional :: jacobi !! Use diagonal preconditioning.
         type(complex_ilu0_factor), intent(in), optional :: ilu !! Optional ILU(0), exclusive with Jacobi.
         real(dp) :: reltol, abstol
@@ -169,10 +176,12 @@ contains
     end subroutine prepare
 
     ! Apply M^(-1), or M^(-H) for the shadow system in BiCG/QMR.
-    pure subroutine precondition_complex(invdiag, v, z, ilu, adjoint)
-        complex(dp), intent(in) :: invdiag(:) !! Jacobi inverse diagonal, or all ones.
-        complex(dp), intent(in) :: v(:) !! Input vector.
-        complex(dp), intent(out) :: z(:) !! Preconditioned vector.
+    recursive pure subroutine precondition_complex(invdiag, v, z, ilu, adjoint)
+        !! Apply the inverse diagonal or validated ILU factors, optionally using the adjoint.
+        !! n = size(v), n >= 0; optional ilu factors have n rows and columns.
+        complex(dp), intent(in) :: invdiag(:) !! shape (n); Jacobi inverse diagonal, or all ones.
+        complex(dp), intent(in) :: v(:) !! shape (n); Input vector.
+        complex(dp), intent(out) :: z(:) !! shape (n); Preconditioned vector.
         type(complex_ilu0_factor), intent(in), optional :: ilu !! Validated complex ILU(0).
         logical, intent(in), optional :: adjoint !! Use adjoint of inverse preconditioner.
         logical :: transpose_apply
@@ -188,10 +197,12 @@ contains
         end if
     end subroutine precondition_complex
 
-    subroutine product_adjoint(a, x, y)
+    recursive subroutine product_adjoint(a, x, y)
+        !! Apply a prevalidated sparse operator adjoint.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
-        complex(dp), intent(in) :: x(:) !! Vector of length n_rows.
-        complex(dp), intent(out) :: y(:) !! Conjugate-transposed product, length n_cols.
+        complex(dp), intent(in) :: x(:) !! shape (m); Vector of length n_rows.
+        complex(dp), intent(out) :: y(:) !! shape (n); Conjugate-transposed product, length n_cols.
         integer :: i, k
 
         y = cmplx(0.0_dp,0.0_dp,dp)
@@ -202,15 +213,18 @@ contains
         end do
     end subroutine product_adjoint
 
-    subroutine cg_complex_csr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+    recursive subroutine cg_complex_csr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Hermitian positive-definite matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Computed solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Computed solution.
         integer, intent(out) :: info !! 0 success, positive no convergence, negative error.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance.
         integer, intent(in), optional :: maxiter !! Maximum CG iterations.
-        complex(dp), intent(in), optional :: x0(:) !! Starting guess.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess.
         logical, intent(in), optional :: jacobi !! Use diagonal preconditioner.
         integer, intent(out), optional :: iterations !! Number of CG steps.
         real(dp), intent(out), optional :: residual_norm !! Final true-residual norm.
@@ -299,15 +313,18 @@ contains
         if (info >= 0 .and. err <= threshold) info = 0
     end subroutine cg_complex_csr
 
-    subroutine bicgstab_complex_csr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+    recursive subroutine bicgstab_complex_csr(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Nonsymmetric complex CSR matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Computed solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Computed solution.
         integer, intent(out) :: info !! 0 success, positive no convergence, negative error.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance.
         integer, intent(in), optional :: maxiter !! Maximum BiCGSTAB steps.
-        complex(dp), intent(in), optional :: x0(:) !! Initial estimate.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial estimate.
         logical, intent(in), optional :: jacobi !! Right Jacobi preconditioner.
         type(complex_ilu0_factor), intent(in), optional :: ilu !! Validated ILU(0), exclusive with Jacobi.
         integer, intent(out), optional :: iterations !! Number of steps.
@@ -417,7 +434,8 @@ contains
 
     ! Compute complex Givens rotation G*[a,b]^T=[r,0]^T where
     ! G = [ c, s; -conjg(s), c ], with real c >= 0.
-    subroutine complex_givens(a, b, c, s, r)
+    recursive subroutine complex_givens(a, b, c, s, r)
+        !! Compute a stable complex plane rotation.
         complex(dp), intent(in) :: a !! Upper entry.
         complex(dp), intent(in) :: b !! Lower entry.
         real(dp), intent(out) :: c !! Real cosine.
@@ -446,16 +464,19 @@ contains
         end if
     end subroutine complex_givens
 
-    subroutine gmres_complex_csr(a, b, x, info, rtol, atol, maxiter, restart, x0, jacobi, iterations, residual_norm, ilu)
+    recursive subroutine gmres_complex_csr(a, b, x, info, rtol, atol, maxiter, restart, x0, jacobi, iterations, residual_norm, ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! General complex CSR matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Computed solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Computed solution.
         integer, intent(out) :: info !! 0 success, positive no convergence, negative error.
         real(dp), intent(in), optional :: rtol !! Relative true-residual tolerance.
         real(dp), intent(in), optional :: atol !! Absolute true-residual tolerance.
         integer, intent(in), optional :: maxiter !! Maximum restart cycles.
         integer, intent(in), optional :: restart !! Arnoldi dimension, default min(20,n).
-        complex(dp), intent(in), optional :: x0(:) !! Starting guess.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess.
         logical, intent(in), optional :: jacobi !! Apply right Jacobi preconditioner.
         type(complex_ilu0_factor), intent(in), optional :: ilu !! Validated ILU(0), exclusive with Jacobi.
         integer, intent(out), optional :: iterations !! Number of Arnoldi steps.
@@ -591,15 +612,18 @@ contains
 
     ! Preconditioned complex BiCG. For A and A^H the shadow recurrence must
     ! conjugate alpha and beta; DOT_PRODUCT conjugates its first argument.
-    subroutine bicg_complex_csr(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+    recursive subroutine bicg_complex_csr(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! General nonsymmetric CSR matrix.
-        complex(dp), intent(in) :: b(:) !! RHS of Ax=b.
-        complex(dp), allocatable, intent(out) :: x(:) !! Final approximation.
+        complex(dp), intent(in) :: b(:) !! shape (n); RHS of Ax=b.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Final approximation.
         integer, intent(out) :: info !! 0 success; positive cap; negative failure.
         real(dp), intent(in), optional :: rtol !! Relative tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute tolerance, default zero.
         integer, intent(in), optional :: maxiter !! Maximum BiCG iterations.
-        complex(dp), intent(in), optional :: x0(:) !! Initial approximation.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial approximation.
         logical, intent(in), optional :: jacobi !! Use Jacobi instead of identity.
         integer, intent(out), optional :: iterations !! Executed iterations.
         real(dp), intent(out), optional :: residual_norm !! True Euclidean residual norm.
@@ -695,15 +719,18 @@ contains
     ! For stability, the algorithm
     ! works on B=M^(-1)A, whose adjoint is B^H=A^H*M^(-H). All reported
     ! stopping criteria use the true residual of the original A*x=b.
-    subroutine qmr_complex_csr(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+    recursive subroutine qmr_complex_csr(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! General nonsymmetric CSR matrix.
-        complex(dp), intent(in) :: b(:) !! RHS of Ax=b.
-        complex(dp), allocatable, intent(out) :: x(:) !! Final approximation.
+        complex(dp), intent(in) :: b(:) !! shape (n); RHS of Ax=b.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Final approximation.
         integer, intent(out) :: info !! 0 success; positive cap; negative failure.
         real(dp), intent(in), optional :: rtol !! Relative tolerance, default 1e-5.
         real(dp), intent(in), optional :: atol !! Absolute tolerance, default zero.
         integer, intent(in), optional :: maxiter !! Maximum QMR iterations.
-        complex(dp), intent(in), optional :: x0(:) !! Starting guess.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess.
         logical, intent(in), optional :: jacobi !! Use Jacobi preconditioning.
         integer, intent(out), optional :: iterations !! Number of QMR steps.
         real(dp), intent(out), optional :: residual_norm !! Final true residual norm.
@@ -835,15 +862,18 @@ contains
     end subroutine qmr_complex_csr
 
     ! CSC overloads use a sparse CSR conversion once per call.
-    subroutine bicg_complex_csc(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+    recursive subroutine bicg_complex_csc(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Canonical complex CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution.
         integer, intent(out) :: info !! Convergence status.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
         real(dp), intent(in), optional :: atol !! Absolute tolerance.
         integer, intent(in), optional :: maxiter !! Iteration limit.
-        complex(dp), intent(in), optional :: x0(:) !! Starting guess.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess.
         logical, intent(in), optional :: jacobi !! Jacobi preconditioner.
         integer, intent(out), optional :: iterations !! Number of iterations.
         real(dp), intent(out), optional :: residual_norm !! Norm of original residual.
@@ -862,15 +892,18 @@ contains
         call bicg_complex_csr(csr,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
     end subroutine bicg_complex_csc
 
-    subroutine qmr_complex_csc(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+    recursive subroutine qmr_complex_csc(a,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Canonical complex CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution.
         integer, intent(out) :: info !! Convergence status.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
         real(dp), intent(in), optional :: atol !! Absolute tolerance.
         integer, intent(in), optional :: maxiter !! Iteration limit.
-        complex(dp), intent(in), optional :: x0(:) !! Starting guess.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Starting guess.
         logical, intent(in), optional :: jacobi !! Jacobi preconditioner.
         integer, intent(out), optional :: iterations !! Number of iterations.
         real(dp), intent(out), optional :: residual_norm !! Norm of original residual.
@@ -890,15 +923,18 @@ contains
     end subroutine qmr_complex_csc
 
     ! CSC wrappers convert once to CSR; all arithmetic remains sparse.
-    subroutine cg_complex_csc(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+    recursive subroutine cg_complex_csc(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution.
         integer, intent(out) :: info !! Solver status.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
         real(dp), intent(in), optional :: atol !! Absolute tolerance.
         integer, intent(in), optional :: maxiter !! Maximum steps.
-        complex(dp), intent(in), optional :: x0(:) !! Initial estimate.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial estimate.
         logical, intent(in), optional :: jacobi !! Diagonal preconditioner.
         integer, intent(out), optional :: iterations !! Steps.
         real(dp), intent(out), optional :: residual_norm !! True residual norm.
@@ -916,15 +952,18 @@ contains
         call cg_complex_csr(csr,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm)
     end subroutine cg_complex_csc
 
-    subroutine bicgstab_complex_csc(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+    recursive subroutine bicgstab_complex_csc(a, b, x, info, rtol, atol, maxiter, x0, jacobi, iterations, residual_norm, ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution.
         integer, intent(out) :: info !! Solver status.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
         real(dp), intent(in), optional :: atol !! Absolute tolerance.
         integer, intent(in), optional :: maxiter !! Maximum steps.
-        complex(dp), intent(in), optional :: x0(:) !! Initial estimate.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial estimate.
         logical, intent(in), optional :: jacobi !! Diagonal preconditioner.
         type(complex_ilu0_factor), intent(in), optional :: ilu !! Validated ILU(0), exclusive with Jacobi.
         integer, intent(out), optional :: iterations !! Steps.
@@ -943,16 +982,19 @@ contains
         call bicgstab_complex_csr(csr,b,x,info,rtol,atol,maxiter,x0,jacobi,iterations,residual_norm,ilu)
     end subroutine bicgstab_complex_csc
 
-    subroutine gmres_complex_csc(a, b, x, info, rtol, atol, maxiter, restart, x0, jacobi, iterations, residual_norm, ilu)
+    recursive subroutine gmres_complex_csc(a, b, x, info, rtol, atol, maxiter, restart, x0, jacobi, iterations, residual_norm, ilu)
+        !! Iterate on a square complex sparse system and retain the final usable iterate.
+        !! n = size(b) = a%n_rows = a%n_cols, n >= 0; empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution.
         integer, intent(out) :: info !! Solver status.
         real(dp), intent(in), optional :: rtol !! Relative tolerance.
         real(dp), intent(in), optional :: atol !! Absolute tolerance.
         integer, intent(in), optional :: maxiter !! Maximum restart cycles.
         integer, intent(in), optional :: restart !! Arnoldi dimension.
-        complex(dp), intent(in), optional :: x0(:) !! Initial estimate.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial estimate.
         logical, intent(in), optional :: jacobi !! Diagonal preconditioner.
         type(complex_ilu0_factor), intent(in), optional :: ilu !! Validated ILU(0), exclusive with Jacobi.
         integer, intent(out), optional :: iterations !! Total Arnoldi steps.

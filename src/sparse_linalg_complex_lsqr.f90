@@ -24,12 +24,14 @@ module scifort_sparse_linalg_complex_lsqr
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both real and imaginary parts are finite.
         complex(dp), intent(in) :: z !! Candidate scalar.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
     ! Scale the real and imaginary parts separately to avoid squaring overflow.
-    pure real(dp) function complex_norm(z) result(value)
+    recursive pure real(dp) function complex_norm(z) result(value)
+        !! Measure a complex vector with a scaled Euclidean norm.
         complex(dp), intent(in) :: z(:) !! Vector to measure.
         real(dp) :: scale, ssq, component
         integer :: i, part
@@ -56,10 +58,12 @@ contains
     end function complex_norm
 
     ! Internal product for already validated CSR input, without allocation.
-    pure subroutine product(a, x, y)
+    recursive pure subroutine product(a, x, y)
+        !! Apply a prevalidated sparse operator.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR operator.
-        complex(dp), intent(in) :: x(:) !! Input vector (n_cols).
-        complex(dp), intent(out) :: y(:) !! Output vector (n_rows).
+        complex(dp), intent(in) :: x(:) !! shape (n); Input vector (n_cols).
+        complex(dp), intent(out) :: y(:) !! shape (m); Output vector (n_rows).
         integer :: i, p
 
         y = cmplx(0.0_dp,0.0_dp,dp)
@@ -70,11 +74,14 @@ contains
         end do
     end subroutine product
 
-    subroutine lsqr_complex_csc(a, b, x, istop, itn, r1norm, r2norm, &
+    recursive subroutine lsqr_complex_csc(a, b, x, istop, itn, r1norm, r2norm, &
             damp, atol, btol, conlim, iter_lim, x0, anorm, acond, arnorm, xnorm, var, calc_var)
+        !! Solve a rectangular damped complex least-squares problem and retain its stopping code.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0. Empty matrix extents are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Complex CSC matrix (m,n).
-        complex(dp), intent(in) :: b(:) !! Complex right-hand side (m).
-        complex(dp), allocatable, intent(out) :: x(:) !! Approximate solution (n), empty on invalid input.
+        complex(dp), intent(in) :: b(:) !! shape (m); Complex right-hand side (m).
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate solution (n), empty on invalid input.
         integer, intent(out) :: istop !! LSQR stop code 0,1,2,3,7, or negative failure.
         integer, intent(out), optional :: itn !! Number of bidiagonalization iterations.
         real(dp), intent(out), optional :: r1norm !! True norm of b-A*x.
@@ -84,12 +91,12 @@ contains
         real(dp), intent(in), optional :: btol !! Relative right-hand-side precision, default 1e-6.
         real(dp), intent(in), optional :: conlim !! Condition threshold, default 1e8; 0 disables.
         integer, intent(in), optional :: iter_lim !! Maximum steps, default 2*min(m,n).
-        complex(dp), intent(in), optional :: x0(:) !! Initial solution and Tikhonov center (n).
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial solution and Tikhonov center (n).
         real(dp), intent(out), optional :: anorm !! Estimated Frobenius norm of augmented operator.
         real(dp), intent(out), optional :: acond !! Estimated condition number.
         real(dp), intent(out), optional :: arnorm !! True augmented normal-equation residual.
         real(dp), intent(out), optional :: xnorm !! Norm of returned solution.
-        real(dp), allocatable, intent(out), optional :: var(:) !! Real variance-diagonal estimate.
+        real(dp), allocatable, intent(out), optional :: var(:) !! shape (n); Real variance-diagonal estimate.
         logical, intent(in), optional :: calc_var !! Accumulate variance estimate, default false.
         type(csr_complex_matrix) :: csr
         integer :: status
@@ -113,11 +120,14 @@ contains
             damp,atol,btol,conlim,iter_lim,x0,anorm,acond,arnorm,xnorm,var,calc_var)
     end subroutine lsqr_complex_csc
 
-    subroutine lsqr_complex_csr(a, b, x, istop, itn, r1norm, r2norm, &
+    recursive subroutine lsqr_complex_csr(a, b, x, istop, itn, r1norm, r2norm, &
             damp, atol, btol, conlim, iter_lim, x0, anorm, acond, arnorm, xnorm, var, calc_var)
+        !! Solve a rectangular damped complex least-squares problem and retain its stopping code.
+        !! m = a%n_rows, n = a%n_cols; m,n >= 0. Empty matrix extents are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Complex CSR matrix (m,n).
-        complex(dp), intent(in) :: b(:) !! Complex right-hand side (m).
-        complex(dp), allocatable, intent(out) :: x(:) !! Approximate solution (n), empty on invalid input.
+        complex(dp), intent(in) :: b(:) !! shape (m); Complex right-hand side (m).
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Approximate solution (n), empty on invalid input.
         integer, intent(out) :: istop !! LSQR stop code 0,1,2,3,7, or negative failure.
         integer, intent(out), optional :: itn !! Bidiagonalization iteration count.
         real(dp), intent(out), optional :: r1norm !! True norm of b-A*x.
@@ -127,12 +137,12 @@ contains
         real(dp), intent(in), optional :: btol !! Relative RHS precision, default 1e-6.
         real(dp), intent(in), optional :: conlim !! Condition limit, default 1e8; 0 disables.
         integer, intent(in), optional :: iter_lim !! Maximum steps, default 2*min(m,n).
-        complex(dp), intent(in), optional :: x0(:) !! Initial guess/Tikhonov center.
+        complex(dp), intent(in), optional :: x0(:) !! shape (n); Initial guess/Tikhonov center.
         real(dp), intent(out), optional :: anorm !! Estimated augmented matrix norm.
         real(dp), intent(out), optional :: acond !! Estimated augmented condition number.
         real(dp), intent(out), optional :: arnorm !! True normal-equation residual norm.
         real(dp), intent(out), optional :: xnorm !! Euclidean norm of solution.
-        real(dp), allocatable, intent(out), optional :: var(:) !! Real variance estimate diagonal.
+        real(dp), allocatable, intent(out), optional :: var(:) !! shape (n); Real variance estimate diagonal.
         logical, intent(in), optional :: calc_var !! Enable variance accumulation, default false.
         type(csr_complex_matrix) :: ah
         complex(dp), allocatable :: base(:), dx(:), u(:), v(:), w(:), work_m(:), &

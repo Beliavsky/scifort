@@ -27,14 +27,19 @@ module scifort_sparse_linalg_complex_triangular
 contains
 
     pure elemental logical function finite_complex(value) result(ok)
+        !! Check that both real and imaginary parts are finite.
         complex(dp), intent(in) :: value !! Complex candidate to validate.
         ok = ieee_is_finite(real(value,dp)) .and. ieee_is_finite(aimag(value))
     end function finite_complex
 
-    subroutine triangular_csr_vector(a, b, x, info, lower, unit_diagonal, trans)
+    recursive subroutine triangular_csr_vector(a, b, x, info, lower, unit_diagonal, trans)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! Empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical CSR coefficient matrix.
-        complex(dp), intent(in) :: b(:) !! Finite RHS vector of length n.
-        complex(dp), allocatable, intent(out) :: x(:) !! Length n on success; empty on failure.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite RHS vector of length n.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Length n on success; empty on failure.
         integer, intent(out) :: info !! 0 success, -1 invalid, -2 overflow, -3 bad diagonal.
         logical, intent(in), optional :: lower !! Lower triangle if true, default true.
         logical, intent(in), optional :: unit_diagonal !! Treat diagonal as one, default false.
@@ -51,10 +56,14 @@ contains
         end if
     end subroutine triangular_csr_vector
 
-    subroutine triangular_csc_vector(a, b, x, info, lower, unit_diagonal, trans)
+    recursive subroutine triangular_csc_vector(a, b, x, info, lower, unit_diagonal, trans)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! Empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC coefficient matrix.
-        complex(dp), intent(in) :: b(:) !! Finite RHS vector of length n.
-        complex(dp), allocatable, intent(out) :: x(:) !! Length n on success; empty on failure.
+        complex(dp), intent(in) :: b(:) !! shape (n); Finite RHS vector of length n.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Length n on success; empty on failure.
         integer, intent(out) :: info !! 0 success, -1 invalid, -2 overflow, -3 bad diagonal.
         logical, intent(in), optional :: lower !! Lower triangle if true, default true.
         logical, intent(in), optional :: unit_diagonal !! Treat diagonal as one, default false.
@@ -71,10 +80,14 @@ contains
         end if
     end subroutine triangular_csc_vector
 
-    subroutine triangular_csc_matrix(a, b, x, info, lower, unit_diagonal, trans)
+    recursive subroutine triangular_csc_matrix(a, b, x, info, lower, unit_diagonal, trans)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! nrhs = size(b,2), nrhs >= 0; empty right-hand-side blocks are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC coefficient matrix.
-        complex(dp), intent(in) :: b(:,:) !! Finite RHS block (n,nrhs).
-        complex(dp), allocatable, intent(out) :: x(:,:) !! Shape (n,nrhs) on success.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS block (n,nrhs).
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Shape (n,nrhs) on success.
         integer, intent(out) :: info !! 0 success, -1 invalid, -2 overflow, -3 bad diagonal.
         logical, intent(in), optional :: lower !! Lower triangle if true, default true.
         logical, intent(in), optional :: unit_diagonal !! Treat diagonal as one, default false.
@@ -91,10 +104,14 @@ contains
         call triangular_csr_matrix(csr,b,x,info,lower,unit_diagonal,trans)
     end subroutine triangular_csc_matrix
 
-    subroutine triangular_csr_matrix(a, b, x, info, lower, unit_diagonal, trans)
+    recursive subroutine triangular_csr_matrix(a, b, x, info, lower, unit_diagonal, trans)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! nrhs = size(b,2), nrhs >= 0; empty right-hand-side blocks are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical CSR coefficient matrix.
-        complex(dp), intent(in) :: b(:,:) !! Finite RHS block (n,nrhs).
-        complex(dp), allocatable, intent(out) :: x(:,:) !! Shape (n,nrhs) on success.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Finite RHS block (n,nrhs).
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Shape (n,nrhs) on success.
         integer, intent(out) :: info !! 0 success, -1 invalid, -2 overflow, -3 bad diagonal.
         logical, intent(in), optional :: lower !! Lower triangle if true, default true.
         logical, intent(in), optional :: unit_diagonal !! Treat diagonal as one, default false.

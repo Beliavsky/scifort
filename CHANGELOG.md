@@ -7,6 +7,13 @@
 - Generate component forwarding and transaction checks from consumer policies;
   retain the existing native numerical implementations.
 
+## 2026-12-14 - Complex sparse solver contracts and native re-entry
+
+- Document purpose, dimension relationships and constrained array shapes for
+  52 procedures across six complex sparse solver providers.
+- Make non-elemental local call chains explicitly recursive while retaining
+  numerical statements, public signatures and applicable license notices.
+
 ## 2026-12-14 - Generated real sparse solver foreign interfaces
 
 - Add 61 generated solver entries and four shared LU/ILU lifecycle exports.

@@ -50,11 +50,13 @@ module scifort_sparse_linalg_complex_direct
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both real and imaginary parts are finite.
         complex(dp), intent(in) :: z !! Candidate complex value.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
-    pure integer function find_column(row, column) result(pos)
+    recursive pure integer function find_column(row, column) result(pos)
+        !! Locate a stored column in a sorted sparse row by binary search.
         type(mutable_complex_row), intent(in) :: row !! Sorted row with used entries.
         integer, intent(in) :: column !! One-based column being sought.
         integer :: left, right, middle
@@ -75,7 +77,8 @@ contains
         pos = -left
     end function find_column
 
-    pure complex(dp) function row_value(row, column) result(value)
+    recursive pure complex(dp) function row_value(row, column) result(value)
+        !! Read a sparse row entry, returning zero for an unstored column.
         type(mutable_complex_row), intent(in) :: row !! Sorted sparse factor row.
         integer, intent(in) :: column !! One-based column.
         integer :: pos
@@ -85,7 +88,8 @@ contains
         if (pos > 0) value = row%values(pos)
     end function row_value
 
-    subroutine set_row_value(row, column, value, info)
+    recursive subroutine set_row_value(row, column, value, info)
+        !! Insert or replace one sorted sparse row entry with checked capacity growth.
         type(mutable_complex_row), intent(inout) :: row !! Row modified in place.
         integer, intent(in) :: column !! One-based column to replace or insert.
         complex(dp), intent(in) :: value !! Replacement, including explicit zero.
@@ -131,7 +135,8 @@ contains
         row%used = row%used+1
     end subroutine set_row_value
 
-    subroutine splu_complex_csc(a, factor, info, pivot_tol)
+    recursive subroutine splu_complex_csc(a, factor, info, pivot_tol)
+        !! Construct pivoted complex sparse LU factors without column reordering.
         type(csc_complex_matrix), intent(in) :: a !! Square canonical CSC matrix.
         type(splu_complex_factor), intent(out) :: factor !! Pivoted LU on success.
         integer, intent(out) :: info !! 0 success; -1 input; -2 breakdown; -4 singular.
@@ -146,7 +151,8 @@ contains
         call splu_complex_csr(csr,factor,info,pivot_tol)
     end subroutine splu_complex_csc
 
-    subroutine splu_complex_csr(a, factor, info, pivot_tol)
+    recursive subroutine splu_complex_csr(a, factor, info, pivot_tol)
+        !! Construct pivoted complex sparse LU factors without column reordering.
         type(csr_complex_matrix), intent(in) :: a !! Square canonical CSR matrix.
         type(splu_complex_factor), intent(out) :: factor !! Pivoted LU on success.
         integer, intent(out) :: info !! 0 success; -1 input; -2 breakdown; -4 singular.
@@ -261,7 +267,8 @@ contains
         info = complex_direct_success
     end subroutine splu_complex_csr
 
-    pure logical function valid_splu_complex(factor) result(ok)
+    recursive pure logical function valid_splu_complex(factor) result(ok)
+        !! Validate stored sparse factors and their required diagonal or permutation data.
         type(splu_complex_factor), intent(in) :: factor !! Candidate LU factors.
         logical, allocatable :: seen(:)
         logical :: has_pivot
@@ -289,10 +296,14 @@ contains
         ok = .true.
     end function valid_splu_complex
 
-    subroutine splu_complex_solve_vector(factor, b, x, info, trans)
+    recursive subroutine splu_complex_solve_vector(factor, b, x, info, trans)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0.
+        !! Empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(splu_complex_factor), intent(in) :: factor !! Valid pivoted LU factors.
-        complex(dp), intent(in) :: b(:) !! Right-hand-side vector of size n.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution, or zero-size on failure.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand-side vector of size n.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution, or zero-size on failure.
         integer, intent(out) :: info !! 0 success; -1 input; -2 breakdown.
         character(len=*), intent(in), optional :: trans !! 'N', 'T', or 'H'; default 'N'.
         complex(dp), allocatable :: block(:,:), rhs(:,:)
@@ -307,10 +318,14 @@ contains
         end if
     end subroutine splu_complex_solve_vector
 
-    subroutine splu_complex_solve_matrix(factor, b, x, info, trans)
+    recursive subroutine splu_complex_solve_matrix(factor, b, x, info, trans)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0.
+        !! nrhs = size(b,2), nrhs >= 0; empty right-hand-side blocks are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(splu_complex_factor), intent(in) :: factor !! Valid pivoted LU factors.
-        complex(dp), intent(in) :: b(:,:) !! Multiple RHS, shape (n,nrhs).
-        complex(dp), allocatable, intent(out) :: x(:,:) !! Solution, or (0,0) on failure.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Multiple RHS, shape (n,nrhs).
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Solution, or (0,0) on failure.
         integer, intent(out) :: info !! 0 success; -1 input; -2 breakdown.
         character(len=*), intent(in), optional :: trans !! 'N', 'T', or 'H'; default 'N'.
         complex(dp), allocatable :: work(:,:)
@@ -402,10 +417,14 @@ contains
         info = complex_direct_success
     end subroutine splu_complex_solve_matrix
 
-    subroutine spsolve_complex_csr_vector(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_complex_csr_vector(a, b, x, info, pivot_tol)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! Empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square complex CSR matrix.
-        complex(dp), intent(in) :: b(:) !! Dense RHS vector.
-        complex(dp), allocatable, intent(out) :: x(:) !! Direct solution on success.
+        complex(dp), intent(in) :: b(:) !! shape (n); Dense RHS vector.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Direct solution on success.
         integer, intent(out) :: info !! 0 success; negative on invalid/singular input.
         real(dp), intent(in), optional :: pivot_tol !! Absolute minimum pivot magnitude.
         type(splu_complex_factor) :: factor
@@ -418,10 +437,14 @@ contains
         call splu_complex_solve(factor,b,x,info)
     end subroutine spsolve_complex_csr_vector
 
-    subroutine spsolve_complex_csr_matrix(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_complex_csr_matrix(a, b, x, info, pivot_tol)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! nrhs = size(b,2), nrhs >= 0; empty right-hand-side blocks are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csr_complex_matrix), intent(in) :: a !! Square complex CSR matrix.
-        complex(dp), intent(in) :: b(:,:) !! Dense RHS block.
-        complex(dp), allocatable, intent(out) :: x(:,:) !! Direct solution on success.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Dense RHS block.
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Direct solution on success.
         integer, intent(out) :: info !! 0 success; negative on invalid/singular input.
         real(dp), intent(in), optional :: pivot_tol !! Absolute minimum pivot magnitude.
         type(splu_complex_factor) :: factor
@@ -434,10 +457,14 @@ contains
         call splu_complex_solve(factor,b,x,info)
     end subroutine spsolve_complex_csr_matrix
 
-    subroutine spsolve_complex_csc_vector(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_complex_csc_vector(a, b, x, info, pivot_tol)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! Empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square complex CSC matrix.
-        complex(dp), intent(in) :: b(:) !! Dense RHS vector.
-        complex(dp), allocatable, intent(out) :: x(:) !! Direct solution on success.
+        complex(dp), intent(in) :: b(:) !! shape (n); Dense RHS vector.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Direct solution on success.
         integer, intent(out) :: info !! 0 success; negative on invalid/singular input.
         real(dp), intent(in), optional :: pivot_tol !! Absolute minimum pivot magnitude.
         type(splu_complex_factor) :: factor
@@ -450,10 +477,14 @@ contains
         call splu_complex_solve(factor,b,x,info)
     end subroutine spsolve_complex_csc_vector
 
-    subroutine spsolve_complex_csc_matrix(a, b, x, info, pivot_tol)
+    recursive subroutine spsolve_complex_csc_matrix(a, b, x, info, pivot_tol)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = a%n_rows = a%n_cols, n >= 0.
+        !! nrhs = size(b,2), nrhs >= 0; empty right-hand-side blocks are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(csc_complex_matrix), intent(in) :: a !! Square complex CSC matrix.
-        complex(dp), intent(in) :: b(:,:) !! Dense RHS block.
-        complex(dp), allocatable, intent(out) :: x(:,:) !! Direct solution on success.
+        complex(dp), intent(in) :: b(:,:) !! shape (n,nrhs); Dense RHS block.
+        complex(dp), allocatable, intent(out) :: x(:,:) !! shape (n,nrhs); Direct solution on success.
         integer, intent(out) :: info !! 0 success; negative on invalid/singular input.
         real(dp), intent(in), optional :: pivot_tol !! Absolute minimum pivot magnitude.
         type(splu_complex_factor) :: factor

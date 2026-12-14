@@ -26,11 +26,13 @@ module scifort_sparse_complex_ilu
 contains
 
     pure elemental logical function finite_complex_ilu(z) result(ok)
+        !! Check that both real and imaginary parts are finite.
         complex(dp), intent(in) :: z !! Number to validate.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex_ilu
 
-    pure integer function row_position(a, row, column) result(position)
+    recursive pure integer function row_position(a, row, column) result(position)
+        !! Locate a stored column in a sorted sparse row by binary search.
         type(csr_complex_matrix), intent(in) :: a !! Sorted canonical CSR matrix.
         integer, intent(in) :: row !! One-based row index.
         integer, intent(in) :: column !! One-based column index.
@@ -52,7 +54,8 @@ contains
         end do
     end function row_position
 
-    pure logical function valid_ilu0_complex(factor) result(ok)
+    recursive pure logical function valid_ilu0_complex(factor) result(ok)
+        !! Validate stored sparse factors and their required diagonal or permutation data.
         type(complex_ilu0_factor), intent(in) :: factor !! Candidate zero-fill LU.
         integer :: i, p
 
@@ -70,7 +73,8 @@ contains
         ok = .true.
     end function valid_ilu0_complex
 
-    subroutine ilu0_complex(a, factor, info, diagonal_shift)
+    recursive subroutine ilu0_complex(a, factor, info, diagonal_shift)
+        !! Construct complex zero-fill incomplete LU factors on the original sparsity pattern.
         type(csr_complex_matrix), intent(in) :: a !! Canonical square complex CSR input.
         type(complex_ilu0_factor), intent(out) :: factor !! Factor or invalid partial factor on failure.
         integer, intent(out) :: info !! 0 success; -1 invalid, -2 nonfinite, -3 bad pivot.
@@ -137,10 +141,13 @@ contains
 
     ! Fast triangular application for internal solvers. The factor was checked
     ! once by their prepare() routine. The adjoint path solves (LU)^H*x=b.
-    pure subroutine ilu0_complex_apply(factor, b, x, adjoint)
+    recursive pure subroutine ilu0_complex_apply(factor, b, x, adjoint)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0.
+        !! Empty systems are permitted.
         type(complex_ilu0_factor), intent(in) :: factor !! Prevalidated ILU(0) factor.
-        complex(dp), intent(in) :: b(:) !! Right-hand side, size n.
-        complex(dp), intent(out) :: x(:) !! Solution vector, size n.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side, size n.
+        complex(dp), intent(out) :: x(:) !! shape (n); Solution vector, size n.
         logical, intent(in), optional :: adjoint !! Solve with conjugate transpose if true.
         integer :: i, j, p, n
         logical :: transposed
@@ -183,10 +190,14 @@ contains
         end if
     end subroutine ilu0_complex_apply
 
-    subroutine ilu0_complex_solve(factor, b, x, info, adjoint)
+    recursive subroutine ilu0_complex_solve(factor, b, x, info, adjoint)
+        !! Solve a complex sparse system or apply its stored triangular factors.
+        !! n = factor%lu%n_rows = factor%lu%n_cols, n >= 0.
+        !! Empty systems are permitted.
+        !! Allocated output shapes describe usable completion; error exits may return empty arrays.
         type(complex_ilu0_factor), intent(in) :: factor !! Complete factorization.
-        complex(dp), intent(in) :: b(:) !! Right-hand side.
-        complex(dp), allocatable, intent(out) :: x(:) !! Solution, empty on invalid input.
+        complex(dp), intent(in) :: b(:) !! shape (n); Right-hand side.
+        complex(dp), allocatable, intent(out) :: x(:) !! shape (n); Solution, empty on invalid input.
         integer, intent(out) :: info !! Zero success, negative on invalid input/nonfinite result.
         logical, intent(in), optional :: adjoint !! Solve (LU)^H when present and true.
 
