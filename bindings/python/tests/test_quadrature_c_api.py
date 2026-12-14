@@ -35,7 +35,7 @@ class QuadratureTests(unittest.TestCase):
         cls.folder=ROOT/'build'/(cls.build_label+('-checked' if checked else '-optimized'))
         cls.folder.mkdir(exist_ok=True)
         cls.flags=(['-O0','-g','-fcheck=all','-fbacktrace','-ftrapv'] if checked else ['-O3'])
-        cls.flags+=['-std=f2018','-fimplicit-none','-Werror=implicit-interface']
+        cls.flags+=['-std=f2018','-fimplicit-none','-Werror=implicit-interface','-frecursive']
         needed=set()
         def visit(source):
             if source in needed:return

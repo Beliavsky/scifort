@@ -42,7 +42,9 @@ def build(compiler='gfortran', checked=False, directory=None):
         raise RuntimeError('Fortran compiler not found')
     version = subprocess.check_output([compiler, '--version'], text=True).strip()
     flags = ['-O0', '-g', '-fcheck=all', '-fbacktrace'] if checked else ['-O3']
-    flags += ['-std=f2018', '-fimplicit-none', '-Werror=implicit-interface', '-shared', '-fPIC']
+    # Independent foreign calls require recursive storage, including elemental helpers.
+    flags += ['-std=f2018', '-fimplicit-none', '-Werror=implicit-interface',
+              '-frecursive', '-shared', '-fPIC']
     digest = hashlib.sha256((compiler + version + repr(flags)).encode())
     digest.update(b'link-with-final-library-basename-v2')
     digest.update(PLAN_PATH.read_bytes())

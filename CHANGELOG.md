@@ -1,3 +1,9 @@
+## 2026-12-14 - Reentrant GNU shared-library builds
+
+- Compile development shared libraries and focused interoperability tests with
+  `-frecursive`, including elemental helpers used by concurrent foreign calls.
+- Preserve numerical statements and public procedure declarations.
+
 ## 2026-12-14 - Safe integer-count validation
 
 - Reject nonfinite and out-of-range Irwin-Hall/one-sided Kolmogorov counts before

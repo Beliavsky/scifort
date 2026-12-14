@@ -13,6 +13,59 @@ from build_library import run_compiler
 
 class CompilerResponseTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which('gfortran'), 'gfortran required')
+    def test_unflagged_elemental_worker_supports_recursive_and_concurrent_calls(self):
+        import hashlib
+        import json
+        from unittest.mock import patch
+        import build_library as builder
+        source = '''module native_worker
+use iso_c_binding, only: c_int
+implicit none
+contains
+pure elemental function sum_down(n) result(value)
+integer, intent(in) :: n
+integer :: value
+value=0
+if(n>0)value=n+sum_down(n-1)
+end function
+function invoke(n) result(value) bind(c)
+integer(c_int), value :: n
+integer(c_int) :: value
+value=sum_down(n)
+end function
+end module
+'''
+        with tempfile.TemporaryDirectory(prefix='scifort recursive worker ') as temporary:
+            root = Path(temporary)
+            (root/'worker.f90').write_text(source, encoding='ascii')
+            plan = dict(schema_version=1, sources=['worker.f90'], families=[],
+                source_sha256={'worker.f90': hashlib.sha256(source.encode()).hexdigest()},
+                dependencies={'worker.f90': []})
+            plan_path = root/'plan.json'
+            plan_path.write_text(json.dumps(plan), encoding='ascii')
+            client = root/'client.py'
+            client.write_text('''import ctypes as C
+import os
+from pathlib import Path
+import sys
+from concurrent.futures import ThreadPoolExecutor
+handle=os.add_dll_directory(sys.argv[2]) if os.name=='nt' else None
+library=C.CDLL(sys.argv[1])
+library.invoke.argtypes=[C.c_int]
+library.invoke.restype=C.c_int
+counts=list(range(250))*2
+with ThreadPoolExecutor(max_workers=8) as pool:
+    actual=list(pool.map(library.invoke,counts))
+assert actual==[n*(n+1)//2 for n in counts]
+''', encoding='ascii')
+            with patch.multiple(builder, ROOT=root, PLAN=plan, PLAN_PATH=plan_path,
+                                SOURCES=('worker.f90',)):
+                for checked in (True, False):
+                    library, metadata = builder.build(checked=checked)
+                    subprocess.run([sys.executable, client, library,
+                                    str(Path(metadata['compiler_path']).parent)], check=True)
+
+    @unittest.skipUnless(shutil.which('gfortran'), 'gfortran required')
     def test_long_command_with_spaces(self):
         with tempfile.TemporaryDirectory(prefix='scifort response ') as temporary:
             folder = Path(temporary)
