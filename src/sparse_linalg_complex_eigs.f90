@@ -24,6 +24,7 @@ module scifort_sparse_linalg_complex_eigs
     integer, parameter, public :: complex_eigs_breakdown = -2
     integer, parameter, public :: complex_eigs_singular_shift = -3
     public :: eigs_complex, eigs_complex_operator, eigs_complex_prepare_shift
+    public :: valid_eigs_complex_shift_cache
 
     abstract interface
         recursive subroutine complex_eigs_apply(x,y,info)
@@ -233,6 +234,15 @@ contains
         ok = .true.
     end function matches_shift_cache
 
+    recursive pure logical function valid_eigs_complex_shift_cache(cache) result(ok)
+        !! Check reusable shifted factors and their retained source snapshot.
+        !! SciFort extension: inspect a native shift-invert cache without exposing its fields.
+        type(complex_eigs_shift_cache), intent(in) :: cache !! candidate reusable shifted factorization
+        ok = .false.
+        if (.not. finite_complex(cache%sigma)) return
+        ok = matches_shift_cache(cache%source,cache%sigma,cache)
+    end function valid_eigs_complex_shift_cache
+
     recursive subroutine prepare_shift_csr(a,sigma,cache,info)
         !! Prepare reusable pivoted LU factors and a source snapshot for shift-invert solves.
         type(csr_complex_matrix), intent(in) :: a !! Canonical square complex CSR matrix.
@@ -286,11 +296,12 @@ contains
         complex(dp), intent(in), optional :: sigma !! Shift in (A-sigma*I)^(-1).
         type(complex_eigs_shift_cache), intent(in), optional, target :: shift_cache !! Prepared reusable LU.
         type(splu_complex_factor), target :: local_factor
-        type(splu_complex_factor), pointer :: factor => null()
+        type(splu_complex_factor), pointer :: factor
         complex(dp), allocatable :: result(:)
         real(dp) :: anorm, score
         integer :: n, row, ierr
 
+        nullify(factor)
         info = complex_eigs_invalid_input
         if (present(iterations)) iterations = 0
         if (present(matvecs)) matvecs = 0

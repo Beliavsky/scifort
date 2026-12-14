@@ -1,3 +1,10 @@
+## Complex shift-invert ownership query (2026-12-14)
+
+The pure cache-validity query and invocation-local factor-pointer initialization
+are original MIT integration/portability changes. The query reuses the existing
+private snapshot/factor validation. Eigenvalue algorithms, stopping rules and
+third-party notices are unchanged; no implementation is imported.
+
 ## Persistent sparse solver bases (2026-12-14)
 
 The caller-owned state type, state predicates, forwarding/C policies, Python

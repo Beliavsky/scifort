@@ -5,11 +5,13 @@ program test_sparse_complex_eigs_shift
     use scifort_sparse_complex, only : csr_complex_matrix, csc_complex_matrix, &
         csr_complex_from_coo, csr_complex_to_csc, csr_complex_matvec
     use scifort_sparse_linalg_complex_eigs, only : eigs_complex, &
+        complex_eigs_shift_cache, eigs_complex_prepare_shift, valid_eigs_complex_shift_cache, &
         complex_eigs_success, complex_eigs_no_convergence, &
         complex_eigs_invalid_input, complex_eigs_singular_shift
     implicit none
     type(csr_complex_matrix) :: a
     type(csc_complex_matrix) :: ac
+    type(complex_eigs_shift_cache) :: cache, copied_cache
     complex(dp), allocatable :: lambda(:), x(:,:)
     integer, allocatable :: large_rows(:), large_cols(:)
     complex(dp), allocatable :: large_data(:)
@@ -18,6 +20,7 @@ program test_sparse_complex_eigs_shift
     complex(dp) :: data(13), shift
     real(dp), parameter :: tolerance = 2.0e-8_dp
 
+    if (valid_eigs_complex_shift_cache(cache)) error stop 'shift test: empty cache accepted'
     do i = 1,10
         rows(i) = i
         cols(i) = i
@@ -45,6 +48,27 @@ program test_sparse_complex_eigs_shift
     call verify_eigenpairs(a,lambda,x,errors,tolerance)
     if (abs(lambda(1)-data(4)) > tolerance .or. abs(lambda(2)-data(5)) > tolerance) &
         error stop 'shift test: wrong CSC eigenvalues'
+
+    call eigs_complex_prepare_shift(a,shift,cache,info)
+    if (info /= 0 .or. .not. valid_eigs_complex_shift_cache(cache)) &
+        error stop 'shift test: valid CSR cache rejected'
+    copied_cache = cache
+    call eigs_complex(a,2,lambda,x,info,sigma=shift,shift_cache=cache,ncv=10, &
+        tol=1.0e-10_dp,residual_norms=errors)
+    if (info /= 0) error stop 'shift test: cached CSR solve failed'
+    call verify_eigenpairs(a,lambda,x,errors,tolerance)
+    call eigs_complex_prepare_shift(ac,shift,cache,info)
+    if (info /= 0 .or. .not. valid_eigs_complex_shift_cache(cache)) &
+        error stop 'shift test: valid CSC cache rejected'
+    call eigs_complex(ac,2,lambda,x,info,sigma=shift,shift_cache=cache,ncv=10, &
+        tol=1.0e-10_dp,residual_norms=errors)
+    if (info /= 0) error stop 'shift test: cached CSC solve failed'
+    call verify_eigenpairs(a,lambda,x,errors,tolerance)
+    call eigs_complex_prepare_shift(a,data(4),cache,info)
+    if (info /= complex_eigs_singular_shift .or. valid_eigs_complex_shift_cache(cache)) &
+        error stop 'shift test: failed preparation left a valid cache'
+    if (.not. valid_eigs_complex_shift_cache(copied_cache)) &
+        error stop 'shift test: independent copied cache changed'
 
     ! A shift at an exact diagonal eigenvalue must not claim convergence.
     call eigs_complex(a,1,lambda,x,info,sigma=data(4),ncv=10)
@@ -91,10 +115,12 @@ program test_sparse_complex_eigs_shift
     print '(a)', 'test_sparse_complex_eigs_shift: PASS'
 contains
     subroutine verify_eigenpairs(matrix,values,vectors,residuals,threshold)
+        !! Check copied Ritz data against independently evaluated sparse residuals.
+        !! n = matrix%n_rows = matrix%n_cols, k = size(values); n,k >= 0.
         type(csr_complex_matrix), intent(in) :: matrix !! Matrix in CSR format.
-        complex(dp), intent(in) :: values(:) !! Returned eigenvalues.
-        complex(dp), intent(in) :: vectors(:,:) !! Returned normalized right eigenvectors.
-        real(dp), intent(in) :: residuals(:) !! Solver-reported true residual norms.
+        complex(dp), intent(in) :: values(:) !! shape (k); Returned eigenvalues.
+        complex(dp), intent(in) :: vectors(:,:) !! shape (n,k); Returned normalized right eigenvectors.
+        real(dp), intent(in) :: residuals(:) !! shape (k); Solver-reported true residual norms.
         real(dp), intent(in) :: threshold !! Maximum acceptable true residual.
         complex(dp), allocatable :: vector_result(:)
         integer :: j, status

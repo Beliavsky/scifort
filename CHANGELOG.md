@@ -1,3 +1,10 @@
+## 2026-12-14 - Independent complex shift-invert calls
+
+- Initialize the local factor pointer during each call instead of retaining an
+  implicitly saved pointer between independent complex shift-invert solves.
+- Add a pure cache-validity query for native and generated ownership checks,
+  covering default, prepared, copied and failed-preparation states.
+
 ## 2026-12-14 - Complex sparse spectral and action contracts
 
 - Document purpose, shapes and capacity relationships for 66 procedures and
