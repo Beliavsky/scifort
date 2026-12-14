@@ -1,3 +1,10 @@
+## 2026-12-14 - Coverage audit syntax and lexical associations
+
+- Inspect named SELECT RANK associations and recursive elemental function
+  declarations without changing or compiling projected numerical bodies.
+- Preserve scoped array aliases when identifying imported calls, while retaining
+  explicit errors for unsupported selectors and strict ordinary C generation.
+
 ## 2026-12-14 - Generated complex sparse spectra and actions
 
 - Add 31 generated spectral/action entries and two shift-cache lifecycle exports.

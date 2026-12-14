@@ -1,3 +1,10 @@
+## Coverage audit syntax projections (2026-12-14)
+
+The named SELECT RANK association projection, scoped-alias call filtering and
+recursive-elemental prefix projection are original MIT tooling changes. They
+operate only on non-executable audit syntax; no numerical implementation or
+third-party source is imported. Existing parser dependency notices remain intact.
+
 ## Complex sparse spectral/action foreign interfaces (2026-12-14)
 
 The forwarding/C policies, shift-cache lifecycle and Python spectral/action

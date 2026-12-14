@@ -51,7 +51,8 @@ def masked(text):
 def project(text):
     """Preserve declarations/call expressions, recording every supported projection.
 
-    SELECT RANK branches become SELECT CASE branches only for a named selector.
+    SELECT RANK branches become SELECT CASE branches for a named selector.
+    A named association retains its lexical scope through ASSOCIATE.
     No overload/rank selection is performed. Assumed rank gets a unique extent
     marker that audit metadata must restore to rank=None, shape='..'.
     """
@@ -94,22 +95,46 @@ def project(text):
                 raise ValueError('unsupported assumed-rank declaration') from error
             features.add('assumed_rank')
         code = masked(line)
+        # F2018 permits recursive elemental procedures; the F2008 parser does
+        # not. Inventory uses neither execution semantics nor prefix purity.
+        # Retain the declaration and expose the non-executable projection.
+        function = re.match(r'^\s*(.*?)\bfunction\s+[a-z]\w*\s*\(', code, re.I)
+        if function and re.search(r'\belemental\b', function[1], re.I):
+            recursive = re.search(r'\brecursive\b\s*', function[1], re.I)
+            if recursive:
+                start = function.start(1) + recursive.start()
+                end = function.start(1) + recursive.end()
+                line = line[:start] + line[end:]
+                features.add('recursive_elemental_prefix')
+                code = masked(line)
         if re.match(r'^\s*select\s+rank\b', code, re.I):
-            match = re.fullmatch(r'\s*select\s+rank\s*\(\s*([a-z]\w*)\s*\)\s*', code, re.I)
+            match = re.fullmatch(r'\s*select\s+rank\s*\(\s*'
+                                r'(?:([a-z]\w*)\s*=>\s*)?([a-z]\w*)\s*\)\s*', code, re.I)
             if not match:
                 raise ValueError('SELECT RANK requires a simple named selector for audit projection')
-            line = 'select case (0)'
-            selects.append('rank')
+            if match[1]:
+                lines.append('associate (' + match[1] + ' => ' + match[2] + ')')
+                features.add('select_rank_association')
+                # The original construct name belongs to END SELECT, not the
+                # extra ASSOCIATE construct introduced for lexical scope.
+                line = 'select case (0)'
+                selects.append('rank_association')
+            else:
+                line = 'select case (0)'
+                selects.append('rank')
             features.add('select_rank_all_branches')
-        elif selects and selects[-1] == 'rank' and re.fullmatch(r'\s*rank\s*\(\s*(\d+|\*)\s*\)\s*', code, re.I):
+        elif selects and selects[-1] in ('rank', 'rank_association') and re.fullmatch(r'\s*rank\s*\(\s*(\d+|\*)\s*\)\s*', code, re.I):
             value = re.search(r'\((.*?)\)', code).group(1).strip()
             line = 'case ('+('-1' if value == '*' else value)+')'
-        elif selects and selects[-1] == 'rank' and re.fullmatch(r'\s*rank\s+default\s*', code, re.I):
+        elif selects and selects[-1] in ('rank', 'rank_association') and re.fullmatch(r'\s*rank\s+default\s*', code, re.I):
             line = 'case default'
         elif re.match(r'^\s*select\s*(case|type)\b', code, re.I):
             selects.append('ordinary')
         elif re.match(r'^\s*end\s*select\b', code, re.I) and selects:
-            selects.pop()
+            if selects.pop() == 'rank_association':
+                lines.append(logical_spelling(item, line))
+                lines.append('end associate')
+                continue
         code = masked(line)
         stop = re.search(r'\berror\s+stop\b', code, re.I)
         quiet = re.search(r',\s*quiet\s*=', code, re.I) if stop else None

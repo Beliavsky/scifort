@@ -143,11 +143,71 @@ call first(b)""")
         _, features = audit_parser.project(text)
         self.assertEqual(features, [])
 
-    def test_unsupported_select_rank_alias_is_an_explicit_error(self):
+    def test_select_rank_alias_preserves_scope_and_all_nested_branches(self):
         self.fixture('real, intent(in) :: b(..)',
-                     'select rank (alias => b)\nrank default\ncontinue\nend select')
+                     '''outer: select rank (first => b)
+rank (1)
+call second(first(1))
+select rank (inner => b)
+rank (0)
+call second(inner)
+rank default
+continue
+end select
+rank default
+continue
+end select outer
+call first(b)''')
+        original = self.source.read_bytes()
         result = audit.source_summary(self.source,self.root)
+        self.assertNotIn('error', result)
+        self.assertEqual(result['syntax_projections'],
+                         ['assumed_rank', 'select_rank_all_branches', 'select_rank_association'])
+        self.assertEqual(result['modules'][0]['calls']['evaluate'],
+                         [['helpers', 'first'], ['helpers', 'second']])
+        self.assertEqual(self.source.read_bytes(), original)
+        with self.assertRaises(generate.FortranSyntaxError):
+            generate.public_api(self.source, 'example_arithmetic')
+
+    def test_select_rank_alias_does_not_invent_imported_calls(self):
+        self.fixture('real, intent(in) :: b(..)\nreal :: value',
+                     'select rank (first => b)\nrank (1)\nvalue=first(1)\nrank default\ncontinue\nend select')
+        result = audit.source_summary(self.source, self.root)
+        self.assertNotIn('error', result)
+        self.assertEqual(result['modules'][0]['calls']['evaluate'], [])
+
+    def test_complex_select_rank_selector_remains_an_explicit_error(self):
+        self.fixture('real, intent(in) :: b(..)',
+                     'select rank (alias => b%values)\nrank default\ncontinue\nend select')
+        result = audit.source_summary(self.source, self.root)
         self.assertIn('simple named selector',result['error'])
+
+    def test_recursive_elemental_prefix_retains_arguments_and_calls(self):
+        for prefix in ('elemental recursive', 'pure elemental recursive',
+                       'recursive pure elemental', 'impure recursive elemental'):
+            self.source.write_text('''module example_arithmetic
+use helpers, only: first
+implicit none
+private
+public :: evaluate
+contains
+    ''' + prefix + ''' logical function evaluate(b) result(y)
+real, intent(in) :: b
+y=first(b)>0
+end function
+end module
+''')
+            with self.subTest(prefix=prefix):
+                original = self.source.read_bytes()
+                result = audit.source_summary(self.source, self.root)
+                self.assertNotIn('error', result)
+                self.assertEqual(result['syntax_projections'], ['recursive_elemental_prefix'])
+                module = result['modules'][0]
+                self.assertEqual(module['calls']['evaluate'], [['helpers', 'first']])
+                self.assertEqual(module['procedures'][0]['arguments'][0]['name'], 'b')
+                self.assertEqual(self.source.read_bytes(), original)
+                with self.assertRaises(generate.FortranSyntaxError):
+                    generate.public_api(self.source, 'example_arithmetic')
 
     def test_default_public_inventory_honors_private_and_only_imports(self):
         self.source.write_text("""module facade

@@ -104,7 +104,7 @@ def source_summary(path, root):
                         local = str(call.items[0]).lower()
                         if local == audit_parser.ATAN_MARKER:
                             local = 'atan'
-                        if local in declared:
+                        if local in declared or associated_name(call, local):
                             continue
                         if local in imported:
                             calls.add(tuple(imported[local]))
@@ -129,6 +129,18 @@ def source_summary(path, root):
     eligible = generation_cache.cacheable_source(text)
     result = generation_cache.memo('audit-source', dict(path=str(path), root=str(root), text=text), inspect) if eligible else inspect()
     return dict(source=discover.relative(path, root), sha256=hashlib.sha256(text.encode()).hexdigest(), **result)
+
+
+def associated_name(node, name):
+    """Recognize lexically scoped array aliases before resolving imported calls."""
+    parent = getattr(node, 'parent', None)
+    while parent is not None:
+        if isinstance(parent, F.Associate_Construct):
+            associations = parent.content[0].items[1].items
+            if any(str(item.items[0]).lower() == name for item in associations):
+                return True
+        parent = getattr(parent, 'parent', None)
+    return False
 
 
 def report(sources, abi_sources, root, policies=None, *, progress=False):

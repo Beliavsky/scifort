@@ -4604,11 +4604,16 @@ unresolved. Add `--progress --timing` to the audit command for per-source progre
 elapsed seconds and cache statistics.
 
 An interface/inventory parser projection handles two-argument ATAN, QUIET on ERROR STOP,
-assumed-rank declarations and SELECT RANK with a simple named selector. The
+assumed-rank declarations and SELECT RANK with a simple named selector, including
+`select rank (alias => array)`. Associated names keep their lexical scope and
+do not create false imported-function calls when used as array references.
+Recursive elemental function prefixes are projected without `recursive` for the
+F2008 inventory parser; the feature is recorded explicitly. The
 report lists every projected source and feature. Assumed rank is recorded as
 `rank: null`, `shape: ".."`, `assumed_rank: true`; all rank branches are visited
 conservatively. Argument expressions and imported call names are preserved.
-Unsupported aliases/syntax remain explicit inspection errors. Projected numerical
+Component/expression selectors and other unsupported syntax remain explicit
+inspection errors. Projected numerical
 bodies are never emitted or executed. The ordinary C emitter still rejects these
 sources. Reviewed forwarding recipes may inspect their interface declarations,
 then emit a new ordinary Fortran bridge that calls the original provider.
