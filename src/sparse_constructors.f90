@@ -27,7 +27,7 @@ module scifort_sparse_constructors
 
 contains
 
-    function csr_diags_array(diagonals, offsets, n_rows, n_cols, status) result(a)
+    recursive function csr_diags_array(diagonals, offsets, n_rows, n_cols, status) result(a)
         !! Assemble canonical CSR from ragged unpadded diagonal records and distinct offsets.
         !! d=size(offsets)>=1; size(diagonals)=d; offsets are distinct and every record has allocated finite values.
         !! Explicit n_rows and n_cols must be supplied together; each diagonal length must match the selected or inferred shape.
@@ -105,7 +105,7 @@ contains
     ! with no O(n_rows*n_cols) work array.  A copy of the generator is advanced
     ! first, so invalid arguments or construction failures do not alter state.
     ! The PRNG is SciFort's MRG32k3a; it does not duplicate NumPy's bit stream.
-    function csr_random(n_rows, n_cols, density, state, status, distribution, data_values) result(a)
+    recursive function csr_random(n_rows, n_cols, density, state, status, distribution, data_values) result(a)
         !! Sample unique matrix positions and finite stored values using explicit transactional RNG state.
         !! n is the native ties-to-even rounded binary64 product density*(n_rows*n_cols), or the exact full count at density=1.
         !! The selected count must fit default integer; RNG state is committed only after successful construction.
@@ -203,7 +203,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_random
 
-    function csr_rand(n_rows, n_cols, density, state, status) result(a)
+    recursive function csr_rand(n_rows, n_cols, density, state, status) result(a)
         !! Construct uniform-valued random CSR storage using the shared random constructor.
         integer, intent(in) :: n_rows !! Matrix rows, nonnegative.
         integer, intent(in) :: n_cols !! Matrix columns, nonnegative.
@@ -221,7 +221,7 @@ contains
     ! the 52-bit address-range limitation of converting a single real uniform
     ! directly to a coordinate when the logical matrix is exceptionally large.
     ! Every product of two default integer matrix dimensions is below 2**62.
-    function sparse_random_below(state, bound) result(value)
+    recursive function sparse_random_below(state, bound) result(value)
         !! Draw an unbiased bounded integer using explicit RNG state and rejection sampling.
         type(rng_state), intent(inout) :: state !! RNG advanced by two or more uniforms.
         integer(int64), intent(in) :: bound !! Positive exclusive upper bound, <= 2**62.
@@ -240,7 +240,7 @@ contains
         value = mod(bits,bound)
     end function sparse_random_below
 
-    pure logical function sparse_hash_contains(table, key) result(found)
+    recursive pure logical function sparse_hash_contains(table, key) result(found)
         !! Look up a sampled linear index in an open-addressed set.
         !! c=size(table)>=1; an empty slot must exist unless the queried key is already stored.
         integer(int64), intent(in) :: table(:) !! shape (c); nonnegative keys with -1 marking empty slots
@@ -263,7 +263,7 @@ contains
         end do
     end function sparse_hash_contains
 
-    subroutine sparse_hash_insert(table, key)
+    recursive subroutine sparse_hash_insert(table, key)
         !! Insert a sampled linear index into an open-addressed set.
         !! c=size(table)>=1; an empty slot must exist unless the queried key is already stored.
         integer(int64), intent(inout) :: table(:) !! shape (c); nonnegative keys with -1 marking empty slots

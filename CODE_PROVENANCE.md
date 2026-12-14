@@ -16363,6 +16363,16 @@ inversion check rigid behavior; exact index-coded layouts and all supported
 runtime input ranks check transport. The spline's published-formulation and
 native implementation provenance remain documented in its earlier record.
 
+## Sparse native re-entry declarations (2026-12-14)
+
+The sparse ABI's fifteen native provider modules add explicit `recursive`
+declaration qualifiers to 298 procedures, including private helpers. Removing
+only those added qualifiers reproduces the prior source exactly; numerical
+statements, argument contracts, existing notices and numerical provenance are
+unchanged. This is original portability/integration maintenance, with no imported
+implementation. Four-thread independent workflows extend the existing
+C/Python tests to exercise native calls that can overlap.
+
 ## Sparse Boolean, editable and structured interfaces (2026-12-14)
 
 The six sparse storage configuration groups, generated forwarding/C/Python

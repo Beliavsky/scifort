@@ -141,3 +141,21 @@ check verified 3,303 artifacts with zero cache misses and zero parser calls.
 Separate forwarding checks cover the ownership registry and all six groups,
 which the pipeline does not emit. All 717 other generated Python classes,
 previous ownership methods and previous ownership C prototypes are unchanged.
+
+## Native call re-entry
+
+The fifteen native sparse provider modules used by these interfaces explicitly
+mark their procedures `recursive`, including private helpers. This supplies
+independent local storage on supported compilers without relying on implicit
+Fortran 2018 recursion support. A source comparison verifies that removing the
+298 added declaration qualifiers reproduces the prior source exactly.
+The integration tests now include overlapping independent Boolean, CSR/complex
+CSR, DOK/LIL, random-constructor and grid-Laplacian workflows on four threads.
+Both GNU Fortran 16.2.0 and 17.0.0 checked runs pass all twelve tests.
+The GNU Fortran 16.2.0 optimized run also passes all twelve; the earlier core
+and COO batches each pass their ten regression tests on the same native state.
+The shared-provider declaration change also uses the full debug suite:
+
+```bat
+fpm test --profile debug --compiler C:\gcc16\mingw64\bin\gfortran.exe
+```

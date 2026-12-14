@@ -49,7 +49,7 @@ contains
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
-    pure logical function valid_csr_complex(a) result(ok)
+    recursive pure logical function valid_csr_complex(a) result(ok)
         !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(csr_complex_matrix), intent(in) :: a !! Candidate canonical CSR matrix.
         integer :: i, k, nnz
@@ -73,7 +73,7 @@ contains
         ok = .true.
     end function valid_csr_complex
 
-    pure logical function valid_csc_complex(a) result(ok)
+    recursive pure logical function valid_csc_complex(a) result(ok)
         !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(csc_complex_matrix), intent(in) :: a !! Candidate canonical CSC matrix.
         integer :: i, k, nnz
@@ -97,7 +97,7 @@ contains
         ok = .true.
     end function valid_csc_complex
 
-    function csr_complex_from_coo(n_rows, n_cols, rows, columns, values, status) result(a)
+    recursive function csr_complex_from_coo(n_rows, n_cols, rows, columns, values, status) result(a)
         !! Construct canonical compressed storage, sorting and summing duplicate triplets.
         !! n=size(values)>=0; size(rows)=size(columns)=n. Coordinates are one-based and within the matrix.
         integer, intent(in) :: n_rows !! Nonnegative number of rows.
@@ -140,7 +140,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_from_coo
 
-    function csr_complex_from_coo_nd(a, status) result(b)
+    recursive function csr_complex_from_coo_nd(a, status) result(b)
         !! Convert a validated two-dimensional complex COO record to canonical CSR.
         type(coo_nd_complex_array), intent(in) :: a !! Rank-two complex COO input.
         integer, intent(out), optional :: status !! 0 on success.
@@ -152,7 +152,7 @@ contains
         b = csr_complex_from_coo(a%shape(1),a%shape(2),a%coords(1,:),a%coords(2,:),a%data,status)
     end function csr_complex_from_coo_nd
 
-    function csr_complex_to_coo_nd(a, status) result(b)
+    recursive function csr_complex_to_coo_nd(a, status) result(b)
         !! Copy CSR entries into a two-dimensional complex COO record.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR input.
         integer, intent(out), optional :: status !! 0 on success.
@@ -172,7 +172,7 @@ contains
         b = coo_nd_complex_from_triplets([a%n_rows,a%n_cols],coords,a%data,status)
     end function csr_complex_to_coo_nd
 
-    function csr_complex_from_dense(dense, status) result(a)
+    recursive function csr_complex_from_dense(dense, status) result(a)
         !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
         !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         complex(dp), intent(in) :: dense(:,:) !! Finite complex dense matrix.
@@ -204,7 +204,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_from_dense
 
-    function csr_complex_to_dense(a, status, max_elements) result(dense)
+    recursive function csr_complex_to_dense(a, status, max_elements) result(dense)
         !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(csr_complex_matrix), intent(in) :: a !! Valid canonical CSR input.
         integer, intent(out), optional :: status !! 0 on success.
@@ -230,7 +230,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_to_dense
 
-    function csr_complex_to_csc(a, status) result(b)
+    recursive function csr_complex_to_csc(a, status) result(b)
         !! Convert between validated native sparse storage formats.
         type(csr_complex_matrix), intent(in) :: a !! Canonical complex CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -267,7 +267,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_to_csc
 
-    function csc_complex_to_csr(a, status) result(b)
+    recursive function csc_complex_to_csr(a, status) result(b)
         !! Convert between validated native sparse storage formats.
         type(csc_complex_matrix), intent(in) :: a !! Canonical complex CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -304,7 +304,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_complex_to_csr
 
-    function csc_complex_from_coo(n_rows, n_cols, rows, columns, values, status) result(b)
+    recursive function csc_complex_from_coo(n_rows, n_cols, rows, columns, values, status) result(b)
         !! Construct canonical compressed storage, sorting and summing duplicate triplets.
         !! n=size(values)>=0; size(rows)=size(columns)=n. Coordinates are one-based and within the matrix.
         integer, intent(in) :: n_rows !! Number of rows.
@@ -323,7 +323,7 @@ contains
         b = csr_complex_to_csc(a,status)
     end function csc_complex_from_coo
 
-    function csc_complex_from_dense(dense, status) result(b)
+    recursive function csc_complex_from_dense(dense, status) result(b)
         !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
         !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         complex(dp), intent(in) :: dense(:,:) !! Finite dense matrix.
@@ -338,7 +338,7 @@ contains
         b = csr_complex_to_csc(a,status)
     end function csc_complex_from_dense
 
-    function csc_complex_to_dense(a, status, max_elements) result(dense)
+    recursive function csc_complex_to_dense(a, status, max_elements) result(dense)
         !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -364,7 +364,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_complex_to_dense
 
-    function csr_complex_transpose(a, status) result(t)
+    recursive function csr_complex_transpose(a, status) result(t)
         !! Construct a transposed sparse matrix without changing its input.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -383,7 +383,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_transpose
 
-    function csr_complex_hermitian(a, status) result(t)
+    recursive function csr_complex_hermitian(a, status) result(t)
         !! Construct a conjugate transpose without changing the input.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -395,7 +395,7 @@ contains
         if (info == sparse_success) t%data = conjg(t%data)
     end function csr_complex_hermitian
 
-    function csr_complex_conjugate(a, status) result(t)
+    recursive function csr_complex_conjugate(a, status) result(t)
         !! Copy sparse storage and conjugate its numerical entries.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -408,7 +408,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_conjugate
 
-    function csc_complex_transpose(a, status) result(t)
+    recursive function csc_complex_transpose(a, status) result(t)
         !! Construct a transposed sparse matrix without changing its input.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -427,7 +427,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_complex_transpose
 
-    function csc_complex_hermitian(a, status) result(t)
+    recursive function csc_complex_hermitian(a, status) result(t)
         !! Construct a conjugate transpose without changing the input.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -439,7 +439,7 @@ contains
         if (present(status)) status = info
     end function csc_complex_hermitian
 
-    function csr_complex_matvec(a, x, status) result(y)
+    recursive function csr_complex_matvec(a, x, status) result(y)
         !! Multiply validated sparse storage by a finite dense vector.
         !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR coefficient matrix.
@@ -472,7 +472,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_matvec
 
-    function csc_complex_matvec(a, x, status) result(y)
+    recursive function csc_complex_matvec(a, x, status) result(y)
         !! Multiply validated sparse storage by a finite dense vector.
         !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(csc_complex_matrix), intent(in) :: a !! Canonical CSC matrix.
@@ -503,7 +503,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_complex_matvec
 
-    function csr_complex_matmat(a, x, status) result(y)
+    recursive function csr_complex_matmat(a, x, status) result(y)
         !! Multiply complex CSR storage by each column of a finite dense matrix.
         !! n=a%n_cols>=0; k=size(x,2)>=0; the result has shape (a%n_rows,k).
         type(csr_complex_matrix), intent(in) :: a !! Canonical CSR matrix.
@@ -532,7 +532,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_complex_matmat
 
-    function csr_complex_from_real(a, status) result(b)
+    recursive function csr_complex_from_real(a, status) result(b)
         !! Copy a real CSR matrix into complex storage with zero imaginary components.
         type(csr_matrix), intent(in) :: a !! Canonical real CSR matrix.
         integer, intent(out), optional :: status !! 0 on success.

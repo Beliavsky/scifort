@@ -79,7 +79,7 @@ module scifort_sparse
 
 contains
 
-    pure logical function valid_csr(a) result(ok)
+    recursive pure logical function valid_csr(a) result(ok)
         !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(csr_matrix), intent(in) :: a !! Candidate one-based, canonical CSR matrix.
         integer :: i, k, nnz
@@ -105,7 +105,7 @@ contains
         ok = .true.
     end function valid_csr
 
-    function csr_from_coo(n_rows, n_cols, rows, columns, values, status) result(a)
+    recursive function csr_from_coo(n_rows, n_cols, rows, columns, values, status) result(a)
         !! Construct canonical compressed storage, sorting and summing duplicate triplets.
         !! n=size(values)>=0; size(rows)=size(columns)=n. Coordinates are one-based and within the matrix.
         integer, intent(in) :: n_rows !! Number of matrix rows, >= 0.
@@ -183,7 +183,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_from_coo
 
-    function csr_from_dense(dense, status) result(a)
+    recursive function csr_from_dense(dense, status) result(a)
         !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
         !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         real(dp), intent(in) :: dense(:,:) !! Finite matrix; implicit zeros not stored.
@@ -215,7 +215,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_from_dense
 
-    subroutine csr_to_coo(a, rows, columns, values, status)
+    recursive subroutine csr_to_coo(a, rows, columns, values, status)
         !! Return one-based triplets in compressed-row traversal order.
         !! n=size(a%data)>=0 for a valid input; allocated outputs all have length n on success.
         type(csr_matrix), intent(in) :: a !! Valid canonical CSR input.
@@ -241,7 +241,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine csr_to_coo
 
-    function csr_to_dense(a, status) result(dense)
+    recursive function csr_to_dense(a, status) result(dense)
         !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(csr_matrix), intent(in) :: a !! Valid canonical CSR input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -262,7 +262,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_to_dense
 
-    function csr_eye(n_rows, n_cols, offset, status) result(a)
+    recursive function csr_eye(n_rows, n_cols, offset, status) result(a)
         !! Construct a sparse rectangular identity or offset identity matrix.
         integer, intent(in) :: n_rows !! Number of rows, >= 0.
         integer, intent(in), optional :: n_cols !! Number of columns, default n_rows.
@@ -299,7 +299,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_eye
 
-    function csr_transpose(a, status) result(t)
+    recursive function csr_transpose(a, status) result(t)
         !! Construct a transposed sparse matrix without changing its input.
         type(csr_matrix), intent(in) :: a !! Valid canonical CSR input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -338,7 +338,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_transpose
 
-    function csr_matvec(a, x, status) result(y)
+    recursive function csr_matvec(a, x, status) result(y)
         !! Multiply validated sparse storage by a finite dense vector.
         !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(csr_matrix), intent(in) :: a !! Valid CSR left factor.
@@ -371,7 +371,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_matvec
 
-    function csr_scale(a, factor, status) result(b)
+    recursive function csr_scale(a, factor, status) result(b)
         !! Copy canonical CSR storage and multiply every stored value by a finite scalar.
         type(csr_matrix), intent(in) :: a !! Valid CSR input.
         real(dp), intent(in) :: factor !! Finite scalar multiplier.
@@ -390,7 +390,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_scale
 
-    subroutine csr_eliminate_zeros(a, status)
+    recursive subroutine csr_eliminate_zeros(a, status)
         !! Remove explicitly stored zeros while retaining the matrix dimensions.
         type(csr_matrix), intent(inout) :: a !! Valid CSR, modified only if valid.
         integer, intent(out), optional :: status !! Zero on success.
@@ -419,7 +419,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine csr_eliminate_zeros
 
-    function csr_add(a, b, status, alpha, beta) result(c)
+    recursive function csr_add(a, b, status, alpha, beta) result(c)
         !! Form a scaled sum of two equally shaped CSR matrices.
         type(csr_matrix), intent(in) :: a !! Valid CSR left addend.
         type(csr_matrix), intent(in) :: b !! Valid CSR right addend of same shape.
@@ -490,7 +490,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_add
 
-    function csr_elementwise_multiply(a, b, status) result(c)
+    recursive function csr_elementwise_multiply(a, b, status) result(c)
         !! Form the elementwise product of equally shaped CSR matrices.
         type(csr_matrix), intent(in) :: a !! Valid CSR left factor.
         type(csr_matrix), intent(in) :: b !! Valid CSR right factor with same shape.
@@ -540,7 +540,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_elementwise_multiply
 
-    function csr_matmul(a, b, status) result(c)
+    recursive function csr_matmul(a, b, status) result(c)
         !! Multiply two conformable CSR matrices and coalesce the result.
         type(csr_matrix), intent(in) :: a !! Valid CSR left matrix, m-by-k.
         type(csr_matrix), intent(in) :: b !! Valid CSR right matrix, k-by-n.
@@ -622,7 +622,7 @@ contains
     ! denotes a missing/zero block; a valid 0-by-0 CSR is a present block.
     ! Each nonempty block row/column fixes its respective dimension.  For a
     ! completely missing block row/column, supply row_sizes/col_sizes.
-    function csr_bmat(blocks, status, row_sizes, col_sizes) result(c)
+    recursive function csr_bmat(blocks, status, row_sizes, col_sizes) result(c)
         !! Assemble a rectangular grid of CSR blocks, including explicitly omitted blocks.
         !! br=size(blocks,1), bc=size(blocks,2); both positive or both zero.
         !! For nonempty grids, optional size(row_sizes)=br and size(col_sizes)=bc; supplied sizes are nonnegative.
@@ -727,7 +727,7 @@ contains
     ! Canonical sparse scatter assignment.  Entries are replaced, NOT added.
     ! Repeated (row,column) coordinates are resolved by last input occurrence.
     ! All validation precedes modification of a; errors leave a unchanged.
-    subroutine csr_assign_coo(a, rows, columns, values, status)
+    recursive subroutine csr_assign_coo(a, rows, columns, values, status)
         !! Apply paired coordinate replacements atomically; last repeated assignment wins.
         !! n=size(rows)>=0; size(columns)=n; paired coordinates are within the valid matrix.
         !! size(values)=n; all replacements are finite.
@@ -820,7 +820,7 @@ contains
 
     ! Sort assigned coordinates by (packed row-major key, original position).
     ! Tie ordering implements deterministic last-write-wins assignment.
-    subroutine sort_sparse_assignments(keys,order)
+    recursive subroutine sort_sparse_assignments(keys,order)
         !! Heap-sort packed assignment keys and aligned original-position tie breakers.
         !! n=size(keys)>=0, p=size(order)>=n; only the aligned payload prefix is moved.
         integer(int64), intent(inout) :: keys(:) !! shape (n); sortable keys
@@ -843,7 +843,7 @@ contains
         end do
     end subroutine sort_sparse_assignments
 
-    subroutine sift_sparse_assignment(keys,order,first,last)
+    recursive subroutine sift_sparse_assignment(keys,order,first,last)
         !! Restore a paired assignment heap below one root.
         !! n=size(keys), p=size(order); 1<=first<=last<=min(n,p).
         integer(int64), intent(inout) :: keys(:) !! shape (n); heap keys; n>=last
@@ -874,7 +874,7 @@ contains
         end do
     end subroutine sift_sparse_assignment
 
-    subroutine csr_set(a, row, column, value, status)
+    recursive subroutine csr_set(a, row, column, value, status)
         !! Replace one stored matrix entry, retaining an explicitly assigned zero.
         type(csr_matrix), intent(inout) :: a !! CSR matrix modified only on success.
         integer, intent(in) :: row !! One-based row to change.
@@ -884,7 +884,7 @@ contains
         call csr_assign_coo(a,[row],[column],[value],status)
     end subroutine csr_set
 
-    subroutine csr_assign_dense(a, rows, columns, values, status)
+    recursive subroutine csr_assign_dense(a, rows, columns, values, status)
         !! Assign a dense rectangular selection using one-based row and column lists.
         !! r=size(rows)>=0, c=size(columns)>=0; coordinate lists are independent, one-based and in bounds.
         type(csr_matrix), intent(inout) :: a !! CSR input/output, transactional on errors.
@@ -920,7 +920,7 @@ contains
         call csr_assign_coo(a,rr,cc,vv,status)
     end subroutine csr_assign_dense
 
-    subroutine csr_assign_scalar(a, rows, columns, value, status)
+    recursive subroutine csr_assign_scalar(a, rows, columns, value, status)
         !! Assign a scalar to a rectangular selection using one-based coordinate lists.
         !! r=size(rows)>=0, c=size(columns)>=0; coordinate lists are independent, one-based and in bounds.
         type(csr_matrix), intent(inout) :: a !! CSR input/output, transactional on errors.
@@ -962,7 +962,7 @@ contains
     ! the last source row and column occurrences determine the final value.
     ! Memory is O(nnz(a)+nnz(values)+size(rows)+size(columns)), never their
     ! Cartesian product or a%n_cols.  Validation precedes all changes.
-    subroutine csr_assign_sparse(a, rows, columns, values, status)
+    recursive subroutine csr_assign_sparse(a, rows, columns, values, status)
         !! Assign a sparse rectangular selection using the original source values.
         !! r=size(rows)>=0, c=size(columns)>=0; coordinate lists are independent, one-based and in bounds.
         !! The valid sparse values matrix has shape (r,c).
@@ -1070,7 +1070,7 @@ contains
 
     ! Remove the specified stored coordinates without changing matrix shape.
     ! A missing coordinate is harmless; duplicate deletion requests are valid.
-    subroutine csr_delete_entries(a, rows, columns, status)
+    recursive subroutine csr_delete_entries(a, rows, columns, status)
         !! Remove stored entries at paired one-based coordinates.
         !! n=size(rows)>=0; size(columns)=n; paired coordinates are within the valid matrix.
         type(csr_matrix), intent(inout) :: a !! Modified only after successful validation.
@@ -1132,7 +1132,7 @@ contains
     end subroutine csr_delete_entries
 
     ! Remove complete rows; remaining rows retain their relative order.
-    subroutine csr_delete_rows(a, rows, status)
+    recursive subroutine csr_delete_rows(a, rows, status)
         !! Remove selected matrix rows and compact the compressed-row pointers.
         type(csr_matrix), intent(inout) :: a !! CSR matrix to resize.
         integer, intent(in) :: rows(:) !! One-based rows to remove, duplicates accepted.
@@ -1184,7 +1184,7 @@ contains
 
     ! Remove complete columns and renumber the retained columns.  No dense
     ! column map is created, even for a matrix with very many logical columns.
-    subroutine csr_delete_columns(a, columns, status)
+    recursive subroutine csr_delete_columns(a, columns, status)
         !! Remove selected matrix columns and renumber retained column indices.
         type(csr_matrix), intent(inout) :: a !! CSR matrix to resize.
         integer, intent(in) :: columns(:) !! One-based columns to remove, duplicates accepted.
@@ -1230,7 +1230,7 @@ contains
 
     ! SciPy-compatible C-order reshape: equal row-major flattened elements
     ! before and after, with no dense temporary and stored zeros preserved.
-    function csr_reshape(a, n_rows, n_cols, status) result(out)
+    recursive function csr_reshape(a, n_rows, n_cols, status) result(out)
         !! Preserve C row-major flattened element positions while changing matrix dimensions.
         type(csr_matrix), intent(in) :: a !! Valid canonical CSR source.
         integer, intent(in) :: n_rows !! New number of rows, nonnegative.
@@ -1269,7 +1269,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_reshape
 
-    subroutine sparse_sort_unique(values, unique_values)
+    recursive subroutine sparse_sort_unique(values, unique_values)
         !! Sort integer values and return their unique increasing prefix.
         !! n=size(values)>=0; the allocated unique_values output has length u with 0<=u<=n.
         integer, intent(in) :: values(:) !! shape (n); integer values, possibly empty
@@ -1290,7 +1290,7 @@ contains
         unique_values = work(:n)
     end subroutine sparse_sort_unique
 
-    pure integer function sparse_lower_bound(sorted, value) result(pos)
+    recursive pure integer function sparse_lower_bound(sorted, value) result(pos)
         !! Find the first sorted integer position not less than a value, or n+1.
         !! n=size(sorted)>=0, n<huge(0); sorted values are nondecreasing.
         integer, intent(in) :: sorted(:) !! shape (n); sorted values, possibly empty
@@ -1311,7 +1311,7 @@ contains
     end function sparse_lower_bound
 
 
-    function csr_hstack(blocks, status) result(c)
+    recursive function csr_hstack(blocks, status) result(c)
         !! Concatenate valid CSR matrices with equal row counts horizontally.
         !! b=size(blocks); all present matrices are valid; summed sizes and stored counts must be representable.
         !! b>=1; matrices share n_rows.
@@ -1356,7 +1356,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_hstack
 
-    function csr_vstack(blocks, status) result(c)
+    recursive function csr_vstack(blocks, status) result(c)
         !! Concatenate valid CSR matrices with equal column counts vertically.
         !! b=size(blocks); all present matrices are valid; summed sizes and stored counts must be representable.
         !! b>=1; matrices share n_cols.
@@ -1399,7 +1399,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_vstack
 
-    function csr_block_diag(blocks, status) result(c)
+    recursive function csr_block_diag(blocks, status) result(c)
         !! Assemble valid CSR matrices on a block diagonal, permitting an empty list.
         !! b=size(blocks); all present matrices are valid; summed sizes and stored counts must be representable.
         !! b>=0; an empty list constructs a zero-by-zero matrix.
@@ -1444,7 +1444,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_block_diag
 
-    function csr_kron(a, b, status) result(c)
+    recursive function csr_kron(a, b, status) result(c)
         !! Construct the sparse Kronecker product of two valid CSR matrices.
         type(csr_matrix), intent(in) :: a !! First Kronecker factor, m-by-n.
         type(csr_matrix), intent(in) :: b !! Second Kronecker factor, p-by-q.
@@ -1491,7 +1491,7 @@ contains
     ! Kronecker sum B (x) I_m + I_n (x) A for square A(m,m), B(n,n).
     ! Build sorted CSR rows directly, merging the two component row streams.
     ! This avoids either Kronecker product temporary and any dense matrix.
-    function csr_kronsum(a, b, status) result(c)
+    recursive function csr_kronsum(a, b, status) result(c)
         !! Construct the Kronecker sum of two square CSR matrices.
         type(csr_matrix), intent(in) :: a !! First square CSR operand, order m.
         type(csr_matrix), intent(in) :: b !! Second square CSR operand, order n.
@@ -1561,7 +1561,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_kronsum
 
-    function csr_get(a, row, column, status) result(value)
+    recursive function csr_get(a, row, column, status) result(value)
         !! Look up one one-based matrix coordinate, returning zero for an unstored valid entry.
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(in) :: row !! One-based row, in [1,n_rows].
@@ -1591,7 +1591,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_get
 
-    function csr_select(a, rows, columns, status) result(c)
+    recursive function csr_select(a, rows, columns, status) result(c)
         !! Copy a rectangular selection in the order of the supplied coordinate lists.
         !! r=size(rows)>=0, c=size(columns)>=0; coordinate lists are independent, one-based and in bounds.
         type(csr_matrix), intent(in) :: a !! Canonical CSR input matrix.
@@ -1651,7 +1651,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_select
 
-    subroutine selected_column_range(sorted, column, first, last)
+    recursive subroutine selected_column_range(sorted, column, first, last)
         !! Locate the contiguous range matching one column using binary searches.
         !! n=size(sorted)>=0, n<huge(0); empty input returns first=1, last=0.
         integer, intent(in) :: sorted(:) !! shape (n); ascending source-column keys; duplicates allowed
@@ -1683,7 +1683,7 @@ contains
         last = low-1
     end subroutine selected_column_range
 
-    subroutine sort_index_pairs(keys, targets)
+    recursive subroutine sort_index_pairs(keys, targets)
         !! Heap-sort column keys while moving their aligned output positions.
         !! n=size(keys)>=0, p=size(targets)>=n; only the aligned payload prefix is moved.
         integer, intent(inout) :: keys(:) !! shape (n); column keys sorted increasingly
@@ -1704,7 +1704,7 @@ contains
         end do
     end subroutine sort_index_pairs
 
-    subroutine sift_index_pair(keys, targets, root, last)
+    recursive subroutine sift_index_pair(keys, targets, root, last)
         !! Restore a paired column-key/output-position max-heap below one root.
         !! n=size(keys), p=size(targets); 1<=root<=last<=min(n,p).
         integer, intent(inout) :: keys(:) !! shape (n); heap keys; n>=last
@@ -1730,7 +1730,7 @@ contains
         end do
     end subroutine sift_index_pair
 
-    function csr_slice(a, row_first, row_last, col_first, col_last, status, row_step, col_step) result(c)
+    recursive function csr_slice(a, row_first, row_last, col_first, col_last, status, row_step, col_step) result(c)
         !! Copy an inclusive one-based rectangular slice with signed, nonzero steps.
         type(csr_matrix), intent(in) :: a !! Canonical CSR input.
         integer, intent(in) :: row_first !! Inclusive Fortran row start, one-based.
@@ -1759,7 +1759,7 @@ contains
         if (present(status)) status = info
     end function csr_slice
 
-    subroutine sparse_slice_indices(n, first, last, stride, indices, ok)
+    recursive subroutine sparse_slice_indices(n, first, last, stride, indices, ok)
         !! Build inclusive one-based slice indices without default-integer overflow.
         !! On success indices has length q>=0 determined by the inclusive endpoints and signed stride.
         !! Invalid slice coordinates return an allocated empty vector and ok=false.
@@ -1796,7 +1796,7 @@ contains
         ok = .true.
     end subroutine sparse_slice_indices
 
-    pure logical function valid_csc(a) result(ok)
+    recursive pure logical function valid_csc(a) result(ok)
         !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(csc_matrix), intent(in) :: a !! Candidate canonical CSC matrix.
         integer :: j, k, nnz
@@ -1822,7 +1822,7 @@ contains
         ok = .true.
     end function valid_csc
 
-    function csr_to_csc(a, status) result(b)
+    recursive function csr_to_csc(a, status) result(b)
         !! Convert between validated native sparse storage formats.
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix, m-by-n.
         integer, optional, intent(out) :: status !! Zero on success.
@@ -1859,7 +1859,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_to_csc
 
-    function csc_to_csr(a, status) result(b)
+    recursive function csc_to_csr(a, status) result(b)
         !! Convert between validated native sparse storage formats.
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix, m-by-n.
         integer, optional, intent(out) :: status !! Zero on success.
@@ -1896,7 +1896,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_to_csr
 
-    function csc_from_coo(n_rows, n_cols, rows, columns, values, status) result(a)
+    recursive function csc_from_coo(n_rows, n_cols, rows, columns, values, status) result(a)
         !! Construct canonical compressed storage, sorting and summing duplicate triplets.
         !! n=size(values)>=0; size(rows)=size(columns)=n. Coordinates are one-based and within the matrix.
         integer, intent(in) :: n_rows !! Number of rows, >= 0.
@@ -1916,7 +1916,7 @@ contains
         if (present(status)) status = ierr
     end function csc_from_coo
 
-    function csc_from_dense(dense, status) result(a)
+    recursive function csc_from_dense(dense, status) result(a)
         !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
         !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         real(dp), intent(in) :: dense(:,:) !! Dense input, no implicit zero storage.
@@ -1932,7 +1932,7 @@ contains
         if (present(status)) status = ierr
     end function csc_from_dense
 
-    function csc_to_dense(a, status) result(dense)
+    recursive function csc_to_dense(a, status) result(dense)
         !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(csc_matrix), intent(in) :: a !! Canonical CSC input.
         integer, optional, intent(out) :: status !! Zero on success.
@@ -1953,7 +1953,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_to_dense
 
-    function csc_matvec(a, x, status) result(y)
+    recursive function csc_matvec(a, x, status) result(y)
         !! Multiply validated sparse storage by a finite dense vector.
         !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(csc_matrix), intent(in) :: a !! Canonical CSC matrix.
@@ -1983,7 +1983,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_matvec
 
-    function csc_transpose(a, status) result(t)
+    recursive function csc_transpose(a, status) result(t)
         !! Construct a transposed sparse matrix without changing its input.
         type(csc_matrix), intent(in) :: a !! Canonical CSC input.
         integer, optional, intent(out) :: status !! Zero on success.
@@ -2003,7 +2003,7 @@ contains
         if (present(status)) status = sparse_success
     end function csc_transpose
 
-    function csr_diagonal(a, offset, status) result(d)
+    recursive function csr_diagonal(a, offset, status) result(d)
         !! Copy one offset diagonal in increasing row order.
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, optional, intent(in) :: offset !! Column minus row, default zero.
@@ -2039,7 +2039,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_diagonal
 
-    function csr_diags(n_rows, n_cols, offsets, diag_ptr, values, status) result(a)
+    recursive function csr_diags(n_rows, n_cols, offsets, diag_ptr, values, status) result(a)
         !! Construct CSR storage from packed complete diagonals and one-based diagonal pointers.
         !! d=size(offsets)>=0, n=size(values)>=0; size(diag_ptr)=d+1.
         !! diag_ptr is nondecreasing, starts at 1, ends at n+1; each segment has its complete diagonal length.
@@ -2086,7 +2086,7 @@ contains
         if (present(status)) status = ierr
     end function csr_diags
 
-    subroutine csr_setdiag(a, values, offset, status)
+    recursive subroutine csr_setdiag(a, values, offset, status)
         !! Replace a complete offset diagonal, preserving the matrix on invalid input.
         !! k=offset when present, otherwise zero; r0=max(1,1-k), r1=min(a%n_rows,a%n_cols-k).
         !! d=max(0,r1-r0+1); size(values)=d and every replacement is finite.
@@ -2134,7 +2134,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine csr_setdiag
 
-    function csr_triu(a, offset, status) result(b)
+    recursive function csr_triu(a, offset, status) result(b)
         !! Copy entries on or above the selected diagonal.
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, optional, intent(in) :: offset !! Keep column minus row >= offset.
@@ -2147,7 +2147,7 @@ contains
         b = csr_triangular(a,kk,.true.,status)
     end function csr_triu
 
-    function csr_tril(a, offset, status) result(b)
+    recursive function csr_tril(a, offset, status) result(b)
         !! Copy entries on or below the selected diagonal.
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, optional, intent(in) :: offset !! Keep column minus row <= offset.
@@ -2160,7 +2160,7 @@ contains
         b = csr_triangular(a,kk,.false.,status)
     end function csr_tril
 
-    function csr_triangular(a, offset, upper, status) result(b)
+    recursive function csr_triangular(a, offset, upper, status) result(b)
         !! Copy CSR entries selected by an upper/lower offset-diagonal predicate.
         type(csr_matrix), intent(in) :: a !! Canonical CSR matrix.
         integer, intent(in) :: offset !! Diagonal offset.
@@ -2197,7 +2197,7 @@ contains
 
     ! DIA: offsets are column minus row; data(k,j) is aligned to column j.
     ! Padded values outside the matrix are ignored in numerical operations.
-    pure logical function valid_dia(a) result(ok)
+    recursive pure logical function valid_dia(a) result(ok)
         !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(dia_matrix), intent(in) :: a !! Candidate one-based DIA matrix.
         integer :: k
@@ -2214,7 +2214,7 @@ contains
         ok = .true.
     end function valid_dia
 
-    function dia_from_data(n_rows, n_cols, offsets, data, status) result(a)
+    recursive function dia_from_data(n_rows, n_cols, offsets, data, status) result(a)
         !! Construct sorted diagonal storage from unique offsets and column-aligned samples.
         !! d=size(offsets)>=0; size(data,1)=d, size(data,2)=n_cols>=0; offsets are unique.
         integer, intent(in) :: n_rows !! Matrix row count, nonnegative.
@@ -2258,7 +2258,7 @@ contains
         if (present(status)) status = sparse_success
     end function dia_from_data
 
-    function csr_to_dia(a, status) result(d)
+    recursive function csr_to_dia(a, status) result(d)
         !! Convert between validated native sparse storage formats.
         type(csr_matrix), intent(in) :: a !! Canonical one-based CSR input.
         integer, intent(out), optional :: status !! 0 on success; rejects excessive DIA storage.
@@ -2317,7 +2317,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_to_dia
 
-    function dia_to_csr(a, status) result(c)
+    recursive function dia_to_csr(a, status) result(c)
         !! Convert between validated native sparse storage formats.
         type(dia_matrix), intent(in) :: a !! Valid canonical DIA input.
         integer, intent(out), optional :: status !! 0 on success.
@@ -2355,7 +2355,7 @@ contains
         if (present(status)) status = sparse_success
     end function dia_to_csr
 
-    function dia_from_dense(dense, status) result(a)
+    recursive function dia_from_dense(dense, status) result(a)
         !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
         !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         real(dp), intent(in) :: dense(:,:) !! Finite dense matrix.
@@ -2371,7 +2371,7 @@ contains
         if (present(status)) status = ierr
     end function dia_from_dense
 
-    function dia_to_dense(a, status) result(out)
+    recursive function dia_to_dense(a, status) result(out)
         !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(dia_matrix), intent(in) :: a !! Valid canonical DIA input.
         integer, intent(out), optional :: status !! 0 on success.
@@ -2395,7 +2395,7 @@ contains
         if (present(status)) status = sparse_success
     end function dia_to_dense
 
-    function dia_matvec(a, x, status) result(y)
+    recursive function dia_matvec(a, x, status) result(y)
         !! Multiply validated sparse storage by a finite dense vector.
         !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(dia_matrix), intent(in) :: a !! Valid canonical DIA input.
@@ -2427,7 +2427,7 @@ contains
         if (present(status)) status = sparse_success
     end function dia_matvec
 
-    pure logical function valid_bsr(a) result(ok)
+    recursive pure logical function valid_bsr(a) result(ok)
         !! Check allocation, dimensions, finite data and canonical sparse ordering.
         type(bsr_matrix), intent(in) :: a !! Candidate BSR matrix with fixed-size dense blocks.
         integer :: i, k, nnzb, nr, nc
@@ -2457,7 +2457,7 @@ contains
         ok = .true.
     end function valid_bsr
 
-    function csr_to_bsr(a, block_rows, block_cols, status) result(b)
+    recursive function csr_to_bsr(a, block_rows, block_cols, status) result(b)
         !! Convert between validated native sparse storage formats.
         type(csr_matrix), intent(in) :: a !! Valid canonical CSR matrix.
         integer, intent(in) :: block_rows !! Number of rows per block, >0.
@@ -2539,7 +2539,7 @@ contains
         if (present(status)) status = sparse_success
     end function csr_to_bsr
 
-    function bsr_to_csr(a, status) result(c)
+    recursive function bsr_to_csr(a, status) result(c)
         !! Convert between validated native sparse storage formats.
         type(bsr_matrix), intent(in) :: a !! Canonical BSR input.
         integer, intent(out), optional :: status !! 0 on success.
@@ -2573,7 +2573,7 @@ contains
         if (present(status)) status = sparse_success
     end function bsr_to_csr
 
-    function bsr_from_dense(dense, block_rows, block_cols, status) result(a)
+    recursive function bsr_from_dense(dense, block_rows, block_cols, status) result(a)
         !! Copy a dense matrix into canonical sparse storage, omitting zero entries.
         !! Dense input extents are unrestricted nonnegative sizes; every value is finite.
         real(dp), intent(in) :: dense(:,:) !! Finite dense matrix.
@@ -2591,7 +2591,7 @@ contains
         if (present(status)) status = ierr
     end function bsr_from_dense
 
-    function bsr_to_dense(a, status) result(out)
+    recursive function bsr_to_dense(a, status) result(out)
         !! Expand a validated sparse matrix into a newly allocated dense matrix.
         type(bsr_matrix), intent(in) :: a !! Canonical BSR matrix.
         integer, intent(out), optional :: status !! 0 on success.
@@ -2615,7 +2615,7 @@ contains
         if (present(status)) status = sparse_success
     end function bsr_to_dense
 
-    function bsr_matvec(a, x, status) result(y)
+    recursive function bsr_matvec(a, x, status) result(y)
         !! Multiply validated sparse storage by a finite dense vector.
         !! m=a%n_rows>=0, n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(bsr_matrix), intent(in) :: a !! Canonical BSR matrix.
@@ -2650,7 +2650,7 @@ contains
 
     ! In-place heapsort of (column,value) pairs.  Unlike sorting a triplet
     ! list, only one CSR row's columns need sorting at any instant.
-    subroutine sort_pairs(keys, values)
+    recursive subroutine sort_pairs(keys, values)
         !! Heap-sort integer keys and move aligned numerical values with them.
         !! n=size(keys)>=0, p=size(values)>=n; only the aligned payload prefix is moved.
         integer, intent(inout) :: keys(:) !! shape (n); sortable keys
@@ -2672,7 +2672,7 @@ contains
         end do
     end subroutine sort_pairs
 
-    subroutine sift_pair(keys, values, root, last)
+    recursive subroutine sift_pair(keys, values, root, last)
         !! Restore a paired integer/numerical max-heap below one root.
         !! n=size(keys), p=size(values); 1<=root<=last<=min(n,p).
         integer, intent(inout) :: keys(:) !! shape (n); heap keys; n>=last
@@ -2699,7 +2699,7 @@ contains
         end do
     end subroutine sift_pair
 
-    subroutine sort_integers(keys)
+    recursive subroutine sort_integers(keys)
         !! Heap-sort integer values into increasing order in place.
         !! n=size(keys)>=0; empty arrays are permitted.
         integer, intent(inout) :: keys(:) !! shape (n); integers sorted increasingly in place
@@ -2716,7 +2716,7 @@ contains
         end do
     end subroutine sort_integers
 
-    subroutine sift_integer(keys, root, last)
+    recursive subroutine sift_integer(keys, root, last)
         !! Restore an integer max-heap below one root.
         !! n=size(keys); 1<=root<=last<=n; only heap positions 1:last are accessed.
         integer, intent(inout) :: keys(:) !! shape (n); heap keys; n>=last

@@ -20,7 +20,7 @@ module scifort_sparse_coo_nd_edit
 
 contains
 
-    pure logical function valid_flat_mask(shape, mask_size) result(ok)
+    recursive pure logical function valid_flat_mask(shape, mask_size) result(ok)
         !! Check whether a nonnegative shape product equals a flat mask length.
         !! d=size(shape)>=1 for success; all dimensions are nonnegative; their product must equal mask_size.
         integer, intent(in) :: shape(:) !! shape (d); candidate axis lengths
@@ -42,7 +42,7 @@ contains
         ok = (product == mask_size)
     end function valid_flat_mask
 
-    pure integer(int64) function c_order_offset(shape, coordinates) result(index)
+    recursive pure integer(int64) function c_order_offset(shape, coordinates) result(index)
         !! Compute a one-based C-order flat coordinate with checked caller preconditions.
         !! d=size(shape)>=1; size(coordinates)>=d; coordinates are in bounds and the total product fits int64.
         integer, intent(in) :: shape(:) !! shape (d); positive axis lengths
@@ -55,7 +55,7 @@ contains
         end do
     end function c_order_offset
 
-    function coo_nd_mask_select(a, mask, status, max_nnz) result(b)
+    recursive function coo_nd_mask_select(a, mask, status, max_nnz) result(b)
         !! Select a full C-order Boolean mask into a rank-one sparse result.
         !! n=product(a%shape)>=0 in checked int64 arithmetic; size(mask)=n; flatten in C order.
         type(coo_nd_array), intent(in) :: a !! Source N-D COO array, including duplicates.
@@ -101,7 +101,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_nd_mask_select
 
-    function coo_nd_mask_axis(a, axis, mask, status, max_nnz) result(b)
+    recursive function coo_nd_mask_axis(a, axis, mask, status, max_nnz) result(b)
         !! Compress one source axis using a Boolean selection vector.
         !! 1<=axis<=size(a%shape); n=a%shape(axis)>=0; size(mask)=n.
         type(coo_nd_array), intent(in) :: a !! Source N-D COO array.
@@ -127,7 +127,7 @@ contains
         b = coo_nd_select(a,selectors,status,max_nnz=max_nnz)
     end function coo_nd_mask_axis
 
-    pure logical function coordinates_less(coords, left, right) result(less)
+    recursive pure logical function coordinates_less(coords, left, right) result(less)
         !! Compare coordinate columns lexicographically for stable update ordering.
         !! d=size(coords,1)>=0, n=size(coords,2)>=0; compared column indices lie in 1:n.
         integer, intent(in) :: coords(:,:) !! shape (d,n); lexicographic coordinate keys
@@ -145,7 +145,7 @@ contains
         end do
     end function coordinates_less
 
-    subroutine stable_coordinate_order(coords, order, scratch)
+    recursive subroutine stable_coordinate_order(coords, order, scratch)
         !! Stable-sort the event-coordinate prefix while preserving duplicate-event order.
         !! d=size(coords,1), m=size(coords,2), n=size(order); 0<=n<=m, n<huge(0), size(scratch)=n.
         integer, intent(in) :: coords(:,:) !! shape (d,m); first n event-coordinate columns are sorted
@@ -189,7 +189,7 @@ contains
         end do
     end subroutine stable_coordinate_order
 
-    subroutine coo_nd_scatter(a, points, values, status, accumulate, keep_zeros, max_nnz)
+    recursive subroutine coo_nd_scatter(a, points, values, status, accumulate, keep_zeros, max_nnz)
         !! Apply paired coordinate updates atomically, with overwrite or accumulation semantics.
         !! d=size(a%shape)>=1, q=size(values)>=0; size(points,1)=d and size(points,2)=q.
         type(coo_nd_array), intent(inout) :: a !! Updated only on success; unchanged on failure.
@@ -279,7 +279,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine coo_nd_scatter
 
-    subroutine coo_nd_mask_assign(a, mask, value, status, accumulate, keep_zeros, max_nnz)
+    recursive subroutine coo_nd_mask_assign(a, mask, value, status, accumulate, keep_zeros, max_nnz)
         !! Assign or accumulate a scalar at full-mask positions transactionally.
         !! n=product(a%shape)>=0 in checked int64 arithmetic; size(mask)=n; flatten in C order.
         type(coo_nd_array), intent(inout) :: a !! COO updated only on success.

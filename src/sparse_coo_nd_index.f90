@@ -45,13 +45,13 @@ module scifort_sparse_coo_nd_index
 
 contains
 
-    pure function coo_nd_all() result(selection)
+    recursive pure function coo_nd_all() result(selection)
         !! Construct an opaque selector for the whole axis; application validates its source extent.
         type(coo_nd_selector) :: selection
         ! Default-initialized to the entire axis.
     end function coo_nd_all
 
-    pure function coo_nd_at(index) result(selection)
+    recursive pure function coo_nd_at(index) result(selection)
         !! Construct an opaque scalar-coordinate selector; application checks the coordinate.
         integer, intent(in) :: index !! One-based integer coordinate.
         type(coo_nd_selector) :: selection
@@ -59,7 +59,7 @@ contains
         selection%first = index
     end function coo_nd_at
 
-    pure function coo_nd_slice(first, last, stride) result(selection)
+    recursive pure function coo_nd_slice(first, last, stride) result(selection)
         !! Construct an opaque inclusive signed-slice selector; application checks bounds and stride.
         integer, intent(in), optional :: first !! Inclusive one-based start; defaults to first/last element.
         integer, intent(in), optional :: last !! Inclusive one-based end; defaults to last/first element.
@@ -78,7 +78,7 @@ contains
         if (present(stride)) selection%stride = stride
     end function coo_nd_slice
 
-    pure function coo_nd_indices(indices) result(selection)
+    recursive pure function coo_nd_indices(indices) result(selection)
         !! Copy an integer selector vector; application validates coordinates and preserves repeats.
         integer, intent(in) :: indices(:) !! One-based selected coordinates, repeated values allowed.
         type(coo_nd_selector) :: selection
@@ -87,7 +87,7 @@ contains
         selection%indices = indices
     end function coo_nd_indices
 
-    pure subroutine prepare_axis(selection, extent, plan, ok)
+    recursive pure subroutine prepare_axis(selection, extent, plan, ok)
         !! Validate one opaque selector and prepare its extent and signed slice bounds.
         type(coo_nd_selector), intent(in) :: selection !! Index selector for a source axis.
         integer, intent(in) :: extent !! Size of the source axis.
@@ -142,7 +142,7 @@ contains
         ok = .true.
     end subroutine prepare_axis
 
-    subroutine locate_positions(selection, plan, coordinate, matches)
+    recursive subroutine locate_positions(selection, plan, coordinate, matches)
         !! Allocate the destination positions matching one source coordinate and selector.
         type(coo_nd_selector), intent(in) :: selection !! Prepared axis selection.
         type(selected_axis), intent(in) :: plan !! Prepared axis information.
@@ -187,7 +187,7 @@ contains
         end select
     end subroutine locate_positions
 
-    subroutine entry_matches(selectors, plans, coordinate, matches, count_out, limit, ok)
+    recursive subroutine entry_matches(selectors, plans, coordinate, matches, count_out, limit, ok)
         !! Build per-axis coordinate matches and bound their Cartesian replication count.
         !! d=size(selectors)>=0; size(plans), size(coordinate), size(matches) are each at least d.
         type(coo_nd_selector), intent(in) :: selectors(:) !! shape (d); prepared per-axis selectors
@@ -217,7 +217,7 @@ contains
         end do
     end subroutine entry_matches
 
-    function coo_nd_select(a, selectors, status, keepdims, max_nnz) result(b)
+    recursive function coo_nd_select(a, selectors, status, keepdims, max_nnz) result(b)
         !! Apply orthogonal per-axis selectors, optionally retaining scalar-indexed axes.
         !! d=size(a%shape)>=1; size(selectors)=d; each selector is validated against its corresponding axis.
         type(coo_nd_array), intent(in) :: a !! Source N-dimensional COO array.
@@ -300,7 +300,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_nd_select
 
-    function coo_nd_gather(a, points, status, max_nnz) result(b)
+    recursive function coo_nd_gather(a, points, status, max_nnz) result(b)
         !! Gather paired coordinate points into a rank-one sparse result, preserving repeated points.
         !! d=size(a%shape)>=1, q=size(points,2)>=0; size(points,1)=d; coordinates are in bounds.
         type(coo_nd_array), intent(in) :: a !! Source COO array, unsorted entries and duplicates allowed.

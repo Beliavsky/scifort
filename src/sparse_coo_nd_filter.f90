@@ -21,7 +21,7 @@ module scifort_sparse_coo_nd_filter
 
 contains
 
-    pure logical function compare_value(x, op, threshold) result(match)
+    recursive pure logical function compare_value(x, op, threshold) result(match)
         !! Apply one supported scalar comparison to aggregated real values.
         real(dp), intent(in) :: x !! Aggregated coordinate value.
         character(*), intent(in) :: op !! One of >, >=, <, <=, ==, /=, abs>.
@@ -47,7 +47,7 @@ contains
         end select
     end function compare_value
 
-    pure logical function supported_comparison(op) result(ok)
+    recursive pure logical function supported_comparison(op) result(ok)
         !! Recognize supported sparse scalar-comparison operator spellings.
         character(*), intent(in) :: op !! Comparison operator.
 
@@ -59,7 +59,7 @@ contains
         end select
     end function supported_comparison
 
-    function coo_nd_compare_scalar(a, op, threshold, status, max_nnz) result(mask)
+    recursive function coo_nd_compare_scalar(a, op, threshold, status, max_nnz) result(mask)
         !! Construct a sparse Boolean-valued coordinate mask for a scalar comparison.
         type(coo_nd_array), intent(in) :: a !! Input with possible duplicates and stored zeros.
         character(*), intent(in) :: op !! Comparison: >, >=, <, <=, ==, /=, abs>.
@@ -103,7 +103,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_nd_compare_scalar
 
-    function coo_nd_count_nonzero(a, status) result(n)
+    recursive function coo_nd_count_nonzero(a, status) result(n)
         !! Count nonzero coordinates after summing duplicate contributions.
         type(coo_nd_array), intent(in) :: a !! Input; duplicate coordinates are summed.
         integer, intent(out), optional :: status !! Zero on success.
@@ -121,7 +121,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_nd_count_nonzero
 
-    pure integer function compare_point(point, coords, j) result(relation)
+    recursive pure integer function compare_point(point, coords, j) result(relation)
         !! Compare a point tuple against a stored coordinate-column prefix.
         !! d=size(point)>=0, r=size(coords,1)>=d, n=size(coords,2); 1<=j<=n.
         integer, intent(in) :: point(:) !! shape (d); query tuple compared against the column prefix
@@ -141,7 +141,7 @@ contains
         end do
     end function compare_point
 
-    pure logical function mask_lookup(point, mask) result(found)
+    recursive pure logical function mask_lookup(point, mask) result(found)
         !! Binary-search a canonical coordinate mask for one same-dimensional point.
         !! d=size(mask%shape)>=1 for a valid canonical mask; size(point)=d.
         integer, intent(in) :: point(:) !! shape (d); one-based query tuple
@@ -165,7 +165,7 @@ contains
         end do
     end function mask_lookup
 
-    function coo_nd_filter_sparse(a, mask, status, complement, max_nnz) result(b)
+    recursive function coo_nd_filter_sparse(a, mask, status, complement, max_nnz) result(b)
         !! Retain or complement positions selected by a same-shaped sparse coordinate mask.
         type(coo_nd_array), intent(in) :: a !! Entries to retain/discard, including duplicates/zeros.
         type(coo_nd_array), intent(in) :: mask !! Real COO mask: summed nonzero=true, zero=false.
@@ -211,7 +211,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_nd_filter_sparse
 
-    function coo_nd_filter_points(a, points, status, complement, max_nnz) result(b)
+    recursive function coo_nd_filter_points(a, points, status, complement, max_nnz) result(b)
         !! Retain or complement a set of coordinate points without a dense mask.
         !! d=size(a%shape)>=1, q=size(points,2)>=0; size(points,1)=d; coordinates are in bounds.
         type(coo_nd_array), intent(in) :: a !! Sparse source data.
@@ -231,7 +231,7 @@ contains
         b = coo_nd_filter_sparse(a,mask,status,complement,max_nnz)
     end function coo_nd_filter_points
 
-    function coo_nd_filter_value(a, op, threshold, status, max_nnz) result(b)
+    recursive function coo_nd_filter_value(a, op, threshold, status, max_nnz) result(b)
         !! Filter aggregated sparse values by a scalar comparison.
         type(coo_nd_array), intent(in) :: a !! Sparse source data.
         character(*), intent(in) :: op !! Same comparison operators as compare_scalar.

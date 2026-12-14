@@ -54,7 +54,7 @@ module scifort_sparse_dok_lil
 
 contains
 
-    pure logical function dok_ready(a) result(ok)
+    recursive pure logical function dok_ready(a) result(ok)
         !! Check initialized DOK dimensions, table allocations and occupancy counts.
         type(dok_matrix), intent(in) :: a !! Candidate initialized DOK matrix.
         integer :: cap
@@ -75,7 +75,7 @@ contains
         ok = .true.
     end function dok_ready
 
-    pure integer function dok_hash(i, j, cap) result(slot)
+    recursive pure integer function dok_hash(i, j, cap) result(slot)
         !! Map a valid matrix coordinate into a positive-capacity open-addressed table.
         integer, intent(in) :: i !! One-based row coordinate.
         integer, intent(in) :: j !! One-based column coordinate.
@@ -87,7 +87,7 @@ contains
         slot = int(modulo(key, int(cap,int64))) + 1
     end function dok_hash
 
-    pure subroutine dok_slot(a, i, j, slot, found)
+    recursive pure subroutine dok_slot(a, i, j, slot, found)
         !! Find a coordinate or an available slot while accounting for tombstones.
         type(dok_matrix), intent(in) :: a !! Initialized DOK matrix.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -122,7 +122,7 @@ contains
         slot = first_deleted
     end subroutine dok_slot
 
-    pure logical function valid_dok(a) result(ok)
+    recursive pure logical function valid_dok(a) result(ok)
         !! Validate sparse dimensions, allocation, ordering and representation-specific value invariants.
         type(dok_matrix), intent(in) :: a !! Candidate hashed sparse matrix.
         integer :: k, slot, n_used, n_deleted
@@ -146,7 +146,7 @@ contains
         ok = .true.
     end function valid_dok
 
-    function dok_empty(n_rows, n_cols, status) result(a)
+    recursive function dok_empty(n_rows, n_cols, status) result(a)
         !! Initialize empty editable sparse storage with the requested matrix dimensions.
         integer, intent(in) :: n_rows !! Nonnegative number of rows.
         integer, intent(in) :: n_cols !! Nonnegative number of columns.
@@ -166,7 +166,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_empty
 
-    subroutine dok_rehash(a, new_capacity)
+    recursive subroutine dok_rehash(a, new_capacity)
         !! Rebuild DOK storage at a new capacity without deleted slots.
         type(dok_matrix), intent(inout) :: a !! DOK matrix to resize in place.
         integer, intent(in) :: new_capacity !! New capacity exceeding live entries.
@@ -194,7 +194,7 @@ contains
         a = b
     end subroutine dok_rehash
 
-    subroutine dok_put(a, i, j, value, keep_zero, status)
+    recursive subroutine dok_put(a, i, j, value, keep_zero, status)
         !! Insert or replace a finite DOK entry with optional explicit-zero retention.
         type(dok_matrix), intent(inout) :: a !! Mutable, initialized DOK matrix.
         integer, intent(in) :: i !! One-based row, within matrix bounds.
@@ -250,7 +250,7 @@ contains
         status = sparse_success
     end subroutine dok_put
 
-    subroutine dok_set(a, i, j, value, status)
+    recursive subroutine dok_set(a, i, j, value, status)
         !! Replace one entry; assigning zero removes it.
         type(dok_matrix), intent(inout) :: a !! Matrix modified in place.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -263,7 +263,7 @@ contains
         if (present(status)) status = ierr
     end subroutine dok_set
 
-    function dok_get(a, i, j, status) result(value)
+    recursive function dok_get(a, i, j, status) result(value)
         !! Return a stored value, or zero at a valid unstored coordinate.
         type(dok_matrix), intent(in) :: a !! Initialized DOK matrix.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -282,7 +282,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_get
 
-    subroutine dok_add(a, i, j, value, status)
+    recursive subroutine dok_add(a, i, j, value, status)
         !! Accumulate a finite value into one entry, deleting a zero sum.
         type(dok_matrix), intent(inout) :: a !! Matrix receiving additive update.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -302,7 +302,7 @@ contains
         if (present(status)) status = ierr
     end subroutine dok_add
 
-    subroutine dok_delete(a, i, j, status)
+    recursive subroutine dok_delete(a, i, j, status)
         !! Remove a stored coordinate without changing matrix dimensions.
         type(dok_matrix), intent(inout) :: a !! Matrix from which an entry is removed.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -327,7 +327,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine dok_delete
 
-    subroutine dok_clear(a, status)
+    recursive subroutine dok_clear(a, status)
         !! Remove all stored entries while retaining the matrix dimensions.
         type(dok_matrix), intent(inout) :: a !! Matrix emptied without changing shape.
         integer, intent(out), optional :: status !! Zero on success.
@@ -340,7 +340,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine dok_clear
 
-    subroutine dok_eliminate_zeros(a, status)
+    recursive subroutine dok_eliminate_zeros(a, status)
         !! Remove explicitly stored zeros without changing nonzero entries.
         type(dok_matrix), intent(inout) :: a !! Remove stored zeros inherited from conversion.
         integer, intent(out), optional :: status !! Zero on success.
@@ -362,7 +362,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine dok_eliminate_zeros
 
-    integer function dok_nnz(a, status) result(nnz)
+    recursive integer function dok_nnz(a, status) result(nnz)
         !! Return the number of stored entries after validating the storage representation.
         type(dok_matrix), intent(in) :: a !! Candidate DOK matrix.
         integer, intent(out), optional :: status !! Zero on success.
@@ -374,7 +374,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_nnz
 
-    function dok_from_csr(csr, status) result(a)
+    recursive function dok_from_csr(csr, status) result(a)
         !! Copy valid CSR entries, retaining explicitly stored zeros.
         type(csr_matrix), intent(in) :: csr !! Canonical CSR input with stored zeros.
         integer, intent(out), optional :: status !! Zero on success.
@@ -397,7 +397,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_from_csr
 
-    function dok_from_coo(coo, status) result(a)
+    recursive function dok_from_coo(coo, status) result(a)
         !! Coalesce coordinate contributions and copy them into editable sparse storage.
         type(coo_matrix), intent(in) :: coo !! COO input; duplicates are summed.
         integer, intent(out), optional :: status !! Zero on success.
@@ -413,7 +413,7 @@ contains
         if (present(status)) status = ierr
     end function dok_from_coo
 
-    function dok_from_csc(csc, status) result(a)
+    recursive function dok_from_csc(csc, status) result(a)
         !! Convert valid CSC storage into the editable representation.
         type(csc_matrix), intent(in) :: csc !! Canonical CSC input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -428,7 +428,7 @@ contains
         if (present(status)) status = ierr
     end function dok_from_csc
 
-    function dok_from_dense(dense, status) result(a)
+    recursive function dok_from_dense(dense, status) result(a)
         !! Copy finite nonzero dense entries into editable sparse storage.
         real(dp), intent(in) :: dense(:,:) !! Finite dense matrix; implicit zeros skipped.
         integer, intent(out), optional :: status !! Zero on success.
@@ -452,7 +452,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_from_dense
 
-    function dok_to_coo(a, status) result(coo)
+    recursive function dok_to_coo(a, status) result(coo)
         !! Copy stored entries into coordinate storage, retaining explicit zeros.
         type(dok_matrix), intent(in) :: a !! Valid DOK input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -476,7 +476,7 @@ contains
         if (present(status)) status = ierr
     end function dok_to_coo
 
-    function dok_to_csr(a, status) result(csr)
+    recursive function dok_to_csr(a, status) result(csr)
         !! Convert editable storage into canonical compressed-row storage.
         type(dok_matrix), intent(in) :: a !! Valid DOK input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -491,7 +491,7 @@ contains
         if (present(status)) status = ierr
     end function dok_to_csr
 
-    function dok_to_csc(a, status) result(csc)
+    recursive function dok_to_csc(a, status) result(csc)
         !! Convert editable storage into canonical compressed-column storage.
         type(dok_matrix), intent(in) :: a !! Valid DOK input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -506,7 +506,7 @@ contains
         if (present(status)) status = ierr
     end function dok_to_csc
 
-    function dok_to_dense(a, status) result(dense)
+    recursive function dok_to_dense(a, status) result(dense)
         !! Expand validated editable storage into a newly allocated dense matrix.
         type(dok_matrix), intent(in) :: a !! Valid DOK input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -526,7 +526,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_to_dense
 
-    function dok_matvec(a, x, status) result(y)
+    recursive function dok_matvec(a, x, status) result(y)
         !! Multiply validated editable storage by a finite dense vector.
         !! n=a%n_cols>=0 for valid storage; size(x)=n.
         type(dok_matrix), intent(in) :: a !! Valid DOK input.
@@ -556,7 +556,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_matvec
 
-    function dok_transpose(a, status) result(b)
+    recursive function dok_transpose(a, status) result(b)
         !! Construct an independent transposed editable matrix.
         type(dok_matrix), intent(in) :: a !! Valid DOK input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -578,7 +578,7 @@ contains
         if (present(status)) status = sparse_success
     end function dok_transpose
 
-    pure logical function lil_ready(a) result(ok)
+    recursive pure logical function lil_ready(a) result(ok)
         !! Check LIL dimensions, row buffers and used-capacity consistency.
         type(lil_matrix), intent(in) :: a !! Candidate initialized LIL matrix.
 
@@ -590,7 +590,7 @@ contains
         ok = .true.
     end function lil_ready
 
-    pure logical function valid_lil(a) result(ok)
+    recursive pure logical function valid_lil(a) result(ok)
         !! Validate sparse dimensions, allocation, ordering and representation-specific value invariants.
         type(lil_matrix), intent(in) :: a !! Candidate sorted-row LIL matrix.
         integer :: i, nnz
@@ -617,7 +617,7 @@ contains
         ok = .true.
     end function valid_lil
 
-    function lil_empty(n_rows, n_cols, status) result(a)
+    recursive function lil_empty(n_rows, n_cols, status) result(a)
         !! Initialize empty editable sparse storage with the requested matrix dimensions.
         integer, intent(in) :: n_rows !! Nonnegative number of rows.
         integer, intent(in) :: n_cols !! Nonnegative number of columns.
@@ -633,7 +633,7 @@ contains
         if (present(status)) status = sparse_success
     end function lil_empty
 
-    pure subroutine lil_slot(row, j, pos, found)
+    recursive pure subroutine lil_slot(row, j, pos, found)
         !! Binary-search a sorted row for a stored column or insertion position.
         type(lil_row), intent(in) :: row !! Sorted row to search.
         integer, intent(in) :: j !! One-based target column.
@@ -656,7 +656,7 @@ contains
         if (pos <= row%used) found = row%col(pos) == j
     end subroutine lil_slot
 
-    subroutine lil_grow(row)
+    recursive subroutine lil_grow(row)
         !! Enlarge a LIL row buffer while preserving its used prefix.
         type(lil_row), intent(inout) :: row !! Mutable LIL row to enlarge.
         integer, allocatable :: new_col(:)
@@ -679,7 +679,7 @@ contains
         call move_alloc(new_data,row%data)
     end subroutine lil_grow
 
-    subroutine lil_put(a, i, j, value, keep_zero, status)
+    recursive subroutine lil_put(a, i, j, value, keep_zero, status)
         !! Insert or replace a finite sorted-row entry with optional explicit-zero retention.
         type(lil_matrix), intent(inout) :: a !! LIL matrix updated in place.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -729,7 +729,7 @@ contains
         status = sparse_success
     end subroutine lil_put
 
-    subroutine lil_set(a, i, j, value, status)
+    recursive subroutine lil_set(a, i, j, value, status)
         !! Replace one entry; assigning zero removes it.
         type(lil_matrix), intent(inout) :: a !! Matrix modified in place.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -742,7 +742,7 @@ contains
         if (present(status)) status = ierr
     end subroutine lil_set
 
-    function lil_get(a, i, j, status) result(value)
+    recursive function lil_get(a, i, j, status) result(value)
         !! Return a stored value, or zero at a valid unstored coordinate.
         type(lil_matrix), intent(in) :: a !! Initialized LIL matrix.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -761,7 +761,7 @@ contains
         if (present(status)) status = sparse_success
     end function lil_get
 
-    subroutine lil_add(a, i, j, value, status)
+    recursive subroutine lil_add(a, i, j, value, status)
         !! Accumulate a finite value into one entry, deleting a zero sum.
         type(lil_matrix), intent(inout) :: a !! Matrix receiving additive update.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -781,7 +781,7 @@ contains
         if (present(status)) status = ierr
     end subroutine lil_add
 
-    subroutine lil_delete(a, i, j, status)
+    recursive subroutine lil_delete(a, i, j, status)
         !! Remove a stored coordinate without changing matrix dimensions.
         type(lil_matrix), intent(inout) :: a !! Matrix from which an entry is deleted.
         integer, intent(in) :: i !! One-based row coordinate.
@@ -804,7 +804,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine lil_delete
 
-    subroutine lil_clear(a, status)
+    recursive subroutine lil_clear(a, status)
         !! Remove all stored entries while retaining the matrix dimensions.
         type(lil_matrix), intent(inout) :: a !! Empty all rows, preserving shape.
         integer, intent(out), optional :: status !! Zero on success.
@@ -818,7 +818,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine lil_clear
 
-    subroutine lil_eliminate_zeros(a, status)
+    recursive subroutine lil_eliminate_zeros(a, status)
         !! Remove explicitly stored zeros without changing nonzero entries.
         type(lil_matrix), intent(inout) :: a !! Remove explicit zeros after conversion.
         integer, intent(out), optional :: status !! Zero on success.
@@ -839,7 +839,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine lil_eliminate_zeros
 
-    integer function lil_nnz(a, status) result(nnz)
+    recursive integer function lil_nnz(a, status) result(nnz)
         !! Return the number of stored entries after validating the storage representation.
         type(lil_matrix), intent(in) :: a !! Candidate LIL matrix.
         integer, intent(out), optional :: status !! Zero on success.
@@ -858,7 +858,7 @@ contains
         if (present(status)) status = sparse_success
     end function lil_nnz
 
-    function lil_from_csr(csr, status) result(a)
+    recursive function lil_from_csr(csr, status) result(a)
         !! Copy valid CSR entries, retaining explicitly stored zeros.
         type(csr_matrix), intent(in) :: csr !! Canonical CSR input, zeros retained.
         integer, intent(out), optional :: status !! Zero on success.
@@ -884,7 +884,7 @@ contains
         if (present(status)) status = sparse_success
     end function lil_from_csr
 
-    function lil_from_coo(coo, status) result(a)
+    recursive function lil_from_coo(coo, status) result(a)
         !! Coalesce coordinate contributions and copy them into editable sparse storage.
         type(coo_matrix), intent(in) :: coo !! COO with duplicates and explicit zeros.
         integer, intent(out), optional :: status !! Zero on success.
@@ -900,7 +900,7 @@ contains
         if (present(status)) status = ierr
     end function lil_from_coo
 
-    function lil_from_csc(csc, status) result(a)
+    recursive function lil_from_csc(csc, status) result(a)
         !! Convert valid CSC storage into the editable representation.
         type(csc_matrix), intent(in) :: csc !! Canonical CSC input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -915,7 +915,7 @@ contains
         if (present(status)) status = ierr
     end function lil_from_csc
 
-    function lil_from_dense(dense, status) result(a)
+    recursive function lil_from_dense(dense, status) result(a)
         !! Copy finite nonzero dense entries into editable sparse storage.
         real(dp), intent(in) :: dense(:,:) !! Finite dense matrix; zeros implicit.
         integer, intent(out), optional :: status !! Zero on success.
@@ -930,7 +930,7 @@ contains
         if (present(status)) status = ierr
     end function lil_from_dense
 
-    function lil_to_csr(a, status) result(csr)
+    recursive function lil_to_csr(a, status) result(csr)
         !! Convert editable storage into canonical compressed-row storage.
         type(lil_matrix), intent(in) :: a !! Valid sorted-row LIL input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -959,7 +959,7 @@ contains
         if (present(status)) status = sparse_success
     end function lil_to_csr
 
-    function lil_to_coo(a, status) result(coo)
+    recursive function lil_to_coo(a, status) result(coo)
         !! Copy stored entries into coordinate storage, retaining explicit zeros.
         type(lil_matrix), intent(in) :: a !! Valid sorted-row LIL input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -974,7 +974,7 @@ contains
         if (present(status)) status = ierr
     end function lil_to_coo
 
-    function lil_to_csc(a, status) result(csc)
+    recursive function lil_to_csc(a, status) result(csc)
         !! Convert editable storage into canonical compressed-column storage.
         type(lil_matrix), intent(in) :: a !! Valid LIL input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -989,7 +989,7 @@ contains
         if (present(status)) status = ierr
     end function lil_to_csc
 
-    function lil_to_dense(a, status) result(dense)
+    recursive function lil_to_dense(a, status) result(dense)
         !! Expand validated editable storage into a newly allocated dense matrix.
         type(lil_matrix), intent(in) :: a !! Valid LIL matrix.
         integer, intent(out), optional :: status !! Zero on success.
@@ -1010,7 +1010,7 @@ contains
         if (present(status)) status = sparse_success
     end function lil_to_dense
 
-    function lil_matvec(a, x, status) result(y)
+    recursive function lil_matvec(a, x, status) result(y)
         !! Multiply validated editable storage by a finite dense vector.
         !! n=a%n_cols>=0 for valid storage; size(x)=n.
         type(lil_matrix), intent(in) :: a !! Valid LIL matrix.
@@ -1039,7 +1039,7 @@ contains
         if (present(status)) status = sparse_success
     end function lil_matvec
 
-    function lil_transpose(a, status) result(b)
+    recursive function lil_transpose(a, status) result(b)
         !! Construct an independent transposed editable matrix.
         type(lil_matrix), intent(in) :: a !! Valid LIL matrix.
         integer, intent(out), optional :: status !! Zero on success.
@@ -1056,7 +1056,7 @@ contains
         if (present(status)) status = ierr
     end function lil_transpose
 
-    function dok_from_lil(a, status) result(b)
+    recursive function dok_from_lil(a, status) result(b)
         !! Copy a sorted-row matrix into dictionary-of-keys storage.
         type(lil_matrix), intent(in) :: a !! LIL matrix to convert to DOK.
         integer, intent(out), optional :: status !! Zero on success.
@@ -1071,7 +1071,7 @@ contains
         if (present(status)) status = ierr
     end function dok_from_lil
 
-    function lil_from_dok(a, status) result(b)
+    recursive function lil_from_dok(a, status) result(b)
         !! Copy a dictionary-of-keys matrix into sorted-row storage.
         type(dok_matrix), intent(in) :: a !! DOK matrix to convert to LIL.
         integer, intent(out), optional :: status !! Zero on success.

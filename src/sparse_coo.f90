@@ -36,7 +36,7 @@ module scifort_sparse_coo
 
 contains
 
-    pure logical function valid_coo(a) result(ok)
+    recursive pure logical function valid_coo(a) result(ok)
         !! Check allocated COO storage, finite data and coordinate bounds.
         type(coo_matrix), intent(in) :: a !! Candidate coordinate matrix.
         integer :: nnz
@@ -55,7 +55,7 @@ contains
         ok = .true.
     end function valid_coo
 
-    function coo_from_triplets(n_rows, n_cols, rows, columns, values, status) result(a)
+    recursive function coo_from_triplets(n_rows, n_cols, rows, columns, values, status) result(a)
         !! Copy finite coordinates and values, retaining duplicate entries and explicit zeros.
         !! n=size(values)>=0; size(rows)=size(columns)=n; coordinates are within the nonnegative matrix dimensions.
         integer, intent(in) :: n_rows !! Number of rows, nonnegative.
@@ -82,7 +82,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_from_triplets
 
-    function coo_from_dense(dense, status) result(a)
+    recursive function coo_from_dense(dense, status) result(a)
         !! Copy nonzero finite dense values into coordinate storage.
         !! Dense input extents are unrestricted; assumed-rank entry points accept ranks 1 through 7.
         real(dp), intent(in) :: dense(:,:) !! Finite matrix; zeros are implicit.
@@ -111,7 +111,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_from_dense
 
-    function coo_from_csr(a, status) result(b)
+    recursive function coo_from_csr(a, status) result(b)
         !! Copy compressed-row entries into coordinate storage.
         type(csr_matrix), intent(in) :: a !! Valid, canonical CSR input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -127,7 +127,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_from_csr
 
-    function coo_from_csc(a, status) result(b)
+    recursive function coo_from_csc(a, status) result(b)
         !! Copy compressed-column entries into coordinate storage.
         type(csc_matrix), intent(in) :: a !! Valid, canonical CSC input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -143,7 +143,7 @@ contains
         if (present(status)) status = ierr
     end function coo_from_csc
 
-    function coo_to_csr(a, status) result(b)
+    recursive function coo_to_csr(a, status) result(b)
         !! Convert coordinates into canonical CSR, summing duplicate entries.
         type(coo_matrix), intent(in) :: a !! Valid COO; duplicates are summed.
         integer, intent(out), optional :: status !! Zero on success.
@@ -156,7 +156,7 @@ contains
         if (present(status)) status = ierr
     end function coo_to_csr
 
-    function coo_to_csc(a, status) result(b)
+    recursive function coo_to_csc(a, status) result(b)
         !! Convert coordinates into canonical CSC, summing duplicate entries.
         type(coo_matrix), intent(in) :: a !! Valid COO; duplicates are summed.
         integer, intent(out), optional :: status !! Zero on success.
@@ -169,7 +169,7 @@ contains
         if (present(status)) status = ierr
     end function coo_to_csc
 
-    function coo_to_dense(a, status) result(dense)
+    recursive function coo_to_dense(a, status) result(dense)
         !! Expand and sum sparse coordinates into a caller-owned or allocated dense array.
         type(coo_matrix), intent(in) :: a !! Valid COO, including duplicate coordinates.
         integer, intent(out), optional :: status !! Zero on success; overflow rejected.
@@ -195,7 +195,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_to_dense
 
-    function coo_matvec(a, x, status) result(y)
+    recursive function coo_matvec(a, x, status) result(y)
         !! Multiply a COO matrix by a finite dense vector, including duplicate contributions.
         !! n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(coo_matrix), intent(in) :: a !! Valid COO input, duplicates supported.
@@ -223,7 +223,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_matvec
 
-    function coo_transpose(a, status) result(b)
+    recursive function coo_transpose(a, status) result(b)
         !! Permute coordinate axes without coalescing duplicate entries.
         type(coo_matrix), intent(in) :: a !! Valid COO input.
         integer, intent(out), optional :: status !! Zero on success.
@@ -239,7 +239,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_transpose
 
-    subroutine coo_sum_duplicates(a, status)
+    recursive subroutine coo_sum_duplicates(a, status)
         !! Sort coordinates and sum duplicates transactionally, retaining explicit zeros.
         type(coo_matrix), intent(inout) :: a !! COO made canonical on success.
         integer, intent(out), optional :: status !! Zero on success; input unchanged on error.
@@ -257,7 +257,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine coo_sum_duplicates
 
-    subroutine coo_eliminate_zeros(a, status)
+    recursive subroutine coo_eliminate_zeros(a, status)
         !! Remove stored zero entries without changing the array shape.
         type(coo_matrix), intent(inout) :: a !! Remove stored zero entries only.
         integer, intent(out), optional :: status !! Zero on success.
@@ -272,7 +272,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine coo_eliminate_zeros
 
-    real(dp) function coo_get(a, row, column, status) result(value)
+    recursive real(dp) function coo_get(a, row, column, status) result(value)
         !! Sum stored entries at one coordinate, returning zero for an unstored valid point.
         type(coo_matrix), intent(in) :: a !! Valid COO, including duplicate coordinates.
         integer, intent(in) :: row !! One-based row index.
@@ -295,7 +295,7 @@ contains
         if (present(status)) status = sparse_success
     end function coo_get
 
-    subroutine coo_find(a, rows, columns, values, status)
+    recursive subroutine coo_find(a, rows, columns, values, status)
         !! Return sorted nonzero triplets after summing duplicate contributions.
         !! Successful allocated triplet outputs share length n>=0, the number of nonzero aggregated coordinates.
         type(coo_matrix), intent(in) :: a !! COO array, possibly with duplicates/zeros.
@@ -321,7 +321,7 @@ contains
         if (present(status)) status = sparse_success
     end subroutine coo_find
 
-    subroutine csr_find(a, rows, columns, values, status)
+    recursive subroutine csr_find(a, rows, columns, values, status)
         !! Return sorted nonzero triplets after summing duplicate contributions.
         !! Successful allocated triplet outputs share length n>=0, the number of nonzero aggregated coordinates.
         type(csr_matrix), intent(in) :: a !! CSR matrix.
@@ -340,7 +340,7 @@ contains
         if (present(status)) status = ierr
     end subroutine csr_find
 
-    subroutine csc_find(a, rows, columns, values, status)
+    recursive subroutine csc_find(a, rows, columns, values, status)
         !! Return sorted nonzero triplets after summing duplicate contributions.
         !! Successful allocated triplet outputs share length n>=0, the number of nonzero aggregated coordinates.
         type(csc_matrix), intent(in) :: a !! CSC matrix.

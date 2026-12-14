@@ -1,3 +1,10 @@
+## 2026-12-14 - Explicit sparse native re-entry
+
+- Mark 298 procedures in the 15 sparse ABI provider modules explicitly recursive,
+  including private helpers. Numerical statements and argument contracts are unchanged.
+- Add overlapping independent Boolean, CSR/complex-CSR, DOK/LIL, random-constructor
+  and grid-Laplacian workflows to the checked C/Python integration tests.
+
 ## 2026-12-14 - Boolean, editable and structured sparse foreign interfaces
 
 - Add 104 generated C/Python entries for Boolean COO masks and exact int64

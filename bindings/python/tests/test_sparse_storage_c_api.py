@@ -3,6 +3,7 @@
 import copy,os,pickle,re,shutil,unittest
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
+from threading import Barrier
 import numpy as np
 from scifort import _generated
 from scifort.sparse import Sparse,SPARSE_GROUPS,_checked,_owner
@@ -167,6 +168,32 @@ class SparseStorageTests(unittest.TestCase):
   code=re.search(r'```python\n(.*?)\n```',guide.read_text(),re.S)[1]
   api=SimpleNamespace(sparse=self.api,rng=lambda seed:StateBuffer(self.library,[seed]*6))
   exec(compile(code,str(guide),'exec'),{'api':api})
+
+ def test_parallel_independent_sparse_workflows(self):
+  barrier=Barrier(4)
+  points=np.vstack((np.arange(6000)%40,(np.arange(6000)//40)%50))
+  def worker(seed):
+   barrier.wait(timeout=30)
+   for repeat in range(2):
+    with self.api.boolean.from_points((40,50),points) as mask:
+     self.assertEqual(mask.count_true(),2000)
+     with mask.invert() as inverse:
+      with mask.logical_and(inverse) as empty:self.assertFalse(empty.any())
+     with mask.count_axis(0) as counts:np.testing.assert_array_equal(counts.toarray(),np.full(50,40))
+    dense=np.eye(24)*(seed+1)+np.eye(24,k=1)
+    for data in (dense,dense*(1+2j)):
+     with self.api.from_dense(data) as matrix:
+      self.near(matrix.dot(np.arange(24.)),data@np.arange(24.))
+    for label in ('dok','lil'):
+     with getattr(self.api,label)((8,8)) as matrix:
+      for i in range(8):matrix.set(i,i,seed+1.)
+      with matrix.tocsr() as csr:self.near(csr.toarray(),np.eye(8)*(seed+1))
+    state=StateBuffer(self.library,[12345+seed]*6)
+    with self.api.random(20,20,.1,state) as matrix:self.assertEqual(matrix.nnz,40)
+    with self.api.laplacian((8,8)) as op:
+     with op.tocsr() as csr:self.near(op.dot(np.arange(64.)),csr.dot(np.arange(64.)))
+   return seed
+  with ThreadPoolExecutor(max_workers=4) as pool:self.assertEqual(list(pool.map(worker,range(4))),list(range(4)))
 
  def test_native_provider_programs(self):
   for name in ('test_sparse_coo_nd_bool','test_sparse_coo_nd_bool_reduce',

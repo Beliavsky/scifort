@@ -32,7 +32,7 @@ module scifort_sparse_laplacian_nd
 
 contains
 
-    function laplacian_nd(grid_shape, boundary_conditions, status) result(op)
+    recursive function laplacian_nd(grid_shape, boundary_conditions, status) result(op)
         !! Construct a validated matrix-free grid Laplacian for the selected boundary condition.
         !! d=size(grid_shape)>=1; all extents are positive and the checked grid product fits below huge(0).
         integer, intent(in) :: grid_shape(:) !! shape (d); positive grid extents; final axis varies fastest
@@ -73,7 +73,7 @@ contains
         if (present(status)) status = laplacian_nd_success
     end function laplacian_nd
 
-    pure logical function valid_laplacian_nd(op) result(ok)
+    recursive pure logical function valid_laplacian_nd(op) result(ok)
         !! Validate grid dimensions, the boundary code and the cached grid-point count.
         type(laplacian_nd_operator), intent(in) :: op !! Candidate operator.
         integer :: j, d
@@ -99,7 +99,7 @@ contains
         ok = .true.
     end function valid_laplacian_nd
 
-    subroutine laplacian_nd_shape(op, shape, size_total, status)
+    recursive subroutine laplacian_nd_shape(op, shape, size_total, status)
         !! Allocate a copied grid-shape vector and report the total grid-point count.
         !! d is the positive grid rank retained by the valid operator; allocated output length is d.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
@@ -116,7 +116,7 @@ contains
         if (present(status)) status = laplacian_nd_success
     end subroutine laplacian_nd_shape
 
-    subroutine laplacian_nd_matvec(op, x, y, status)
+    recursive subroutine laplacian_nd_matvec(op, x, y, status)
         !! Apply grid second differences to a finite vector without building a matrix.
         !! n=op%n>=1 for a valid operator; size(x)=n; allocated output length is n on success.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized Laplacian.
@@ -156,7 +156,7 @@ contains
         if (present(status)) status = laplacian_nd_success
     end subroutine laplacian_nd_matvec
 
-    subroutine laplacian_nd_matmat(op, x, y, status)
+    recursive subroutine laplacian_nd_matmat(op, x, y, status)
         !! Apply the grid operator independently to each finite dense column.
         !! n=op%n>=1, k=size(x,2)>=0; size(x,1)=n; the allocated result has shape (n,k).
         type(laplacian_nd_operator), intent(in) :: op !! Initialized Laplacian.
@@ -179,7 +179,7 @@ contains
         if (present(status)) status = laplacian_nd_success
     end subroutine laplacian_nd_matmat
 
-    function laplacian_nd_tocsr(op, status) result(a)
+    recursive function laplacian_nd_tocsr(op, status) result(a)
         !! Assemble the same grid operator in canonical CSR storage.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
         integer, intent(out), optional :: status !! Zero on success.
@@ -226,7 +226,7 @@ contains
             if (istat == sparse_success) status = laplacian_nd_success
         end if
     contains
-        subroutine add(row,col,value)
+        recursive subroutine add(row,col,value)
             !! Append one coordinate contribution to the preallocated operator assembly buffers.
             integer, intent(in) :: row !! One-based row.
             integer, intent(in) :: col !! One-based column.
@@ -238,7 +238,7 @@ contains
         end subroutine add
     end function laplacian_nd_tocsr
 
-    subroutine laplacian_nd_eigenvalues(op, eigenvalues, status, m)
+    recursive subroutine laplacian_nd_eigenvalues(op, eigenvalues, status, m)
         !! Return ascending analytic eigenvalues, optionally restricted to the largest modes.
         !! n=op%n>=1; k=m when present, otherwise n; valid requests satisfy 1<=k<=n.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
@@ -260,7 +260,7 @@ contains
         if (present(status)) status = laplacian_nd_success
     end subroutine laplacian_nd_eigenvalues
 
-    subroutine laplacian_nd_eigenvectors(op, eigenvectors, status, m)
+    recursive subroutine laplacian_nd_eigenvectors(op, eigenvectors, status, m)
         !! Build orthonormal tensor eigenmodes for the selected ascending eigenvalues.
         !! n=op%n>=1; k=m when present, otherwise n; valid requests satisfy 1<=k<=n.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
@@ -297,7 +297,7 @@ contains
         if (present(status)) status = laplacian_nd_success
     end subroutine laplacian_nd_eigenvectors
 
-    pure real(dp) function laplacian_1d_eigenvector(bc,n,mode,coordinate) result(phi)
+    recursive pure real(dp) function laplacian_1d_eigenvector(bc,n,mode,coordinate) result(phi)
         !! Evaluate one normalized analytic one-dimensional grid eigenmode.
         integer, intent(in) :: bc !! Boundary-condition identifier.
         integer, intent(in) :: n !! Dimension length.
@@ -328,7 +328,7 @@ contains
         end select
     end function laplacian_1d_eigenvector
 
-    subroutine laplacian_spectrum(op,values,indices)
+    recursive subroutine laplacian_spectrum(op,values,indices)
         !! Compute and stably sort the full grid spectrum and corresponding mode indices.
         !! n=op%n>=1 for a valid operator; both allocated outputs have length n.
         type(laplacian_nd_operator), intent(in) :: op !! Valid grid Laplacian.
