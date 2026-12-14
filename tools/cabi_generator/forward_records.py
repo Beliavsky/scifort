@@ -39,20 +39,23 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
         argument=generate.identifier(rule['argument'])
         arguments=audit_parser.arguments(node,discover.arguments)
         source_argument=next((a for a in arguments if a['name']==argument),None)
+        source_rank=source_argument.get('rank',0) if source_argument else 0
+        expected=','.join('size('+argument+','+str(axis)+')'
+                          for axis in range(1,source_rank+1))
+        extents=(expected,'size('+argument+')') if source_rank==1 else (expected,)
         if (not isinstance(node,F.Function_Subprogram) or source_argument is None
-                or source_argument.get('rank')!=1 or source_argument.get('assumed_rank')
+                or not 1<=source_rank<=15 or source_argument.get('assumed_rank')
                 or source_argument['optional'] or set(source_argument['attributes'])!={'intent(in)'}
-                or (source_argument.get('shape') or '').replace(' ','')!=':'
+                or (source_argument.get('shape') or '').replace(' ','')!=','.join(':' for _ in range(source_rank))
                 or not re.match(r'^(real|complex|integer)(\(|$)',source_argument.get('type') or '')
-                or result['rank']!=1 or result['attributes']
-                or (result.get('shape') or '').lower().replace(' ','')
-                    not in ('size('+argument+')','size('+argument+',1)')):
-            raise ValueError('automatic record arrays require exact size(required numeric input vector)')
+                or result['rank']!=source_rank or result['attributes']
+                or (result.get('shape') or '').lower().replace(' ','') not in extents):
+            raise ValueError('automatic record arrays require exact extents of a required numeric input array')
     typename=policy['type'];module=policy['module']
     match=re.fullmatch(r'type\s*\(\s*([a-z][a-z0-9_]*)\s*\)',result['type'])
     if (not match or (not array_size and (result['rank'] or result['attributes']))
-            or array_size and (not external_status or result['rank']!=1
-                or not automatic and (result['attributes']!=['allocatable']
+            or array_size and (not external_status
+                or not automatic and (result['rank']!=1 or result['attributes']!=['allocatable']
                     or result['shape'].replace(' ','')!=':'))):
         raise ValueError('record results require a scalar value or reviewed allocated rank-one array')
     if external_status and config['status_argument'] not in names and not transport_status:
@@ -169,6 +172,8 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
                              attributes=['intent(out)'],optional=False))
             initial.append('        '+size+'=0')
         member='fb_result%'+field
+        if array_size and result['rank']>1:
+            member='reshape('+member+',['+array_size+'])'
         if field in conversions:
             output=name
             if array_size:
@@ -198,5 +203,6 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
             *metadata,*checks,*nested['copies'],*copies,
             *(['        '+detached_status+'=fb_result%'+native_status] if detached_status else []),
             '        '+status+'=0']
-    return dict(arguments=args,declarations=['        type('+alias+')'+(', allocatable' if array_size else '')+' :: fb_result'+('(:)' if array_size else '')],
+    record_shape='('+','.join(':' for _ in range(result['rank']))+')' if array_size else ''
+    return dict(arguments=args,declarations=['        type('+alias+')'+(', allocatable' if array_size else '')+' :: fb_result'+record_shape],
                 initial=initial,finish=finish,module=module,typename=typename,alias=alias)

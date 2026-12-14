@@ -1,3 +1,10 @@
+## 2026-12-14 - Multidimensional automatic record results
+
+- Review shape-preserving automatic record-array results through rank fifteen.
+- Flatten scalar numeric and encoded logical components in Fortran element
+  order, retaining per-lane statuses, independent capacities and empty axes.
+- Reject reordered or changed result extents instead of guessing a shape rule.
+
 ## 2026-12-14 - Explicit dimension in automatic record extents
 
 - Accept reviewed `size(x,1)` result extents for required rank-one input arrays,

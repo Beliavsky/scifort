@@ -44,13 +44,19 @@ owned nested records inside a record array require separate reviewed support.
 Native record layouts and Fortran logical representations never cross the C ABI.
 
 For an automatic record-array result declared with exact extent `size(x)` or
-`size(x,1)`, add
+`size(x,1)` for a vector, or `size(x,1),...,size(x,r)` for rank `r`, add
 `"automatic_array": {"argument": "x"}` to the same record policy. The extent
-argument must be a required numeric input vector declared with assumed shape
-and `intent(in)`. The generator checks the exact result extent; arbitrary
-expressions, optional extent inputs, fixed literal extents and higher-rank
-results are not inferred. The returned records still use independently checked
-caller capacities and the `array_size` output, including for empty inputs.
+argument must be a required numeric input array declared with assumed shape
+and `intent(in)`, of rank one through fifteen. The generator checks every result
+extent in axis order against that input. Arbitrary expressions, optional extent
+inputs, fixed literal extents, changed axis orders and rank changes are rejected.
+Each scalar component is returned in a flat vector in Fortran element order
+(first index varies fastest); the input shape also determines the result shape.
+No native record layout or descriptor crosses the ABI. Every field retains its
+independently checked caller capacity and the `array_size` output reports the
+total record count, including zero when any input extent is empty. Native
+per-lane numerical failures remain separate from transport errors. This policy
+does not add runtime-rank dispatch or infer native broadcasting rules.
 
 ## Scalar function callback forwarding
 
