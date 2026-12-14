@@ -2534,6 +2534,13 @@ retain their existing uncached behavior. See the
 [incremental-generation guide](../../docs/cabi_generator_incremental.md) for
 invalidation rules, reproducibility checks and measured local results.
 
+In-memory parser trees use a least-recently-used cache capped at 16 sources.
+Evicted sources are reparsed when needed; the cap does not change generated
+artifacts or persistent result-cache validation. Programmatic callers can set
+`GenerationCache(max_trees=...)`: zero disables tree retention and `None`
+retains all trees. The bounded default avoids retaining every parsed source
+throughout a large generation or inventory run.
+
 On a Python bundle miss, unchanged array groups can reuse their rendered methods
 and metadata independently. Group settings, native sources, manifests, referenced
 release declarations and scalar-group collision names determine reuse. Enclosing

@@ -1,3 +1,8 @@
+## 2026-12-14 - Bounded generator parser cache
+
+- Limit retained parser trees with least-recently-used eviction during large runs.
+- Preserve generated artifacts and persistent cache validation across tree limits.
+
 ## 2026-12-14 - Reentrant GNU shared-library builds
 
 - Compile development shared libraries and focused interoperability tests with

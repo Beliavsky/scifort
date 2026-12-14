@@ -17,6 +17,41 @@ import pipeline
 
 
 class CacheTests(unittest.TestCase):
+    def test_parser_tree_lru_releases_unused_sources_and_reparses_identically(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as temporary:
+            sources = []
+            for name in ('first', 'second', 'third'):
+                path = Path(temporary)/(name+'.f90')
+                path.write_text('module '+name+'\nimplicit none\nend module\n')
+                sources.append(path)
+            with generation_cache.GenerationCache(max_trees=2) as cache:
+                first = generation_cache.parse_source(sources[0])
+                second = generation_cache.parse_source(sources[1])
+                self.assertIs(generation_cache.parse_source(sources[0]), first)
+                generation_cache.parse_source(sources[2])
+                self.assertEqual(len(cache.trees), 2)
+                self.assertNotIn(second, cache.trees.values())
+                reparsed = generation_cache.parse_source(sources[1])
+                self.assertIsNot(reparsed, second)
+                self.assertEqual(str(reparsed), str(second))
+                self.assertEqual(cache.stats['parses'], 4)
+                self.assertEqual(cache.stats['memory_hits'], 1)
+            for limit, expected in ((0, 0), (None, 3)):
+                with generation_cache.GenerationCache(max_trees=limit) as cache:
+                    for path in sources:
+                        generation_cache.parse_source(path)
+                    self.assertEqual(len(cache.trees), expected)
+            for invalid in (-1, True, 1.5, '2'):
+                with self.assertRaises(ValueError):
+                    generation_cache.GenerationCache(max_trees=invalid)
+
+    def test_parser_tree_limits_preserve_all_pipeline_artifacts(self):
+        expected, _ = self.collect(directory=False)
+        for limit in (0, 1, 2, None):
+            with generation_cache.GenerationCache(max_trees=limit):
+                self.assertEqual(pipeline.artifacts(self.path, self.root), expected)
+
     def setUp(self):
         self.fixture = fixtures.PipelineTests('test_missing_ambiguous_and_cyclic_dependencies')
         self.fixture.setUp()

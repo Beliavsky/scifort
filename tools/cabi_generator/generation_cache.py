@@ -40,12 +40,25 @@ class GenerationCache:
     contexts never create directories or files, including during --check.
     This is a local build cache, not a trust boundary; --no-cache rebuilds from source.
     """
-    def __init__(self, directory=None, *, readonly=False):
+    def __init__(self, directory=None, *, readonly=False, max_trees=16):
+        if max_trees is not None and (type(max_trees) is not int or max_trees < 0):
+            raise ValueError('max_trees must be a nonnegative integer or None')
         self.directory = Path(directory).resolve() if directory is not None else None
         self.readonly = readonly
+        self.max_trees = max_trees
         self.fingerprint = tool_fingerprint()
         self.values, self.trees, self.pending = {}, {}, {}
         self.stats = dict(disk_hits=0, memory_hits=0, misses=0, parses=0)
+
+    def remember_tree(self, key, tree):
+        """Retain a bounded least-recently-used set; parser objects never reach disk."""
+        if self.max_trees == 0:
+            return
+        self.trees.pop(key, None)
+        self.trees[key] = tree
+        if self.max_trees is not None:
+            while len(self.trees) > self.max_trees:
+                del self.trees[next(iter(self.trees))]
 
     def __enter__(self):
         self.token = _ACTIVE.set(self)
@@ -143,7 +156,9 @@ def parse_source(path, *, retain=True):
     key = (str(path), hashlib.sha256(text.encode()).hexdigest()) if eligible else None
     if key is not None and key in cache.trees:
         cache.stats['memory_hits'] += 1
-        return cache.trees[key]
+        tree = cache.trees.pop(key)
+        cache.trees[key] = tree
+        return tree
     reader = FortranFileReader(str(path))
     note_parse()
     try:
@@ -151,7 +166,7 @@ def parse_source(path, *, retain=True):
     finally:
         reader.close_source()
     if key is not None and retain:
-        cache.trees[key] = tree
+        cache.remember_tree(key, tree)
     return tree
 
 
