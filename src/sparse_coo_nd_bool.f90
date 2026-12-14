@@ -35,8 +35,10 @@ module scifort_sparse_coo_nd_bool
 contains
 
     pure integer function point_compare(point_a, point_b) result(relation)
-        integer, intent(in) :: point_a(:) !! First coordinate tuple.
-        integer, intent(in) :: point_b(:) !! Second coordinate tuple.
+        !! Compare coordinate tuples lexicographically using the first tuple length.
+        !! d=size(point_a)>=0; p=size(point_b)>=d; only the aligned prefix is compared.
+        integer, intent(in) :: point_a(:) !! shape (d); first coordinate tuple
+        integer, intent(in) :: point_b(:) !! shape (p); paired coordinate tuple; p>=d
         integer :: ax
 
         relation = 0
@@ -52,6 +54,7 @@ contains
     end function point_compare
 
     pure logical function valid_coo_nd_bool_mask(mask) result(ok)
+        !! Validate sparse dimensions, allocation, ordering and representation-specific value invariants.
         type(coo_nd_bool_mask), intent(in) :: mask !! Candidate sparse Boolean mask.
         integer :: k, ax
 
@@ -71,8 +74,10 @@ contains
     end function valid_coo_nd_bool_mask
 
     function coo_nd_bool_from_points(dims, points, status, default_value, max_exceptions) result(mask)
-        integer, intent(in) :: dims(:) !! Nonnegative shape extents.
-        integer, intent(in) :: points(:,:) !! One-based (ndim,npoints) exceptions; duplicates allowed.
+        !! Canonicalize exception coordinates and retain the selected uniform Boolean background.
+        !! d=size(dims)>=1, q=size(points,2)>=0; size(points,1)=d; coordinates are one-based and in bounds.
+        integer, intent(in) :: dims(:) !! shape (d); nonnegative logical axis lengths
+        integer, intent(in) :: points(:,:) !! shape (d,q); exception points; repeats are canonicalized
         integer, intent(out), optional :: status !! sparse_success or sparse_invalid_input.
         logical, intent(in), optional :: default_value !! Uniform background; default false.
         integer(int64), intent(in), optional :: max_exceptions !! Maximum unique exceptions; default 1e6.
@@ -102,6 +107,7 @@ contains
     end function coo_nd_bool_from_points
 
     function coo_nd_bool_from_coo(a, status, complement, max_exceptions) result(mask)
+        !! Create a Boolean mask from aggregated nonzero real coordinates, optionally complemented.
         type(coo_nd_array), intent(in) :: a !! Real COO mask; duplicates are summed first.
         integer, intent(out), optional :: status !! sparse_success or sparse_invalid_input.
         logical, intent(in), optional :: complement !! True returns logical NOT of numerical nonzero mask.
@@ -135,6 +141,7 @@ contains
     end function coo_nd_bool_from_coo
 
     function coo_nd_bool_to_coo(mask, status, max_nnz) result(a)
+        !! Materialize a false-background Boolean mask as real COO entries within the entry limit.
         type(coo_nd_bool_mask), intent(in) :: mask !! Boolean mask to materialize.
         integer, intent(out), optional :: status !! Reject implicit-true nonempty backgrounds.
         integer(int64), intent(in), optional :: max_nnz !! Maximum stored COO entries; default 1e6.
@@ -156,6 +163,7 @@ contains
     end function coo_nd_bool_to_coo
 
     function coo_nd_bool_not(mask, status) result(out)
+        !! Complement a mask by flipping its uniform background, retaining its exception coordinates.
         type(coo_nd_bool_mask), intent(in) :: mask !! Input Boolean mask.
         integer, intent(out), optional :: status !! sparse_success or sparse_invalid_input.
         type(coo_nd_bool_mask) :: out
@@ -168,6 +176,7 @@ contains
     end function coo_nd_bool_not
 
     pure logical function apply_binary(aval, bval, operation) result(value)
+        !! Evaluate one Boolean set operation for a pair of background or exception values.
         logical, intent(in) :: aval !! Left Boolean value.
         logical, intent(in) :: bval !! Right Boolean value.
         integer, intent(in) :: operation !! Internal binary-operation identifier.
@@ -190,6 +199,7 @@ contains
     ! Boolean operation of the two uniform defaults. A coordinate belongs
     ! to the result's exception set iff the operation differs there.
     function bool_binary(a,b,operation,status,max_exceptions) result(out)
+        !! Merge compatible sorted exception sets with their implicit Boolean backgrounds.
         type(coo_nd_bool_mask), intent(in) :: a !! Left sparse Boolean mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Right sparse Boolean mask.
         integer, intent(in) :: operation !! AND, OR, XOR or set difference.
@@ -268,6 +278,7 @@ contains
     end function bool_binary
 
     function coo_nd_bool_and(a,b,status,max_exceptions) result(out)
+        !! Intersect same-shaped Boolean masks without enumerating their logical grids.
         type(coo_nd_bool_mask), intent(in) :: a !! Left mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Right mask.
         integer, intent(out), optional :: status !! Operation status.
@@ -278,6 +289,7 @@ contains
     end function coo_nd_bool_and
 
     function coo_nd_bool_or(a,b,status,max_exceptions) result(out)
+        !! Unite same-shaped Boolean masks without enumerating their logical grids.
         type(coo_nd_bool_mask), intent(in) :: a !! Left mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Right mask.
         integer, intent(out), optional :: status !! Operation status.
@@ -288,6 +300,7 @@ contains
     end function coo_nd_bool_or
 
     function coo_nd_bool_xor(a,b,status,max_exceptions) result(out)
+        !! Take the symmetric difference of same-shaped sparse Boolean masks.
         type(coo_nd_bool_mask), intent(in) :: a !! Left mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Right mask.
         integer, intent(out), optional :: status !! Operation status.
@@ -298,6 +311,7 @@ contains
     end function coo_nd_bool_xor
 
     function coo_nd_bool_difference(a,b,status,max_exceptions) result(out)
+        !! Subtract a same-shaped Boolean mask using sorted exception sets.
         type(coo_nd_bool_mask), intent(in) :: a !! Left mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Right mask.
         integer, intent(out), optional :: status !! Operation status.
@@ -308,8 +322,10 @@ contains
     end function coo_nd_bool_difference
 
     pure logical function mask_lookup_validated(mask, point) result(value)
+        !! Binary-search a validated exception set and apply its implicit background.
+        !! d=size(mask%shape)>=1 for valid input; size(point)=d; all coordinates are within their axes.
         type(coo_nd_bool_mask), intent(in) :: mask !! Already validated sparse Boolean mask.
-        integer, intent(in) :: point(:) !! In-bounds coordinate tuple.
+        integer, intent(in) :: point(:) !! shape (d); one-based queried coordinate tuple
         integer :: lo, hi, mid, relation
 
         value = mask%default_value
@@ -330,8 +346,10 @@ contains
     end function mask_lookup_validated
 
     logical function coo_nd_bool_get(mask, point, status) result(value)
+        !! Return membership, including the uniform background at unstored coordinates.
+        !! d=size(mask%shape)>=1 for valid input; size(point)=d; all coordinates are within their axes.
         type(coo_nd_bool_mask), intent(in) :: mask !! Boolean mask.
-        integer, intent(in) :: point(:) !! One-based coordinate tuple.
+        integer, intent(in) :: point(:) !! shape (d); one-based queried coordinate tuple
         integer, intent(out), optional :: status !! Operation status.
 
         value = .false.
@@ -344,6 +362,7 @@ contains
     end function coo_nd_bool_get
 
     function coo_nd_bool_count_true(mask, status) result(ntrue)
+        !! Count true logical coordinates with checked signed-int64 grid arithmetic.
         type(coo_nd_bool_mask), intent(in) :: mask !! Boolean mask.
         integer, intent(out), optional :: status !! Reject total count exceeding int64.
         integer(int64) :: ntrue !! True count or -1 on invalid input / 64-bit overflow.
@@ -372,6 +391,7 @@ contains
     end function coo_nd_bool_count_true
 
     pure logical function predicate(value,op,threshold) result(match)
+        !! Evaluate one supported scalar comparison against a finite real value.
         real(dp), intent(in) :: value !! Summed COO coordinate value.
         character(*), intent(in) :: op !! Comparison operator.
         real(dp), intent(in) :: threshold !! Comparison threshold.
@@ -397,6 +417,7 @@ contains
     end function predicate
 
     function coo_nd_bool_compare_scalar(a,op,threshold,status,max_exceptions) result(mask)
+        !! Compare aggregated real entries, preserving an implicit true or false background.
         type(coo_nd_array), intent(in) :: a !! Real COO array, possibly with duplicates/zeros.
         character(*), intent(in) :: op !! One of >, >=, <, <=, ==, /=, abs>.
         real(dp), intent(in) :: threshold !! Finite scalar threshold.
@@ -442,6 +463,7 @@ contains
     end function coo_nd_bool_compare_scalar
 
     function coo_nd_bool_filter(a,mask,status,max_nnz) result(b)
+        !! Retain real COO contributions selected by a same-shaped Boolean mask.
         type(coo_nd_array), intent(in) :: a !! Real COO source; duplicates and zeros preserved.
         type(coo_nd_bool_mask), intent(in) :: mask !! Boolean mask with matching shape.
         integer, intent(out), optional :: status !! Operation status.

@@ -28,8 +28,11 @@ module scifort_sparse_constructors
 contains
 
     function csr_diags_array(diagonals, offsets, n_rows, n_cols, status) result(a)
-        type(sparse_diagonal), intent(in) :: diagonals(:) !! Ragged, unpadded diagonal arrays.
-        integer, intent(in) :: offsets(:) !! Column-minus-row offsets; must be distinct.
+        !! Assemble canonical CSR from ragged unpadded diagonal records and distinct offsets.
+        !! d=size(offsets)>=1; size(diagonals)=d; offsets are distinct and every record has allocated finite values.
+        !! Explicit n_rows and n_cols must be supplied together; each diagonal length must match the selected or inferred shape.
+        type(sparse_diagonal), intent(in) :: diagonals(:) !! shape (d); ragged complete diagonal records
+        integer, intent(in) :: offsets(:) !! shape (d); distinct column-minus-row offsets
         integer, intent(in), optional :: n_rows !! Explicit number of rows; requires n_cols.
         integer, intent(in), optional :: n_cols !! Explicit number of columns; requires n_rows.
         integer, intent(out), optional :: status !! sparse_success or sparse_invalid_input.
@@ -103,13 +106,17 @@ contains
     ! first, so invalid arguments or construction failures do not alter state.
     ! The PRNG is SciFort's MRG32k3a; it does not duplicate NumPy's bit stream.
     function csr_random(n_rows, n_cols, density, state, status, distribution, data_values) result(a)
+        !! Sample unique matrix positions and finite stored values using explicit transactional RNG state.
+        !! n is the native ties-to-even rounded binary64 product density*(n_rows*n_cols), or the exact full count at density=1.
+        !! The selected count must fit default integer; RNG state is committed only after successful construction.
         integer, intent(in) :: n_rows !! Matrix rows, nonnegative.
         integer, intent(in) :: n_cols !! Matrix columns, nonnegative.
         real(dp), intent(in) :: density !! Fraction of stored positions in [0, 1].
         type(rng_state), intent(inout) :: state !! Explicit RNG, committed only on success.
         integer, intent(out), optional :: status !! sparse_success or sparse_invalid_input.
         character(len=*), intent(in), optional :: distribution !! 'uniform' (default) or 'normal'.
-        real(dp), intent(in), optional :: data_values(:) !! Optional explicit stored values, size nnz.
+        real(dp), intent(in), optional :: data_values(:) !! shape (n) when present; finite stored values replacing random-value
+        !! draws
         type(csr_matrix) :: a
         type(rng_state) :: work
         integer(int64), allocatable :: choices(:), table(:)
@@ -197,6 +204,7 @@ contains
     end function csr_random
 
     function csr_rand(n_rows, n_cols, density, state, status) result(a)
+        !! Construct uniform-valued random CSR storage using the shared random constructor.
         integer, intent(in) :: n_rows !! Matrix rows, nonnegative.
         integer, intent(in) :: n_cols !! Matrix columns, nonnegative.
         real(dp), intent(in) :: density !! Fraction of stored positions in [0, 1].
@@ -214,6 +222,7 @@ contains
     ! directly to a coordinate when the logical matrix is exceptionally large.
     ! Every product of two default integer matrix dimensions is below 2**62.
     function sparse_random_below(state, bound) result(value)
+        !! Draw an unbiased bounded integer using explicit RNG state and rejection sampling.
         type(rng_state), intent(inout) :: state !! RNG advanced by two or more uniforms.
         integer(int64), intent(in) :: bound !! Positive exclusive upper bound, <= 2**62.
         integer(int64) :: value
@@ -232,7 +241,9 @@ contains
     end function sparse_random_below
 
     pure logical function sparse_hash_contains(table, key) result(found)
-        integer(int64), intent(in) :: table(:) !! Open-addressed set; -1 is empty.
+        !! Look up a sampled linear index in an open-addressed set.
+        !! c=size(table)>=1; an empty slot must exist unless the queried key is already stored.
+        integer(int64), intent(in) :: table(:) !! shape (c); nonnegative keys with -1 marking empty slots
         integer(int64), intent(in) :: key !! Nonnegative linear coordinate.
         integer :: slot, capacity
 
@@ -253,7 +264,9 @@ contains
     end function sparse_hash_contains
 
     subroutine sparse_hash_insert(table, key)
-        integer(int64), intent(inout) :: table(:) !! Hash set to extend.
+        !! Insert a sampled linear index into an open-addressed set.
+        !! c=size(table)>=1; an empty slot must exist unless the queried key is already stored.
+        integer(int64), intent(inout) :: table(:) !! shape (c); nonnegative keys with -1 marking empty slots
         integer(int64), intent(in) :: key !! A distinct nonnegative key.
         integer :: slot, capacity
 

@@ -34,8 +34,10 @@ module scifort_sparse_coo_nd_bool_reduce
 contains
 
     pure integer function point_compare(a,b) result(relation)
-        integer, intent(in) :: a(:) !! First one-based coordinate.
-        integer, intent(in) :: b(:) !! Second one-based coordinate.
+        !! Compare coordinate tuples lexicographically using the first tuple length.
+        !! d=size(a)>=0; p=size(b)>=d; only the aligned prefix is compared.
+        integer, intent(in) :: a(:) !! shape (d); first coordinate tuple
+        integer, intent(in) :: b(:) !! shape (p); paired coordinate tuple; p>=d
         integer :: ax
 
         relation = 0
@@ -51,6 +53,7 @@ contains
     end function point_compare
 
     pure logical function valid_coo_nd_bool_count_array(a) result(ok)
+        !! Validate sparse dimensions, allocation, ordering and representation-specific value invariants.
         type(coo_nd_bool_count_array), intent(in) :: a !! Candidate count array.
         integer :: ax, k
 
@@ -74,8 +77,10 @@ contains
     end function valid_coo_nd_bool_count_array
 
     integer(int64) function coo_nd_bool_count_get(a, point, status) result(value)
+        !! Read the exact int64 count at a valid coordinate, including the uniform background.
+        !! d=size(a%shape)>=1 for valid input; size(point)=d; coordinates are in bounds.
         type(coo_nd_bool_count_array), intent(in) :: a !! Sparse int64 count array.
-        integer, intent(in) :: point(:) !! One-based coordinate in the output shape.
+        integer, intent(in) :: point(:) !! shape (d); one-based queried coordinate tuple
         integer, intent(out), optional :: status !! Status code.
         integer :: lo, hi, mid, relation
 
@@ -106,8 +111,10 @@ contains
     ! broadcast to extent zero (the result is empty). No operation is
     ! permitted to silently truncate an axis or remove a leading axis.
     function coo_nd_bool_broadcast_to(a, target_shape, status, max_exceptions) result(out)
+        !! Replicate exception coordinates over compatible target axes while preserving the background.
+        !! r=size(target_shape)>=size(a%shape)>=1; trailing axes must be broadcast-compatible.
         type(coo_nd_bool_mask), intent(in) :: a !! Source sparse Boolean mask.
-        integer, intent(in) :: target_shape(:) !! Requested output dimensions.
+        integer, intent(in) :: target_shape(:) !! shape (r); nonnegative target axis lengths
         integer, intent(out), optional :: status !! Status code.
         integer(int64), intent(in), optional :: max_exceptions !! Exception expansion cap.
         type(coo_nd_bool_mask) :: out
@@ -186,8 +193,10 @@ contains
     ! Resolve common target shape. The right-aligned axes must either agree,
     ! or one of the extents must be one; 1 and 0 broadcast to 0.
     function common_broadcast_shape(a,b,ok) result(shape)
-        integer, intent(in) :: a(:) !! First shape.
-        integer, intent(in) :: b(:) !! Second shape.
+        !! Find a compatible trailing-aligned target shape without materializing data.
+        !! da=size(a)>=0, db=size(b)>=0; the allocated result has length max(da,db).
+        integer, intent(in) :: a(:) !! shape (da); first nonnegative axis lengths
+        integer, intent(in) :: b(:) !! shape (db); second nonnegative axis lengths
         logical, intent(out) :: ok !! Whether shapes are broadcast-compatible.
         integer, allocatable :: shape(:)
         integer :: rank, ax, ia, ib, ea, eb
@@ -214,6 +223,7 @@ contains
     end function common_broadcast_shape
 
     function broadcast_binary(a,b,operation,status,max_exceptions) result(out)
+        !! Broadcast compatible Boolean masks and apply the selected set operation.
         type(coo_nd_bool_mask), intent(in) :: a !! First mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Second mask.
         integer, intent(in) :: operation !! 1=AND, 2=OR, 3=XOR, 4=difference.
@@ -255,6 +265,7 @@ contains
     end function broadcast_binary
 
     function coo_nd_bool_and_broadcast(a,b,status,max_exceptions) result(out)
+        !! Broadcast and intersect two sparse Boolean masks.
         type(coo_nd_bool_mask), intent(in) :: a !! First mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Second mask.
         integer, intent(out), optional :: status !! Status code.
@@ -265,6 +276,7 @@ contains
     end function coo_nd_bool_and_broadcast
 
     function coo_nd_bool_or_broadcast(a,b,status,max_exceptions) result(out)
+        !! Broadcast and unite two sparse Boolean masks.
         type(coo_nd_bool_mask), intent(in) :: a !! First mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Second mask.
         integer, intent(out), optional :: status !! Status code.
@@ -275,6 +287,7 @@ contains
     end function coo_nd_bool_or_broadcast
 
     function coo_nd_bool_xor_broadcast(a,b,status,max_exceptions) result(out)
+        !! Broadcast and take the symmetric difference of Boolean masks.
         type(coo_nd_bool_mask), intent(in) :: a !! First mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Second mask.
         integer, intent(out), optional :: status !! Status code.
@@ -285,6 +298,7 @@ contains
     end function coo_nd_bool_xor_broadcast
 
     function coo_nd_bool_difference_broadcast(a,b,status,max_exceptions) result(out)
+        !! Broadcast and subtract Boolean masks using bounded exception expansion.
         type(coo_nd_bool_mask), intent(in) :: a !! First mask.
         type(coo_nd_bool_mask), intent(in) :: b !! Second mask.
         integer, intent(out), optional :: status !! Status code.
@@ -297,7 +311,9 @@ contains
     ! A rank-one reduction without keepdims is stored in shape [1], since
     ! N-D COO requires positive rank. For rank >=2, default is rank - 1.
     function reduced_shape(shape,axis,keepdims) result(dims)
-        integer, intent(in) :: shape(:) !! Original shape.
+        !! Construct reduced dimensions while retaining the positive-rank representation.
+        !! d=size(shape)>=1; 1<=axis<=d; rank-one reduction without keepdims retains shape [1].
+        integer, intent(in) :: shape(:) !! shape (d); nonnegative source axis lengths
         integer, intent(in) :: axis !! Fortran 1-based reduced axis.
         logical, intent(in) :: keepdims !! Retain singleton axis.
         integer, allocatable :: dims(:)
@@ -315,6 +331,7 @@ contains
     end function reduced_shape
 
     function coo_nd_bool_count_axis(mask,axis,status,keepdims,max_exceptions) result(out)
+        !! Count true coordinates along one axis into an exact sparse int64 count record.
         type(coo_nd_bool_mask), intent(in) :: mask !! Source Boolean mask.
         integer, intent(in) :: axis !! Reduced axis (1-based).
         integer, intent(out), optional :: status !! Status code.
@@ -374,6 +391,7 @@ contains
     end function coo_nd_bool_count_axis
 
     function reduce_bool_axis(mask,axis,want_all,status,keepdims,max_exceptions) result(out)
+        !! Convert exact axis counts into sparse any/all membership masks.
         type(coo_nd_bool_mask), intent(in) :: mask !! Source Boolean mask.
         integer, intent(in) :: axis !! Reduced axis (1-based).
         logical, intent(in) :: want_all !! True for ALL, false for ANY.
@@ -428,6 +446,7 @@ contains
     end function reduce_bool_axis
 
     function coo_nd_bool_any_axis(mask,axis,status,keepdims,max_exceptions) result(out)
+        !! Reduce one axis by logical any, preserving a sparse Boolean background.
         type(coo_nd_bool_mask), intent(in) :: mask !! Source mask.
         integer, intent(in) :: axis !! Reduced one-based axis.
         integer, intent(out), optional :: status !! Status code.
@@ -439,6 +458,7 @@ contains
     end function coo_nd_bool_any_axis
 
     function coo_nd_bool_all_axis(mask,axis,status,keepdims,max_exceptions) result(out)
+        !! Reduce one axis by logical all, preserving a sparse Boolean background.
         type(coo_nd_bool_mask), intent(in) :: mask !! Source mask.
         integer, intent(in) :: axis !! Reduced one-based axis.
         integer, intent(out), optional :: status !! Status code.
@@ -452,6 +472,7 @@ contains
     ! Determine whether every coordinate is an exception without computing
     ! the full shape product; it may be greater than huge(int64).
     pure logical function every_point_is_exception(mask) result(complete)
+        !! Determine whether the exception count exhausts the checked logical grid.
         type(coo_nd_bool_mask), intent(in) :: mask !! Already validated mask.
         integer(int64) :: total, n
         integer :: axis
@@ -468,6 +489,7 @@ contains
     end function every_point_is_exception
 
     logical function coo_nd_bool_any(mask,status) result(value)
+        !! Test whether at least one logical grid coordinate is true.
         type(coo_nd_bool_mask), intent(in) :: mask !! Source mask.
         integer, intent(out), optional :: status !! Status code.
 
@@ -485,6 +507,7 @@ contains
     end function coo_nd_bool_any
 
     logical function coo_nd_bool_all(mask,status) result(value)
+        !! Test whether every logical grid coordinate is true.
         type(coo_nd_bool_mask), intent(in) :: mask !! Source mask.
         integer, intent(out), optional :: status !! Status code.
 

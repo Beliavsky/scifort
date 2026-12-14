@@ -33,7 +33,9 @@ module scifort_sparse_laplacian_nd
 contains
 
     function laplacian_nd(grid_shape, boundary_conditions, status) result(op)
-        integer, intent(in) :: grid_shape(:) !! Positive grid dimensions; last axis varies fastest.
+        !! Construct a validated matrix-free grid Laplacian for the selected boundary condition.
+        !! d=size(grid_shape)>=1; all extents are positive and the checked grid product fits below huge(0).
+        integer, intent(in) :: grid_shape(:) !! shape (d); positive grid extents; final axis varies fastest
         character(len=*), intent(in), optional :: boundary_conditions !! 'neumann' (default), 'dirichlet', or 'periodic'.
         integer, intent(out), optional :: status !! Zero on success, invalid-input otherwise.
         type(laplacian_nd_operator) :: op
@@ -72,6 +74,7 @@ contains
     end function laplacian_nd
 
     pure logical function valid_laplacian_nd(op) result(ok)
+        !! Validate grid dimensions, the boundary code and the cached grid-point count.
         type(laplacian_nd_operator), intent(in) :: op !! Candidate operator.
         integer :: j, d
         integer(int64) :: total
@@ -97,8 +100,10 @@ contains
     end function valid_laplacian_nd
 
     subroutine laplacian_nd_shape(op, shape, size_total, status)
+        !! Allocate a copied grid-shape vector and report the total grid-point count.
+        !! d is the positive grid rank retained by the valid operator; allocated output length is d.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
-        integer, allocatable, intent(out) :: shape(:) !! Grid shape, in C order.
+        integer, allocatable, intent(out) :: shape(:) !! shape (d) on success; copied grid extents in C axis order
         integer, intent(out) :: size_total !! Number of grid points.
         integer, intent(out), optional :: status !! Zero on success.
 
@@ -112,9 +117,11 @@ contains
     end subroutine laplacian_nd_shape
 
     subroutine laplacian_nd_matvec(op, x, y, status)
+        !! Apply grid second differences to a finite vector without building a matrix.
+        !! n=op%n>=1 for a valid operator; size(x)=n; allocated output length is n on success.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized Laplacian.
-        real(dp), intent(in) :: x(:) !! Finite vector of length product(grid_shape).
-        real(dp), allocatable, intent(out) :: y(:) !! Matrix-free Laplacian times x.
+        real(dp), intent(in) :: x(:) !! shape (n); finite dense right-hand vector
+        real(dp), allocatable, intent(out) :: y(:) !! shape (n) on success; grid operator times x
         integer, intent(out), optional :: status !! Zero on success.
         integer :: i, j, n_axis, stride, coordinate
 
@@ -150,9 +157,11 @@ contains
     end subroutine laplacian_nd_matvec
 
     subroutine laplacian_nd_matmat(op, x, y, status)
+        !! Apply the grid operator independently to each finite dense column.
+        !! n=op%n>=1, k=size(x,2)>=0; size(x,1)=n; the allocated result has shape (n,k).
         type(laplacian_nd_operator), intent(in) :: op !! Initialized Laplacian.
-        real(dp), intent(in) :: x(:,:) !! Finite matrix with product(grid_shape) rows.
-        real(dp), allocatable, intent(out) :: y(:,:) !! Operator applied independently to each column.
+        real(dp), intent(in) :: x(:,:) !! shape (n,k); finite dense right factor
+        real(dp), allocatable, intent(out) :: y(:,:) !! shape (n,k) on success; independent column products
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: column(:)
         integer :: k
@@ -171,6 +180,7 @@ contains
     end subroutine laplacian_nd_matmat
 
     function laplacian_nd_tocsr(op, status) result(a)
+        !! Assemble the same grid operator in canonical CSR storage.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
         integer, intent(out), optional :: status !! Zero on success.
         type(csr_matrix) :: a
@@ -217,6 +227,7 @@ contains
         end if
     contains
         subroutine add(row,col,value)
+            !! Append one coordinate contribution to the preallocated operator assembly buffers.
             integer, intent(in) :: row !! One-based row.
             integer, intent(in) :: col !! One-based column.
             real(dp), intent(in) :: value !! Entry to accumulate.
@@ -228,8 +239,10 @@ contains
     end function laplacian_nd_tocsr
 
     subroutine laplacian_nd_eigenvalues(op, eigenvalues, status, m)
+        !! Return ascending analytic eigenvalues, optionally restricted to the largest modes.
+        !! n=op%n>=1; k=m when present, otherwise n; valid requests satisfy 1<=k<=n.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
-        real(dp), allocatable, intent(out) :: eigenvalues(:) !! Ascending; m selects m largest eigenvalues, like SciPy.
+        real(dp), allocatable, intent(out) :: eigenvalues(:) !! shape (k) on success; ascending selected largest eigenvalues
         integer, intent(out), optional :: status !! Zero on success.
         integer, intent(in), optional :: m !! Number of largest eigenvalues; default all.
         real(dp), allocatable :: spectrum(:)
@@ -248,8 +261,11 @@ contains
     end subroutine laplacian_nd_eigenvalues
 
     subroutine laplacian_nd_eigenvectors(op, eigenvectors, status, m)
+        !! Build orthonormal tensor eigenmodes for the selected ascending eigenvalues.
+        !! n=op%n>=1; k=m when present, otherwise n; valid requests satisfy 1<=k<=n.
         type(laplacian_nd_operator), intent(in) :: op !! Initialized grid Laplacian.
-        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! Orthonormal columns for ascending largest eigenvalues.
+        real(dp), allocatable, intent(out) :: eigenvectors(:,:) !! shape (n,k) on success; normalized eigenvectors aligned with the
+        !! selected eigenvalues
         integer, intent(out), optional :: status !! Zero on success.
         integer, intent(in), optional :: m !! Number of largest eigenpairs; default all.
         real(dp), allocatable :: spectrum(:)
@@ -282,6 +298,7 @@ contains
     end subroutine laplacian_nd_eigenvectors
 
     pure real(dp) function laplacian_1d_eigenvector(bc,n,mode,coordinate) result(phi)
+        !! Evaluate one normalized analytic one-dimensional grid eigenmode.
         integer, intent(in) :: bc !! Boundary-condition identifier.
         integer, intent(in) :: n !! Dimension length.
         integer, intent(in) :: mode !! Zero-based spectral mode.
@@ -312,9 +329,11 @@ contains
     end function laplacian_1d_eigenvector
 
     subroutine laplacian_spectrum(op,values,indices)
+        !! Compute and stably sort the full grid spectrum and corresponding mode indices.
+        !! n=op%n>=1 for a valid operator; both allocated outputs have length n.
         type(laplacian_nd_operator), intent(in) :: op !! Valid grid Laplacian.
-        real(dp), allocatable, intent(out) :: values(:) !! Sorted eigenvalues.
-        integer, allocatable, intent(out) :: indices(:) !! Original C-order spectral indices.
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n); ascending full-grid eigenvalues
+        integer, allocatable, intent(out) :: indices(:) !! shape (n); original one-based C-order spectral mode indices
         real(dp), allocatable :: scratch(:)
         integer, allocatable :: idx_scratch(:)
         real(dp) :: pi, angle
