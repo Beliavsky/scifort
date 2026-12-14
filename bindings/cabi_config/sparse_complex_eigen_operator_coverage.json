@@ -1,0 +1,346 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n",
+        "k",
+        "matvec",
+        "matvec_context",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_ncv",
+        "ncv",
+        "has_maxiter",
+        "maxiter",
+        "has_v0",
+        "v0",
+        "iterations",
+        "matvecs",
+        "residual_norms",
+        "has_norm_estimate",
+        "norm_estimate",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "callbacks": {
+        "matvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic1nc1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "which": {
+          "LI": 4,
+          "LM": 0,
+          "LR": 2,
+          "SI": 5,
+          "SM": 1,
+          "SR": 3
+        }
+      },
+      "complex_arrays": {
+        "eigenvalues": "interleaved_f64",
+        "eigenvectors": "interleaved_f64",
+        "v0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "matvecs"
+      ],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "ncv": "has_ncv",
+        "norm_estimate": "has_norm_estimate",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigs",
+      "required_optional_outputs": [
+        "iterations",
+        "matvecs"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_eigen_operator_eigs"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "k",
+        "matvec",
+        "matvec_context",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_ncv",
+        "ncv",
+        "has_maxiter",
+        "maxiter",
+        "has_v0",
+        "v0",
+        "iterations",
+        "matvecs",
+        "residual_norms",
+        "has_sigma",
+        "sigma",
+        "inverse_matvec",
+        "inverse_matvec_context",
+        "has_norm_estimate",
+        "norm_estimate",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "callbacks": {
+        "inverse_matvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "inverse_matvec_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic1nc1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "matvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic1nc1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "which": {
+          "LI": 4,
+          "LM": 0,
+          "LR": 2,
+          "SI": 5,
+          "SM": 1,
+          "SR": 3
+        }
+      },
+      "complex_arrays": {
+        "eigenvalues": "interleaved_f64",
+        "eigenvectors": "interleaved_f64",
+        "v0": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "sigma": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations",
+        "matvecs"
+      ],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "ncv": "has_ncv",
+        "norm_estimate": "has_norm_estimate",
+        "sigma": "has_sigma",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigs_shifted",
+      "required_optional_outputs": [
+        "iterations",
+        "matvecs"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_eigen_operator_eigs_shifted"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/sparse_complex_eigen_operator_bridge.f90",
+  "source_sha256": "29861c88452aac1496ccccddd65ca0d41bd88d0cc454656c24cf66cedc0fc883"
+}

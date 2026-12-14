@@ -1,0 +1,852 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "used_y2",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic2nc2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "t": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        }
+      },
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "csc_block",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_funm_csc_block"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic2nc2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "t": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        }
+      },
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "csc_vector",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_funm_csc_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "used_y2",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic2nc2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "t": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        }
+      },
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "csr_block",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_funm_csr_block"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic2nc2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "t": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        }
+      },
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "csr_vector",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_funm_csr_vector"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "b",
+        "matvec",
+        "matvec_context",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "used_y2",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic2nc2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "matvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic1nc1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "t": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_b2",
+        "n_y1",
+        "n_y2"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_b2": 0,
+        "n_y1": 0,
+        "n_y2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "operator_block",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_y2": {
+            "argument": "y",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_b2": 0,
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_funm_operator_block"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "b",
+        "matvec",
+        "matvec_context",
+        "f",
+        "f_context",
+        "y",
+        "info",
+        "has_t",
+        "t",
+        "has_rtol",
+        "rtol",
+        "has_atol",
+        "atol",
+        "has_restart_every_m",
+        "restart_every_m",
+        "has_max_restarts",
+        "max_restarts",
+        "has_assume_hermitian",
+        "assume_hermitian",
+        "cycles",
+        "products",
+        "update_norm",
+        "used_y1",
+        "native_info"
+      ],
+      "callbacks": {
+        "f": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 2
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "f_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic2nc2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "matvec": {
+          "arguments": [
+            {
+              "category": "complex",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "complex",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "matvec_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multic1nc1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "y": "interleaved_f64"
+      },
+      "complex_scalars": {
+        "t": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_b1",
+        "n_y1"
+      ],
+      "dimensions": {
+        "n_b1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "optional_scalars": {
+        "assume_hermitian": "has_assume_hermitian",
+        "atol": "has_atol",
+        "max_restarts": "has_max_restarts",
+        "restart_every_m": "has_restart_every_m",
+        "rtol": "has_rtol",
+        "t": "has_t"
+      },
+      "procedure": "operator_vector",
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_b1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_b1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_funm_operator_vector"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/sparse_complex_funm_bridge.f90",
+  "source_sha256": "afe93d52b5637f6abee3a1c03c3b15e5f83271a8920998a178ace44aa62c5b05"
+}

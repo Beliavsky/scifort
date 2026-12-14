@@ -1,3 +1,11 @@
+## 2026-12-14 - Generated complex sparse spectra and actions
+
+- Add 31 generated spectral/action entries and two shift-cache lifecycle exports.
+- Expose Hermitian/general eigenpairs, singular triplets, reusable shifted LU
+  snapshots, exponential time grids and analytic matrix-function actions.
+- Retain native completion codes, caller capacities and synchronous callback
+  cleanup/exception behavior, including copied matrix inputs during callbacks.
+
 ## 2026-12-14 - Native target and status callback forwarding
 
 - Review scalar owned `target` arguments without changing C ownership or

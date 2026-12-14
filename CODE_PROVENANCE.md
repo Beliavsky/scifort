@@ -1,3 +1,12 @@
+## Complex sparse spectral/action foreign interfaces (2026-12-14)
+
+The forwarding/C policies, shift-cache lifecycle and Python spectral/action
+facade are original MIT integration code. They call the existing native
+eigensolver, SVD and matrix-action algorithms without importing an implementation
+or changing their numerical recurrences. Existing notices remain applicable.
+NumPy/SciPy provide development-time references; their implementations are not
+copied and no runtime dependency is added.
+
 ## Native target and callback-status forwarding (2026-12-14)
 
 The scalar target-argument review, synchronous callback forwarding extension

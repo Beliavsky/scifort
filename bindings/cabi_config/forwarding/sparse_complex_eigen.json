@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg_complex_eigs.f90",
+  "native_module": "scifort_sparse_linalg_complex_eigs",
+  "module": "scifort_sparse_complex_eigen_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "eigs_csr",
+      "target": "eigs_complex",
+      "description": "Apply native eigs_complex with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Canonical square complex CSR matrix.",
+        "k": "Number of eigenpairs, 1 <= k < n.",
+        "eigenvalues": "Eigenvalues.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM,SM,LR,SR,LI,SI.",
+        "tol": "Relative true-residual tolerance.",
+        "ncv": "Search-space width.",
+        "maxiter": "Maximum explicit restart cycles.",
+        "v0": "Initial Arnoldi vector.",
+        "iterations": "Number of restart cycles.",
+        "matvecs": "Arnoldi operator applications.",
+        "residual_norms": "True original-system residuals.",
+        "used_residual_norms1": "required native output extent",
+        "sigma": "Shift in (A-sigma*I)^(-1).",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "eigs_complex_csr",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "omit_optional": {
+        "shift_cache": "This entry uses fresh native shift factors; separate cached entries accept a reusable owner."
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "eigs_csr_cached",
+      "target": "eigs_complex",
+      "description": "Apply native eigs_complex with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Canonical square complex CSR matrix.",
+        "k": "Number of eigenpairs, 1 <= k < n.",
+        "eigenvalues": "Eigenvalues.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors.",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM,SM,LR,SR,LI,SI.",
+        "tol": "Relative true-residual tolerance.",
+        "ncv": "Search-space width.",
+        "maxiter": "Maximum explicit restart cycles.",
+        "v0": "Initial Arnoldi vector.",
+        "iterations": "Number of restart cycles.",
+        "matvecs": "Arnoldi operator applications.",
+        "residual_norms": "True original-system residuals.",
+        "used_residual_norms1": "required native output extent",
+        "sigma": "Shift in (A-sigma*I)^(-1).",
+        "shift_cache": "Prepared reusable LU.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "eigs_complex_csr",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        },
+        "shift_cache": {
+          "type": "shift_complex",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "eigs_csc",
+      "target": "eigs_complex",
+      "description": "Apply native eigs_complex with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Canonical, square complex CSC matrix.",
+        "k": "Number of requested eigenpairs, 1 <= k < n.",
+        "eigenvalues": "Complex eigenvalues, length k.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM(default),SM,LR,SR,LI,SI.",
+        "tol": "Relative true-residual tolerance, >=0.",
+        "ncv": "Search-space width, k+1 .. n.",
+        "maxiter": "Maximum explicit restart cycles, >=1.",
+        "v0": "Finite nonzero initial direction (n).",
+        "iterations": "Number of restart cycles.",
+        "matvecs": "Number of sparse matrix-vector products.",
+        "residual_norms": "True residuals, length k.",
+        "used_residual_norms1": "required native output extent",
+        "sigma": "Shift; eigenvalues near sigma via LU.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "eigs_complex_csc",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "omit_optional": {
+        "shift_cache": "This entry uses fresh native shift factors; separate cached entries accept a reusable owner."
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "eigs_csc_cached",
+      "target": "eigs_complex",
+      "description": "Apply native eigs_complex with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Canonical, square complex CSC matrix.",
+        "k": "Number of requested eigenpairs, 1 <= k < n.",
+        "eigenvalues": "Complex eigenvalues, length k.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM(default),SM,LR,SR,LI,SI.",
+        "tol": "Relative true-residual tolerance, >=0.",
+        "ncv": "Search-space width, k+1 .. n.",
+        "maxiter": "Maximum explicit restart cycles, >=1.",
+        "v0": "Finite nonzero initial direction (n).",
+        "iterations": "Number of restart cycles.",
+        "matvecs": "Number of sparse matrix-vector products.",
+        "residual_norms": "True residuals, length k.",
+        "used_residual_norms1": "required native output extent",
+        "sigma": "Shift; eigenvalues near sigma via LU.",
+        "shift_cache": "Cached shifted LU.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "eigs_complex_csc",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        },
+        "shift_cache": {
+          "type": "shift_complex",
+          "access": "read",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_complex_eigen_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

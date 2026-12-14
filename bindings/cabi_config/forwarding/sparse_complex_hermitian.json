@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg_complex_eigen.f90",
+  "native_module": "scifort_sparse_linalg_complex_eigen",
+  "module": "scifort_sparse_complex_hermitian_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "eigsh_csr",
+      "target": "eigsh_complex",
+      "description": "Apply native eigsh_complex with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical complex CSR input.",
+        "k": "Requested eigenpair count, 1 <= k < n.",
+        "eigenvalues": "Real Hermitian Ritz values.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Complex Ritz vectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LA, SA, LM, SM (default LM).",
+        "tol": "Relative true-residual tolerance, default 1e-8.",
+        "ncv": "Maximum Lanczos basis, k+1..n; default min(n,max(2*k+8,24)).",
+        "v0": "Starting vector of length n.",
+        "iterations": "Sparse matvec count.",
+        "residual_norms": "True Euclidean residuals.",
+        "used_residual_norms1": "required native output extent",
+        "check_hermitian": "Verify matrix Hermitian, default true.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "eigsh_complex_csr",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "eigsh_csc",
+      "target": "eigsh_complex",
+      "description": "Apply native eigsh_complex with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical complex CSC input.",
+        "k": "Requested eigenpair count, 1 <= k < n.",
+        "eigenvalues": "Real Hermitian Ritz values.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Complex Ritz vectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LA, SA, LM, SM (default LM).",
+        "tol": "Relative true-residual tolerance, default 1e-8.",
+        "ncv": "Maximum Lanczos basis, k+1..n; default min(n,max(2*k+8,24)).",
+        "v0": "Starting vector of length n.",
+        "iterations": "Sparse matvec count.",
+        "residual_norms": "True Euclidean residuals.",
+        "used_residual_norms1": "required native output extent",
+        "check_hermitian": "Verify matrix Hermitian, default true.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "eigsh_complex_csc",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_complex_hermitian_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

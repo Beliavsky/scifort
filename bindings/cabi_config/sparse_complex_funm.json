@@ -1,0 +1,685 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_funm_bridge.f90",
+  "module": "scifort_sparse_complex_funm_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_funm",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_FUNM_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "csr_vector": {
+      "symbol": "scifort_sparse_complex_funm_csr_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native funm_multiply_krylov_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSR matrix.",
+        "b": "Right hand vector, length a%n_rows.",
+        "f": "Projected matrix function.",
+        "y": "Approximation to f(t*A)*b.",
+        "used_y1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Complex scalar multiplier, default 1.",
+        "rtol": "Relative update tolerance, default 1e-6.",
+        "atol": "Absolute update tolerance, default 0.",
+        "restart_every_m": "Krylov vectors/cycle; default min(n,20).",
+        "max_restarts": "Maximum cycles, default 20.",
+        "assume_hermitian": "A is Hermitian; use Lanczos.",
+        "cycles": "Number of completed Arnoldi cycles.",
+        "products": "Number of A*x operations.",
+        "update_norm": "Norm of last correction.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "f_context": "borrowed callback context; may be null",
+        "has_t": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_restart_every_m": "zero absent; one present",
+        "has_max_restarts": "zero absent; one present",
+        "has_assume_hermitian": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_arrays_multic2nc2t_status",
+          "signature": "arrays_to_arrays",
+          "context": "f_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "callback_input_handles": [
+        "a"
+      ],
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "t": "has_t",
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "restart_every_m": "has_restart_every_m",
+        "max_restarts": "has_max_restarts",
+        "assume_hermitian": "has_assume_hermitian"
+      },
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ]
+    },
+    "csr_block": {
+      "symbol": "scifort_sparse_complex_funm_csr_block",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native funm_multiply_krylov_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square CSR input.",
+        "b": "Dense RHS block, (n,nrhs).",
+        "f": "Dense function evaluator.",
+        "y": "f(t*A)*b.",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Complex multiplier.",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "restart_every_m": "Local Krylov size.",
+        "max_restarts": "Maximum cycles per RHS.",
+        "assume_hermitian": "Hermitian A assumed.",
+        "cycles": "Sum of completed cycles across RHS.",
+        "products": "Total A*x calls across RHS.",
+        "update_norm": "Largest last correction among RHS.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "f_context": "borrowed callback context; may be null",
+        "has_t": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_restart_every_m": "zero absent; one present",
+        "has_max_restarts": "zero absent; one present",
+        "has_assume_hermitian": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        }
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_arrays_multic2nc2t_status",
+          "signature": "arrays_to_arrays",
+          "context": "f_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "callback_input_handles": [
+        "a"
+      ],
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "t": "has_t",
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "restart_every_m": "has_restart_every_m",
+        "max_restarts": "has_max_restarts",
+        "assume_hermitian": "has_assume_hermitian"
+      },
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ]
+    },
+    "csc_vector": {
+      "symbol": "scifort_sparse_complex_funm_csc_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native funm_multiply_krylov_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical complex CSC matrix.",
+        "b": "Right hand vector.",
+        "f": "Matrix-function callback.",
+        "y": "f(t*A)*b approximation.",
+        "used_y1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Complex multiplier, default 1.",
+        "rtol": "Relative update tolerance.",
+        "atol": "Absolute update tolerance.",
+        "restart_every_m": "Krylov vectors per cycle.",
+        "max_restarts": "Maximum cycles.",
+        "assume_hermitian": "Hermitian A assumed.",
+        "cycles": "Number of completed cycles.",
+        "products": "A*x count.",
+        "update_norm": "Last update magnitude.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "f_context": "borrowed callback context; may be null",
+        "has_t": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_restart_every_m": "zero absent; one present",
+        "has_max_restarts": "zero absent; one present",
+        "has_assume_hermitian": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_arrays_multic2nc2t_status",
+          "signature": "arrays_to_arrays",
+          "context": "f_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "callback_input_handles": [
+        "a"
+      ],
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "t": "has_t",
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "restart_every_m": "has_restart_every_m",
+        "max_restarts": "has_max_restarts",
+        "assume_hermitian": "has_assume_hermitian"
+      },
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ]
+    },
+    "csc_block": {
+      "symbol": "scifort_sparse_complex_funm_csc_block",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native funm_multiply_krylov_complex with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Square CSC input.",
+        "b": "RHS block.",
+        "f": "Dense function evaluator.",
+        "y": "Result block.",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Complex multiplier.",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "restart_every_m": "Local Krylov size.",
+        "max_restarts": "Maximum cycles per RHS.",
+        "assume_hermitian": "Hermitian A assumed.",
+        "cycles": "Sum of cycles.",
+        "products": "Total A*x calls.",
+        "update_norm": "Largest last update.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "f_context": "borrowed callback context; may be null",
+        "has_t": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_restart_every_m": "zero absent; one present",
+        "has_max_restarts": "zero absent; one present",
+        "has_assume_hermitian": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        }
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_arrays_multic2nc2t_status",
+          "signature": "arrays_to_arrays",
+          "context": "f_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "callback_input_handles": [
+        "a"
+      ],
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "t": "has_t",
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "restart_every_m": "has_restart_every_m",
+        "max_restarts": "has_max_restarts",
+        "assume_hermitian": "has_assume_hermitian"
+      },
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ]
+    },
+    "operator_vector": {
+      "symbol": "scifort_sparse_complex_funm_operator_vector",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native funm_multiply_krylov_complex_operator with caller-owned sparse storage.",
+      "argument_docs": {
+        "n": "Nonnegative matrix order.",
+        "b": "Finite vector with n entries.",
+        "matvec": "A*x; status=0 on success.",
+        "f": "f(H) evaluator for small H.",
+        "y": "f(t*A)*b approximation.",
+        "used_y1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Complex scale, default (1,0).",
+        "rtol": "Relative update tolerance, default 1e-6.",
+        "atol": "Absolute update tolerance, default 0.",
+        "restart_every_m": "Maximum basis columns/cycle.",
+        "max_restarts": "Maximum cycles, default 20.",
+        "assume_hermitian": "A Hermitian (not t*A); default false.",
+        "cycles": "Finished Arnoldi cycles.",
+        "products": "Matvec calls, including failed calls.",
+        "update_norm": "Norm of last correction.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "matvec_context": "borrowed callback context; may be null",
+        "f_context": "borrowed callback context; may be null",
+        "has_t": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_restart_every_m": "zero absent; one present",
+        "has_max_restarts": "zero absent; one present",
+        "has_assume_hermitian": "zero absent; one present"
+      },
+      "callbacks": {
+        "matvec": {
+          "interface": "fb_arrays_multic1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "f": {
+          "interface": "fb_arrays_multic2nc2t_status",
+          "signature": "arrays_to_arrays",
+          "context": "f_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "t": "has_t",
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "restart_every_m": "has_restart_every_m",
+        "max_restarts": "has_max_restarts",
+        "assume_hermitian": "has_assume_hermitian"
+      },
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ]
+    },
+    "operator_block": {
+      "symbol": "scifort_sparse_complex_funm_operator_block",
+      "dimensions": [
+        {
+          "name": "n_b1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b2",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native funm_multiply_krylov_complex_operator with caller-owned sparse storage.",
+      "argument_docs": {
+        "n": "Matrix-free operator order.",
+        "b": "Input RHS block, shape (n,nrhs).",
+        "matvec": "Callback for A*x.",
+        "f": "Dense projected matrix function.",
+        "y": "Computed f(t*A)*b.",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Complex argument scale.",
+        "rtol": "Relative tolerance.",
+        "atol": "Absolute tolerance.",
+        "restart_every_m": "Local Krylov size.",
+        "max_restarts": "Max cycles per RHS.",
+        "assume_hermitian": "Hermitian operator assumed.",
+        "cycles": "Sum of cycles across RHS.",
+        "products": "Total matvec calls.",
+        "update_norm": "Largest last update.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "matvec_context": "borrowed callback context; may be null",
+        "f_context": "borrowed callback context; may be null",
+        "has_t": "zero absent; one present",
+        "has_rtol": "zero absent; one present",
+        "has_atol": "zero absent; one present",
+        "has_restart_every_m": "zero absent; one present",
+        "has_max_restarts": "zero absent; one present",
+        "has_assume_hermitian": "zero absent; one present"
+      },
+      "callbacks": {
+        "matvec": {
+          "interface": "fb_arrays_multic1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "f": {
+          "interface": "fb_arrays_multic2nc2t_status",
+          "signature": "arrays_to_arrays",
+          "context": "f_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "logical_inputs": {
+        "assume_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "optional_scalars": {
+        "t": "has_t",
+        "rtol": "has_rtol",
+        "atol": "has_atol",
+        "restart_every_m": "has_restart_every_m",
+        "max_restarts": "has_max_restarts",
+        "assume_hermitian": "has_assume_hermitian"
+      },
+      "required_optional_outputs": [
+        "cycles",
+        "products",
+        "update_norm"
+      ]
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {
+    "n_b1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_b2": "explicit buffer extent",
+    "n_y2": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_funm_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_funm.h",
+    "coverage": "bindings/cabi_config/sparse_complex_funm_coverage.json",
+    "shape_documentation": "docs/sparse_complex_funm_shapes.md"
+  }
+}

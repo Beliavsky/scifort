@@ -242,6 +242,27 @@
           "type": "csr_complex_matrix"
         }
       ]
+    },
+    "shift_complex": {
+      "source": "src/sparse_linalg_complex_eigs.f90",
+      "module": "scifort_sparse_linalg_complex_eigs",
+      "type": "complex_eigs_shift_cache",
+      "create": "shift_complex_create",
+      "destroy": "shift_complex_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/sparse_linalg_complex_direct.f90",
+          "module": "scifort_sparse_linalg_complex_direct",
+          "type": "splu_complex_factor"
+        },
+        {
+          "source": "src/sparse_complex.f90",
+          "module": "scifort_sparse_complex",
+          "type": "csr_complex_matrix"
+        }
+      ]
     }
   },
   "output": "src/c_api/generated/sparse_ownership.f90"

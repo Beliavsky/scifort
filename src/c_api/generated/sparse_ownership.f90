@@ -23,6 +23,7 @@ module scifort_sparse_ownership
     use scifort_sparse_solver_state, only: fb_owned_type_recycle => sparse_recycle_state
     use scifort_sparse_linalg_complex_direct, only: fb_owned_type_lu_complex => splu_complex_factor
     use scifort_sparse_complex_ilu, only: fb_owned_type_ilu_complex => complex_ilu0_factor
+    use scifort_sparse_linalg_complex_eigs, only: fb_owned_type_shift_complex => complex_eigs_shift_cache
     implicit none
     private
     public :: bool_count_create
@@ -74,6 +75,7 @@ module scifort_sparse_ownership
     public :: fb_owned_box_lu
     public :: fb_owned_box_lu_complex
     public :: fb_owned_box_recycle
+    public :: fb_owned_box_shift_complex
     public :: fb_owned_type_bool_count
     public :: fb_owned_type_bool_mask
     public :: fb_owned_type_bsr
@@ -95,6 +97,7 @@ module scifort_sparse_ownership
     public :: fb_owned_type_lu
     public :: fb_owned_type_lu_complex
     public :: fb_owned_type_recycle
+    public :: fb_owned_type_shift_complex
     public :: ilu_complex_create
     public :: ilu_complex_destroy
     public :: ilu_create
@@ -109,6 +112,8 @@ module scifort_sparse_ownership
     public :: lu_destroy
     public :: recycle_create
     public :: recycle_destroy
+    public :: shift_complex_create
+    public :: shift_complex_destroy
     type :: fb_owned_box_csr
         type(fb_owned_type_csr), allocatable :: value
     end type fb_owned_box_csr
@@ -172,6 +177,9 @@ module scifort_sparse_ownership
     type :: fb_owned_box_ilu_complex
         type(fb_owned_type_ilu_complex), allocatable :: value
     end type fb_owned_box_ilu_complex
+    type :: fb_owned_box_shift_complex
+        type(fb_owned_type_shift_complex), allocatable :: value
+    end type fb_owned_box_shift_complex
 contains
     recursive subroutine csr_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -803,4 +811,34 @@ contains
         end if
         status=0
     end subroutine ilu_complex_destroy
+    recursive subroutine shift_complex_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_shift_complex), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine shift_complex_create
+    recursive subroutine shift_complex_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_shift_complex), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine shift_complex_destroy
 end module scifort_sparse_ownership

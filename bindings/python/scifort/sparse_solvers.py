@@ -276,7 +276,16 @@ class SparseSolvers:
             extents['n_x2'] = array.shape[1]
         return _solution(getattr(self._groups['sparse_direct'], name)(h, array, **extents, **options))
 
+    def eigsh(self, a, k, **options):
+        return self.eigen('eigsh', a, k, **options)
+
+    def eigs(self, a, k, **options):
+        return self.eigen('eigs', a, k, **options)
+
     def eigen(self, method, a, k, **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            from .sparse_complex_actions import ComplexSparseActions
+            return ComplexSparseActions(self._groups).eigen(method, a, k, **options)
         if method not in ('eigsh', 'eigsh_lanczos', 'eigs', 'eigs_arnoldi'):
             raise ValueError('unsupported eigenvalue solver')
         h = _matrix(a)
@@ -292,6 +301,9 @@ class SparseSolvers:
                                   ('eigenvalues', 'eigenvectors', 'native_info') and not n.startswith('used_')})
 
     def svds(self, a, k, **options):
+        if isinstance(a, SparseMatrix) and a._label in ('csr_complex', 'csc_complex'):
+            from .sparse_complex_actions import ComplexSparseActions
+            return ComplexSparseActions(self._groups).svds(a, k, **options)
         h = _matrix(a)
         if isinstance(k, (bool, np.bool_)) or not isinstance(k, (int, np.integer)) or not 1 <= k <= min(a.shape):
             raise ValueError('triplet count must satisfy 1 <= k <= min(matrix shape)')
@@ -345,6 +357,30 @@ class SparseSolvers:
         from .sparse import Sparse
         return Sparse(self._groups)._owned('matrix_power_'+a._label, a._label,
             a._handle, power, group='sparse_matrix_functions')
+
+    def shift_cache(self, a, sigma):
+        from .sparse_complex_actions import ComplexSparseActions
+        return ComplexSparseActions(self._groups).shift_cache(a, sigma)
+
+    def eigs_operator(self, n, k, matvec, **options):
+        from .sparse_complex_actions import ComplexSparseActions
+        return ComplexSparseActions(self._groups).eigen_operator(n, k, matvec, **options)
+
+    def expm_multiply(self, a, b, **options):
+        from .sparse_complex_actions import ComplexSparseActions
+        return ComplexSparseActions(self._groups).expm_multiply(a, b, **options)
+
+    def expm_multiply_operator(self, n, b, matvec, norm_bound, **options):
+        from .sparse_complex_actions import ComplexSparseActions
+        return ComplexSparseActions(self._groups).expm_multiply_operator(n, b, matvec, norm_bound, **options)
+
+    def funm_multiply(self, a, b, f, **options):
+        from .sparse_complex_actions import ComplexSparseActions
+        return ComplexSparseActions(self._groups).funm_multiply(a, b, f, **options)
+
+    def funm_multiply_operator(self, n, b, matvec, f, **options):
+        from .sparse_complex_actions import ComplexSparseActions
+        return ComplexSparseActions(self._groups).funm_multiply_operator(n, b, matvec, f, **options)
 
     def inv(self, a, **options):
         _matrix(a, ('csr', 'csc'))

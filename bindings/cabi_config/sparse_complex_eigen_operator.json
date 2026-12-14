@@ -1,0 +1,288 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_eigen_operator_bridge.f90",
+  "module": "scifort_sparse_complex_eigen_operator_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_eigen_operator",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_EIGEN_OPERATOR_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "eigs": {
+      "symbol": "scifort_sparse_complex_eigen_operator_eigs",
+      "dimensions": [
+        {
+          "name": "n_eigenvalues1",
+          "minimum": 0
+        },
+        {
+          "name": "n_eigenvectors1",
+          "minimum": 0
+        },
+        {
+          "name": "n_eigenvectors2",
+          "minimum": 0
+        },
+        {
+          "name": "n_v01",
+          "minimum": 0
+        },
+        {
+          "name": "n_residual_norms1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native eigs_complex_operator with caller-owned sparse storage.",
+      "argument_docs": {
+        "n": "Dimension of the square operator, at least 2.",
+        "k": "Requested eigenpairs, 1 <= k < n.",
+        "matvec": "Applies original A (x,y,info).",
+        "eigenvalues": "Eigenvalues, length k on valid input.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM,SM,LR,SR,LI,SI.",
+        "tol": "Scaled true-residual tolerance, >=0.",
+        "ncv": "Arnoldi basis width, k+1..n.",
+        "maxiter": "Maximum restart cycles.",
+        "v0": "Finite nonzero initial direction.",
+        "iterations": "Number of Arnoldi cycles.",
+        "matvecs": "Count of Arnoldi operator calls.",
+        "residual_norms": "Original-system residual norms.",
+        "used_residual_norms1": "required native output extent",
+        "norm_estimate": "Known estimate/bound on ||A||, default 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "matvec_context": "borrowed callback context; may be null",
+        "has_which": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_ncv": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_norm_estimate": "zero absent; one present",
+        "has_v0": "zero absent; one present"
+      },
+      "callbacks": {
+        "matvec": {
+          "interface": "fb_arrays_multic1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "character_inputs": {
+        "which": {
+          "LM": 0,
+          "SM": 1,
+          "LR": 2,
+          "SR": 3,
+          "LI": 4,
+          "SI": 5
+        }
+      },
+      "optional_scalars": {
+        "which": "has_which",
+        "tol": "has_tol",
+        "ncv": "has_ncv",
+        "maxiter": "has_maxiter",
+        "norm_estimate": "has_norm_estimate"
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "matvecs"
+      ]
+    },
+    "eigs_shifted": {
+      "symbol": "scifort_sparse_complex_eigen_operator_eigs_shifted",
+      "dimensions": [
+        {
+          "name": "n_eigenvalues1",
+          "minimum": 0
+        },
+        {
+          "name": "n_eigenvectors1",
+          "minimum": 0
+        },
+        {
+          "name": "n_eigenvectors2",
+          "minimum": 0
+        },
+        {
+          "name": "n_v01",
+          "minimum": 0
+        },
+        {
+          "name": "n_residual_norms1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native eigs_complex_operator with caller-owned sparse storage.",
+      "argument_docs": {
+        "n": "Dimension of the square operator, at least 2.",
+        "k": "Requested eigenpairs, 1 <= k < n.",
+        "matvec": "Applies original A (x,y,info).",
+        "eigenvalues": "Eigenvalues, length k on valid input.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM,SM,LR,SR,LI,SI.",
+        "tol": "Scaled true-residual tolerance, >=0.",
+        "ncv": "Arnoldi basis width, k+1..n.",
+        "maxiter": "Maximum restart cycles.",
+        "v0": "Finite nonzero initial direction.",
+        "iterations": "Number of Arnoldi cycles.",
+        "matvecs": "Count of Arnoldi operator calls.",
+        "residual_norms": "Original-system residual norms.",
+        "used_residual_norms1": "required native output extent",
+        "sigma": "Original eigenvalues are sigma + 1/mu.",
+        "inverse_matvec": "Applies (A-sigma*I)^(-1).",
+        "norm_estimate": "Known estimate/bound on ||A||, default 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport",
+        "matvec_context": "borrowed callback context; may be null",
+        "inverse_matvec_context": "borrowed callback context; may be null",
+        "has_which": "zero absent; one present",
+        "has_tol": "zero absent; one present",
+        "has_ncv": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_sigma": "zero absent; one present",
+        "has_norm_estimate": "zero absent; one present",
+        "has_v0": "zero absent; one present"
+      },
+      "callbacks": {
+        "matvec": {
+          "interface": "fb_arrays_multic1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "context": "matvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "inverse_matvec": {
+          "interface": "fb_arrays_multic1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "context": "inverse_matvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "character_inputs": {
+        "which": {
+          "LM": 0,
+          "SM": 1,
+          "LR": 2,
+          "SR": 3,
+          "LI": 4,
+          "SI": 5
+        }
+      },
+      "optional_scalars": {
+        "which": "has_which",
+        "tol": "has_tol",
+        "ncv": "has_ncv",
+        "maxiter": "has_maxiter",
+        "sigma": "has_sigma",
+        "norm_estimate": "has_norm_estimate"
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "required_optional_outputs": [
+        "iterations",
+        "matvecs"
+      ]
+    }
+  },
+  "argument_docs": {
+    "n_eigenvalues1": "explicit buffer extent",
+    "n_eigenvectors1": "explicit buffer extent",
+    "n_eigenvectors2": "explicit buffer extent",
+    "n_v01": "explicit buffer extent",
+    "n_residual_norms1": "explicit buffer extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_eigen_operator_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_eigen_operator.h",
+    "coverage": "bindings/cabi_config/sparse_complex_eigen_operator_coverage.json",
+    "shape_documentation": "docs/sparse_complex_eigen_operator_shapes.md"
+  }
+}

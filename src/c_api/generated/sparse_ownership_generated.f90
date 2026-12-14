@@ -46,6 +46,8 @@ module scifort_c_api_generated_sparse_ownership
     use scifort_sparse_ownership, only : cg_native_39 => lu_destroy
     use scifort_sparse_ownership, only : cg_native_40 => recycle_create
     use scifort_sparse_ownership, only : cg_native_41 => recycle_destroy
+    use scifort_sparse_ownership, only : cg_native_42 => shift_complex_create
+    use scifort_sparse_ownership, only : cg_native_43 => shift_complex_destroy
     implicit none
     private
     public :: scifort_sparse_bool_count_create
@@ -90,6 +92,8 @@ module scifort_c_api_generated_sparse_ownership
     public :: scifort_sparse_lu_destroy
     public :: scifort_sparse_recycle_create
     public :: scifort_sparse_recycle_destroy
+    public :: scifort_sparse_shift_complex_create
+    public :: scifort_sparse_shift_complex_destroy
 contains
 
     recursive subroutine scifort_sparse_bool_count_create( &
@@ -805,5 +809,39 @@ contains
             handle=handle, &
             status=status)
     end subroutine scifort_sparse_recycle_destroy
+
+    recursive subroutine scifort_sparse_shift_complex_create( &
+        handle, status) &
+        bind(c, name="scifort_sparse_shift_complex_create")
+        !! Manage caller-owned native complex_eigs_shift_cache values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_42( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_shift_complex_create
+
+    recursive subroutine scifort_sparse_shift_complex_destroy( &
+        handle, status) &
+        bind(c, name="scifort_sparse_shift_complex_destroy")
+        !! Manage caller-owned native complex_eigs_shift_cache values.
+        type(c_ptr), intent(inout) :: handle !! caller-owned native handle slot
+        integer(c_int), intent(out) :: status !! zero success; invalid transport 9; allocation failure 8
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_43( &
+            handle=handle, &
+            status=status)
+    end subroutine scifort_sparse_shift_complex_destroy
 
 end module scifort_c_api_generated_sparse_ownership

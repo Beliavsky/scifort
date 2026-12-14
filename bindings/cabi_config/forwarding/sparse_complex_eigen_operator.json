@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg_complex_eigs.f90",
+  "native_module": "scifort_sparse_linalg_complex_eigs",
+  "module": "scifort_sparse_complex_eigen_operator_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "eigs",
+      "target": "eigs_complex_operator",
+      "description": "Apply native eigs_complex_operator with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "n": "Dimension of the square operator, at least 2.",
+        "k": "Requested eigenpairs, 1 <= k < n.",
+        "matvec": "Applies original A (x,y,info).",
+        "eigenvalues": "Eigenvalues, length k on valid input.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM,SM,LR,SR,LI,SI.",
+        "tol": "Scaled true-residual tolerance, >=0.",
+        "ncv": "Arnoldi basis width, k+1..n.",
+        "maxiter": "Maximum restart cycles.",
+        "v0": "Finite nonzero initial direction.",
+        "iterations": "Number of Arnoldi cycles.",
+        "matvecs": "Count of Arnoldi operator calls.",
+        "residual_norms": "Original-system residual norms.",
+        "used_residual_norms1": "required native output extent",
+        "norm_estimate": "Known estimate/bound on ||A||, default 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "callback_adapters": {
+        "matvec": {
+          "source": "src/sparse_linalg_complex_eigs.f90",
+          "module": "scifort_sparse_linalg_complex_eigs",
+          "interface": "complex_eigs_apply",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "native_status_argument": "info"
+        }
+      },
+      "omit_optional": {
+        "sigma": "This entry selects the native unshifted operator; a separate entry accepts shift-inverse callbacks.",
+        "inverse_matvec": "This entry selects the native unshifted operator; a separate entry accepts shift-inverse callbacks."
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "eigs_shifted",
+      "target": "eigs_complex_operator",
+      "description": "Apply native eigs_complex_operator with caller-owned sparse storage.",
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ]
+      },
+      "argument_docs": {
+        "n": "Dimension of the square operator, at least 2.",
+        "k": "Requested eigenpairs, 1 <= k < n.",
+        "matvec": "Applies original A (x,y,info).",
+        "eigenvalues": "Eigenvalues, length k on valid input.",
+        "used_eigenvalues1": "required native output extent",
+        "eigenvectors": "Right eigenvectors (n,k).",
+        "used_eigenvectors1": "required native output extent",
+        "used_eigenvectors2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "which": "LM,SM,LR,SR,LI,SI.",
+        "tol": "Scaled true-residual tolerance, >=0.",
+        "ncv": "Arnoldi basis width, k+1..n.",
+        "maxiter": "Maximum restart cycles.",
+        "v0": "Finite nonzero initial direction.",
+        "iterations": "Number of Arnoldi cycles.",
+        "matvecs": "Count of Arnoldi operator calls.",
+        "residual_norms": "Original-system residual norms.",
+        "used_residual_norms1": "required native output extent",
+        "sigma": "Original eigenvalues are sigma + 1/mu.",
+        "inverse_matvec": "Applies (A-sigma*I)^(-1).",
+        "norm_estimate": "Known estimate/bound on ||A||, default 1.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "callback_adapters": {
+        "matvec": {
+          "source": "src/sparse_linalg_complex_eigs.f90",
+          "module": "scifort_sparse_linalg_complex_eigs",
+          "interface": "complex_eigs_apply",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "native_status_argument": "info"
+        },
+        "inverse_matvec": {
+          "source": "src/sparse_linalg_complex_eigs.f90",
+          "module": "scifort_sparse_linalg_complex_eigs",
+          "interface": "complex_eigs_apply",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "native_status_argument": "info",
+          "promote_optional": true
+        }
+      },
+      "output_capacity": {
+        "eigenvalues": {
+          "sizes": [
+            "used_eigenvalues1"
+          ],
+          "allow_unallocated": false
+        },
+        "eigenvectors": {
+          "sizes": [
+            "used_eigenvectors1",
+            "used_eigenvectors2"
+          ],
+          "allow_unallocated": false
+        },
+        "residual_norms": {
+          "sizes": [
+            "used_residual_norms1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_complex_eigen_operator_bridge.f90"
+}

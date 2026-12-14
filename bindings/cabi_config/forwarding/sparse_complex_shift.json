@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg_complex_eigs.f90",
+  "native_module": "scifort_sparse_linalg_complex_eigs",
+  "module": "scifort_sparse_complex_shift_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "prepare_csr",
+      "target": "eigs_complex_prepare_shift",
+      "description": "Apply native eigs_complex_prepare_shift with caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Canonical square complex CSR matrix.",
+        "sigma": "Complex spectral shift.",
+        "cache": "Reusable shifted LU and matrix snapshot.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "prepare_shift_csr",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        },
+        "cache": {
+          "type": "shift_complex",
+          "access": "output",
+          "completion": {
+            "function": {
+              "source": "src/sparse_linalg_complex_eigs.f90",
+              "module": "scifort_sparse_linalg_complex_eigs",
+              "procedure": "valid_eigs_complex_shift_cache"
+            },
+            "success": true,
+            "failure_status": 1
+          }
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "prepare_csc",
+      "target": "eigs_complex_prepare_shift",
+      "description": "Apply native eigs_complex_prepare_shift with caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Canonical square complex CSC matrix.",
+        "sigma": "Complex spectral shift.",
+        "cache": "Reusable shifted LU and matrix snapshot.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "prepare_shift_csc",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        },
+        "cache": {
+          "type": "shift_complex",
+          "access": "output",
+          "completion": {
+            "function": {
+              "source": "src/sparse_linalg_complex_eigs.f90",
+              "module": "scifort_sparse_linalg_complex_eigs",
+              "procedure": "valid_eigs_complex_shift_cache"
+            },
+            "success": true,
+            "failure_status": 1
+          }
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "valid",
+      "target": "valid_eigs_complex_shift_cache",
+      "description": "Apply native valid_eigs_complex_shift_cache with caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "cache": "candidate reusable shifted factorization",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "cache": {
+          "type": "shift_complex",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    }
+  ],
+  "output": "src/c_api/generated/sparse_complex_shift_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

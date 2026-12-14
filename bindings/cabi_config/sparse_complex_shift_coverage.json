@@ -1,0 +1,126 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "sigma",
+        "cache",
+        "info",
+        "native_info"
+      ],
+      "complex_scalars": {
+        "sigma": "interleaved_f64"
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        },
+        "cache": {
+          "release_symbol": "scifort_sparse_shift_complex_destroy",
+          "type": "sparse_shift_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "prepare_csc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_shift_prepare_csc"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "sigma",
+        "cache",
+        "info",
+        "native_info"
+      ],
+      "complex_scalars": {
+        "sigma": "interleaved_f64"
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        },
+        "cache": {
+          "release_symbol": "scifort_sparse_shift_complex_destroy",
+          "type": "sparse_shift_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "prepare_csr",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_shift_prepare_csr"
+      ]
+    },
+    {
+      "arguments": [
+        "cache",
+        "values_out",
+        "info"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "cache": {
+          "release_symbol": "scifort_sparse_shift_complex_destroy",
+          "type": "sparse_shift_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_shift_valid"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/generated/sparse_complex_shift_bridge.f90",
+  "source_sha256": "f5254f45954db119a44de3d92daf59d8e3facfe6098a5c78ca81f7a5d5ea8c48"
+}

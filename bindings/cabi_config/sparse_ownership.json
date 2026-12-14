@@ -49,7 +49,9 @@
     "fb_owned_type_lu_complex": "Internal owned type; C uses opaque handles.",
     "fb_owned_box_lu_complex": "Internal owned type; C uses opaque handles.",
     "fb_owned_type_ilu_complex": "Internal owned type; C uses opaque handles.",
-    "fb_owned_box_ilu_complex": "Internal owned type; C uses opaque handles."
+    "fb_owned_box_ilu_complex": "Internal owned type; C uses opaque handles.",
+    "fb_owned_type_shift_complex": "Internal owned type; C uses opaque handles.",
+    "fb_owned_box_shift_complex": "Internal owned type; C uses opaque handles."
   },
   "subroutines": {
     "csr_create": {
@@ -927,6 +929,48 @@
         "handle": {
           "type": "sparse_ilu_complex",
           "release_symbol": "scifort_sparse_ilu_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "shift_complex_create": {
+      "symbol": "scifort_sparse_shift_complex_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native complex_eigs_shift_cache values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_shift_complex",
+          "release_symbol": "scifort_sparse_shift_complex_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "shift_complex_destroy": {
+      "symbol": "scifort_sparse_shift_complex_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage caller-owned native complex_eigs_shift_cache values.",
+      "opaque_handles": {
+        "handle": {
+          "type": "sparse_shift_complex",
+          "release_symbol": "scifort_sparse_shift_complex_destroy"
         }
       },
       "argument_docs": {

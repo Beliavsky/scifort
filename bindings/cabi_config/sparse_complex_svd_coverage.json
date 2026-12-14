@@ -1,0 +1,307 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "k",
+        "u",
+        "s",
+        "vh",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_ncv",
+        "ncv",
+        "has_maxiter",
+        "maxiter",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "used_u1",
+        "used_u2",
+        "used_s1",
+        "used_vh1",
+        "used_vh2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "which": {
+          "LM": 0,
+          "SM": 1
+        }
+      },
+      "complex_arrays": {
+        "u": "interleaved_f64",
+        "v0": "interleaved_f64",
+        "vh": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_u2",
+        "n_s1",
+        "n_vh1",
+        "n_vh2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_residual_norms1": 0,
+        "n_s1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_v01": 0,
+        "n_vh1": 0,
+        "n_vh2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "ncv": "has_ncv",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "svds_csc",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_s1": {
+            "argument": "s",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          },
+          "n_vh1": {
+            "argument": "vh",
+            "axis": 1
+          },
+          "n_vh2": {
+            "argument": "vh",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_residual_norms1": 0,
+          "n_s1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_v01": 0,
+          "n_vh1": 0,
+          "n_vh2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "s": [
+          "n_s1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "vh": [
+          "n_vh1",
+          "n_vh2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_svd_svds_csc"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "k",
+        "u",
+        "s",
+        "vh",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_ncv",
+        "ncv",
+        "has_maxiter",
+        "maxiter",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "used_u1",
+        "used_u2",
+        "used_s1",
+        "used_vh1",
+        "used_vh2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "which": {
+          "LM": 0,
+          "SM": 1
+        }
+      },
+      "complex_arrays": {
+        "u": "interleaved_f64",
+        "v0": "interleaved_f64",
+        "vh": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_u1",
+        "n_u2",
+        "n_s1",
+        "n_vh1",
+        "n_vh2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_residual_norms1": 0,
+        "n_s1": 0,
+        "n_u1": 0,
+        "n_u2": 0,
+        "n_v01": 0,
+        "n_vh1": 0,
+        "n_vh2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "ncv": "has_ncv",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "svds_csr",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_s1": {
+            "argument": "s",
+            "axis": 1
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_u2": {
+            "argument": "u",
+            "axis": 2
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          },
+          "n_vh1": {
+            "argument": "vh",
+            "axis": 1
+          },
+          "n_vh2": {
+            "argument": "vh",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_residual_norms1": 0,
+          "n_s1": 0,
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_v01": 0,
+          "n_vh1": 0,
+          "n_vh2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "s": [
+          "n_s1"
+        ],
+        "u": [
+          "n_u1",
+          "n_u2"
+        ],
+        "v0": [
+          "n_v01"
+        ],
+        "vh": [
+          "n_vh1",
+          "n_vh2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_svd_svds_csr"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/sparse_complex_svd_bridge.f90",
+  "source_sha256": "cf8516f31a903d4188da9bc711dfbee0cda5ab42cb0e543b4c7021e7d9e459b0"
+}

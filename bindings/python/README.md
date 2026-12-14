@@ -6065,3 +6065,7 @@ directions and transactional state updates.
 [Complex sparse solver interfaces](../../docs/sparse_complex_solver_c_api.md)
 use the same `api.sparse.linalg` methods for complex CSR/CSC owners, including
 transpose/adjoint factor solves and rectangular LSMR/LSQR problems.
+
+[Complex sparse spectra and actions](../../docs/sparse_complex_actions_c_api.md)
+add `eigsh`, `eigs`, `svds`, reusable shift caches, matrix-free eigensolvers and
+exponential/analytic matrix-function actions with explicit callbacks.

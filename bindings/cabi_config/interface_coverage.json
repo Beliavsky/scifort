@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5559,
+    "array_adapters": 5592,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7011,
-    "python": 6751,
+    "exports": 7046,
+    "python": 6784,
     "scalar": 1192
   },
   "procedures": [
@@ -39577,6 +39577,114 @@
       "python": "sparse_complex_direct.valid_splu"
     },
     {
+      "array_adapter": "scifort_sparse_complex_eigen_eigs_csc",
+      "module": "scifort_sparse_complex_eigen_bridge",
+      "procedure": "eigs_csc",
+      "python": "sparse_complex_eigen.eigs_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_eigen_eigs_csc_cached",
+      "module": "scifort_sparse_complex_eigen_bridge",
+      "procedure": "eigs_csc_cached",
+      "python": "sparse_complex_eigen.eigs_csc_cached"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_eigen_eigs_csr",
+      "module": "scifort_sparse_complex_eigen_bridge",
+      "procedure": "eigs_csr",
+      "python": "sparse_complex_eigen.eigs_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_eigen_eigs_csr_cached",
+      "module": "scifort_sparse_complex_eigen_bridge",
+      "procedure": "eigs_csr_cached",
+      "python": "sparse_complex_eigen.eigs_csr_cached"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_eigen_operator_eigs",
+      "module": "scifort_sparse_complex_eigen_operator_bridge",
+      "procedure": "eigs",
+      "python": "sparse_complex_eigen_operator.eigs"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_eigen_operator_eigs_shifted",
+      "module": "scifort_sparse_complex_eigen_operator_bridge",
+      "procedure": "eigs_shifted",
+      "python": "sparse_complex_eigen_operator.eigs_shifted"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_csc_block",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "csc_block",
+      "python": "sparse_complex_expm.csc_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_csc_vector",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "csc_vector",
+      "python": "sparse_complex_expm.csc_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_csr_block",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "csr_block",
+      "python": "sparse_complex_expm.csr_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_csr_vector",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "csr_vector",
+      "python": "sparse_complex_expm.csr_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_interval_csc_block",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "interval_csc_block",
+      "python": "sparse_complex_expm.interval_csc_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_interval_csc_vector",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "interval_csc_vector",
+      "python": "sparse_complex_expm.interval_csc_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_interval_csr_block",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "interval_csr_block",
+      "python": "sparse_complex_expm.interval_csr_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_interval_csr_vector",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "interval_csr_vector",
+      "python": "sparse_complex_expm.interval_csr_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_interval_operator_block",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "interval_operator_block",
+      "python": "sparse_complex_expm.interval_operator_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_interval_operator_vector",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "interval_operator_vector",
+      "python": "sparse_complex_expm.interval_operator_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_operator_block",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "operator_block",
+      "python": "sparse_complex_expm.operator_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_expm_operator_vector",
+      "module": "scifort_sparse_complex_expm_bridge",
+      "procedure": "operator_vector",
+      "python": "sparse_complex_expm.operator_vector"
+    },
+    {
       "array_adapter": "scifort_sparse_complex_factors_ilu0",
       "module": "scifort_sparse_complex_factors_bridge",
       "procedure": "ilu0",
@@ -39593,6 +39701,54 @@
       "module": "scifort_sparse_complex_factors_bridge",
       "procedure": "valid_ilu0",
       "python": "sparse_complex_factors.valid_ilu0"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_funm_csc_block",
+      "module": "scifort_sparse_complex_funm_bridge",
+      "procedure": "csc_block",
+      "python": "sparse_complex_funm.csc_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_funm_csc_vector",
+      "module": "scifort_sparse_complex_funm_bridge",
+      "procedure": "csc_vector",
+      "python": "sparse_complex_funm.csc_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_funm_csr_block",
+      "module": "scifort_sparse_complex_funm_bridge",
+      "procedure": "csr_block",
+      "python": "sparse_complex_funm.csr_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_funm_csr_vector",
+      "module": "scifort_sparse_complex_funm_bridge",
+      "procedure": "csr_vector",
+      "python": "sparse_complex_funm.csr_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_funm_operator_block",
+      "module": "scifort_sparse_complex_funm_bridge",
+      "procedure": "operator_block",
+      "python": "sparse_complex_funm.operator_block"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_funm_operator_vector",
+      "module": "scifort_sparse_complex_funm_bridge",
+      "procedure": "operator_vector",
+      "python": "sparse_complex_funm.operator_vector"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_hermitian_eigsh_csc",
+      "module": "scifort_sparse_complex_hermitian_bridge",
+      "procedure": "eigsh_csc",
+      "python": "sparse_complex_hermitian.eigsh_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_hermitian_eigsh_csr",
+      "module": "scifort_sparse_complex_hermitian_bridge",
+      "procedure": "eigsh_csr",
+      "python": "sparse_complex_hermitian.eigsh_csr"
     },
     {
       "array_adapter": "scifort_sparse_complex_iterative_bicg_csc",
@@ -39725,6 +39881,36 @@
       "module": "scifort_sparse_complex_lsqr_bridge",
       "procedure": "lsqr_csr",
       "python": "sparse_complex_lsqr.lsqr_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_shift_prepare_csc",
+      "module": "scifort_sparse_complex_shift_bridge",
+      "procedure": "prepare_csc",
+      "python": "sparse_complex_shift.prepare_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_shift_prepare_csr",
+      "module": "scifort_sparse_complex_shift_bridge",
+      "procedure": "prepare_csr",
+      "python": "sparse_complex_shift.prepare_csr"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_shift_valid",
+      "module": "scifort_sparse_complex_shift_bridge",
+      "procedure": "valid",
+      "python": "sparse_complex_shift.valid"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_svd_svds_csc",
+      "module": "scifort_sparse_complex_svd_bridge",
+      "procedure": "svds_csc",
+      "python": "sparse_complex_svd.svds_csc"
+    },
+    {
+      "array_adapter": "scifort_sparse_complex_svd_svds_csr",
+      "module": "scifort_sparse_complex_svd_bridge",
+      "procedure": "svds_csr",
+      "python": "sparse_complex_svd.svds_csr"
     },
     {
       "array_adapter": "scifort_sparse_complex_triangular_triangular_csc_matrix",
@@ -41971,6 +42157,13 @@
       "bulk_generated": false,
       "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
       "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_box_shift_complex",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
       "procedure": "fb_owned_type_bool_count",
       "scalar_generated": false
     },
@@ -42115,6 +42308,13 @@
       "scalar_generated": false
     },
     {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owned type; C uses opaque handles.",
+      "module": "scifort_sparse_ownership",
+      "procedure": "fb_owned_type_shift_complex",
+      "scalar_generated": false
+    },
+    {
       "array_adapter": "scifort_sparse_ilu_complex_create",
       "module": "scifort_sparse_ownership",
       "procedure": "ilu_complex_create",
@@ -42197,6 +42397,18 @@
       "module": "scifort_sparse_ownership",
       "procedure": "recycle_destroy",
       "python": "sparse_ownership.recycle_destroy"
+    },
+    {
+      "array_adapter": "scifort_sparse_shift_complex_create",
+      "module": "scifort_sparse_ownership",
+      "procedure": "shift_complex_create",
+      "python": "sparse_ownership.shift_complex_create"
+    },
+    {
+      "array_adapter": "scifort_sparse_shift_complex_destroy",
+      "module": "scifort_sparse_ownership",
+      "procedure": "shift_complex_destroy",
+      "python": "sparse_ownership.shift_complex_destroy"
     },
     {
       "array_adapter": "scifort_sparse_recycle_allocated",

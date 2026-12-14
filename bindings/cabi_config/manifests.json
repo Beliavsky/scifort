@@ -775,5 +775,12 @@
   "sparse_complex_lsqr.json",
   "sparse_complex_direct.json",
   "sparse_complex_triangular.json",
-  "sparse_complex_factors.json"
+  "sparse_complex_factors.json",
+  "sparse_complex_hermitian.json",
+  "sparse_complex_eigen.json",
+  "sparse_complex_svd.json",
+  "sparse_complex_shift.json",
+  "sparse_complex_expm.json",
+  "sparse_complex_funm.json",
+  "sparse_complex_eigen_operator.json"
 ]

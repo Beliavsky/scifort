@@ -1,0 +1,279 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "k",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_ncv",
+        "ncv",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "has_check_hermitian",
+        "check_hermitian",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "which": {
+          "LA": 1,
+          "LM": 0,
+          "SA": 2,
+          "SM": 3
+        }
+      },
+      "complex_arrays": {
+        "eigenvectors": "interleaved_f64",
+        "v0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csc_complex_destroy",
+          "type": "sparse_csc_complex"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "check_hermitian": "has_check_hermitian",
+        "ncv": "has_ncv",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigsh_csc",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_hermitian_eigsh_csc"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "k",
+        "eigenvalues",
+        "eigenvectors",
+        "info",
+        "has_which",
+        "which",
+        "has_tol",
+        "tol",
+        "has_ncv",
+        "ncv",
+        "has_v0",
+        "v0",
+        "iterations",
+        "residual_norms",
+        "has_check_hermitian",
+        "check_hermitian",
+        "used_eigenvalues1",
+        "used_eigenvectors1",
+        "used_eigenvectors2",
+        "used_residual_norms1",
+        "native_info"
+      ],
+      "character_inputs": {
+        "which": {
+          "LA": 1,
+          "LM": 0,
+          "SA": 2,
+          "SM": 3
+        }
+      },
+      "complex_arrays": {
+        "eigenvectors": "interleaved_f64",
+        "v0": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_eigenvalues1",
+        "n_eigenvectors1",
+        "n_eigenvectors2",
+        "n_v01",
+        "n_residual_norms1"
+      ],
+      "dimensions": {
+        "n_eigenvalues1": 0,
+        "n_eigenvectors1": 0,
+        "n_eigenvectors2": 0,
+        "n_residual_norms1": 0,
+        "n_v01": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "check_hermitian": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_csr_complex_destroy",
+          "type": "sparse_csr_complex"
+        }
+      },
+      "optional_arrays": {
+        "v0": "has_v0"
+      },
+      "optional_promoted_to_required": [
+        "iterations"
+      ],
+      "optional_scalars": {
+        "check_hermitian": "has_check_hermitian",
+        "ncv": "has_ncv",
+        "tol": "has_tol",
+        "which": "has_which"
+      },
+      "procedure": "eigsh_csr",
+      "required_optional_outputs": [
+        "iterations"
+      ],
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_eigenvalues1": {
+            "argument": "eigenvalues",
+            "axis": 1
+          },
+          "n_eigenvectors1": {
+            "argument": "eigenvectors",
+            "axis": 1
+          },
+          "n_eigenvectors2": {
+            "argument": "eigenvectors",
+            "axis": 2
+          },
+          "n_residual_norms1": {
+            "argument": "residual_norms",
+            "axis": 1
+          },
+          "n_v01": {
+            "argument": "v0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0,
+          "n_v01": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eigenvalues": [
+          "n_eigenvalues1"
+        ],
+        "eigenvectors": [
+          "n_eigenvectors1",
+          "n_eigenvectors2"
+        ],
+        "residual_norms": [
+          "n_residual_norms1"
+        ],
+        "v0": [
+          "n_v01"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "info",
+      "symbols": [
+        "scifort_sparse_complex_hermitian_eigsh_csr"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/sparse_complex_hermitian_bridge.f90",
+  "source_sha256": "55582e4c8e29b78061526b8a5034f2489e90e8c8ca1d4dda8dcb54c55ce3437d"
+}

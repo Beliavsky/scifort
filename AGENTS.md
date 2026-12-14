@@ -270,6 +270,8 @@ Never trade away correctness or provenance merely to add more functions.
 
   Reviewed complex sparse iterative, least-squares, direct/triangular and LU/ILU
   factor bridges also opt into the prototype.
+  Reviewed complex sparse eigenvalue/SVD, reusable shift-cache, exponential and
+  analytic matrix-action bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

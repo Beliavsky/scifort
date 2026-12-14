@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7011 |
+| exports | 7046 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5559 |
+| array_adapters | 5592 |
 | elementwise | 1192 |
-| python | 6751 |
+| python | 6784 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5889,9 +5889,35 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_complex_direct_bridge | spsolve_csr_matrix |  |  | scifort_sparse_complex_direct_spsolve_csr_matrix |  | sparse_complex_direct.spsolve_csr_matrix |
 | scifort_sparse_complex_direct_bridge | spsolve_csr_vector |  |  | scifort_sparse_complex_direct_spsolve_csr_vector |  | sparse_complex_direct.spsolve_csr_vector |
 | scifort_sparse_complex_direct_bridge | valid_splu |  |  | scifort_sparse_complex_direct_valid_splu |  | sparse_complex_direct.valid_splu |
+| scifort_sparse_complex_eigen_bridge | eigs_csc |  |  | scifort_sparse_complex_eigen_eigs_csc |  | sparse_complex_eigen.eigs_csc |
+| scifort_sparse_complex_eigen_bridge | eigs_csc_cached |  |  | scifort_sparse_complex_eigen_eigs_csc_cached |  | sparse_complex_eigen.eigs_csc_cached |
+| scifort_sparse_complex_eigen_bridge | eigs_csr |  |  | scifort_sparse_complex_eigen_eigs_csr |  | sparse_complex_eigen.eigs_csr |
+| scifort_sparse_complex_eigen_bridge | eigs_csr_cached |  |  | scifort_sparse_complex_eigen_eigs_csr_cached |  | sparse_complex_eigen.eigs_csr_cached |
+| scifort_sparse_complex_eigen_operator_bridge | eigs |  |  | scifort_sparse_complex_eigen_operator_eigs |  | sparse_complex_eigen_operator.eigs |
+| scifort_sparse_complex_eigen_operator_bridge | eigs_shifted |  |  | scifort_sparse_complex_eigen_operator_eigs_shifted |  | sparse_complex_eigen_operator.eigs_shifted |
+| scifort_sparse_complex_expm_bridge | csc_block |  |  | scifort_sparse_complex_expm_csc_block |  | sparse_complex_expm.csc_block |
+| scifort_sparse_complex_expm_bridge | csc_vector |  |  | scifort_sparse_complex_expm_csc_vector |  | sparse_complex_expm.csc_vector |
+| scifort_sparse_complex_expm_bridge | csr_block |  |  | scifort_sparse_complex_expm_csr_block |  | sparse_complex_expm.csr_block |
+| scifort_sparse_complex_expm_bridge | csr_vector |  |  | scifort_sparse_complex_expm_csr_vector |  | sparse_complex_expm.csr_vector |
+| scifort_sparse_complex_expm_bridge | interval_csc_block |  |  | scifort_sparse_complex_expm_interval_csc_block |  | sparse_complex_expm.interval_csc_block |
+| scifort_sparse_complex_expm_bridge | interval_csc_vector |  |  | scifort_sparse_complex_expm_interval_csc_vector |  | sparse_complex_expm.interval_csc_vector |
+| scifort_sparse_complex_expm_bridge | interval_csr_block |  |  | scifort_sparse_complex_expm_interval_csr_block |  | sparse_complex_expm.interval_csr_block |
+| scifort_sparse_complex_expm_bridge | interval_csr_vector |  |  | scifort_sparse_complex_expm_interval_csr_vector |  | sparse_complex_expm.interval_csr_vector |
+| scifort_sparse_complex_expm_bridge | interval_operator_block |  |  | scifort_sparse_complex_expm_interval_operator_block |  | sparse_complex_expm.interval_operator_block |
+| scifort_sparse_complex_expm_bridge | interval_operator_vector |  |  | scifort_sparse_complex_expm_interval_operator_vector |  | sparse_complex_expm.interval_operator_vector |
+| scifort_sparse_complex_expm_bridge | operator_block |  |  | scifort_sparse_complex_expm_operator_block |  | sparse_complex_expm.operator_block |
+| scifort_sparse_complex_expm_bridge | operator_vector |  |  | scifort_sparse_complex_expm_operator_vector |  | sparse_complex_expm.operator_vector |
 | scifort_sparse_complex_factors_bridge | ilu0 |  |  | scifort_sparse_complex_factors_ilu0 |  | sparse_complex_factors.ilu0 |
 | scifort_sparse_complex_factors_bridge | ilu0_solve |  |  | scifort_sparse_complex_factors_ilu0_solve |  | sparse_complex_factors.ilu0_solve |
 | scifort_sparse_complex_factors_bridge | valid_ilu0 |  |  | scifort_sparse_complex_factors_valid_ilu0 |  | sparse_complex_factors.valid_ilu0 |
+| scifort_sparse_complex_funm_bridge | csc_block |  |  | scifort_sparse_complex_funm_csc_block |  | sparse_complex_funm.csc_block |
+| scifort_sparse_complex_funm_bridge | csc_vector |  |  | scifort_sparse_complex_funm_csc_vector |  | sparse_complex_funm.csc_vector |
+| scifort_sparse_complex_funm_bridge | csr_block |  |  | scifort_sparse_complex_funm_csr_block |  | sparse_complex_funm.csr_block |
+| scifort_sparse_complex_funm_bridge | csr_vector |  |  | scifort_sparse_complex_funm_csr_vector |  | sparse_complex_funm.csr_vector |
+| scifort_sparse_complex_funm_bridge | operator_block |  |  | scifort_sparse_complex_funm_operator_block |  | sparse_complex_funm.operator_block |
+| scifort_sparse_complex_funm_bridge | operator_vector |  |  | scifort_sparse_complex_funm_operator_vector |  | sparse_complex_funm.operator_vector |
+| scifort_sparse_complex_hermitian_bridge | eigsh_csc |  |  | scifort_sparse_complex_hermitian_eigsh_csc |  | sparse_complex_hermitian.eigsh_csc |
+| scifort_sparse_complex_hermitian_bridge | eigsh_csr |  |  | scifort_sparse_complex_hermitian_eigsh_csr |  | sparse_complex_hermitian.eigsh_csr |
 | scifort_sparse_complex_iterative_bridge | bicg_csc |  |  | scifort_sparse_complex_iterative_bicg_csc |  | sparse_complex_iterative.bicg_csc |
 | scifort_sparse_complex_iterative_bridge | bicg_csc_ilu |  |  | scifort_sparse_complex_iterative_bicg_csc_ilu |  | sparse_complex_iterative.bicg_csc_ilu |
 | scifort_sparse_complex_iterative_bridge | bicg_csr |  |  | scifort_sparse_complex_iterative_bicg_csr |  | sparse_complex_iterative.bicg_csr |
@@ -5914,6 +5940,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_complex_lsmr_bridge | lsmr_csr |  |  | scifort_sparse_complex_lsmr_lsmr_csr |  | sparse_complex_lsmr.lsmr_csr |
 | scifort_sparse_complex_lsqr_bridge | lsqr_csc |  |  | scifort_sparse_complex_lsqr_lsqr_csc |  | sparse_complex_lsqr.lsqr_csc |
 | scifort_sparse_complex_lsqr_bridge | lsqr_csr |  |  | scifort_sparse_complex_lsqr_lsqr_csr |  | sparse_complex_lsqr.lsqr_csr |
+| scifort_sparse_complex_shift_bridge | prepare_csc |  |  | scifort_sparse_complex_shift_prepare_csc |  | sparse_complex_shift.prepare_csc |
+| scifort_sparse_complex_shift_bridge | prepare_csr |  |  | scifort_sparse_complex_shift_prepare_csr |  | sparse_complex_shift.prepare_csr |
+| scifort_sparse_complex_shift_bridge | valid |  |  | scifort_sparse_complex_shift_valid |  | sparse_complex_shift.valid |
+| scifort_sparse_complex_svd_bridge | svds_csc |  |  | scifort_sparse_complex_svd_svds_csc |  | sparse_complex_svd.svds_csc |
+| scifort_sparse_complex_svd_bridge | svds_csr |  |  | scifort_sparse_complex_svd_svds_csr |  | sparse_complex_svd.svds_csr |
 | scifort_sparse_complex_triangular_bridge | triangular_csc_matrix |  |  | scifort_sparse_complex_triangular_triangular_csc_matrix |  | sparse_complex_triangular.triangular_csc_matrix |
 | scifort_sparse_complex_triangular_bridge | triangular_csc_vector |  |  | scifort_sparse_complex_triangular_triangular_csc_vector |  | sparse_complex_triangular.triangular_csc_vector |
 | scifort_sparse_complex_triangular_bridge | triangular_csr_matrix |  |  | scifort_sparse_complex_triangular_triangular_csr_matrix |  | sparse_complex_triangular.triangular_csr_matrix |
@@ -6284,6 +6315,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_box_lu |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_lu_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_recycle |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_shift_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_count |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bool_mask |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bsr |  |  |  |  |  |
@@ -6305,6 +6337,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | fb_owned_type_lu |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_lu_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_recycle |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_shift_complex |  |  |  |  |  |
 | scifort_sparse_ownership | ilu_complex_create |  |  | scifort_sparse_ilu_complex_create |  | sparse_ownership.ilu_complex_create |
 | scifort_sparse_ownership | ilu_complex_destroy |  |  | scifort_sparse_ilu_complex_destroy |  | sparse_ownership.ilu_complex_destroy |
 | scifort_sparse_ownership | ilu_create |  |  | scifort_sparse_ilu_create |  | sparse_ownership.ilu_create |
@@ -6319,6 +6352,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | lu_destroy |  |  | scifort_sparse_lu_destroy |  | sparse_ownership.lu_destroy |
 | scifort_sparse_ownership | recycle_create |  |  | scifort_sparse_recycle_create |  | sparse_ownership.recycle_create |
 | scifort_sparse_ownership | recycle_destroy |  |  | scifort_sparse_recycle_destroy |  | sparse_ownership.recycle_destroy |
+| scifort_sparse_ownership | shift_complex_create |  |  | scifort_sparse_shift_complex_create |  | sparse_ownership.shift_complex_create |
+| scifort_sparse_ownership | shift_complex_destroy |  |  | scifort_sparse_shift_complex_destroy |  | sparse_ownership.shift_complex_destroy |
 | scifort_sparse_recycle_state_bridge | recycle_allocated |  |  | scifort_sparse_recycle_allocated |  | sparse_recycle_state.recycle_allocated |
 | scifort_sparse_recycle_state_bridge | recycle_clear |  |  | scifort_sparse_recycle_clear |  | sparse_recycle_state.recycle_clear |
 | scifort_sparse_recycle_state_bridge | recycle_from_vectors |  |  | scifort_sparse_recycle_from_vectors |  | sparse_recycle_state.recycle_from_vectors |

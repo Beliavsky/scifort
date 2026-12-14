@@ -242,6 +242,8 @@ and GCROT directions in independent caller-owned states.
 
 [Complex sparse solver interfaces](docs/sparse_complex_solver_c_api.md) add
 complex CSR/CSC systems, adjoint solves, least squares and owned LU/ILU factors.
+[Complex sparse spectra and actions](docs/sparse_complex_actions_c_api.md) add
+selected eigenpairs/SVD, shift caches and callback-driven matrix actions.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

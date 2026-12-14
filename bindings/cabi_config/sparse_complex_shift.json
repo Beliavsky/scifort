@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_complex_shift_bridge.f90",
+  "module": "scifort_sparse_complex_shift_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_complex_shift",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COMPLEX_SHIFT_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "prepare_csr": {
+      "symbol": "scifort_sparse_complex_shift_prepare_csr",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native eigs_complex_prepare_shift with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical square complex CSR matrix.",
+        "sigma": "Complex spectral shift.",
+        "cache": "Reusable shifted LU and matrix snapshot.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csr_complex",
+          "release_symbol": "scifort_sparse_csr_complex_destroy"
+        },
+        "cache": {
+          "type": "sparse_shift_complex",
+          "release_symbol": "scifort_sparse_shift_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "prepare_csc": {
+      "symbol": "scifort_sparse_complex_shift_prepare_csc",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native eigs_complex_prepare_shift with caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Canonical square complex CSC matrix.",
+        "sigma": "Complex spectral shift.",
+        "cache": "Reusable shifted LU and matrix snapshot.",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_csc_complex",
+          "release_symbol": "scifort_sparse_csc_complex_destroy"
+        },
+        "cache": {
+          "type": "sparse_shift_complex",
+          "release_symbol": "scifort_sparse_shift_complex_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "valid": {
+      "symbol": "scifort_sparse_complex_shift_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "info",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_eigs_complex_shift_cache with caller-owned sparse storage.",
+      "argument_docs": {
+        "cache": "candidate reusable shifted factorization",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "cache": {
+          "type": "sparse_shift_complex",
+          "release_symbol": "scifort_sparse_shift_complex_destroy"
+        }
+      },
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_complex_shift_generated.f90",
+    "header": "include/scifort_generated_sparse_complex_shift.h",
+    "coverage": "bindings/cabi_config/sparse_complex_shift_coverage.json",
+    "shape_documentation": "docs/sparse_complex_shift_shapes.md"
+  }
+}

@@ -468,3 +468,25 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `sparse_recycle` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_recycle_destroy`; copied aliases become invalid.
+
+## shift_complex_create
+
+Manage caller-owned native complex_eigs_shift_cache values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_shift_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_shift_complex_destroy`; copied aliases become invalid.
+
+## shift_complex_destroy
+
+Manage caller-owned native complex_eigs_shift_cache values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_shift_complex` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_shift_complex_destroy`; copied aliases become invalid.

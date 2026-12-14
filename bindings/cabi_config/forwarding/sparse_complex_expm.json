@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_linalg_complex_expm.f90",
+  "native_module": "scifort_sparse_linalg_complex_expm",
+  "module": "scifort_sparse_complex_expm_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "info",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "csr_vector",
+      "target": "expm_multiply_complex",
+      "description": "Apply native expm_multiply_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix.",
+        "b": "Finite vector of length n.",
+        "y": "exp(t*A)*b.",
+        "used_y1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Real time, default 1.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder target.",
+        "scaling_steps": "Number of time substeps.",
+        "products": "Number of matrix-vector actions.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_csr_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "csr_block",
+      "target": "expm_multiply_complex",
+      "description": "Apply native expm_multiply_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR matrix.",
+        "b": "Finite RHS block (n,nrhs).",
+        "y": "exp(t*A)*b, same shape as b.",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Real time, default 1.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder target.",
+        "scaling_steps": "Number of time substeps.",
+        "products": "Number of matrix-vector actions.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_csr_block",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "csc_vector",
+      "target": "expm_multiply_complex",
+      "description": "Apply native expm_multiply_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Finite vector of length n.",
+        "y": "exp(t*A)*b.",
+        "used_y1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Real time, default 1.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder target.",
+        "scaling_steps": "Number of substeps.",
+        "products": "Matrix-vector action count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_csc_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "csc_block",
+      "target": "expm_multiply_complex",
+      "description": "Apply native expm_multiply_complex with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSC matrix.",
+        "b": "Finite RHS block (n,nrhs).",
+        "y": "exp(t*A)*b.",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Real time, default 1.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder target.",
+        "scaling_steps": "Number of substeps.",
+        "products": "Matrix-vector action count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_csc_block",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "operator_vector",
+      "target": "expm_multiply_complex_operator",
+      "description": "Apply native expm_multiply_complex_operator with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "argument_docs": {
+        "n": "Operator dimension.",
+        "b": "Input vector.",
+        "matvec": "Callback A*x.",
+        "norm_bound": "Conservative bound on infinity norm of A.",
+        "y": "exp(t*A)*b.",
+        "used_y1": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Real time, default 1.",
+        "tracea": "Optional trace of A.",
+        "tol": "Relative Taylor remainder target.",
+        "scaling_steps": "Number of substeps.",
+        "products": "Callback invocation count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_operator_vector",
+      "callback_adapters": {
+        "matvec": {
+          "source": "src/sparse_linalg_complex_expm.f90",
+          "module": "scifort_sparse_linalg_complex_expm",
+          "interface": "complex_expm_matvec",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "native_status_argument": "info"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "operator_block",
+      "target": "expm_multiply_complex_operator",
+      "description": "Apply native expm_multiply_complex_operator with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "n": "Operator dimension, nonnegative.",
+        "b": "Dense input block (n,nrhs).",
+        "matvec": "Callback computing A*x.",
+        "norm_bound": "Conservative bound >= infinity norm of A.",
+        "y": "exp(t*A)*b.",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "t": "Real time, default 1.",
+        "tracea": "Optional supplied trace.",
+        "tol": "Relative Taylor remainder target.",
+        "scaling_steps": "Number of substeps.",
+        "products": "Number of callback invocations.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "expm_operator_block",
+      "callback_adapters": {
+        "matvec": {
+          "source": "src/sparse_linalg_complex_expm.f90",
+          "module": "scifort_sparse_linalg_complex_expm",
+          "interface": "complex_expm_matvec",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "native_status_argument": "info"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": "nonnegative"
+      }
+    },
+    {
+      "name": "interval_csr_vector",
+      "target": "expm_multiply_complex_interval",
+      "description": "Apply native expm_multiply_complex_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR input.",
+        "b": "Finite input vector.",
+        "start": "First time.",
+        "stop": "Last time bound.",
+        "num": "Number of samples.",
+        "y": "Output (n,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder tolerance.",
+        "products": "Matrix-vector action count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "interval_csr_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      },
+      "notes": [
+        "Publish interval values only after every requested native action succeeds."
+      ]
+    },
+    {
+      "name": "interval_csr_block",
+      "target": "expm_multiply_complex_interval",
+      "description": "Apply native expm_multiply_complex_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2",
+          "n_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSR input.",
+        "b": "Finite input block.",
+        "start": "First time.",
+        "stop": "Last time bound.",
+        "num": "Number of samples.",
+        "y": "Output (n,nrhs,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "used_y3": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder tolerance.",
+        "products": "Matrix-vector action count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "interval_csr_block",
+      "owned_arguments": {
+        "a": {
+          "type": "csr_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2",
+            "used_y3"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      },
+      "notes": [
+        "Publish interval values only after every requested native action succeeds."
+      ]
+    },
+    {
+      "name": "interval_csc_vector",
+      "target": "expm_multiply_complex_interval",
+      "description": "Apply native expm_multiply_complex_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSC input.",
+        "b": "Finite input vector.",
+        "start": "First time.",
+        "stop": "Last time bound.",
+        "num": "Number of samples.",
+        "y": "Output (n,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder tolerance.",
+        "products": "Matrix-vector action count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "interval_csc_vector",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      },
+      "notes": [
+        "Publish interval values only after every requested native action succeeds."
+      ]
+    },
+    {
+      "name": "interval_csc_block",
+      "target": "expm_multiply_complex_interval",
+      "description": "Apply native expm_multiply_complex_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2",
+          "n_y3"
+        ]
+      },
+      "argument_docs": {
+        "a": "Square canonical CSC input.",
+        "b": "Finite input block.",
+        "start": "First time.",
+        "stop": "Last time bound.",
+        "num": "Number of samples.",
+        "y": "Output (n,nrhs,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "used_y3": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop.",
+        "tracea": "Optional trace hint.",
+        "tol": "Relative Taylor remainder tolerance.",
+        "products": "Matrix-vector action count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "interval_csc_block",
+      "owned_arguments": {
+        "a": {
+          "type": "csc_complex",
+          "access": "read"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2",
+            "used_y3"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      },
+      "notes": [
+        "Publish interval values only after every requested native action succeeds."
+      ]
+    },
+    {
+      "name": "interval_operator_vector",
+      "target": "expm_multiply_complex_operator_interval",
+      "description": "Apply native expm_multiply_complex_operator_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2"
+        ]
+      },
+      "argument_docs": {
+        "n": "Operator dimension.",
+        "b": "Finite input vector.",
+        "matvec": "Callback A*x.",
+        "norm_bound": "Upper bound on infinity norm of A.",
+        "start": "First time.",
+        "stop": "Last time bound.",
+        "num": "Number of samples.",
+        "y": "Output (n,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop.",
+        "tracea": "Optional trace of A.",
+        "tol": "Relative Taylor remainder tolerance.",
+        "products": "Callback count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "interval_operator_vector",
+      "callback_adapters": {
+        "matvec": {
+          "source": "src/sparse_linalg_complex_expm.f90",
+          "module": "scifort_sparse_linalg_complex_expm",
+          "interface": "complex_expm_matvec",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "native_status_argument": "info"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      },
+      "notes": [
+        "Publish interval values only after every requested native action succeeds."
+      ]
+    },
+    {
+      "name": "interval_operator_block",
+      "target": "expm_multiply_complex_operator_interval",
+      "description": "Apply native expm_multiply_complex_operator_interval with caller-owned sparse storage.",
+      "shapes": {
+        "b": [
+          "n_b1",
+          "n_b2"
+        ],
+        "y": [
+          "n_y1",
+          "n_y2",
+          "n_y3"
+        ]
+      },
+      "argument_docs": {
+        "n": "Operator dimension.",
+        "b": "Finite input block (n,nrhs).",
+        "matvec": "Callback A*x.",
+        "norm_bound": "Upper bound on infinity norm of A.",
+        "start": "First time.",
+        "stop": "Last time bound.",
+        "num": "Number of samples.",
+        "y": "Output (n,nrhs,num).",
+        "used_y1": "required native output extent",
+        "used_y2": "required native output extent",
+        "used_y3": "required native output extent",
+        "info": "zero transport success; negative native errors; transport allocation 8; invalid handle/capacity 9",
+        "endpoint": "Include stop.",
+        "tracea": "Optional trace of A.",
+        "tol": "Relative Taylor remainder tolerance.",
+        "products": "Callback count.",
+        "native_info": "exact native convergence/error code; read only after successful transport"
+      },
+      "specific": "interval_operator_block",
+      "callback_adapters": {
+        "matvec": {
+          "source": "src/sparse_linalg_complex_expm.f90",
+          "module": "scifort_sparse_linalg_complex_expm",
+          "interface": "complex_expm_matvec",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "native_status_argument": "info"
+        }
+      },
+      "output_capacity": {
+        "y": {
+          "sizes": [
+            "used_y1",
+            "used_y2",
+            "used_y3"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "native_status_output": {
+        "argument": "native_info",
+        "completed": [
+          0
+        ]
+      },
+      "notes": [
+        "Publish interval values only after every requested native action succeeds."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/sparse_complex_expm_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

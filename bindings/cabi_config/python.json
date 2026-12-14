@@ -40656,6 +40656,235 @@
         }
       },
       "dimension_defaults": {}
+    },
+    "sparse_complex_hermitian": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_hermitian.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "eigsh_csr": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigsh_csc": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        }
+      },
+      "dimension_defaults": {
+        "eigsh_csr": {
+          "n_v01": 0
+        },
+        "eigsh_csc": {
+          "n_v01": 0
+        }
+      }
+    },
+    "sparse_complex_eigen": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_eigen.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "eigs_csr": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigs_csr_cached": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigs_csc": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigs_csc_cached": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        }
+      },
+      "dimension_defaults": {
+        "eigs_csr": {
+          "n_v01": 0
+        },
+        "eigs_csr_cached": {
+          "n_v01": 0
+        },
+        "eigs_csc": {
+          "n_v01": 0
+        },
+        "eigs_csc_cached": {
+          "n_v01": 0
+        }
+      }
+    },
+    "sparse_complex_svd": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_svd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "svds_csr": {
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_s1": 0,
+          "n_vh1": 0,
+          "n_vh2": 0,
+          "n_residual_norms1": 0
+        },
+        "svds_csc": {
+          "n_u1": 0,
+          "n_u2": 0,
+          "n_s1": 0,
+          "n_vh1": 0,
+          "n_vh2": 0,
+          "n_residual_norms1": 0
+        }
+      },
+      "dimension_defaults": {
+        "svds_csr": {
+          "n_v01": 0
+        },
+        "svds_csc": {
+          "n_v01": 0
+        }
+      }
+    },
+    "sparse_complex_shift": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_shift.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {}
+    },
+    "sparse_complex_expm": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_expm.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "csr_vector": {
+          "n_y1": 0
+        },
+        "csr_block": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "csc_vector": {
+          "n_y1": 0
+        },
+        "csc_block": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "operator_vector": {
+          "n_y1": 0
+        },
+        "operator_block": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "interval_csr_vector": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "interval_csr_block": {
+          "n_y1": 0,
+          "n_y2": 0,
+          "n_y3": 0
+        },
+        "interval_csc_vector": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "interval_csc_block": {
+          "n_y1": 0,
+          "n_y2": 0,
+          "n_y3": 0
+        },
+        "interval_operator_vector": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "interval_operator_block": {
+          "n_y1": 0,
+          "n_y2": 0,
+          "n_y3": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_complex_funm": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_funm.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "csr_vector": {
+          "n_y1": 0
+        },
+        "csr_block": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "csc_vector": {
+          "n_y1": 0
+        },
+        "csc_block": {
+          "n_y1": 0,
+          "n_y2": 0
+        },
+        "operator_vector": {
+          "n_y1": 0
+        },
+        "operator_block": {
+          "n_y1": 0,
+          "n_y2": 0
+        }
+      },
+      "dimension_defaults": {}
+    },
+    "sparse_complex_eigen_operator": {
+      "manifests": [
+        "bindings/cabi_config/sparse_complex_eigen_operator.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "eigs": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        },
+        "eigs_shifted": {
+          "n_eigenvalues1": 0,
+          "n_eigenvectors1": 0,
+          "n_eigenvectors2": 0,
+          "n_residual_norms1": 0
+        }
+      },
+      "dimension_defaults": {
+        "eigs": {
+          "n_v01": 0
+        },
+        "eigs_shifted": {
+          "n_v01": 0
+        }
+      }
     }
   },
   "reduction_facades": {
