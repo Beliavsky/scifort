@@ -142,7 +142,9 @@ return 0;}
             run(['python',self.root/'check.py',self.root/'python',library],folder)
 
 
-PYTHON='''import ctypes as C,sys
+PYTHON='''import ctypes as C,sys,os,shutil
+from pathlib import Path
+if os.name=='nt':_dll=os.add_dll_directory(str(Path(shutil.which('gfortran')).parent))
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0,sys.argv[1])

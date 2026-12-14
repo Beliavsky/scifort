@@ -123,8 +123,10 @@ int main(void) {
 ''',encoding='ascii')
         script=self.root/'check.py'
         script.write_text('''import ctypes as C
-import sys
+import sys,os,shutil
+from pathlib import Path
 import numpy as np
+if os.name=='nt':_dll=os.add_dll_directory(str(Path(shutil.which('gfortran')).parent))
 sys.path.insert(0,sys.argv[1])
 from example._generated import Optional
 api=Optional(C.CDLL(sys.argv[2]))

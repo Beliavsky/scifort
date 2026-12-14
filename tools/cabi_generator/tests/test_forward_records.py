@@ -277,7 +277,9 @@ call evaluate(3,2,a,nr,nc,z,nz,trace,nt,score,status)
 if(status/=9.or.any(a/=0))error stop 3
 end program
 '''
-PYTHON='''import ctypes as C,sys
+PYTHON='''import ctypes as C,sys,os,shutil
+from pathlib import Path
+if os.name=='nt':_dll=os.add_dll_directory(str(Path(shutil.which('gfortran')).parent))
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0,sys.argv[1])
@@ -306,7 +308,9 @@ with ThreadPoolExecutor(max_workers=4) as pool:
  for r in pool.map(lambda n:evaluate(n,1),[0,1,3,7]*8):assert r.status==0
 '''
 
-OPTIONAL_PYTHON='''import ctypes as C,sys
+OPTIONAL_PYTHON='''import ctypes as C,sys,os,shutil
+from pathlib import Path
+if os.name=='nt':_dll=os.add_dll_directory(str(Path(shutil.which('gfortran')).parent))
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0,sys.argv[1])
