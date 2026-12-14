@@ -1,3 +1,12 @@
+## 2026-12-14 - Generated elementwise bracketing interfaces
+
+- Generate scalar-objective root and minimum batch bracketing C adapters with
+  independent optional ranks, native broadcasting and complete lane diagnostics.
+- Add `api.optimize.elementwise`, shaped read-only results and native failure
+  preservation; expose and document the existing flat Fortran batch entries.
+- Compare 40 native calls and cover callbacks, concurrency, malformed metadata,
+  result capacities and strict C11/C++11 clients.
+
 ## 2026-12-14 - Reviewed flat-grid metadata
 
 - Validate native shape vectors against a selected input axis, including scalar,

@@ -1,0 +1,303 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "shape_xl0",
+        "shape_xr0",
+        "shape_xmin",
+        "shape_xmax",
+        "f",
+        "f_context",
+        "xm0",
+        "batch_shape",
+        "has_xl0",
+        "xl0",
+        "has_xr0",
+        "xr0",
+        "has_xmin",
+        "xmin",
+        "has_xmax",
+        "xmax",
+        "has_factor",
+        "factor",
+        "has_maxiter",
+        "maxiter",
+        "used",
+        "xl",
+        "xm",
+        "xr",
+        "fl",
+        "fm",
+        "fr",
+        "nit",
+        "nfev",
+        "native_status",
+        "success",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "n",
+        "ndim",
+        "capacity_xl",
+        "capacity_xm",
+        "capacity_xr",
+        "capacity_fl",
+        "capacity_fm",
+        "capacity_fr",
+        "capacity_nit",
+        "capacity_nfev",
+        "capacity_native_status",
+        "capacity_success",
+        "n_xl0",
+        "rank_xl0",
+        "n_xr0",
+        "rank_xr0",
+        "n_xmin",
+        "rank_xmin",
+        "n_xmax",
+        "rank_xmax"
+      ],
+      "dimensions": {
+        "capacity_fl": 0,
+        "capacity_fm": 0,
+        "capacity_fr": 0,
+        "capacity_native_status": 0,
+        "capacity_nfev": 0,
+        "capacity_nit": 0,
+        "capacity_success": 0,
+        "capacity_xl": 0,
+        "capacity_xm": 0,
+        "capacity_xr": 0,
+        "n": 0,
+        "n_xl0": 0,
+        "n_xmax": 0,
+        "n_xmin": 0,
+        "n_xr0": 0,
+        "ndim": 0,
+        "rank_xl0": 0,
+        "rank_xmax": 0,
+        "rank_xmin": 0,
+        "rank_xr0": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "xl0": [
+          "contiguous",
+          "target"
+        ],
+        "xmax": [
+          "contiguous",
+          "target"
+        ],
+        "xmin": [
+          "contiguous",
+          "target"
+        ],
+        "xr0": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "xl0": "has_xl0",
+        "xmax": "has_xmax",
+        "xmin": "has_xmin",
+        "xr0": "has_xr0"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "factor": "has_factor",
+        "maxiter": "has_maxiter"
+      },
+      "procedure": "bracket_minimum",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_fl": {
+            "argument": "fl",
+            "axis": 1
+          },
+          "capacity_fm": {
+            "argument": "fm",
+            "axis": 1
+          },
+          "capacity_fr": {
+            "argument": "fr",
+            "axis": 1
+          },
+          "capacity_native_status": {
+            "argument": "native_status",
+            "axis": 1
+          },
+          "capacity_nfev": {
+            "argument": "nfev",
+            "axis": 1
+          },
+          "capacity_nit": {
+            "argument": "nit",
+            "axis": 1
+          },
+          "capacity_success": {
+            "argument": "success",
+            "axis": 1
+          },
+          "capacity_xl": {
+            "argument": "xl",
+            "axis": 1
+          },
+          "capacity_xm": {
+            "argument": "xm",
+            "axis": 1
+          },
+          "capacity_xr": {
+            "argument": "xr",
+            "axis": 1
+          },
+          "n": {
+            "argument": "xm0",
+            "axis": 1
+          },
+          "n_xl0": {
+            "argument": "xl0",
+            "axis": 1
+          },
+          "n_xmax": {
+            "argument": "xmax",
+            "axis": 1
+          },
+          "n_xmin": {
+            "argument": "xmin",
+            "axis": 1
+          },
+          "n_xr0": {
+            "argument": "xr0",
+            "axis": 1
+          },
+          "ndim": {
+            "argument": "batch_shape",
+            "axis": 1
+          },
+          "rank_xl0": {
+            "argument": "shape_xl0",
+            "axis": 1
+          },
+          "rank_xmax": {
+            "argument": "shape_xmax",
+            "axis": 1
+          },
+          "rank_xmin": {
+            "argument": "shape_xmin",
+            "axis": 1
+          },
+          "rank_xr0": {
+            "argument": "shape_xr0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_native_status": 0,
+          "capacity_nfev": 0,
+          "capacity_nit": 0,
+          "capacity_success": 0,
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "n": 0,
+          "n_xl0": 0,
+          "n_xmax": 0,
+          "n_xmin": 0,
+          "n_xr0": 0,
+          "ndim": 0,
+          "rank_xl0": 0,
+          "rank_xmax": 0,
+          "rank_xmin": 0,
+          "rank_xr0": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "batch_shape": [
+          "ndim"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fm": [
+          "capacity_fm"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "shape_xl0": [
+          "rank_xl0"
+        ],
+        "shape_xmax": [
+          "rank_xmax"
+        ],
+        "shape_xmin": [
+          "rank_xmin"
+        ],
+        "shape_xr0": [
+          "rank_xr0"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xl0": [
+          "n_xl0"
+        ],
+        "xm": [
+          "capacity_xm"
+        ],
+        "xm0": [
+          "n"
+        ],
+        "xmax": [
+          "n_xmax"
+        ],
+        "xmin": [
+          "n_xmin"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "xr0": [
+          "n_xr0"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elementwise_minimize_bracket_minimum_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/elementwise_minimize_bridge.f90",
+  "source_sha256": "24bc01592cd515c5fa1bd66d19059b3a41d3a952175ba1e7f3c9ce9a38a53c3b"
+}

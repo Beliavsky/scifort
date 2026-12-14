@@ -279,6 +279,7 @@ Never trade away correctness or provenance merely to add more functions.
   Reviewed aggregate distribution-score bridges also opt into the prototype.
   Reviewed scalar root-finding and scalar-minimization result/callback bridges
   also opt into the prototype.
+  Reviewed flat elementwise bracketing bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

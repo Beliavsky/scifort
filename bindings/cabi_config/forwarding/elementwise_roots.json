@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/root_scalar.f90",
+  "native_module": "scifort_optimize_root_scalar",
+  "module": "scifort_elementwise_roots_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "bracket_root",
+      "target": "bracket_root_batch",
+      "shapes": {
+        "xl0": [
+          "n"
+        ],
+        "batch_shape": [
+          "ndim"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "xr0": [
+          "n_xr0"
+        ],
+        "shape_xr0": [
+          "rank_xr0"
+        ],
+        "xmin": [
+          "n_xmin"
+        ],
+        "shape_xmin": [
+          "rank_xmin"
+        ],
+        "xmax": [
+          "n_xmax"
+        ],
+        "shape_xmax": [
+          "rank_xmax"
+        ]
+      },
+      "description": "Bracket independent scalar problems with complete native lane records.",
+      "argument_docs": {
+        "f": "common scalar objective, borrowed until return",
+        "batch_shape": "nonnegative grid extents in Fortran axis order",
+        "factor": "shared finite expansion factor >1; native default when absent",
+        "maxiter": "shared expansion limit >=0; native default when absent",
+        "used": "number of returned lane records",
+        "status": "zero transport success; nine invalid metadata or capacity",
+        "xl0": "initial points in flat Fortran element order",
+        "xl": "left endpoint of the discovered or searched interval",
+        "xr": "right endpoint of the discovered or searched interval",
+        "fl": "objective value at xl",
+        "fr": "objective value at xr",
+        "nfev": "number of function evaluations",
+        "nit": "number of expansion iterations",
+        "native_status": "0, -1, -2, -3, or -5",
+        "success": "true if an endpoint vanishes or signs differ; zero false, one true",
+        "xr0": "optional flat xr0 values; native trailing-axis broadcasting",
+        "shape_xr0": "nonnegative xr0 extents; empty shape denotes scalar",
+        "xmin": "optional flat xmin values; native trailing-axis broadcasting",
+        "shape_xmin": "nonnegative xmin extents; empty shape denotes scalar",
+        "xmax": "optional flat xmax values; native trailing-axis broadcasting",
+        "shape_xmax": "nonnegative xmax extents; empty shape denotes scalar"
+      },
+      "optional_rank_inputs": {
+        "xr0": {
+          "shape": "shape_xr0",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "xmin": {
+          "shape": "shape_xmin",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "xmax": {
+          "shape": "shape_xmax",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        }
+      },
+      "flat_shape_inputs": {
+        "xl0": {
+          "shape": "batch_shape",
+          "axis": 1,
+          "minimum_rank": 0,
+          "maximum_rank": 2147483647,
+          "maximum_nonzero_product": 2147483647
+        }
+      },
+      "output_record": {
+        "argument": "res",
+        "source": "src/optimize/root_scalar.f90",
+        "module": "scifort_optimize_root_scalar",
+        "type": "bracket_root_result",
+        "status": null,
+        "transport_status": true,
+        "array_size": "used",
+        "fields": {
+          "xl": {
+            "argument": "xl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xr": {
+            "argument": "xr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fl": {
+            "argument": "fl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fr": {
+            "argument": "fr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nfev": {
+            "argument": "nfev",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nit": {
+            "argument": "nit",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "status": {
+            "argument": "native_status",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/root_scalar.f90",
+          "module": "scifort_optimize_root_scalar",
+          "interface": "scalar_root_function",
+          "category": "real",
+          "rank": 0,
+          "lifetime": "call",
+          "mode": "scalar_function"
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/elementwise_roots_bridge.f90"
+}

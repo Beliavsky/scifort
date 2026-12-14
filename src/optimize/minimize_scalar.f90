@@ -173,6 +173,7 @@ module scifort_optimize_minimize_scalar
     public :: minimize_scalar
     public :: bracket
     public :: bracket_minimum
+    public :: bracket_minimum_batch
     public :: find_minimum
     public :: find_minimum_vectorized
     public :: find_minimum_vectorized_args_into
@@ -1354,20 +1355,29 @@ contains
 
     subroutine bracket_minimum_batch(f, xm0, batch_shape, xl0, xr0, xmin, xmax, factor, maxiter, &
             res)
-        implicit none
+        !! Expand independent scalar brackets on a flat Fortran-order grid.
+        !! SciFort extension: explicit flat-grid batch entry.
+        !! n=size(xm0)>=0; r=size(batch_shape)>=0.
+        !! Grid extents are nonnegative and their mathematical product is n;
+        !! an empty shape has product one. The product of max(1,extent)
+        !! must fit huge(0), including when the grid contains empty axes.
+        !! Each present endpoint/limit array a has rank k<=min(15,r),
+        !! shape (d1,...,dk), and di=1 or batch_shape(r-k+i).
+        !! Its nonzero-extent product must also fit huge(0).
+        !! Results retain per-lane statuses, including invalid-input codes.
         ! Subroutine dispatch avoids temporary descriptors for absent assumed-rank
         ! arguments in array-valued function calls on affected compilers.
         ! One independent scalar solve per element; reshape by thin rank wrappers.
         procedure(scalar_objective_function) :: f !! common scalar function
-        real(dp), intent(in) :: xm0(:) !! flattened problem inputs
-        integer, intent(in) :: batch_shape(:) !! desired output dimensions
-        real(dp), intent(in), optional :: xl0(..) !! broadcast parameter
-        real(dp), intent(in), optional :: xr0(..) !! broadcast parameter
-        real(dp), intent(in), optional :: xmin(..) !! broadcast parameter
-        real(dp), intent(in), optional :: xmax(..) !! broadcast parameter
-        real(dp), intent(in), optional :: factor !! shared growth factor
-        integer, intent(in), optional :: maxiter !! shared iteration limit
-        type(bracket_minimum_result), allocatable, intent(out) :: res(:) !! flattened independent solver results
+        real(dp), intent(in) :: xm0(:) !! shape (n); finite starting points
+        integer, intent(in) :: batch_shape(:) !! shape (r); nonnegative grid extents
+        real(dp), intent(in), optional :: xl0(..) !! shape (d1,...,dk); initial left points
+        real(dp), intent(in), optional :: xr0(..) !! shape (d1,...,dk); initial right points
+        real(dp), intent(in), optional :: xmin(..) !! shape (d1,...,dk); inclusive lower limits
+        real(dp), intent(in), optional :: xmax(..) !! shape (d1,...,dk); inclusive upper limits
+        real(dp), intent(in), optional :: factor !! shared finite expansion factor >1 (default 2)
+        integer, intent(in), optional :: maxiter !! shared expansion limit >=0 (default 1000)
+        type(bracket_minimum_result), allocatable, intent(out) :: res(:) !! shape (n); allocated per-lane results
         logical :: valid
         integer :: i, n
         real(dp), allocatable :: left(:), right(:), lo(:), hi(:)

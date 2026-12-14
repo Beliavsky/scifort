@@ -1,0 +1,222 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/elementwise_roots_bridge.f90",
+  "module": "scifort_elementwise_roots_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_elementwise_roots",
+  "header_guard": "SCIFORT_GENERATED_ELEMENTWISE_ROOTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "bracket_root": {
+      "symbol": "scifort_elementwise_roots_bracket_root_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_xl",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_xr",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_fl",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_fr",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_nfev",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_nit",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_native_status",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_success",
+          "minimum": 0
+        },
+        {
+          "name": "n_xr0",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xr0",
+          "minimum": 0
+        },
+        {
+          "name": "n_xmin",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xmin",
+          "minimum": 0
+        },
+        {
+          "name": "n_xmax",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xmax",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "xl0": [
+          "n"
+        ],
+        "batch_shape": [
+          "ndim"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "xr0": [
+          "n_xr0"
+        ],
+        "shape_xr0": [
+          "rank_xr0"
+        ],
+        "xmin": [
+          "n_xmin"
+        ],
+        "shape_xmin": [
+          "rank_xmin"
+        ],
+        "xmax": [
+          "n_xmax"
+        ],
+        "shape_xmax": [
+          "rank_xmax"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Bracket independent scalar problems with complete native lane records.",
+      "argument_docs": {
+        "f": "common scalar objective, borrowed until return",
+        "batch_shape": "nonnegative grid extents in Fortran axis order",
+        "factor": "shared finite expansion factor >1; native default when absent",
+        "maxiter": "shared expansion limit >=0; native default when absent",
+        "used": "number of returned lane records",
+        "status": "zero transport success; nine invalid metadata or capacity",
+        "xl0": "initial points in flat Fortran element order",
+        "xl": "left endpoint of the discovered or searched interval",
+        "xr": "right endpoint of the discovered or searched interval",
+        "fl": "objective value at xl",
+        "fr": "objective value at xr",
+        "nfev": "number of function evaluations",
+        "nit": "number of expansion iterations",
+        "native_status": "0, -1, -2, -3, or -5",
+        "success": "true if an endpoint vanishes or signs differ; zero false, one true",
+        "xr0": "optional flat xr0 values; native trailing-axis broadcasting",
+        "shape_xr0": "nonnegative xr0 extents; empty shape denotes scalar",
+        "xmin": "optional flat xmin values; native trailing-axis broadcasting",
+        "shape_xmin": "nonnegative xmin extents; empty shape denotes scalar",
+        "xmax": "optional flat xmax values; native trailing-axis broadcasting",
+        "shape_xmax": "nonnegative xmax extents; empty shape denotes scalar",
+        "f_context": "borrowed scalar objective context",
+        "has_factor": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_xr0": "zero absent; one present",
+        "has_xmin": "zero absent; one present",
+        "has_xmax": "zero absent; one present"
+      },
+      "optional_scalars": {
+        "factor": "has_factor",
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "xr0": "has_xr0",
+        "xmin": "has_xmin",
+        "xmax": "has_xmax"
+      },
+      "native_array_attributes": {
+        "xr0": [
+          "contiguous",
+          "target"
+        ],
+        "xmin": [
+          "contiguous",
+          "target"
+        ],
+        "xmax": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "f": {
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real",
+          "context": "f_context"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "caller extent or capacity, >=0",
+    "ndim": "caller extent or capacity, >=0",
+    "capacity_xl": "caller extent or capacity, >=0",
+    "capacity_xr": "caller extent or capacity, >=0",
+    "capacity_fl": "caller extent or capacity, >=0",
+    "capacity_fr": "caller extent or capacity, >=0",
+    "capacity_nfev": "caller extent or capacity, >=0",
+    "capacity_nit": "caller extent or capacity, >=0",
+    "capacity_native_status": "caller extent or capacity, >=0",
+    "capacity_success": "caller extent or capacity, >=0",
+    "n_xr0": "caller extent or capacity, >=0",
+    "rank_xr0": "caller extent or capacity, >=0",
+    "n_xmin": "caller extent or capacity, >=0",
+    "rank_xmin": "caller extent or capacity, >=0",
+    "n_xmax": "caller extent or capacity, >=0",
+    "rank_xmax": "caller extent or capacity, >=0"
+  },
+  "omit_internal_implementations": [
+    "bracket_root"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/elementwise_roots_generated.f90",
+    "header": "include/scifort_generated_elementwise_roots.h",
+    "coverage": "bindings/cabi_config/elementwise_roots_coverage.json"
+  }
+}

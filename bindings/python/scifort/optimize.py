@@ -51,6 +51,7 @@ class ScalarSolvers:
     """Scalar root finding, minimization and bracket search; native defaults retained."""
 
     def __init__(self, api):
+        self._api = api
         self._methods = {}
         for group in SOLVER_GROUPS:
             bridge = getattr(api, group)
@@ -58,6 +59,14 @@ class ScalarSolvers:
                 if name in self._methods:
                     raise ValueError('Ambiguous scalar solver method: '+name)
                 self._methods[name] = (group, bridge)
+
+    @property
+    def elementwise(self):
+        """Independent grid solvers with shaped native diagnostic arrays."""
+        if '_elementwise' not in self.__dict__:
+            from .elementwise_solvers import ElementwiseSolvers
+            self._elementwise = ElementwiseSolvers(self._api)
+        return self._elementwise
 
     @property
     def methods(self):

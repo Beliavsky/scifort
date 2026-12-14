@@ -4,6 +4,9 @@
 minimization and bracket search through `api.optimize`, preserving native failure
 diagnostics and accepting Python objective/derivative callbacks.
 
+[Elementwise bracketing](../../docs/elementwise_bracketing_c_api.md) adds
+`api.optimize.elementwise`, with native broadcasting and shaped lane diagnostics.
+
 Owned [regular-grid interfaces](../../docs/interpolate_regular_grid_c_api.md) cover
 real/complex models, scalar/channel queries, derivatives, bounds and `interpn`.
 

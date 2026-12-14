@@ -1,3 +1,13 @@
+## Flat bracketing foreign interfaces (2026-12-14)
+
+The flat-bracketing forwarding/C policies, adapters, shaped Python result facade
+and elementary polynomial reference fixtures are original MIT interface code.
+They reuse the existing root/minimum batch engines and retain their BSD-3-Clause
+notices and previously recorded upstream provenance. The native edits expose
+two existing batch procedures and document their array contracts; numerical
+bodies and existing public signatures are unchanged. No implementation,
+coefficients or additional dependency were imported.
+
 ## Scalar solver foreign interfaces (2026-12-14)
 
 The scalar root/minimization policies, generated forwarding/C adapters, Python

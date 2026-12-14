@@ -251,6 +251,10 @@ analytic Krylov actions, norm witnesses and owned sparse exponentials.
 [Scalar solver interfaces](docs/scalar_solvers_c_api.md) provide root finding,
 minimization and bracket search with Python callbacks and native result records.
 
+[Elementwise bracketing interfaces](docs/elementwise_bracketing_c_api.md) preserve
+grid shapes, native broadcasting and per-lane diagnostics through
+`api.optimize.elementwise`.
+
 [Aggregate distribution scores](docs/aggregate_scores_c_api.md) expose native
 log-likelihood gradients for all 130 families, with named component order.
 Generated wrappers and a module-ordered development build plan are checked in;

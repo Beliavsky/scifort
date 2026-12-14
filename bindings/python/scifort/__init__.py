@@ -43,6 +43,7 @@ from .multivariate_parameters import MultivariateParameters
 from .distribution_batch import PoissonBinomialBatch, NormalInverseGammaBatch
 from .score import Scores
 from .optimize import ScalarSolvers, SolverResult
+from .elementwise_solvers import ElementwiseSolvers, BatchSolverResult
 from .aggregate_scores import AggregateScores
 from .power_transform import PowerTransforms
 from .random import RandomState
@@ -216,4 +217,4 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'SparseSolvers', 'SparseFactor', 'SparseRecycle', 'SparseSolveResult',
            'SparseEigenResult', 'SparseSVDResult', 'ComplexSparseFactor', 'ComplexShiftCache',
            'SparseActionResult', 'RealSparseActionResult', 'SparseNormEstimate',
-           'ScalarSolvers', 'SolverResult']
+           'ScalarSolvers', 'SolverResult', 'ElementwiseSolvers', 'BatchSolverResult']
