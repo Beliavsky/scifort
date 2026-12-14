@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6340 |
+| exports | 6374 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 4950 |
+| array_adapters | 4980 |
 | elementwise | 1192 |
-| python | 6142 |
+| python | 6172 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3070,6 +3070,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_box_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_sphere |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_box_tck_bivariate |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_parametric |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_box_tck_state |  |  |  |  |  |
@@ -3083,6 +3085,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | fb_owned_type_legacy_real |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_complex |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_ppoly_real |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_sphere |  |  |  |  |  |
+| scifort_interpolate_polynomial_ownership | fb_owned_type_tck_bivariate |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_tck_parametric |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_tck_scalar |  |  |  |  |  |
 | scifort_interpolate_polynomial_ownership | fb_owned_type_tck_state |  |  |  |  |  |
@@ -3094,6 +3098,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_polynomial_ownership | ppoly_complex_destroy |  |  | scifort_interpolate_ppoly_complex_destroy |  | interpolate_polynomial_ownership.ppoly_complex_destroy |
 | scifort_interpolate_polynomial_ownership | ppoly_real_create |  |  | scifort_interpolate_ppoly_real_create |  | interpolate_polynomial_ownership.ppoly_real_create |
 | scifort_interpolate_polynomial_ownership | ppoly_real_destroy |  |  | scifort_interpolate_ppoly_real_destroy |  | interpolate_polynomial_ownership.ppoly_real_destroy |
+| scifort_interpolate_polynomial_ownership | sphere_create |  |  | scifort_interpolate_sphere_create |  | interpolate_polynomial_ownership.sphere_create |
+| scifort_interpolate_polynomial_ownership | sphere_destroy |  |  | scifort_interpolate_sphere_destroy |  | interpolate_polynomial_ownership.sphere_destroy |
+| scifort_interpolate_polynomial_ownership | tck_bivariate_create |  |  | scifort_interpolate_tck_bivariate_create |  | interpolate_polynomial_ownership.tck_bivariate_create |
+| scifort_interpolate_polynomial_ownership | tck_bivariate_destroy |  |  | scifort_interpolate_tck_bivariate_destroy |  | interpolate_polynomial_ownership.tck_bivariate_destroy |
 | scifort_interpolate_polynomial_ownership | tck_parametric_create |  |  | scifort_interpolate_tck_parametric_create |  | interpolate_polynomial_ownership.tck_parametric_create |
 | scifort_interpolate_polynomial_ownership | tck_parametric_destroy |  |  | scifort_interpolate_tck_parametric_destroy |  | interpolate_polynomial_ownership.tck_parametric_destroy |
 | scifort_interpolate_polynomial_ownership | tck_scalar_create |  |  | scifort_interpolate_tck_scalar_create |  | interpolate_polynomial_ownership.tck_scalar_create |
@@ -3187,6 +3195,32 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_interpolate_scattered_ownership | rbf_real_destroy |  |  | scifort_interpolate_rbf_real_destroy |  | interpolate_scattered_ownership.rbf_real_destroy |
 | scifort_interpolate_smoothing_bridge | channels |  |  | scifort_interpolate_smoothing_channels |  | interpolate_smoothing.channels |
 | scifort_interpolate_smoothing_bridge | scalar |  |  | scifort_interpolate_smoothing_scalar |  | interpolate_smoothing.scalar |
+| scifort_interpolate_sphere_bridge | coefficients |  |  | scifort_interpolate_sphere_coefficients |  | interpolate_sphere.coefficients |
+| scifort_interpolate_sphere_bridge | dimension |  |  | scifort_interpolate_sphere_dimension |  | interpolate_sphere.dimension |
+| scifort_interpolate_sphere_bridge | evaluate_grid |  |  | scifort_interpolate_sphere_evaluate_grid |  | interpolate_sphere.evaluate_grid |
+| scifort_interpolate_sphere_bridge | evaluate_points |  |  | scifort_interpolate_sphere_evaluate_points |  | interpolate_sphere.evaluate_points |
+| scifort_interpolate_sphere_bridge | evaluate_scalar |  |  | scifort_interpolate_sphere_evaluate_scalar |  | interpolate_sphere.evaluate_scalar |
+| scifort_interpolate_sphere_bridge | knots |  |  | scifort_interpolate_sphere_knots |  | interpolate_sphere.knots |
+| scifort_interpolate_sphere_bridge | lsq_fit |  |  | scifort_interpolate_sphere_lsq_fit |  | interpolate_sphere.lsq_fit |
+| scifort_interpolate_sphere_bridge | rank |  |  | scifort_interpolate_sphere_rank |  | interpolate_sphere.rank |
+| scifort_interpolate_sphere_bridge | rect_fit |  |  | scifort_interpolate_sphere_rect_fit |  | interpolate_sphere.rect_fit |
+| scifort_interpolate_sphere_bridge | residual |  |  | scifort_interpolate_sphere_residual |  | interpolate_sphere.residual |
+| scifort_interpolate_sphere_bridge | smooth_fit |  |  | scifort_interpolate_sphere_smooth_fit |  | interpolate_sphere.smooth_fit |
+| scifort_interpolate_sphere_bridge | valid |  |  | scifort_interpolate_sphere_valid |  | interpolate_sphere.valid |
+| scifort_interpolate_tck_bivariate_bridge | coefficients |  |  | scifort_interpolate_tck_bivariate_coefficients |  | interpolate_tck_bivariate.coefficients |
+| scifort_interpolate_tck_bivariate_bridge | degree_x |  |  | scifort_interpolate_tck_bivariate_degree_x |  | interpolate_tck_bivariate.degree_x |
+| scifort_interpolate_tck_bivariate_bridge | degree_y |  |  | scifort_interpolate_tck_bivariate_degree_y |  | interpolate_tck_bivariate.degree_y |
+| scifort_interpolate_tck_bivariate_bridge | derivative |  |  | scifort_interpolate_tck_bivariate_derivative |  | interpolate_tck_bivariate.derivative |
+| scifort_interpolate_tck_bivariate_bridge | evaluate_grid |  |  | scifort_interpolate_tck_bivariate_evaluate_grid |  | interpolate_tck_bivariate.evaluate_grid |
+| scifort_interpolate_tck_bivariate_bridge | evaluate_points |  |  | scifort_interpolate_tck_bivariate_evaluate_points |  | interpolate_tck_bivariate.evaluate_points |
+| scifort_interpolate_tck_bivariate_bridge | evaluate_scalar |  |  | scifort_interpolate_tck_bivariate_evaluate_scalar |  | interpolate_tck_bivariate.evaluate_scalar |
+| scifort_interpolate_tck_bivariate_bridge | from_values |  |  | scifort_interpolate_tck_bivariate_from_values |  | interpolate_tck_bivariate.from_values |
+| scifort_interpolate_tck_bivariate_bridge | insert_knot |  |  | scifort_interpolate_tck_bivariate_insert_knot |  | interpolate_tck_bivariate.insert_knot |
+| scifort_interpolate_tck_bivariate_bridge | integral |  |  | scifort_interpolate_tck_bivariate_integral |  | interpolate_tck_bivariate.integral |
+| scifort_interpolate_tck_bivariate_bridge | knots_x |  |  | scifort_interpolate_tck_bivariate_knots_x |  | interpolate_tck_bivariate.knots_x |
+| scifort_interpolate_tck_bivariate_bridge | knots_y |  |  | scifort_interpolate_tck_bivariate_knots_y |  | interpolate_tck_bivariate.knots_y |
+| scifort_interpolate_tck_bivariate_bridge | rect_fit |  |  | scifort_interpolate_tck_bivariate_rect_fit |  | interpolate_tck_bivariate.rect_fit |
+| scifort_interpolate_tck_bivariate_bridge | valid |  |  | scifort_interpolate_tck_bivariate_valid |  | interpolate_tck_bivariate.valid |
 | scifort_interpolate_tck_parametric_bridge | channels |  |  | scifort_interpolate_tck_parametric_channels |  | interpolate_tck_parametric.channels |
 | scifort_interpolate_tck_parametric_bridge | coefficients |  |  | scifort_interpolate_tck_parametric_coefficients |  | interpolate_tck_parametric.coefficients |
 | scifort_interpolate_tck_parametric_bridge | degree |  |  | scifort_interpolate_tck_parametric_degree |  | interpolate_tck_parametric.degree |

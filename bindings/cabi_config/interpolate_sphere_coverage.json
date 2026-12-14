@@ -1,0 +1,793 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "self",
+        "used_values1",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coefficients",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_coefficients"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "dimension",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_dimension"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "theta",
+        "phi",
+        "has_dtheta",
+        "dtheta",
+        "has_dphi",
+        "dphi",
+        "status",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_theta1",
+        "n_phi1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_phi1": 0,
+        "n_theta1": 0,
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dphi": "has_dphi",
+        "dtheta": "has_dtheta"
+      },
+      "procedure": "evaluate_grid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_phi1": {
+            "argument": "phi",
+            "axis": 1
+          },
+          "n_theta1": {
+            "argument": "theta",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_phi1": 0,
+          "n_theta1": 0,
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "phi": [
+          "n_phi1"
+        ],
+        "theta": [
+          "n_theta1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_evaluate_grid"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "theta",
+        "phi",
+        "has_dtheta",
+        "dtheta",
+        "has_dphi",
+        "dphi",
+        "status",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_theta1",
+        "n_phi1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_phi1": 0,
+        "n_theta1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dphi": "has_dphi",
+        "dtheta": "has_dtheta"
+      },
+      "procedure": "evaluate_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_phi1": {
+            "argument": "phi",
+            "axis": 1
+          },
+          "n_theta1": {
+            "argument": "theta",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_phi1": 0,
+          "n_theta1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "phi": [
+          "n_phi1"
+        ],
+        "theta": [
+          "n_theta1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_evaluate_points"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "theta",
+        "phi",
+        "has_dtheta",
+        "dtheta",
+        "has_dphi",
+        "dphi",
+        "status",
+        "values"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dphi": "has_dphi",
+        "dtheta": "has_dtheta"
+      },
+      "procedure": "evaluate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_evaluate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "tt",
+        "tp",
+        "used_tt1",
+        "used_tp1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_tt1",
+        "n_tp1"
+      ],
+      "dimensions": {
+        "n_tp1": 0,
+        "n_tt1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "knots",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_tp1": {
+            "argument": "tp",
+            "axis": 1
+          },
+          "n_tt1": {
+            "argument": "tt",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_tp1": 0,
+          "n_tt1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "tp": [
+          "n_tp1"
+        ],
+        "tt": [
+          "n_tt1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_knots"
+      ]
+    },
+    {
+      "arguments": [
+        "theta",
+        "phi",
+        "r",
+        "tt",
+        "tp",
+        "has_w",
+        "w",
+        "has_eps",
+        "eps",
+        "status",
+        "native_code",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_theta1",
+        "n_phi1",
+        "n_r1",
+        "n_tt1",
+        "n_tp1",
+        "n_w1"
+      ],
+      "dimensions": {
+        "n_phi1": 0,
+        "n_r1": 0,
+        "n_theta1": 0,
+        "n_tp1": 0,
+        "n_tt1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "eps": "has_eps"
+      },
+      "procedure": "lsq_fit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_phi1": {
+            "argument": "phi",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_theta1": {
+            "argument": "theta",
+            "axis": 1
+          },
+          "n_tp1": {
+            "argument": "tp",
+            "axis": 1
+          },
+          "n_tt1": {
+            "argument": "tt",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_phi1": 0,
+          "n_r1": 0,
+          "n_theta1": 0,
+          "n_tp1": 0,
+          "n_tt1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "phi": [
+          "n_phi1"
+        ],
+        "r": [
+          "n_r1"
+        ],
+        "theta": [
+          "n_theta1"
+        ],
+        "tp": [
+          "n_tp1"
+        ],
+        "tt": [
+          "n_tt1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_lsq_fit"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "rank",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_rank"
+      ]
+    },
+    {
+      "arguments": [
+        "u",
+        "v",
+        "r",
+        "has_s",
+        "s",
+        "has_pole_continuity",
+        "pole_continuity",
+        "has_pole_values",
+        "pole_values",
+        "has_pole_exact",
+        "pole_exact",
+        "has_pole_flat",
+        "pole_flat",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_u1",
+        "n_v1",
+        "n_r1",
+        "n_r2",
+        "n_pole_continuity1",
+        "n_pole_values1",
+        "n_pole_exact1",
+        "n_pole_flat1"
+      ],
+      "dimensions": {
+        "n_pole_continuity1": 0,
+        "n_pole_exact1": 0,
+        "n_pole_flat1": 0,
+        "n_pole_values1": 0,
+        "n_r1": 0,
+        "n_r2": 0,
+        "n_u1": 0,
+        "n_v1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_arrays": {
+        "pole_continuity": "has_pole_continuity",
+        "pole_exact": "has_pole_exact",
+        "pole_flat": "has_pole_flat",
+        "pole_values": "has_pole_values"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "s": "has_s"
+      },
+      "procedure": "rect_fit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_pole_continuity1": {
+            "argument": "pole_continuity",
+            "axis": 1
+          },
+          "n_pole_exact1": {
+            "argument": "pole_exact",
+            "axis": 1
+          },
+          "n_pole_flat1": {
+            "argument": "pole_flat",
+            "axis": 1
+          },
+          "n_pole_values1": {
+            "argument": "pole_values",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_r2": {
+            "argument": "r",
+            "axis": 2
+          },
+          "n_u1": {
+            "argument": "u",
+            "axis": 1
+          },
+          "n_v1": {
+            "argument": "v",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_pole_continuity1": 0,
+          "n_pole_exact1": 0,
+          "n_pole_flat1": 0,
+          "n_pole_values1": 0,
+          "n_r1": 0,
+          "n_r2": 0,
+          "n_u1": 0,
+          "n_v1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pole_continuity": [
+          "n_pole_continuity1"
+        ],
+        "pole_exact": [
+          "n_pole_exact1"
+        ],
+        "pole_flat": [
+          "n_pole_flat1"
+        ],
+        "pole_values": [
+          "n_pole_values1"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "u": [
+          "n_u1"
+        ],
+        "v": [
+          "n_v1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_rect_fit"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "residual",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_residual"
+      ]
+    },
+    {
+      "arguments": [
+        "theta",
+        "phi",
+        "r",
+        "has_w",
+        "w",
+        "has_s",
+        "s",
+        "has_eps",
+        "eps",
+        "has_ntest",
+        "ntest",
+        "has_npest",
+        "npest",
+        "status",
+        "native_code",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_theta1",
+        "n_phi1",
+        "n_r1",
+        "n_w1"
+      ],
+      "dimensions": {
+        "n_phi1": 0,
+        "n_r1": 0,
+        "n_theta1": 0,
+        "n_w1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "eps": "has_eps",
+        "npest": "has_npest",
+        "ntest": "has_ntest",
+        "s": "has_s"
+      },
+      "procedure": "smooth_fit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_phi1": {
+            "argument": "phi",
+            "axis": 1
+          },
+          "n_r1": {
+            "argument": "r",
+            "axis": 1
+          },
+          "n_theta1": {
+            "argument": "theta",
+            "axis": 1
+          },
+          "n_w1": {
+            "argument": "w",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_phi1": 0,
+          "n_r1": 0,
+          "n_theta1": 0,
+          "n_w1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "phi": [
+          "n_phi1"
+        ],
+        "r": [
+          "n_r1"
+        ],
+        "theta": [
+          "n_theta1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_smooth_fit"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_sphere_destroy",
+          "type": "interpolate_sphere"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_sphere_valid"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/generated/interpolate_sphere_bridge.f90",
+  "source_sha256": "b1937a05a4f0e6387e86a22a47c1d94d678ddb025d93e0411da37fe6447a873e"
+}

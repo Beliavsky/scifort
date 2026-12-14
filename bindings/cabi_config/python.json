@@ -39048,6 +39048,101 @@
           "self": "polynomial"
         }
       }
+    },
+    "interpolate_tck_bivariate": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_tck_bivariate.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_grid": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "evaluate_points": {
+          "n_values1": 0
+        },
+        "knots_x": {
+          "n_values1": 0
+        },
+        "knots_y": {
+          "n_values1": 0
+        },
+        "coefficients": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {
+        "valid": {
+          "self": "spline"
+        }
+      }
+    },
+    "interpolate_sphere": {
+      "manifests": [
+        "bindings/cabi_config/interpolate_sphere.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "evaluate_points": {
+          "n_values1": 0
+        },
+        "evaluate_grid": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "knots": {
+          "n_tt1": 0,
+          "n_tp1": 0
+        },
+        "coefficients": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {
+        "smooth_fit": {
+          "n_w1": 0
+        },
+        "rect_fit": {
+          "n_pole_continuity1": 0,
+          "n_pole_values1": 0,
+          "n_pole_exact1": 0,
+          "n_pole_flat1": 0
+        },
+        "lsq_fit": {
+          "n_w1": 0
+        }
+      },
+      "input_names": {
+        "valid": {
+          "self": "spline"
+        },
+        "evaluate_scalar": {
+          "self": "spline"
+        },
+        "evaluate_points": {
+          "self": "spline"
+        },
+        "evaluate_grid": {
+          "self": "spline"
+        },
+        "knots": {
+          "self": "spline"
+        },
+        "coefficients": {
+          "self": "spline"
+        },
+        "rank": {
+          "self": "spline"
+        },
+        "dimension": {
+          "self": "spline"
+        },
+        "residual": {
+          "self": "spline"
+        }
+      }
     }
   },
   "reduction_facades": {

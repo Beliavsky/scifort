@@ -150,6 +150,8 @@
     "interpolate_rbf_real",
     "interpolate_scattered_ownership",
     "interpolate_smoothing",
+    "interpolate_sphere",
+    "interpolate_tck_bivariate",
     "interpolate_tck_parametric",
     "interpolate_tck_scalar",
     "interpolate_tck_state",
@@ -2565,9 +2567,11 @@
     "src/c_api/generated/interpolate_polynomial_ownership.f90": [
       "src/interpolate.f90",
       "src/interpolate_bspline.f90",
+      "src/interpolate_fitpack_bivariate.f90",
       "src/interpolate_fitpack_compat.f90",
       "src/interpolate_legacy.f90",
-      "src/interpolate_piecewise.f90"
+      "src/interpolate_piecewise.f90",
+      "src/interpolate_sphere.f90"
     ],
     "src/c_api/generated/interpolate_polynomial_ownership_generated.f90": [
       "src/c_api/generated/interpolate_polynomial_ownership.f90",
@@ -2625,6 +2629,24 @@
     ],
     "src/c_api/generated/interpolate_smoothing_generated.f90": [
       "src/c_api/generated/interpolate_smoothing_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_sphere_bridge.f90": [
+      "src/c_api/generated/interpolate_polynomial_ownership.f90",
+      "src/interpolate_sphere.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_sphere_generated.f90": [
+      "src/c_api/generated/interpolate_sphere_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_tck_bivariate_bridge.f90": [
+      "src/c_api/generated/interpolate_polynomial_ownership.f90",
+      "src/interpolate_fitpack_bivariate.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/interpolate_tck_bivariate_generated.f90": [
+      "src/c_api/generated/interpolate_tck_bivariate_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/interpolate_tck_parametric_bridge.f90": [
@@ -9279,6 +9301,8 @@
     "scifort_c_api_generated_interpolate_rbf_real": "src/c_api/generated/interpolate_rbf_real_generated.f90",
     "scifort_c_api_generated_interpolate_scattered_ownership": "src/c_api/generated/interpolate_scattered_ownership_generated.f90",
     "scifort_c_api_generated_interpolate_smoothing": "src/c_api/generated/interpolate_smoothing_generated.f90",
+    "scifort_c_api_generated_interpolate_sphere": "src/c_api/generated/interpolate_sphere_generated.f90",
+    "scifort_c_api_generated_interpolate_tck_bivariate": "src/c_api/generated/interpolate_tck_bivariate_generated.f90",
     "scifort_c_api_generated_interpolate_tck_parametric": "src/c_api/generated/interpolate_tck_parametric_generated.f90",
     "scifort_c_api_generated_interpolate_tck_scalar": "src/c_api/generated/interpolate_tck_scalar_generated.f90",
     "scifort_c_api_generated_interpolate_tck_state": "src/c_api/generated/interpolate_tck_state_generated.f90",
@@ -10071,8 +10095,10 @@
     "scifort_interpolate_smoothing": "src/interpolate_smoothing.f90",
     "scifort_interpolate_smoothing_bridge": "src/c_api/generated/interpolate_smoothing_bridge.f90",
     "scifort_interpolate_sphere": "src/interpolate_sphere.f90",
+    "scifort_interpolate_sphere_bridge": "src/c_api/generated/interpolate_sphere_bridge.f90",
     "scifort_interpolate_sphere_grid_core": "src/interpolate_sphere_grid_core.f90",
     "scifort_interpolate_sphere_scattered_core": "src/interpolate_sphere_scattered_core.f90",
+    "scifort_interpolate_tck_bivariate_bridge": "src/c_api/generated/interpolate_tck_bivariate_bridge.f90",
     "scifort_interpolate_tck_parametric_bridge": "src/c_api/generated/interpolate_tck_parametric_bridge.f90",
     "scifort_interpolate_tck_scalar_bridge": "src/c_api/generated/interpolate_tck_scalar_bridge.f90",
     "scifort_interpolate_tck_state_bridge": "src/c_api/generated/interpolate_tck_state_bridge.f90",
@@ -11099,8 +11125,8 @@
     "src/c_api/generated/interpolate_nearest_real_generated.f90": "cbf1d900c6ce9d9ce61a856ac9c569e425a52251e3a50ca3e6214ce63ad364ed",
     "src/c_api/generated/interpolate_piecewise_callbacks_bridge.f90": "3815073f8ab7421363b782c723cb0763070a5aa8e741a8a4f87393a8e7256903",
     "src/c_api/generated/interpolate_piecewise_callbacks_generated.f90": "2ebb6c649fdddd3b3832f77e15a549135960fdc9b3492ba3a5cb0d7c53b71a88",
-    "src/c_api/generated/interpolate_polynomial_ownership.f90": "bb14c9fb05888d6094f267108341c218494e29f4ec671659c72559a3929cf67f",
-    "src/c_api/generated/interpolate_polynomial_ownership_generated.f90": "3703a156610613fb802168fc33a029ee3593e4dc71b8ee6bae73107ee27e2d62",
+    "src/c_api/generated/interpolate_polynomial_ownership.f90": "b2df1c066efc62783f0fe4f2bf2d71a50a18a07f6e6d230ccc851bf2018edcb3",
+    "src/c_api/generated/interpolate_polynomial_ownership_generated.f90": "f1fed0a8a74043a471852304cac2a375c3b144dde6a47a9a7996beb33858cbd6",
     "src/c_api/generated/interpolate_ppoly_complex_bridge.f90": "8e30a5378b92a70c45d785719e30dde574914dc2c78df7e44e6773dbecd1a622",
     "src/c_api/generated/interpolate_ppoly_complex_generated.f90": "3db4fdd7a08d1f10e0b0b60932c178daf3fd9a62fb15791eed609d20c8912a67",
     "src/c_api/generated/interpolate_ppoly_real_bridge.f90": "13e53bd68eb2bcfbbdd3233d642a41ae9c6a410a04ebf3e517ff66396d816841",
@@ -11113,6 +11139,10 @@
     "src/c_api/generated/interpolate_scattered_ownership_generated.f90": "ba16235e0d4864d72823eef505ae080798b54fd800013ce635c3a040e730599c",
     "src/c_api/generated/interpolate_smoothing_bridge.f90": "467dc5eaeaa71b8b33f4f69131f994ae0ba17e2a621b036ec05253382a9bc94d",
     "src/c_api/generated/interpolate_smoothing_generated.f90": "78fdb8e891fa3b2dd8c2193c138104a5eaf294a3b83c76f224ae813e11543f91",
+    "src/c_api/generated/interpolate_sphere_bridge.f90": "b1937a05a4f0e6387e86a22a47c1d94d678ddb025d93e0411da37fe6447a873e",
+    "src/c_api/generated/interpolate_sphere_generated.f90": "1d98489b928ee3970feaa6d2e0596bf9e7c15fa58c9ade2480b68242016c4c91",
+    "src/c_api/generated/interpolate_tck_bivariate_bridge.f90": "4aff5197b5ecbeb8dd0287b36d47181b7847e3e18ed0094da43e13c6e03bfb73",
+    "src/c_api/generated/interpolate_tck_bivariate_generated.f90": "36908fa7bd2152652b4f32746ba8abc756e9efb706965698af731306a47ca5b6",
     "src/c_api/generated/interpolate_tck_parametric_bridge.f90": "926a4901f8883589d54123cc10e6a2a349fde70d4a9900c88896ec91ccadb4bc",
     "src/c_api/generated/interpolate_tck_parametric_generated.f90": "012215d824eb1ca554d18bdad7cddcdfb48a0869373e8fdf845d6b43bb0ca68c",
     "src/c_api/generated/interpolate_tck_scalar_bridge.f90": "818f493e93e7709733e064dbfdc1a01e4aed1552465bab3fd8a9bed4ab9a7664",
@@ -11954,7 +11984,7 @@
     "src/interpolate_bspline.f90": "69f1046529ade2a32f5dac7bb54e5af04b12ae5d4eae6bfbfba0e7abe07f296f",
     "src/interpolate_clough_tocher.f90": "5a808329f9c5dff48f56a796c87b88ee1cf2c5b40289e0c3efd75c57409a15ab",
     "src/interpolate_curfit_core.f90": "cae8b7ec3282fe90cd87313011e3c9441be15f30bc552b8076776adc6487ed08",
-    "src/interpolate_fitpack_bivariate.f90": "88c41b9d55de808f18f3b9e2268457ae38d9fea541040b5ee2893e4e431f08af",
+    "src/interpolate_fitpack_bivariate.f90": "754305dae38418e2d8732b087ebfaef214495c88d0a280cbf6856ac9ee3cf256",
     "src/interpolate_fitpack_compat.f90": "552d3f870106ffd99504ec1a9492ed3395a10c78d2d73721ab4368fdbebd29c0",
     "src/interpolate_fixed_smoothing.f90": "035591ef8b69e970002b614c248893f6b14a1275a1b928632b4922b75c892b8f",
     "src/interpolate_generate_knots.f90": "a9eb3eb7ab989ae88f4370db9171291f8e25f107228a7120bee1ee48ec3a4c4a",
@@ -11967,7 +11997,7 @@
     "src/interpolate_regular_grid.f90": "9b67784b82d256ba4f2fb07bb608d48b6fe88488bee7fff2a77231d8f14714f2",
     "src/interpolate_scattered.f90": "bccd4a9c98a438778d436ded46e20f5e5f0dbe9f8e3381b53f1b4a3316641206",
     "src/interpolate_smoothing.f90": "3cebd22753ac573afe14a7b33c55be60f01d27f570c32c81e18c70b3e006ca64",
-    "src/interpolate_sphere.f90": "017498f9a37724c954d9563248317f95e40850badc564b17a14824145d72ec31",
+    "src/interpolate_sphere.f90": "6ef7a0a040f2517c3f63ae1f3d6ddc4e6c691bab6b7d43aadcf1958778864ba6",
     "src/interpolate_sphere_grid_core.f90": "9a189a4d81f02fb2e4b501bec5e082329588a56c98e1ce6348f63f8b62e62cdb",
     "src/interpolate_sphere_scattered_core.f90": "b29445b4f188bb3133df94624236495990d81f7fdc880a5721b83b338d6834ee",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
@@ -13272,6 +13302,10 @@
     "src/c_api/generated/interpolate_scattered_ownership_generated.f90",
     "src/c_api/generated/interpolate_smoothing_bridge.f90",
     "src/c_api/generated/interpolate_smoothing_generated.f90",
+    "src/c_api/generated/interpolate_sphere_bridge.f90",
+    "src/c_api/generated/interpolate_sphere_generated.f90",
+    "src/c_api/generated/interpolate_tck_bivariate_bridge.f90",
+    "src/c_api/generated/interpolate_tck_bivariate_generated.f90",
     "src/c_api/generated/interpolate_tck_parametric_bridge.f90",
     "src/c_api/generated/interpolate_tck_parametric_generated.f90",
     "src/c_api/generated/interpolate_tck_scalar_bridge.f90",

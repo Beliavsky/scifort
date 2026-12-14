@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_fitpack_bivariate.f90",
+  "native_module": "scifort_interpolate_fitpack_bivariate",
+  "module": "scifort_interpolate_tck_bivariate_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "rect_fit",
+      "target": "rect_bivariate_spline",
+      "description": "Fit a tensor-product interpolating spline on a complete rectangular grid.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "argument_docs": {
+        "x": "finite strictly increasing x sites",
+        "y": "finite strictly increasing y sites",
+        "z": "finite grid observations",
+        "kx": "x spline degree in 1:5, default 3",
+        "ky": "y spline degree in 1:5, default 3",
+        "status": "zero success; invalid 1; singular fit 2; allocation 8; transport 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_bivariate",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "notes": [
+        "Valid fits require size(z,1)=size(x), size(z,2)=size(y).",
+        "Degrees kx,ky are 1..5 (default 3); size(x)>=kx+1 and size(y)>=ky+1.",
+        "Sites are finite and strictly increasing; observations are finite."
+      ]
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Check allocated fields, active coefficients, degrees and knot domains.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "TCK to validate",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "tck_bivariate",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "Check native allocation, degrees, knot domains and active coefficient count; padding is ignored."
+      ]
+    },
+    {
+      "name": "evaluate_scalar",
+      "target": "bisplev",
+      "description": "Evaluate a mixed partial derivative, clipping coordinates to the knot domain.",
+      "shapes": {},
+      "argument_docs": {
+        "x": "evaluation x-coordinate",
+        "y": "evaluation y-coordinate",
+        "tck": "fitted tensor B-spline",
+        "dx": "x partial derivative order, default 0",
+        "dy": "y partial derivative order, default 0",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "specific": "bisplev_scalar",
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_bivariate",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "notes": [
+        "A valid tuple and finite coordinates are required; coordinates are clipped to the domain.",
+        "Derivative orders default zero and satisfy 0<=dx<kx, 0<=dy<ky."
+      ]
+    },
+    {
+      "name": "evaluate_grid",
+      "target": "bisplev",
+      "description": "Evaluate on the Cartesian product of independent coordinate vectors.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "x": "x evaluation coordinates",
+        "y": "y evaluation coordinates",
+        "tck": "bivariate TCK",
+        "dx": "x derivative order, 0 <= dx < kx; default zero",
+        "dy": "y derivative order, 0 <= dy < ky; default zero",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "specific": "bisplev_grid",
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_bivariate",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "Query vector lengths are independent and may be zero.",
+        "On success size(values,1)>=size(x), size(values,2)>=size(y); used extents equal query lengths.",
+        "Empty grids succeed without scalar validation; otherwise tuple/derivative rules apply."
+      ]
+    },
+    {
+      "name": "evaluate_points",
+      "target": "bisplev_points",
+      "description": "Evaluate paired coordinates, preserving their order.",
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "x": "paired x coordinates",
+        "y": "paired y coordinates",
+        "tck": "bivariate TCK",
+        "dx": "x derivative order, 0 <= dx < kx; default zero",
+        "dy": "y derivative order, 0 <= dy < ky; default zero",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_bivariate",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "Valid paired queries require size(x)=size(y); empty pairs are allowed.",
+        "On success size(values)>=size(x); used_values1 is the query count.",
+        "Derivative orders default zero and satisfy 0<=dx<kx, 0<=dy<ky."
+      ]
+    },
+    {
+      "name": "integral",
+      "target": "bispline_integral",
+      "description": "Integrate a supplied tuple over a rectangle clipped to its knot domain.",
+      "shapes": {},
+      "argument_docs": {
+        "xa": "first x integration bound",
+        "xb": "second x integration bound",
+        "ya": "first y integration bound",
+        "yb": "second y integration bound",
+        "tck": "bivariate spline tuple",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_bivariate",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "notes": [
+        "Bounds are finite; the rectangle is clipped to the valid tuple domain.",
+        "Reversing either pair of bounds reverses the integral sign."
+      ]
+    },
+    {
+      "name": "derivative",
+      "target": "bispline_partial_derivative",
+      "description": "Construct the mixed derivative of a supplied bivariate tuple.",
+      "shapes": {},
+      "argument_docs": {
+        "tck": "input tensor-product spline",
+        "dx": "x derivative count, 0 <= dx < kx",
+        "dy": "y derivative count, 0 <= dy < ky",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_bivariate",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_bivariate",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "notes": [
+        "The tuple is valid; 0<=dx<kx and 0<=dy<ky.",
+        "The destination is distinct from the input and is preserved on failure."
+      ]
+    },
+    {
+      "name": "insert_knot",
+      "target": "bispline_insert_knot",
+      "description": "Refine a supplied tuple along x or y without changing its surface.",
+      "shapes": {},
+      "argument_docs": {
+        "tck": "original bivariate TCK",
+        "axis": "axis 1=x or 2=y",
+        "x": "knot location in selected axis",
+        "m": "insertions, >= 0; final multiplicity <= degree+1; default one",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "tck": {
+          "type": "tck_bivariate",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "tck_bivariate",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "notes": [
+        "Axis is 1=x or 2=y; the finite knot lies in that axis domain.",
+        "Multiplicity defaults one, is nonnegative and cannot exceed degree+1 after insertion.",
+        "The destination is distinct from the input and is preserved on failure."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_tck_bivariate_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json",
+  "value_constructors": [
+    {
+      "name": "from_values",
+      "type": "tck_bivariate",
+      "destination": "destination",
+      "components": {
+        "tx": [
+          "n_tx1"
+        ],
+        "ty": [
+          "n_ty1"
+        ],
+        "c": [
+          "n_c1"
+        ],
+        "kx": [],
+        "ky": []
+      },
+      "completion": {
+        "method": "valid",
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Construct a bivariate TCK from copied public numeric fields.",
+      "argument_docs": {
+        "tx": "full x knot vector",
+        "ty": "full y knot vector",
+        "c": "y-fastest coefficients; at least nx*ny active entries; trailing padding ignored",
+        "kx": "x degree in 1..5",
+        "ky": "y degree in 1..5",
+        "destination": "live distinct destination; preserved on failure",
+        "status": "zero success; invalid tuple 1; allocation 8; transport 9"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "knots_x",
+      "type": "tck_bivariate",
+      "component": "tx",
+      "argument": "tck",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Read a copied tuple field; size(values)>=used_values1 on success; status 9 reports required capacity.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied tx field",
+        "status": "zero success; transport/capacity 9",
+        "used_values1": "required native field extent"
+      }
+    },
+    {
+      "name": "knots_y",
+      "type": "tck_bivariate",
+      "component": "ty",
+      "argument": "tck",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Read a copied tuple field; size(values)>=used_values1 on success; status 9 reports required capacity.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied ty field",
+        "status": "zero success; transport/capacity 9",
+        "used_values1": "required native field extent"
+      }
+    },
+    {
+      "name": "coefficients",
+      "type": "tck_bivariate",
+      "component": "c",
+      "argument": "tck",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Read a copied tuple field; size(values)>=used_values1 on success; status 9 reports required capacity.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied c field",
+        "status": "zero success; transport/capacity 9",
+        "used_values1": "required native field extent"
+      }
+    },
+    {
+      "name": "degree_x",
+      "type": "tck_bivariate",
+      "component": "kx",
+      "argument": "tck",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read a copied bivariate tuple component.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied kx field",
+        "status": "zero success; transport/capacity 9"
+      }
+    },
+    {
+      "name": "degree_y",
+      "type": "tck_bivariate",
+      "component": "ky",
+      "argument": "tck",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Read a copied bivariate tuple component.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied ky field",
+        "status": "zero success; transport/capacity 9"
+      }
+    }
+  ]
+}

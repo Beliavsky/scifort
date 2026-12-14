@@ -231,6 +231,8 @@
 #include "scifort_generated_interpolate_rbf_real.h"
 #include "scifort_generated_interpolate_scattered_ownership.h"
 #include "scifort_generated_interpolate_smoothing.h"
+#include "scifort_generated_interpolate_sphere.h"
+#include "scifort_generated_interpolate_tck_bivariate.h"
 #include "scifort_generated_interpolate_tck_parametric.h"
 #include "scifort_generated_interpolate_tck_scalar.h"
 #include "scifort_generated_interpolate_tck_state.h"

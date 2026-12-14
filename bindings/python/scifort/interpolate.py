@@ -200,6 +200,34 @@ class Interpolation:
     def barycentric_interpolator(self, x, y):
         return BarycentricInterpolator(self._groups, x, y)
 
+    def bivariate_tck(self, tx, ty, c, kx, ky):
+        return BivariateTCK(self._groups, tx, ty, c, kx, ky)
+
+    def rect_bivariate_spline(self, x, y, z, **options):
+        """Native exact rectangular-grid fit; no smoothing parameter is accepted."""
+        return BivariateTCK.from_grid(self._groups, x, y, z, **options)
+
+    def bisplev(self, x, y, tck, *, dx=None, dy=None, grid=True):
+        return tck(x, y, dx=dx, dy=dy, grid=grid)
+
+    def bisplev_points(self, x, y, tck, *, dx=None, dy=None):
+        return tck.ev(x, y, dx=dx, dy=dy)
+
+    def bispline_integral(self, xa, xb, ya, yb, tck):
+        return tck.integral(xa, xb, ya, yb)
+
+    def smooth_sphere_bivariate_spline(self, theta, phi, r, **options):
+        return SphereSpline.fit(self._groups, 'smooth_fit',
+                                _real(theta, 1), _real(phi, 1), _real(r, 1), **options)
+
+    def lsq_sphere_bivariate_spline(self, theta, phi, r, tt, tp, **options):
+        return SphereSpline.fit(self._groups, 'lsq_fit', _real(theta, 1), _real(phi, 1),
+                                _real(r, 1), _real(tt, 1), _real(tp, 1), **options)
+
+    def rect_sphere_bivariate_spline(self, u, v, r, **options):
+        return SphereSpline.fit(self._groups, 'rect_fit',
+                                _real(u, 1), _real(v, 1), _real(r, 2), **options)
+
     def krogh_interpolator(self, x, y):
         return KroghInterpolator(self._groups, x, y)
 
@@ -308,3 +336,5 @@ from ._legacy_interpolation import LEGACY_INTERPOLATION_GROUPS, Interp1D, smooth
 INTERPOLATE_GROUPS += LEGACY_INTERPOLATION_GROUPS
 from ._fitpack import FITPACK_GROUPS, FitpackTCK, FitpackContinuation, fit_tuple, modern_fit
 INTERPOLATE_GROUPS += FITPACK_GROUPS
+from ._bivariate import BIVARIATE_GROUPS, BivariateTCK, SphereSpline
+INTERPOLATE_GROUPS += BIVARIATE_GROUPS

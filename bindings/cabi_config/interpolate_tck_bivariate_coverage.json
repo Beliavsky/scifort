@@ -1,0 +1,721 @@
+{
+  "generated_symbol_count": 14,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coefficients",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_coefficients"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "degree_x",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_degree_x"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "degree_y",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_degree_y"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "dx",
+        "dy",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        },
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "derivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_derivative"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "tck",
+        "has_dx",
+        "dx",
+        "has_dy",
+        "dy",
+        "status",
+        "used_values1",
+        "used_values2",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "dy": "has_dy"
+      },
+      "procedure": "evaluate_grid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_evaluate_grid"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "tck",
+        "has_dx",
+        "dx",
+        "has_dy",
+        "dy",
+        "status",
+        "used_values1",
+        "values"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_x1": 0,
+        "n_y1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "dy": "has_dy"
+      },
+      "procedure": "evaluate_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_x1": 0,
+          "n_y1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ],
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_evaluate_points"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "tck",
+        "has_dx",
+        "dx",
+        "has_dy",
+        "dy",
+        "status",
+        "values"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "dx": "has_dx",
+        "dy": "has_dy"
+      },
+      "procedure": "evaluate_scalar",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_evaluate_scalar"
+      ]
+    },
+    {
+      "arguments": [
+        "tx",
+        "ty",
+        "c",
+        "kx",
+        "ky",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_tx1",
+        "n_ty1",
+        "n_c1"
+      ],
+      "dimensions": {
+        "n_c1": 0,
+        "n_tx1": 0,
+        "n_ty1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_values",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_c1": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_tx1": {
+            "argument": "tx",
+            "axis": 1
+          },
+          "n_ty1": {
+            "argument": "ty",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_c1": 0,
+          "n_tx1": 0,
+          "n_ty1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_c1"
+        ],
+        "tx": [
+          "n_tx1"
+        ],
+        "ty": [
+          "n_ty1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_from_values"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "axis",
+        "x",
+        "has_m",
+        "m",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        },
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "m": "has_m"
+      },
+      "procedure": "insert_knot",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_insert_knot"
+      ]
+    },
+    {
+      "arguments": [
+        "xa",
+        "xb",
+        "ya",
+        "yb",
+        "tck",
+        "status",
+        "values"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "integral",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_integral"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "knots_x",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_knots_x"
+      ]
+    },
+    {
+      "arguments": [
+        "tck",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "tck": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "knots_y",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_knots_y"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "has_kx",
+        "kx",
+        "has_ky",
+        "ky",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_x1",
+        "n_y1",
+        "n_z1",
+        "n_z2"
+      ],
+      "dimensions": {
+        "n_x1": 0,
+        "n_y1": 0,
+        "n_z1": 0,
+        "n_z2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "kx": "has_kx",
+        "ky": "has_ky"
+      },
+      "procedure": "rect_fit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_x1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y1": {
+            "argument": "y",
+            "axis": 1
+          },
+          "n_z1": {
+            "argument": "z",
+            "axis": 1
+          },
+          "n_z2": {
+            "argument": "z",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_x1": 0,
+          "n_y1": 0,
+          "n_z1": 0,
+          "n_z2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_rect_fit"
+      ]
+    },
+    {
+      "arguments": [
+        "self",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "self": {
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy",
+          "type": "interpolate_tck_bivariate"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "valid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_interpolate_tck_bivariate_valid"
+      ]
+    }
+  ],
+  "public_api_count": 14,
+  "source": "src/c_api/generated/interpolate_tck_bivariate_bridge.f90",
+  "source_sha256": "4aff5197b5ecbeb8dd0287b36d47181b7847e3e18ed0094da43e13c6e03bfb73"
+}

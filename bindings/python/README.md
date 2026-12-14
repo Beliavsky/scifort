@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+Owned [bivariate and spherical spline interfaces](../../docs/interpolate_bivariate_c_api.md)
+cover supplied tuples, rectangular fitting, calculus, scattered spherical fits,
+pole options and rank diagnostics through 30 generated entry points.
+
 Owned [FITPACK/TCK interfaces](../../docs/interpolate_fitpack_c_api.md) cover
 scalar/parametric fitting, supplied tuples, explicit continuation history,
 evaluation, scalar calculus and modern B-spline results with parameter sites.

@@ -56,15 +56,18 @@ module scifort_interpolate_sphere
 contains
 
     function smooth_sphere_bivariate_spline(theta,phi,r,w,s,eps,ntest,npest,status) result(fit)
-        implicit none
-        real(dp), intent(in) :: theta(:) !! Finite scattered colatitudes in [0,pi], radians.
-        real(dp), intent(in) :: phi(:) !! Paired finite longitudes in [0,2*pi], radians.
-        real(dp), intent(in) :: r(:) !! Finite observations; at least two, in arbitrary order.
-        real(dp), intent(in), optional :: w(:) !! Positive residual weights; default all one.
+        !! Fit a cubic spherical spline to weighted scattered observations.
+        !! m = size(theta), m >= 2; paired sample and weight arrays have length m.
+        !! Storage is bounded by the native two-million-entry work limit.
+        !! Status 2 retains a valid rank-deficient fit; other nonzero statuses fail.
+        real(dp), intent(in) :: theta(:) !! shape (m); finite colatitudes in [0,pi], radians
+        real(dp), intent(in) :: phi(:) !! shape (m); finite longitudes in [0,2*pi], radians
+        real(dp), intent(in) :: r(:) !! shape (m); finite observations in arbitrary sample order
+        real(dp), intent(in), optional :: w(:) !! shape (m); finite positive residual weights; default all one
         real(dp), intent(in), optional :: s !! Nonnegative weighted residual target; default zero.
         real(dp), intent(in), optional :: eps !! Squared relative rank threshold; default 1e-16.
-        integer, intent(in), optional :: ntest !! Latitude knot capacity, >=8; default 8+sqrt(m/2).
-        integer, intent(in), optional :: npest !! Longitude knot capacity, >=8; same default.
+        integer, intent(in), optional :: ntest !! latitude knot capacity, >= 8; default 8+int(sqrt(real(m/2,dp)))
+        integer, intent(in), optional :: npest !! longitude knot capacity, >= 8; same default as ntest
         integer, intent(out), optional :: status !! 0 success, 2 rank warning; 1/3/4 failure.
         type(sphere_bivariate_spline_type) :: fit
         real(dp), allocatable :: weights(:),tt(:),tp(:),coef(:)
@@ -161,15 +164,19 @@ contains
 
     function rect_sphere_bivariate_spline(u,v,r,s,pole_continuity,pole_values, &
         pole_exact,pole_flat,status) result(fit)
-        implicit none
-        real(dp), intent(in) :: u(:) !! Strictly increasing colatitudes in (0,pi); at least four.
-        real(dp), intent(in) :: v(:) !! Increasing longitudes; v(1) in [-pi,pi), span below 2*pi.
-        real(dp), intent(in) :: r(:,:) !! Finite grid samples, shape (size(u),size(v)).
+        !! Fit a cubic spherical spline to a complete latitude/longitude grid.
+        !! mu = size(u), mv = size(v); mu >= 4, mv >= 4; r has shape (mu,mv).
+        !! Each present pole array has length 2, ordered north then south.
+        !! Continuity, exactness and flatness default false; pole values default absent.
+        !! Native work arrays are bounded by two million entries.
+        real(dp), intent(in) :: u(:) !! shape (mu); finite strictly increasing colatitudes in (0,pi), radians
+        real(dp), intent(in) :: v(:) !! shape (mv); finite increasing longitudes; v(1) in [-pi,pi), span < 2*pi
+        real(dp), intent(in) :: r(:,:) !! shape (mu,mv); finite grid observations
         real(dp), intent(in), optional :: s !! Nonnegative squared-residual target; default zero.
-        logical, intent(in), optional :: pole_continuity(:) !! Two C1 pole flags; default false.
-        real(dp), intent(in), optional :: pole_values(:) !! Two pole values; NaN means unspecified.
-        logical, intent(in), optional :: pole_exact(:) !! Two exactness flags, default false.
-        logical, intent(in), optional :: pole_flat(:) !! Two zero-slope flags; require continuity.
+        logical, intent(in), optional :: pole_continuity(:) !! shape (2); C1 pole flags; default false
+        real(dp), intent(in), optional :: pole_values(:) !! shape (2); pole values; NaN means unspecified; default absent
+        logical, intent(in), optional :: pole_exact(:) !! shape (2); exactness flags; default false
+        logical, intent(in), optional :: pole_flat(:) !! shape (2); zero-slope flags; require continuity; default false
         integer, intent(out), optional :: status !! 0 success; 1/3/4 input/numerical/size failure.
         type(sphere_bivariate_spline_type) :: fit
         logical :: continuity(2),given(2),exact(2),flat(2)
@@ -276,13 +283,17 @@ contains
     end function rect_sphere_bivariate_spline
 
     function lsq_sphere_bivariate_spline(theta, phi, r, tt, tp, w, eps, status) result(fit)
-        implicit none
-        real(dp), intent(in) :: theta(:) !! Colatitudes in [0,pi], radians; at least two samples.
-        real(dp), intent(in) :: phi(:) !! Longitudes in [0,2*pi], radians; paired with theta.
-        real(dp), intent(in) :: r(:) !! Finite scalar observations, in arbitrary sample order.
-        real(dp), intent(in) :: tt(:) !! Strictly increasing interior colatitude knots in (0,pi).
-        real(dp), intent(in) :: tp(:) !! At least three increasing longitude knots in (0,2*pi).
-        real(dp), intent(in), optional :: w(:) !! Positive residual weights; default all one.
+        !! Fit a minimum-norm cubic spherical spline using fixed interior knots.
+        !! m = size(theta), m >= 2; nt = size(tt) >= 0, np = size(tp) >= 3.
+        !! Empty tt is permitted; np+1 <= 256 and 6+(np+1)*nt <= 256.
+        !! Design work must fit the native two-million-entry storage limit.
+        !! Status 2 retains a valid rank-deficient fit.
+        real(dp), intent(in) :: theta(:) !! shape (m); finite colatitudes in [0,pi], radians
+        real(dp), intent(in) :: phi(:) !! shape (m); finite longitudes in [0,2*pi], radians
+        real(dp), intent(in) :: r(:) !! shape (m); finite observations in arbitrary sample order
+        real(dp), intent(in) :: tt(:) !! shape (nt); strictly increasing finite interior colatitudes in (0,pi)
+        real(dp), intent(in) :: tp(:) !! shape (np); strictly increasing finite interior longitudes in (0,2*pi)
+        real(dp), intent(in), optional :: w(:) !! shape (m); finite positive residual weights; default all one
         real(dp), intent(in), optional :: eps !! Squared SVD cutoff in (0,1); default 1e-16.
         integer, intent(out), optional :: status !! 0 success; 2 valid rank warning; 1/3/4 failure.
         type(sphere_bivariate_spline_type) :: fit
@@ -431,13 +442,13 @@ contains
     end function lsq_sphere_bivariate_spline
 
     logical function sphere_valid(self) result(ok)
-        implicit none
+        !! Report whether this object contains a usable spherical spline.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Spherical spline object.
         ok = self%dimension > 0 .and. self%tck%valid()
     end function sphere_valid
 
     function sphere_value(self, theta, phi, dtheta, dphi, status) result(value)
-        implicit none
+        !! Evaluate a spherical spline or mixed derivative with periodic longitude wrapping.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Valid spherical spline.
         real(dp), intent(in) :: theta !! Colatitude in [0,pi], radians.
         real(dp), intent(in) :: phi !! Finite longitude, periodically wrapped into [0,2*pi).
@@ -476,12 +487,13 @@ contains
     end function sphere_value
 
     function sphere_values(self, theta, phi, dtheta, dphi, status) result(values)
-        implicit none
+        !! Evaluate paired spherical coordinates in their input order.
+        !! n = size(theta), n >= 0; size(phi) = n; return shape (n).
         class(sphere_bivariate_spline_type), intent(in) :: self !! Valid spherical spline.
-        real(dp), intent(in) :: theta(:) !! Paired colatitudes in [0,pi], radians.
-        real(dp), intent(in) :: phi(:) !! Same-length finite longitudes, radians.
-        integer, intent(in), optional :: dtheta !! Colatitude derivative order, 0..2.
-        integer, intent(in), optional :: dphi !! Longitude derivative order, 0..2.
+        real(dp), intent(in) :: theta(:) !! shape (n); finite colatitudes in [0,pi], radians
+        real(dp), intent(in) :: phi(:) !! shape (n); finite paired longitudes, radians
+        integer, intent(in), optional :: dtheta !! colatitude derivative order, 0..2; default zero
+        integer, intent(in), optional :: dphi !! longitude derivative order, 0..2; default zero
         integer, intent(out), optional :: status !! 0 success; 1 invalid query, 3 numerical failure.
         real(dp), allocatable :: values(:)
         integer :: i, code, overall
@@ -504,12 +516,14 @@ contains
     end function sphere_values
 
     function sphere_grid(self, theta, phi, dtheta, dphi, status) result(values)
-        implicit none
+        !! Evaluate the Cartesian product of latitude and longitude query vectors.
+        !! n = size(theta), m = size(phi); either extent may be zero.
+        !! Return shape (n,m); both coordinate vectors may be in arbitrary order.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Valid spherical spline.
-        real(dp), intent(in) :: theta(:) !! Grid colatitudes in [0,pi], radians; arbitrary order.
-        real(dp), intent(in) :: phi(:) !! Grid longitudes, radians; arbitrary order.
-        integer, intent(in), optional :: dtheta !! Colatitude derivative order, 0..2.
-        integer, intent(in), optional :: dphi !! Longitude derivative order, 0..2.
+        real(dp), intent(in) :: theta(:) !! shape (n); finite colatitudes in [0,pi], radians
+        real(dp), intent(in) :: phi(:) !! shape (m); finite longitudes, radians
+        integer, intent(in), optional :: dtheta !! colatitude derivative order, 0..2; default zero
+        integer, intent(in), optional :: dphi !! longitude derivative order, 0..2; default zero
         integer, intent(out), optional :: status !! 0 success; 1 invalid query, 3 numerical failure.
         real(dp), allocatable :: values(:,:)
         integer :: i, j, code, overall
@@ -534,10 +548,12 @@ contains
     end function sphere_grid
 
     subroutine sphere_knots(self, tt, tp)
-        implicit none
+        !! Copy full knot vectors, returning empty arrays for an invalid object.
+        !! nt and np are the stored latitude and longitude knot counts.
+        !! The output extents are allocated by this procedure.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Spherical spline object.
-        real(dp), allocatable, intent(out) :: tt(:) !! Full latitude knots; empty if invalid.
-        real(dp), allocatable, intent(out) :: tp(:) !! Periodic longitude knots; empty if invalid.
+        real(dp), allocatable, intent(out) :: tt(:) !! shape (nt); copied full latitude knots; empty if invalid
+        real(dp), allocatable, intent(out) :: tp(:) !! shape (np); copied periodic longitude knots; empty if invalid
         allocate(tt(0),tp(0))
         if (.not. self%valid()) return
         tt = self%tck%tx
@@ -545,7 +561,7 @@ contains
     end subroutine sphere_knots
 
     function sphere_coefficients(self) result(c)
-        implicit none
+        !! Copy physical-scale, longitude-fastest coefficients; empty if invalid.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Spherical spline object.
         real(dp), allocatable :: c(:)
         allocate(c(0))
@@ -553,19 +569,19 @@ contains
     end function sphere_coefficients
 
     integer function sphere_rank(self) result(rank)
-        implicit none
+        !! Return the numerical rank, or -1 when the grid solver did not estimate it.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Spherical spline object.
         rank = self%numerical_rank
     end function sphere_rank
 
     integer function sphere_dimension(self) result(n)
-        implicit none
+        !! Return the constrained spline space dimension; zero before a successful fit.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Spherical spline object.
         n = self%dimension
     end function sphere_dimension
 
     real(dp) function sphere_residual(self) result(fp)
-        implicit none
+        !! Return the weighted squared residual; NaN for an invalid object.
         class(sphere_bivariate_spline_type), intent(in) :: self !! Spherical spline object.
         fp = ieee_value(0.0_dp,ieee_quiet_nan)
         if (self%valid()) fp = self%weighted_residual

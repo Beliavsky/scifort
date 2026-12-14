@@ -15,6 +15,8 @@ module scifort_interpolate_polynomial_ownership
     use scifort_interpolate_fitpack_compat, only: fb_owned_type_tck_scalar => fitpack_tck_type
     use scifort_interpolate_fitpack_compat, only: fb_owned_type_tck_parametric => fitpack_parametric_tck_type
     use scifort_interpolate_fitpack_compat, only: fb_owned_type_tck_state => fitpack_continuation_type
+    use scifort_interpolate_fitpack_bivariate, only: fb_owned_type_tck_bivariate => fitpack_bivariate_tck_type
+    use scifort_interpolate_sphere, only: fb_owned_type_sphere => sphere_bivariate_spline_type
     implicit none
     private
     public :: bpoly_complex_create
@@ -39,6 +41,8 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_box_legacy_real
     public :: fb_owned_box_ppoly_complex
     public :: fb_owned_box_ppoly_real
+    public :: fb_owned_box_sphere
+    public :: fb_owned_box_tck_bivariate
     public :: fb_owned_box_tck_parametric
     public :: fb_owned_box_tck_scalar
     public :: fb_owned_box_tck_state
@@ -52,6 +56,8 @@ module scifort_interpolate_polynomial_ownership
     public :: fb_owned_type_legacy_real
     public :: fb_owned_type_ppoly_complex
     public :: fb_owned_type_ppoly_real
+    public :: fb_owned_type_sphere
+    public :: fb_owned_type_tck_bivariate
     public :: fb_owned_type_tck_parametric
     public :: fb_owned_type_tck_scalar
     public :: fb_owned_type_tck_state
@@ -63,6 +69,10 @@ module scifort_interpolate_polynomial_ownership
     public :: ppoly_complex_destroy
     public :: ppoly_real_create
     public :: ppoly_real_destroy
+    public :: sphere_create
+    public :: sphere_destroy
+    public :: tck_bivariate_create
+    public :: tck_bivariate_destroy
     public :: tck_parametric_create
     public :: tck_parametric_destroy
     public :: tck_scalar_create
@@ -108,6 +118,12 @@ module scifort_interpolate_polynomial_ownership
     type :: fb_owned_box_tck_state
         type(fb_owned_type_tck_state), allocatable :: value
     end type fb_owned_box_tck_state
+    type :: fb_owned_box_tck_bivariate
+        type(fb_owned_type_tck_bivariate), allocatable :: value
+    end type fb_owned_box_tck_bivariate
+    type :: fb_owned_box_sphere
+        type(fb_owned_type_sphere), allocatable :: value
+    end type fb_owned_box_sphere
 contains
     recursive subroutine cubic_scalar_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -499,4 +515,64 @@ contains
         end if
         status=0
     end subroutine tck_state_destroy
+    recursive subroutine tck_bivariate_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_tck_bivariate), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine tck_bivariate_create
+    recursive subroutine tck_bivariate_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_tck_bivariate), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine tck_bivariate_destroy
+    recursive subroutine sphere_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_sphere), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine sphere_create
+    recursive subroutine sphere_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_sphere), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine sphere_destroy
 end module scifort_interpolate_polynomial_ownership

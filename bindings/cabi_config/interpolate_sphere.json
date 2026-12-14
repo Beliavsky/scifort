@@ -1,0 +1,603 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_sphere_bridge.f90",
+  "module": "scifort_interpolate_sphere_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_sphere",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_SPHERE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "smooth_fit": {
+      "symbol": "scifort_interpolate_sphere_smooth_fit",
+      "dimensions": [
+        {
+          "name": "n_theta1",
+          "minimum": 0
+        },
+        {
+          "name": "n_phi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "r": [
+          "n_r1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Fit a cubic spherical spline to weighted scattered observations.",
+      "argument_docs": {
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite longitudes in [0,2*pi], radians",
+        "r": "finite observations in arbitrary sample order",
+        "w": "finite positive residual weights; default all one",
+        "s": "Nonnegative weighted residual target; default zero.",
+        "eps": "Squared relative rank threshold; default 1e-16.",
+        "ntest": "latitude knot capacity, >= 8; default 8+int(sqrt(real(m/2,dp)))",
+        "npest": "longitude knot capacity, >= 8; same default as ntest",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9; usable rank warning is retained in native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion: zero success; two usable rank-deficient fit",
+        "has_s": "zero absent; one present",
+        "has_eps": "zero absent; one present",
+        "has_ntest": "zero absent; one present",
+        "has_npest": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "optional_scalars": {
+        "s": "has_s",
+        "eps": "has_eps",
+        "ntest": "has_ntest",
+        "npest": "has_npest"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "rect_fit": {
+      "symbol": "scifort_interpolate_sphere_rect_fit",
+      "dimensions": [
+        {
+          "name": "n_u1",
+          "minimum": 0
+        },
+        {
+          "name": "n_v1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r2",
+          "minimum": 0
+        },
+        {
+          "name": "n_pole_continuity1",
+          "minimum": 0
+        },
+        {
+          "name": "n_pole_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_pole_exact1",
+          "minimum": 0
+        },
+        {
+          "name": "n_pole_flat1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "u": [
+          "n_u1"
+        ],
+        "v": [
+          "n_v1"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "pole_continuity": [
+          "n_pole_continuity1"
+        ],
+        "pole_values": [
+          "n_pole_values1"
+        ],
+        "pole_exact": [
+          "n_pole_exact1"
+        ],
+        "pole_flat": [
+          "n_pole_flat1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Fit a cubic spherical spline to a complete latitude/longitude grid.",
+      "argument_docs": {
+        "u": "finite strictly increasing colatitudes in (0,pi), radians",
+        "v": "finite increasing longitudes; v(1) in [-pi,pi), span < 2*pi",
+        "r": "finite grid observations",
+        "s": "Nonnegative squared-residual target; default zero.",
+        "pole_continuity": "C1 pole flags; default false",
+        "pole_values": "pole values; NaN means unspecified; default absent",
+        "pole_exact": "exactness flags; default false",
+        "pole_flat": "zero-slope flags; require continuity; default false",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_s": "zero absent; one present",
+        "has_pole_continuity": "zero absent; one present",
+        "has_pole_values": "zero absent; one present",
+        "has_pole_exact": "zero absent; one present",
+        "has_pole_flat": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "optional_scalars": {
+        "s": "has_s"
+      },
+      "optional_arrays": {
+        "pole_continuity": "has_pole_continuity",
+        "pole_values": "has_pole_values",
+        "pole_exact": "has_pole_exact",
+        "pole_flat": "has_pole_flat"
+      }
+    },
+    "lsq_fit": {
+      "symbol": "scifort_interpolate_sphere_lsq_fit",
+      "dimensions": [
+        {
+          "name": "n_theta1",
+          "minimum": 0
+        },
+        {
+          "name": "n_phi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_r1",
+          "minimum": 0
+        },
+        {
+          "name": "n_tt1",
+          "minimum": 0
+        },
+        {
+          "name": "n_tp1",
+          "minimum": 0
+        },
+        {
+          "name": "n_w1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "r": [
+          "n_r1"
+        ],
+        "tt": [
+          "n_tt1"
+        ],
+        "tp": [
+          "n_tp1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Fit a minimum-norm cubic spherical spline using fixed interior knots.",
+      "argument_docs": {
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite longitudes in [0,2*pi], radians",
+        "r": "finite observations in arbitrary sample order",
+        "tt": "strictly increasing finite interior colatitudes in (0,pi)",
+        "tp": "strictly increasing finite interior longitudes in (0,2*pi)",
+        "w": "finite positive residual weights; default all one",
+        "eps": "Squared SVD cutoff in (0,1); default 1e-16.",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9; usable rank warning is retained in native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion: zero success; two usable rank-deficient fit",
+        "has_eps": "zero absent; one present",
+        "has_w": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "optional_scalars": {
+        "eps": "has_eps"
+      },
+      "optional_arrays": {
+        "w": "has_w"
+      }
+    },
+    "valid": {
+      "symbol": "scifort_interpolate_sphere_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Report whether this object contains a usable spherical spline.",
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_sphere_evaluate_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate a spherical spline or mixed derivative with periodic longitude wrapping.",
+      "argument_docs": {
+        "self": "Valid spherical spline.",
+        "theta": "Colatitude in [0,pi], radians.",
+        "phi": "Finite longitude, periodically wrapped into [0,2*pi).",
+        "dtheta": "Colatitude derivative order, 0..2; default 0.",
+        "dphi": "Longitude derivative order, 0..2; default 0.",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_dtheta": "zero absent; one present",
+        "has_dphi": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "dtheta": "has_dtheta",
+        "dphi": "has_dphi"
+      }
+    },
+    "evaluate_points": {
+      "symbol": "scifort_interpolate_sphere_evaluate_points",
+      "dimensions": [
+        {
+          "name": "n_theta1",
+          "minimum": 0
+        },
+        {
+          "name": "n_phi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate paired spherical coordinates in their input order.",
+      "argument_docs": {
+        "self": "Valid spherical spline.",
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite paired longitudes, radians",
+        "dtheta": "colatitude derivative order, 0..2; default zero",
+        "dphi": "longitude derivative order, 0..2; default zero",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_dtheta": "zero absent; one present",
+        "has_dphi": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dtheta": "has_dtheta",
+        "dphi": "has_dphi"
+      }
+    },
+    "evaluate_grid": {
+      "symbol": "scifort_interpolate_sphere_evaluate_grid",
+      "dimensions": [
+        {
+          "name": "n_theta1",
+          "minimum": 0
+        },
+        {
+          "name": "n_phi1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate the Cartesian product of latitude and longitude query vectors.",
+      "argument_docs": {
+        "self": "Valid spherical spline.",
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite longitudes, radians",
+        "dtheta": "colatitude derivative order, 0..2; default zero",
+        "dphi": "longitude derivative order, 0..2; default zero",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_dtheta": "zero absent; one present",
+        "has_dphi": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dtheta": "has_dtheta",
+        "dphi": "has_dphi"
+      }
+    },
+    "knots": {
+      "symbol": "scifort_interpolate_sphere_knots",
+      "dimensions": [
+        {
+          "name": "n_tt1",
+          "minimum": 0
+        },
+        {
+          "name": "n_tp1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "tt": [
+          "n_tt1"
+        ],
+        "tp": [
+          "n_tp1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy full knot vectors, returning empty arrays for an invalid object.",
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "tt": "copied full latitude knots; empty if invalid",
+        "tp": "copied periodic longitude knots; empty if invalid",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_tt1": "required native knot count",
+        "used_tp1": "required native knot count"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_sphere_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy physical-scale, longitude-fastest coefficients; empty if invalid.",
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      }
+    },
+    "rank": {
+      "symbol": "scifort_interpolate_sphere_rank",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Return the numerical rank, or -1 when the grid solver did not estimate it.",
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "dimension": {
+      "symbol": "scifort_interpolate_sphere_dimension",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Return the constrained spline space dimension; zero before a successful fit.",
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "residual": {
+      "symbol": "scifort_interpolate_sphere_residual",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Return the weighted squared residual; NaN for an invalid object.",
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_sphere",
+          "release_symbol": "scifort_interpolate_sphere_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_theta1": "explicit buffer extent",
+    "n_phi1": "explicit buffer extent",
+    "n_r1": "explicit buffer extent",
+    "n_w1": "explicit buffer extent",
+    "n_u1": "explicit buffer extent",
+    "n_v1": "explicit buffer extent",
+    "n_r2": "explicit buffer extent",
+    "n_pole_continuity1": "explicit buffer extent",
+    "n_pole_values1": "explicit buffer extent",
+    "n_pole_exact1": "explicit buffer extent",
+    "n_pole_flat1": "explicit buffer extent",
+    "n_tt1": "explicit buffer extent",
+    "n_tp1": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_values2": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_sphere_generated.f90",
+    "header": "include/scifort_generated_interpolate_sphere.h",
+    "coverage": "bindings/cabi_config/interpolate_sphere_coverage.json",
+    "shape_documentation": "docs/interpolate_sphere_shapes.md"
+  }
+}

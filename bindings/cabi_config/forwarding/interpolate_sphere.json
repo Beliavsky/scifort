@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "source": "src/interpolate_sphere.f90",
+  "native_module": "scifort_interpolate_sphere",
+  "module": "scifort_interpolate_sphere_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "smooth_fit",
+      "target": "smooth_sphere_bivariate_spline",
+      "description": "Fit a cubic spherical spline to weighted scattered observations.",
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "r": [
+          "n_r1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "argument_docs": {
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite longitudes in [0,2*pi], radians",
+        "r": "finite observations in arbitrary sample order",
+        "w": "finite positive residual weights; default all one",
+        "s": "Nonnegative weighted residual target; default zero.",
+        "eps": "Squared relative rank threshold; default 1e-16.",
+        "ntest": "latitude knot capacity, >= 8; default 8+int(sqrt(real(m/2,dp)))",
+        "npest": "longitude knot capacity, >= 8; same default as ntest",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9; usable rank warning is retained in native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion: zero success; two usable rank-deficient fit"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "sphere",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          2
+        ]
+      },
+      "notes": [
+        "m=size(theta)>=2; size(phi)=size(r)=m; present w has size m.",
+        "Coordinates/observations are finite; theta is in [0,pi], phi in [0,2*pi]; weights are positive.",
+        "s>=0 defaults zero; eps is in (0,1), default 1e-16.",
+        "Each omitted knot capacity independently defaults 8+int(sqrt(real(m/2,dp))); present capacities are >=8.",
+        "Native work is limited to two million entries; native_code=2 retains a valid rank-deficient fit."
+      ]
+    },
+    {
+      "name": "rect_fit",
+      "target": "rect_sphere_bivariate_spline",
+      "description": "Fit a cubic spherical spline to a complete latitude/longitude grid.",
+      "shapes": {
+        "u": [
+          "n_u1"
+        ],
+        "v": [
+          "n_v1"
+        ],
+        "r": [
+          "n_r1",
+          "n_r2"
+        ],
+        "pole_continuity": [
+          "n_pole_continuity1"
+        ],
+        "pole_values": [
+          "n_pole_values1"
+        ],
+        "pole_exact": [
+          "n_pole_exact1"
+        ],
+        "pole_flat": [
+          "n_pole_flat1"
+        ]
+      },
+      "argument_docs": {
+        "u": "finite strictly increasing colatitudes in (0,pi), radians",
+        "v": "finite increasing longitudes; v(1) in [-pi,pi), span < 2*pi",
+        "r": "finite grid observations",
+        "s": "Nonnegative squared-residual target; default zero.",
+        "pole_continuity": "C1 pole flags; default false",
+        "pole_values": "pole values; NaN means unspecified; default absent",
+        "pole_exact": "exactness flags; default false",
+        "pole_flat": "zero-slope flags; require continuity; default false",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "logical_array_inputs": {
+        "pole_continuity": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "pole_exact": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        },
+        "pole_flat": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "sphere",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "notes": [
+        "mu=size(u)>=4, mv=size(v)>=4; shape(r)=[mu,mv].",
+        "Sites are finite and increasing; u lies in (0,pi), v(1) in [-pi,pi), longitude span<2*pi.",
+        "Each present pole option has size 2, ordered north then south; absence remains independent.",
+        "Pole flags default false; flatness requires continuity; NaN pole values mean unspecified.",
+        "s>=0 defaults zero; native work is limited to two million entries."
+      ]
+    },
+    {
+      "name": "lsq_fit",
+      "target": "lsq_sphere_bivariate_spline",
+      "description": "Fit a minimum-norm cubic spherical spline using fixed interior knots.",
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "r": [
+          "n_r1"
+        ],
+        "tt": [
+          "n_tt1"
+        ],
+        "tp": [
+          "n_tp1"
+        ],
+        "w": [
+          "n_w1"
+        ]
+      },
+      "argument_docs": {
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite longitudes in [0,2*pi], radians",
+        "r": "finite observations in arbitrary sample order",
+        "tt": "strictly increasing finite interior colatitudes in (0,pi)",
+        "tp": "strictly increasing finite interior longitudes in (0,2*pi)",
+        "w": "finite positive residual weights; default all one",
+        "eps": "Squared SVD cutoff in (0,1); default 1e-16.",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9; usable rank warning is retained in native_code",
+        "destination": "distinct live owning destination; preserved on failure",
+        "native_code": "native completion: zero success; two usable rank-deficient fit"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "sphere",
+        "completion": {
+          "method": "valid",
+          "success": true,
+          "failure_status": 1
+        }
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          2
+        ]
+      },
+      "notes": [
+        "m=size(theta)>=2; size(phi)=size(r)=m; present w has size m.",
+        "nt=size(tt)>=0; np=size(tp)>=3; interior knots are finite and strictly increasing.",
+        "tt lies in (0,pi), tp in (0,2*pi); empty tt is allowed.",
+        "np+1<=256 and 6+(np+1)*nt<=256; native design work is bounded by two million entries.",
+        "eps is in (0,1), default 1e-16; native_code=2 retains a valid rank-deficient fit."
+      ]
+    },
+    {
+      "name": "valid",
+      "target": "valid",
+      "description": "Report whether this object contains a usable spherical spline.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "An allocated live owner may hold an unfilled fit; this query reports its native validity."
+      ]
+    },
+    {
+      "name": "evaluate_scalar",
+      "target": "value",
+      "description": "Evaluate a spherical spline or mixed derivative with periodic longitude wrapping.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "Valid spherical spline.",
+        "theta": "Colatitude in [0,pi], radians.",
+        "phi": "Finite longitude, periodically wrapped into [0,2*pi).",
+        "dtheta": "Colatitude derivative order, 0..2; default 0.",
+        "dphi": "Longitude derivative order, 0..2; default 0.",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "A valid fit and finite coordinates are required; theta is in [0,pi] and phi is wrapped periodically.",
+        "Derivative orders default zero and lie in 0..2."
+      ]
+    },
+    {
+      "name": "evaluate_points",
+      "target": "values",
+      "description": "Evaluate paired spherical coordinates in their input order.",
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "Valid spherical spline.",
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite paired longitudes, radians",
+        "dtheta": "colatitude derivative order, 0..2; default zero",
+        "dphi": "longitude derivative order, 0..2; default zero",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "size(theta)=size(phi)>=0; on success size(values)>=size(theta).",
+        "A valid fit and derivative orders 0..2 are required even for empty queries.",
+        "Coordinates are finite; theta is in [0,pi] and phi is wrapped periodically."
+      ]
+    },
+    {
+      "name": "evaluate_grid",
+      "target": "grid",
+      "description": "Evaluate the Cartesian product of latitude and longitude query vectors.",
+      "shapes": {
+        "theta": [
+          "n_theta1"
+        ],
+        "phi": [
+          "n_phi1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "argument_docs": {
+        "self": "Valid spherical spline.",
+        "theta": "finite colatitudes in [0,pi], radians",
+        "phi": "finite longitudes, radians",
+        "dtheta": "colatitude derivative order, 0..2; default zero",
+        "dphi": "longitude derivative order, 0..2; default zero",
+        "status": "zero success; invalid native input 1; numerical 3; storage limit 4; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1",
+          "used_values2"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "Coordinate lengths are independent and may be zero.",
+        "On success size(values,1)>=size(theta), size(values,2)>=size(phi); used extents equal query lengths.",
+        "A valid fit and derivative orders 0..2 are required even for empty grids."
+      ]
+    },
+    {
+      "name": "knots",
+      "target": "get_knots",
+      "description": "Copy full knot vectors, returning empty arrays for an invalid object.",
+      "shapes": {
+        "tt": [
+          "n_tt1"
+        ],
+        "tp": [
+          "n_tp1"
+        ]
+      },
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "tt": "copied full latitude knots; empty if invalid",
+        "tp": "copied periodic longitude knots; empty if invalid",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_tt1": "required native knot count",
+        "used_tp1": "required native knot count"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "output_capacity": {
+        "tt": {
+          "sizes": [
+            "used_tt1"
+          ],
+          "allow_unallocated": false
+        },
+        "tp": {
+          "sizes": [
+            "used_tp1"
+          ],
+          "allow_unallocated": false
+        }
+      },
+      "notes": [
+        "On successful transfer size(tt)>=used_tt1 and size(tp)>=used_tp1.",
+        "Insufficient capacity returns required counts with status 9; numeric buffers are unreadable on error.",
+        "An unfilled live fit returns empty knot vectors."
+      ]
+    },
+    {
+      "name": "coefficients",
+      "target": "coefficients",
+      "description": "Copy physical-scale, longitude-fastest coefficients; empty if invalid.",
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used_values1"
+        ],
+        "allow_unallocated": false
+      },
+      "notes": [
+        "On successful transfer size(values)>=used_values1; coefficients are copied at physical scale.",
+        "An unfilled live fit returns an empty result; capacity failure returns required count with status 9."
+      ]
+    },
+    {
+      "name": "rank",
+      "target": "rank",
+      "description": "Return the numerical rank, or -1 when the grid solver did not estimate it.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "A banded solver may report -1 when numerical rank was not estimated."
+      ]
+    },
+    {
+      "name": "dimension",
+      "target": "degrees_of_freedom",
+      "description": "Return the constrained spline space dimension; zero before a successful fit.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "Return the constrained model dimension, zero for an unfilled owner."
+      ]
+    },
+    {
+      "name": "residual",
+      "target": "residual",
+      "description": "Return the weighted squared residual; NaN for an invalid object.",
+      "shapes": {},
+      "argument_docs": {
+        "self": "Spherical spline object.",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "self": {
+          "type": "sphere",
+          "access": "read"
+        }
+      },
+      "method_receiver": "self",
+      "result_argument": "values",
+      "notes": [
+        "Return the physical weighted squared residual; NaN for an unfilled fit."
+      ]
+    }
+  ],
+  "output": "src/c_api/generated/interpolate_sphere_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/interpolate_polynomial_ownership.json"
+}

@@ -1,3 +1,14 @@
+## 2026-12-13 - Bivariate and spherical spline foreign interfaces
+
+- Add 30 generated C/Python entries for copied bivariate tuples, rectangular
+  fitting, evaluation, calculus, spherical fitting and rank/residual diagnostics.
+- Preserve independent pole-option absence and usable rank-deficient fits;
+  add owned Python objects, broadcast queries, copied fields and rank warnings.
+- Extend generic fixed-rank logical-array transport to optional inputs without
+  exposing Fortran logical representations or descriptors through C.
+- Document native constrained array shapes, defaults and coefficient ordering;
+  reject impossible bivariate coefficient counts without integer overflow.
+
 ## 2026-12-13 - Incremental Python array-group generation
 
 - Reuse unchanged array groups when a Python package policy or another group

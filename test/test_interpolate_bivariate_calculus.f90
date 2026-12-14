@@ -129,5 +129,17 @@ program test_interpolate_bivariate_calculus
     bad = original%insert_knot(1,x(1),m=0,status=status)
     if (status /= bispline_success .or. .not. bad%valid()) error stop 'zero insert endpoint valid'
 
+    block
+        type(fitpack_bivariate_tck_type) :: oversized
+        allocate(oversized%tx(50004), oversized%ty(50004), oversized%c(1))
+        oversized%tx = 0.0_dp
+        oversized%tx(50001:) = 1.0_dp
+        oversized%ty = oversized%tx
+        oversized%c = 0.0_dp
+        oversized%kx = 3
+        oversized%ky = 3
+        if (oversized%valid()) error stop 'overflowing coefficient product accepted'
+    end block
+
     print '(a)', 'PASS: bivariate spline TCK differentiation, knot insertion, and integration'
 end program test_interpolate_bivariate_calculus

@@ -1,0 +1,540 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/interpolate_tck_bivariate_bridge.f90",
+  "module": "scifort_interpolate_tck_bivariate_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_interpolate_tck_bivariate",
+  "header_guard": "SCIFORT_GENERATED_INTERPOLATE_TCK_BIVARIATE_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "rect_fit": {
+      "symbol": "scifort_interpolate_tck_bivariate_rect_fit",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z1",
+          "minimum": 0
+        },
+        {
+          "name": "n_z2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "z": [
+          "n_z1",
+          "n_z2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Fit a tensor-product interpolating spline on a complete rectangular grid.",
+      "argument_docs": {
+        "x": "finite strictly increasing x sites",
+        "y": "finite strictly increasing y sites",
+        "z": "finite grid observations",
+        "kx": "x spline degree in 1:5, default 3",
+        "ky": "y spline degree in 1:5, default 3",
+        "status": "zero success; invalid 1; singular fit 2; allocation 8; transport 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_kx": "zero absent; one present",
+        "has_ky": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "optional_scalars": {
+        "kx": "has_kx",
+        "ky": "has_ky"
+      }
+    },
+    "valid": {
+      "symbol": "scifort_interpolate_tck_bivariate_valid",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Check allocated fields, active coefficients, degrees and knot domains.",
+      "argument_docs": {
+        "self": "TCK to validate",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "self": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "evaluate_scalar": {
+      "symbol": "scifort_interpolate_tck_bivariate_evaluate_scalar",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate a mixed partial derivative, clipping coordinates to the knot domain.",
+      "argument_docs": {
+        "x": "evaluation x-coordinate",
+        "y": "evaluation y-coordinate",
+        "tck": "fitted tensor B-spline",
+        "dx": "x partial derivative order, default 0",
+        "dy": "y partial derivative order, default 0",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "has_dx": "zero absent; one present",
+        "has_dy": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "dx": "has_dx",
+        "dy": "has_dy"
+      }
+    },
+    "evaluate_grid": {
+      "symbol": "scifort_interpolate_tck_bivariate_evaluate_grid",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate on the Cartesian product of independent coordinate vectors.",
+      "argument_docs": {
+        "x": "x evaluation coordinates",
+        "y": "y evaluation coordinates",
+        "tck": "bivariate TCK",
+        "dx": "x derivative order, 0 <= dx < kx; default zero",
+        "dy": "y derivative order, 0 <= dy < ky; default zero",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "used_values2": "required native result extent",
+        "has_dx": "zero absent; one present",
+        "has_dy": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "dy": "has_dy"
+      }
+    },
+    "evaluate_points": {
+      "symbol": "scifort_interpolate_tck_bivariate_evaluate_points",
+      "dimensions": [
+        {
+          "name": "n_x1",
+          "minimum": 0
+        },
+        {
+          "name": "n_y1",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x1"
+        ],
+        "y": [
+          "n_y1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Evaluate paired coordinates, preserving their order.",
+      "argument_docs": {
+        "x": "paired x coordinates",
+        "y": "paired y coordinates",
+        "tck": "bivariate TCK",
+        "dx": "x derivative order, 0 <= dx < kx; default zero",
+        "dy": "y derivative order, 0 <= dy < ky; default zero",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage",
+        "used_values1": "required native result extent",
+        "has_dx": "zero absent; one present",
+        "has_dy": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "optional_scalars": {
+        "dx": "has_dx",
+        "dy": "has_dy"
+      }
+    },
+    "integral": {
+      "symbol": "scifort_interpolate_tck_bivariate_integral",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Integrate a supplied tuple over a rectangle clipped to its knot domain.",
+      "argument_docs": {
+        "xa": "first x integration bound",
+        "xb": "second x integration bound",
+        "ya": "first y integration bound",
+        "yb": "second y integration bound",
+        "tck": "bivariate spline tuple",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "values": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "derivative": {
+      "symbol": "scifort_interpolate_tck_bivariate_derivative",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct the mixed derivative of a supplied bivariate tuple.",
+      "argument_docs": {
+        "tck": "input tensor-product spline",
+        "dx": "x derivative count, 0 <= dx < kx",
+        "dy": "y derivative count, 0 <= dy < ky",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        },
+        "destination": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "insert_knot": {
+      "symbol": "scifort_interpolate_tck_bivariate_insert_knot",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Refine a supplied tuple along x or y without changing its surface.",
+      "argument_docs": {
+        "tck": "original bivariate TCK",
+        "axis": "axis 1=x or 2=y",
+        "x": "knot location in selected axis",
+        "m": "insertions, >= 0; final multiplicity <= degree+1; default one",
+        "status": "zero success; invalid native input 1; allocation 8; transport/capacity 9",
+        "destination": "distinct live owning destination; preserved on failure",
+        "has_m": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        },
+        "destination": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "scalar_only": true,
+      "optional_scalars": {
+        "m": "has_m"
+      }
+    },
+    "from_values": {
+      "symbol": "scifort_interpolate_tck_bivariate_from_values",
+      "dimensions": [
+        {
+          "name": "n_tx1",
+          "minimum": 0
+        },
+        {
+          "name": "n_ty1",
+          "minimum": 0
+        },
+        {
+          "name": "n_c1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "tx": [
+          "n_tx1"
+        ],
+        "ty": [
+          "n_ty1"
+        ],
+        "c": [
+          "n_c1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Construct a bivariate TCK from copied public numeric fields.",
+      "argument_docs": {
+        "tx": "full x knot vector",
+        "ty": "full y knot vector",
+        "c": "y-fastest coefficients; at least nx*ny active entries; trailing padding ignored",
+        "kx": "x degree in 1..5",
+        "ky": "y degree in 1..5",
+        "destination": "live distinct destination; preserved on failure",
+        "status": "zero success; invalid tuple 1; allocation 8; transport 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      }
+    },
+    "knots_x": {
+      "symbol": "scifort_interpolate_tck_bivariate_knots_x",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read a copied tuple field; size(values)>=used_values1 on success; status 9 reports required capacity.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied tx field",
+        "status": "zero success; transport/capacity 9",
+        "used_values1": "required native field extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      }
+    },
+    "knots_y": {
+      "symbol": "scifort_interpolate_tck_bivariate_knots_y",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read a copied tuple field; size(values)>=used_values1 on success; status 9 reports required capacity.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied ty field",
+        "status": "zero success; transport/capacity 9",
+        "used_values1": "required native field extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      }
+    },
+    "coefficients": {
+      "symbol": "scifort_interpolate_tck_bivariate_coefficients",
+      "dimensions": [
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read a copied tuple field; size(values)>=used_values1 on success; status 9 reports required capacity.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied c field",
+        "status": "zero success; transport/capacity 9",
+        "used_values1": "required native field extent"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      }
+    },
+    "degree_x": {
+      "symbol": "scifort_interpolate_tck_bivariate_degree_x",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read a copied bivariate tuple component.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied kx field",
+        "status": "zero success; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "degree_y": {
+      "symbol": "scifort_interpolate_tck_bivariate_degree_y",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Read a copied bivariate tuple component.",
+      "argument_docs": {
+        "tck": "live owning bivariate tuple",
+        "values": "copied ky field",
+        "status": "zero success; transport/capacity 9"
+      },
+      "opaque_handles": {
+        "tck": {
+          "type": "interpolate_tck_bivariate",
+          "release_symbol": "scifort_interpolate_tck_bivariate_destroy"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "argument_docs": {
+    "n_x1": "explicit buffer extent",
+    "n_y1": "explicit buffer extent",
+    "n_z1": "explicit buffer extent",
+    "n_z2": "explicit buffer extent",
+    "n_values1": "caller field capacity",
+    "n_values2": "explicit buffer extent",
+    "n_tx1": "explicit copied field extent",
+    "n_ty1": "explicit copied field extent",
+    "n_c1": "explicit copied field extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/interpolate_polynomial_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/interpolate_tck_bivariate_generated.f90",
+    "header": "include/scifort_generated_interpolate_tck_bivariate.h",
+    "coverage": "bindings/cabi_config/interpolate_tck_bivariate_coverage.json",
+    "shape_documentation": "docs/interpolate_tck_bivariate_shapes.md"
+  }
+}

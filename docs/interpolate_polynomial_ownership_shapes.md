@@ -227,6 +227,50 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_interpolate_ppoly_real_destroy`; copied aliases become invalid.
 
+## sphere_create
+
+Manage caller-owned native sphere values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_sphere` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_sphere_destroy`; copied aliases become invalid.
+
+## sphere_destroy
+
+Manage caller-owned native sphere values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_sphere` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_sphere_destroy`; copied aliases become invalid.
+
+## tck_bivariate_create
+
+Manage caller-owned native tck_bivariate values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_bivariate` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_bivariate_destroy`; copied aliases become invalid.
+
+## tck_bivariate_destroy
+
+Manage caller-owned native tck_bivariate values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `interpolate_tck_bivariate` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_interpolate_tck_bivariate_destroy`; copied aliases become invalid.
+
 ## tck_parametric_create
 
 Manage caller-owned native tck_parametric values.

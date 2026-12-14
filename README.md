@@ -220,6 +220,8 @@ add cubic attitude interpolation and arbitrary-rank rotation/rigid arrays.
 groups and reduction, Hausdorff distances, Procrustes fits and great-circle paths.
 [Owned spatial objects](docs/spatial_objects_c_api.md) add KD-tree queries and
 copied hull, halfspace and spherical-Voronoi geometry with native C/Python owners.
+[Bivariate and spherical spline interfaces](docs/interpolate_bivariate_c_api.md)
+add owned tuples, fitting, calculus, pole controls and rank diagnostics.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

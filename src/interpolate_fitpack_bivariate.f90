@@ -43,9 +43,12 @@ contains
     ! along the x and y axes. Fortran array ordering has x varying fastest in
     ! the observation grid and y varying fastest in the FITPACK coefficients.
     function rect_bivariate_spline(x, y, z, kx, ky, status) result(tck)
-        real(dp), intent(in) :: x(:) !! strictly increasing x sites, at least kx+1
-        real(dp), intent(in) :: y(:) !! strictly increasing y sites, at least ky+1
-        real(dp), intent(in) :: z(:,:) !! real observations with shape (size(x),size(y))
+        !! Fit a tensor-product interpolating spline on a complete rectangular grid.
+        !! n = size(x), m = size(y); n >= kx+1, m >= ky+1; omitted degrees are 3.
+        !! z varies fastest along x; returned coefficients vary fastest along y.
+        real(dp), intent(in) :: x(:) !! shape (n); finite strictly increasing x sites
+        real(dp), intent(in) :: y(:) !! shape (m); finite strictly increasing y sites
+        real(dp), intent(in) :: z(:,:) !! shape (n,m); finite grid observations
         integer, intent(in), optional :: kx !! x spline degree in 1:5, default 3
         integer, intent(in), optional :: ky !! y spline degree in 1:5, default 3
         integer, intent(out), optional :: status !! 0 success, 1 invalid, 2 singular fit
@@ -95,6 +98,7 @@ contains
     ! each end of that axis, and differences adjacent coefficient fibers.
     ! SciPy requires dx < kx and dy < ky; the remaining degrees are >= 1.
     function bivariate_partial_derivative(self, dx, dy, status) result(derivative)
+        !! Construct a reusable mixed derivative by differencing coefficient fibers.
         class(fitpack_bivariate_tck_type), intent(in) :: self !! original spline tuple
         integer, intent(in) :: dx !! number of x derivatives, 0 <= dx < kx
         integer, intent(in) :: dy !! number of y derivatives, 0 <= dy < ky
@@ -151,9 +155,10 @@ contains
     end function bivariate_partial_derivative
 
     function bispline_partial_derivative(tck, dx, dy, status) result(derivative)
+        !! Construct the mixed derivative of a supplied bivariate tuple.
         type(fitpack_bivariate_tck_type), intent(in) :: tck !! input tensor-product spline
-        integer, intent(in) :: dx !! x derivative count
-        integer, intent(in) :: dy !! y derivative count
+        integer, intent(in) :: dx !! x derivative count, 0 <= dx < kx
+        integer, intent(in) :: dy !! y derivative count, 0 <= dy < ky
         integer, intent(out), optional :: status !! 0 success or 1 invalid input
         type(fitpack_bivariate_tck_type) :: derivative
         derivative = tck%partial_derivative(dx,dy,status)
@@ -164,6 +169,7 @@ contains
     ! transformation, leaving spline values and all supported derivatives
     ! unchanged. There is no refitting or evaluation-grid approximation.
     function bivariate_insert_knot(self, axis, x, m, status) result(refined)
+        !! Refine one knot vector while preserving the represented surface.
         class(fitpack_bivariate_tck_type), intent(in) :: self !! input surface
         integer, intent(in) :: axis !! 1 inserts x knots; 2 inserts y knots
         real(dp), intent(in) :: x !! new knot in the active domain of axis
@@ -232,10 +238,11 @@ contains
     end function bivariate_insert_knot
 
     function bispline_insert_knot(tck, axis, x, m, status) result(refined)
+        !! Refine a supplied tuple along x or y without changing its surface.
         type(fitpack_bivariate_tck_type), intent(in) :: tck !! original bivariate TCK
         integer, intent(in) :: axis !! axis 1=x or 2=y
         real(dp), intent(in) :: x !! knot location in selected axis
-        integer, intent(in), optional :: m !! number of insertions, default 1
+        integer, intent(in), optional :: m !! insertions, >= 0; final multiplicity <= degree+1; default 1
         integer, intent(out), optional :: status !! 0 success; 1 invalid input
         type(fitpack_bivariate_tck_type) :: refined
         refined = tck%insert_knot(axis,x,m,status)
@@ -245,6 +252,8 @@ contains
     ! univariate B-spline integrations. Like FITPACK's dblint, out-of-domain
     ! parts of the requested rectangle are ignored, rather than extrapolated.
     function bivariate_integral(self, xa, xb, ya, yb, status) result(v)
+        !! Integrate over a rectangle, clipping bounds to the spline domain.
+        !! Reversing either pair of bounds reverses the integral sign.
         class(fitpack_bivariate_tck_type), intent(in) :: self !! fitted tensor B-spline
         real(dp), intent(in) :: xa !! first x integration bound
         real(dp), intent(in) :: xb !! second x integration bound
@@ -288,6 +297,7 @@ contains
     end function bivariate_integral
 
     function bispline_integral(xa, xb, ya, yb, tck, status) result(v)
+        !! Integrate a supplied tuple over a rectangle clipped to its knot domain.
         real(dp), intent(in) :: xa !! first x integration bound
         real(dp), intent(in) :: xb !! second x integration bound
         real(dp), intent(in) :: ya !! first y integration bound
@@ -299,6 +309,9 @@ contains
     end function bispline_integral
 
     pure logical function bivariate_valid(self) result(ok)
+        !! Check allocated fields, active coefficients, degrees and knot domains.
+        !! nx = size(tx)-kx-1, ny = size(ty)-ky-1 must exceed their degrees.
+        !! c needs at least nx*ny elements; unused trailing coefficients are ignored.
         class(fitpack_bivariate_tck_type), intent(in) :: self !! TCK to validate
         integer :: nx, ny
         ok = allocated(self%tx) .and. allocated(self%ty) .and. allocated(self%c)
@@ -311,7 +324,8 @@ contains
         ny = size(self%ty)-self%ky-1
         ok = nx >= self%kx+1 .and. ny >= self%ky+1
         if (.not. ok) return
-        ok = size(self%c) >= nx*ny
+        ! Division avoids overflowing the default integer for invalid large tuples.
+        ok = nx <= size(self%c)/ny
         if (.not. ok) return
         ok = all(ieee_is_finite(self%tx)) .and. all(ieee_is_finite(self%ty)) .and. &
              all(ieee_is_finite(self%c(:nx*ny)))
@@ -324,7 +338,9 @@ contains
     end function bivariate_valid
 
     pure integer function locate_span(t, k, x) result(span)
-        real(dp), intent(in) :: t(:) !! nondecreasing knots
+        !! Locate the interval containing a coordinate already clipped to the knot domain.
+        !! n = size(t)-k-1; 1 <= k <= 5, n >= k+1; t is a valid spline knot vector.
+        real(dp), intent(in) :: t(:) !! shape (n+k+1); nondecreasing knots
         integer, intent(in) :: k !! polynomial degree
         real(dp), intent(in) :: x !! coordinate, already clipped to domain
         integer :: left, right, mid, nc
@@ -350,12 +366,15 @@ contains
     ! implementation, including its analytical derivatives; no global grid
     ! or dense tensor basis matrix is created.
     subroutine local_basis(t, k, x, nu, span, vals)
-        real(dp), intent(in) :: t(:) !! knots
+        !! Evaluate the active basis functions or their analytical derivatives.
+        !! n = size(t)-k-1; 1 <= k <= 5, n >= k+1; m = size(vals), m >= k+1.
+        !! vals has lower bound zero; entries beyond k are zero. nu >= 0.
+        real(dp), intent(in) :: t(:) !! shape (n+k+1); valid nondecreasing knots
         integer, intent(in) :: k !! degree
         real(dp), intent(in) :: x !! query coordinate
         integer, intent(in) :: nu !! derivative order
         integer, intent(out) :: span !! active knot interval
-        real(dp), intent(out) :: vals(0:) !! local B-spline basis/derivatives
+        real(dp), intent(out) :: vals(0:) !! shape (m); local basis values or derivatives at indices 0:k
         real(dp), allocatable :: coefficients(:)
         type(bspline_interpolator_type) :: one
         real(dp) :: xx
@@ -380,6 +399,8 @@ contains
     end subroutine local_basis
 
     function bisplev_scalar(x,y,tck,dx,dy,status) result(z)
+        !! Evaluate a mixed partial derivative, clipping coordinates to the knot domain.
+        !! 0 <= dx < kx and 0 <= dy < ky; omitted derivative orders are zero.
         real(dp), intent(in) :: x !! evaluation x-coordinate
         real(dp), intent(in) :: y !! evaluation y-coordinate
         type(fitpack_bivariate_tck_type), intent(in) :: tck !! fitted tensor B-spline
@@ -412,11 +433,14 @@ contains
     end function bisplev_scalar
 
     function bisplev_grid(x,y,tck,dx,dy,status) result(z)
-        real(dp), intent(in) :: x(:) !! x evaluation coordinates
-        real(dp), intent(in) :: y(:) !! y evaluation coordinates
+        !! Evaluate on the Cartesian product of independent coordinate vectors.
+        !! n = size(x), m = size(y); either extent may be zero.
+        !! Return shape (n,m); empty grids return success without scalar evaluation.
+        real(dp), intent(in) :: x(:) !! shape (n); x evaluation coordinates
+        real(dp), intent(in) :: y(:) !! shape (m); y evaluation coordinates
         type(fitpack_bivariate_tck_type), intent(in) :: tck !! bivariate TCK
-        integer, intent(in), optional :: dx !! x derivative order
-        integer, intent(in), optional :: dy !! y derivative order
+        integer, intent(in), optional :: dx !! x derivative order, 0 <= dx < kx; default zero
+        integer, intent(in), optional :: dy !! y derivative order, 0 <= dy < ky; default zero
         integer, intent(out), optional :: status !! evaluation status
         real(dp), allocatable :: z(:,:)
         integer :: i, j, code, first_error
@@ -432,11 +456,14 @@ contains
     end function bisplev_grid
 
     function bisplev_points(x,y,tck,dx,dy,status) result(z)
-        real(dp), intent(in) :: x(:) !! paired x coordinates
-        real(dp), intent(in) :: y(:) !! paired y coordinates
+        !! Evaluate paired coordinates, preserving their order.
+        !! n = size(x), n >= 0; size(y) = n. Return shape (n).
+        !! Unequal lengths return an empty result with status 1.
+        real(dp), intent(in) :: x(:) !! shape (n); paired x coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); paired y coordinates
         type(fitpack_bivariate_tck_type), intent(in) :: tck !! bivariate TCK
-        integer, intent(in), optional :: dx !! x derivative order
-        integer, intent(in), optional :: dy !! y derivative order
+        integer, intent(in), optional :: dx !! x derivative order, 0 <= dx < kx; default zero
+        integer, intent(in), optional :: dy !! y derivative order, 0 <= dy < ky; default zero
         integer, intent(out), optional :: status !! evaluation status
         real(dp), allocatable :: z(:)
         integer :: i, code, first_error

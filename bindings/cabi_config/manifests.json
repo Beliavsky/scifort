@@ -726,5 +726,7 @@
   "interpolate_fitpack.json",
   "interpolate_tck_scalar.json",
   "interpolate_tck_parametric.json",
-  "interpolate_tck_state.json"
+  "interpolate_tck_state.json",
+  "interpolate_tck_bivariate.json",
+  "interpolate_sphere.json"
 ]

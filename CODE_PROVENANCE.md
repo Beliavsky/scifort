@@ -1,3 +1,18 @@
+## Bivariate and spherical spline foreign interfaces (2026-12-13)
+
+The ownership/forwarding/C/Python policies, generated adapters, object facades
+and integration tests are original MIT code. The generic optional logical-array
+extension reuses invocation-local integer-to-logical decoding and native presence
+forwarding; it adds no project-specific names or numerical policies to the tool.
+No external implementation or dependency is imported. Native bivariate changes
+document shapes and replace a potentially overflowing coefficient-count product
+with an equivalent division bound. Spherical numerical expressions are unchanged;
+shape/default comments are expanded and redundant contained implicit none removed.
+Existing BSD-3-Clause FITPACK adaptations, copyright notices and upstream
+provenance remain in place, including
+`LICENSES/perazz-fitpack-BSD-3-Clause.txt`. Installed SciPy 1.15.3 is used as a
+black-box reference; its implementation source is not copied into these adapters.
+
 ## Python array-group generation cache (2026-12-13)
 
 The per-group cache, tagged ordinary-data metadata encoding and regression
