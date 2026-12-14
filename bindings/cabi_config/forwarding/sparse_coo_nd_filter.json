@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_coo_nd_filter.f90",
+  "native_module": "scifort_sparse_coo_nd_filter",
+  "module": "scifort_sparse_coo_nd_filter_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "coo_nd_compare_scalar",
+      "target": "coo_nd_compare_scalar",
+      "description": "Apply native coo_nd_compare_scalar with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Input with possible duplicates and stored zeros.",
+        "op": "Comparison: >, >=, <, <=, ==, /=, abs>.",
+        "threshold": "Scalar threshold; must be finite.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Max true coordinates; default 1e6.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_count_nonzero",
+      "target": "coo_nd_count_nonzero",
+      "description": "Apply native coo_nd_count_nonzero with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Input; duplicate coordinates are summed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "result_integer_kind": {
+        "module": "iso_fortran_env",
+        "kind": "int64",
+        "bits": 64
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "coo_nd_filter_sparse",
+      "target": "coo_nd_filter_sparse",
+      "description": "Apply native coo_nd_filter_sparse with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Entries to retain/discard, including duplicates/zeros.",
+        "mask": "Real COO mask: summed nonzero=true, zero=false.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "complement": "Select coordinates absent/false in mask.",
+        "max_nnz": "Max stored output entries; default 1e6.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        },
+        "mask": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_filter_points",
+      "target": "coo_nd_filter_points",
+      "description": "Apply native coo_nd_filter_points with copied/caller-owned sparse storage.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Sparse source data.",
+        "points": "Coordinates (ndim,npoints), duplicates allowed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "complement": "Invert coordinate-set membership.",
+        "max_nnz": "Max stored output entries.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_filter_value",
+      "target": "coo_nd_filter_value",
+      "description": "Apply native coo_nd_filter_value with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Sparse source data.",
+        "op": "Same comparison operators as compare_scalar.",
+        "threshold": "Finite scalar threshold.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Max stored output entries.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_coo_nd_filter_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

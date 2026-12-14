@@ -46,7 +46,8 @@ class SparseMatrix:
 
     def _field(self,name):
         with self._handle._lock:
-            return _capacity(self._groups['sparse_fields'],self._label+'_'+name,self._handle)['values']
+            group='sparse_coo_fields' if self._label in ('coo','coo_nd') else 'sparse_fields'
+            return _capacity(self._groups[group],self._label+'_'+name,self._handle)['values']
 
     @property
     def format(self):return self._label.split('_complex')[0]
@@ -60,7 +61,7 @@ class SparseMatrix:
     @property
     def valid(self):
         if self.closed:return False
-        module='sparse_coo_record' if self._label=='coo_nd_complex' else 'sparse_complex' if 'complex' in self._label else 'sparse_core'
+        module='sparse_coo' if self._label=='coo' else 'sparse_coo_record' if self._label=='coo_nd_complex' else 'sparse_complex' if 'complex' in self._label else 'sparse_core'
         return bool(_checked(getattr(self._groups[module],'valid_'+self._label)(self._handle))['values_out'])
     @property
     def data(self):
@@ -75,6 +76,10 @@ class SparseMatrix:
     @property
     def coords(self):return self._field('coords')-1
     @property
+    def row(self):return self._field('row')-1
+    @property
+    def col(self):return self._field('col')-1
+    @property
     def blocksize(self):return int(self._field('block_rows')),int(self._field('block_cols'))
     @property
     def nnz(self):
@@ -83,7 +88,7 @@ class SparseMatrix:
             return sum(max(0,min(m,n-int(k))-max(1,1-int(k))+1) for k in self.offsets)
         return int(self.data.size)
 
-    def _raw(self):return self._groups['sparse_complex' if 'complex' in self._label else 'sparse_core']
+    def _raw(self):return self._groups['sparse_coo' if self._label=='coo' else 'sparse_complex' if 'complex' in self._label else 'sparse_core']
 
     def _owned(self,name,label=None,*args,**kwargs):
         if name.startswith('csr_') and not name.startswith('csr_complex') and self._label!='csr':
@@ -110,12 +115,14 @@ class SparseMatrix:
     def tocsr(self):
         if self._label in ('csr','csr_complex'):return self.copy()
         if self._label=='coo_nd_complex':return self._owned('csr_complex_from_coo_nd','csr_complex')
+        if self._label=='coo':return self._owned('coo_to_csr','csr')
         return self._owned({'csc':'csc_to_csr','dia':'dia_to_csr','bsr':'bsr_to_csr',
                             'csc_complex':'csc_complex_to_csr'}[self._label],
                            'csr_complex' if 'complex' in self._label else 'csr')
 
     def tocsc(self):
         if self._label in ('csc','csc_complex'):return self.copy()
+        if self._label=='coo':return self._owned('coo_to_csc','csc')
         with self.tocsr() as csr:
             return csr._owned('csr_complex_to_csc' if 'complex' in csr._label else 'csr_to_csc',
                               'csc_complex' if 'complex' in csr._label else 'csc')
@@ -130,7 +137,9 @@ class SparseMatrix:
 
     def tocoo_nd(self):
         if self._label=='coo_nd_complex':return self.copy()
-        if self._label!='csr_complex':raise ValueError('native COO-ND conversion requires complex CSR')
+        if self._label!='csr_complex':
+            if 'sparse_coo_nd' in self._groups:return Sparse(self._groups).nd.from_matrix(self)
+            raise ValueError('native COO-ND conversion requires complex CSR')
         return self._owned('csr_complex_to_coo_nd','coo_nd_complex')
 
     def transpose(self):
@@ -185,14 +194,22 @@ class SparseMatrix:
             endpoints.extend((first+1,first+(n-1)*step+1) if n else (1,0))
             steps.append(step if n else 1)
         return self._owned('csr_slice',None,*endpoints,row_step=steps[0],col_step=steps[1])
-    def get(self,row,column):return _checked(self._groups['sparse_core'].csr_get(self._handle,row+1,column+1))['values_out']
+    def get(self,row,column):
+        group='sparse_coo' if self._label=='coo' else 'sparse_core'
+        name='coo_get' if self._label=='coo' else 'csr_get'
+        return _checked(getattr(self._groups[group],name)(self._handle,row+1,column+1))['values_out']
     def diagonal(self,offset=None):return _capacity(self._groups['sparse_core'],'csr_diagonal',self._handle,offset=offset)['values_out']
     def triu(self,offset=None):return self._owned('csr_triu',None,offset=offset)
     def tril(self,offset=None):return self._owned('csr_tril',None,offset=offset)
     def _mutate(self,name,*args,**kwargs):
+        if self._label=='coo' and name in ('coo_sum_duplicates','coo_eliminate_zeros'):
+            _checked(getattr(self._groups['sparse_coo'],name)(self._handle,*args,**kwargs));return self
         if self._label!='csr':raise ValueError('this native mutation requires real CSR storage')
         _checked(getattr(self._groups['sparse_core'],name)(self._handle,*args,**kwargs));return self
-    def eliminate_zeros(self):return self._mutate('csr_eliminate_zeros')
+    def eliminate_zeros(self):return self._mutate('coo_eliminate_zeros' if self._label=='coo' else 'csr_eliminate_zeros')
+    def sum_duplicates(self):
+        if self._label!='coo':raise ValueError('this native operation requires real COO storage')
+        return self._mutate('coo_sum_duplicates')
     def set(self,row,column,value):return self._mutate('csr_set',row+1,column+1,value)
     def setdiag(self,values,offset=None):return self._mutate('csr_setdiag',values,offset=offset)
     def assign_coo(self,rows,columns,values):return self._mutate('csr_assign_coo',_indices(rows),_indices(columns),values)
@@ -210,6 +227,7 @@ class SparseMatrix:
 
     def to_scipy(self):
         from scipy import sparse
+        if self._label=='coo':return sparse.coo_array((self.data,(self.row,self.col)),shape=self.shape)
         if self._label=='coo_nd_complex':return sparse.coo_array((self.data,tuple(self.coords)),shape=self.shape)
         if self.format in ('csr','csc','bsr'):
             return getattr(sparse,self.format+'_array')((self.data,self.indices,self.indptr),shape=self.shape)
@@ -220,6 +238,7 @@ _FIELDS={kind:('n_rows','n_cols','indptr','indices','data') for kind in ('csr','
 _FIELDS.update(dia=('n_rows','n_cols','offsets','data'),
                bsr=('n_rows','n_cols','block_rows','block_cols','indptr','indices','data'),
                coo_nd_complex=('shape','coords','data'))
+_FIELDS.update(coo=('n_rows','n_cols','row','col','data'),coo_nd=('shape','coords','data'))
 
 
 def _indices(values):
@@ -233,19 +252,29 @@ def _indices(values):
 
 
 class Sparse:
-    def __init__(self,groups):self._groups=groups
-    def _owned(self,name,label,*args,**kwargs):
+    def __init__(self,groups):
+        self._groups=groups
+        if 'sparse_coo_nd' in groups:
+            from .sparse_coo import SparseArrays
+            self.nd=SparseArrays(self)
+    def _value(self,label,handle):
+        if label.startswith('coo_nd') and 'sparse_coo_nd' in self._groups:
+            from .sparse_coo import SparseND
+            return SparseND(self._groups,label,handle)
+        return SparseMatrix(self._groups,label,handle)
+    def _owned(self,name,label,*args,group=None,**kwargs):
         handle=_owner(self._groups,label)
-        module='sparse_complex' if name.startswith(('csr_complex','csc_complex')) else 'sparse_core'
+        module=group or ('sparse_coo' if name.startswith('coo_') else 'sparse_complex' if name.startswith(('csr_complex','csc_complex')) else 'sparse_core')
         try:_checked(getattr(self._groups[module],name)(*args,destination=handle,**kwargs))
         except BaseException:handle.close();raise
-        return SparseMatrix(self._groups,label,handle)
+        return self._value(label,handle)
 
     def _from_native_fields(self,label,fields):
         h=_owner(self._groups,label)
-        try:_checked(getattr(self._groups['sparse_fields'],label+'_from_fields')(**fields,destination=h))
+        group='sparse_coo_fields' if label in ('coo','coo_nd') else 'sparse_fields'
+        try:_checked(getattr(self._groups[group],label+'_from_fields')(**fields,destination=h))
         except BaseException:h.close();raise
-        return SparseMatrix(self._groups,label,h)
+        return self._value(label,h)
 
     def from_dense(self,data,*,format='csr',blocksize=(1,1)):
         a=np.asarray(data,dtype=np.complex128 if np.iscomplexobj(data) else np.float64)
@@ -258,7 +287,8 @@ class Sparse:
     def from_coo(self,rows,columns,values,shape,*,format='csr'):
         values=np.asarray(values,dtype=np.complex128 if np.iscomplexobj(values) else np.float64)
         label=format+('_complex' if np.iscomplexobj(values) else '')
-        if label not in ('csr','csc','csr_complex','csc_complex'):raise ValueError('triplets require CSR or CSC')
+        if label not in ('coo','csr','csc','csr_complex','csc_complex'):raise ValueError('unsupported triplet format')
+        if label=='coo':return self._owned('coo_from_triplets',label,*shape,_indices(rows),_indices(columns),values)
         return self._owned(label+'_from_coo',label,*shape,_indices(rows),_indices(columns),values)
 
     def from_scipy(self,a):

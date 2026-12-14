@@ -1,0 +1,772 @@
+{
+  "generated_symbol_count": 15,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_conjugate",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_conjugate"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_eliminate_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_eliminate_zeros"
+      ]
+    },
+    {
+      "arguments": [
+        "dense_shape",
+        "dense",
+        "status",
+        "destination"
+      ],
+      "complex_arrays": {
+        "dense": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_dense1",
+        "n_dense_shape1"
+      ],
+      "dimensions": {
+        "n_dense1": 0,
+        "n_dense_shape1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "dense": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_from_dense",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dense1": {
+            "argument": "dense",
+            "axis": 1
+          },
+          "n_dense_shape1": {
+            "argument": "dense_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dense1": 0,
+          "n_dense_shape1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dense": [
+          "n_dense1"
+        ],
+        "dense_shape": [
+          "n_dense_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_from_dense"
+      ]
+    },
+    {
+      "arguments": [
+        "dims",
+        "flat",
+        "status",
+        "has_order",
+        "order",
+        "destination"
+      ],
+      "character_inputs": {
+        "order": {
+          "C": 0,
+          "F": 1,
+          "c": 2,
+          "f": 3
+        }
+      },
+      "complex_arrays": {
+        "flat": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_dims1",
+        "n_flat1"
+      ],
+      "dimensions": {
+        "n_dims1": 0,
+        "n_flat1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "order": "has_order"
+      },
+      "procedure": "coo_nd_complex_from_dense_flat",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dims1": {
+            "argument": "dims",
+            "axis": 1
+          },
+          "n_flat1": {
+            "argument": "flat",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dims1": 0,
+          "n_flat1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ],
+        "flat": [
+          "n_flat1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_from_dense_flat"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_from_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_from_real"
+      ]
+    },
+    {
+      "arguments": [
+        "dims",
+        "coordinates",
+        "values",
+        "status",
+        "destination"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_dims1",
+        "n_coordinates1",
+        "n_coordinates2",
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_coordinates1": 0,
+        "n_coordinates2": 0,
+        "n_dims1": 0,
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_from_triplets",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_coordinates1": {
+            "argument": "coordinates",
+            "axis": 1
+          },
+          "n_coordinates2": {
+            "argument": "coordinates",
+            "axis": 2
+          },
+          "n_dims1": {
+            "argument": "dims",
+            "axis": 1
+          },
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_coordinates1": 0,
+          "n_coordinates2": 0,
+          "n_dims1": 0,
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coordinates": [
+          "n_coordinates1",
+          "n_coordinates2"
+        ],
+        "dims": [
+          "n_dims1"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_from_triplets"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "indices",
+        "status",
+        "values_out"
+      ],
+      "complex_scalars": {
+        "values_out": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_indices1"
+      ],
+      "dimensions": {
+        "n_indices1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_get",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_indices1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_get"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_hermitian",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_hermitian"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "values_out",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_is_canonical",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_is_canonical"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "new_shape",
+        "has_order",
+        "order",
+        "status",
+        "destination"
+      ],
+      "character_inputs": {
+        "order": {
+          "C": 0,
+          "F": 1,
+          "c": 2,
+          "f": 3
+        }
+      },
+      "dimension_order": [
+        "n_new_shape1"
+      ],
+      "dimensions": {
+        "n_new_shape1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "order": "has_order"
+      },
+      "procedure": "coo_nd_complex_reshape",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_new_shape1": {
+            "argument": "new_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_new_shape1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "new_shape": [
+          "n_new_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_reshape"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_sum_duplicates",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_sum_duplicates"
+      ]
+    },
+    {
+      "arguments": [
+        "dense_shape",
+        "a",
+        "dense",
+        "status"
+      ],
+      "complex_arrays": {
+        "dense": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_dense1",
+        "n_dense_shape1"
+      ],
+      "dimensions": {
+        "n_dense1": 0,
+        "n_dense_shape1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "dense": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_to_dense",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dense1": {
+            "argument": "dense",
+            "axis": 1
+          },
+          "n_dense_shape1": {
+            "argument": "dense_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_dense1": 0,
+          "n_dense_shape1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dense": [
+          "n_dense1"
+        ],
+        "dense_shape": [
+          "n_dense_shape1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_to_dense"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "status",
+        "has_order",
+        "order",
+        "has_max_elements",
+        "max_elements",
+        "used_values_out1",
+        "values_out"
+      ],
+      "character_inputs": {
+        "order": {
+          "C": 0,
+          "F": 1,
+          "c": 2,
+          "f": 3
+        }
+      },
+      "complex_arrays": {
+        "values_out": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_values_out1"
+      ],
+      "dimensions": {
+        "n_values_out1": 0
+      },
+      "integer_kinds": {
+        "max_elements": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_elements": "has_max_elements",
+        "order": "has_order"
+      },
+      "procedure": "coo_nd_complex_to_dense_flat",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values_out1": {
+            "argument": "values_out",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values_out1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_to_dense_flat"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_to_real",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_to_real"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "has_axes",
+        "axes",
+        "status",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_axes1"
+      ],
+      "dimensions": {
+        "n_axes1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_complex_destroy",
+          "type": "sparse_coo_nd_complex"
+        }
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_complex_transpose",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_axes1": {
+            "argument": "axes",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_axes1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_complex_coo_nd_complex_transpose"
+      ]
+    }
+  ],
+  "public_api_count": 15,
+  "source": "src/c_api/generated/sparse_coo_nd_complex_bridge.f90",
+  "source_sha256": "c02f5f62ff108bd2d5be310645422d7e001f9c5892cc4c299ebe1d549306f0af"
+}

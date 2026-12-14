@@ -37,6 +37,7 @@ module scifort_sparse_coo
 contains
 
     pure logical function valid_coo(a) result(ok)
+        !! Check allocated COO storage, finite data and coordinate bounds.
         type(coo_matrix), intent(in) :: a !! Candidate coordinate matrix.
         integer :: nnz
 
@@ -55,11 +56,13 @@ contains
     end function valid_coo
 
     function coo_from_triplets(n_rows, n_cols, rows, columns, values, status) result(a)
+        !! Copy finite coordinates and values, retaining duplicate entries and explicit zeros.
+        !! n=size(values)>=0; size(rows)=size(columns)=n; coordinates are within the nonnegative matrix dimensions.
         integer, intent(in) :: n_rows !! Number of rows, nonnegative.
         integer, intent(in) :: n_cols !! Number of columns, nonnegative.
-        integer, intent(in) :: rows(:) !! One-based coordinates, unsorted permitted.
-        integer, intent(in) :: columns(:) !! One-based coordinates, duplicates permitted.
-        real(dp), intent(in) :: values(:) !! Finite data; explicit zeros retained.
+        integer, intent(in) :: rows(:) !! shape (n); paired one-based row coordinates
+        integer, intent(in) :: columns(:) !! shape (n); paired one-based column coordinates
+        real(dp), intent(in) :: values(:) !! shape (n); finite entries; duplicates and zeros retained
         integer, intent(out), optional :: status !! Zero on success; invalid input otherwise.
         type(coo_matrix) :: a
 
@@ -80,6 +83,8 @@ contains
     end function coo_from_triplets
 
     function coo_from_dense(dense, status) result(a)
+        !! Copy nonzero finite dense values into coordinate storage.
+        !! Dense input extents are unrestricted; assumed-rank entry points accept ranks 1 through 7.
         real(dp), intent(in) :: dense(:,:) !! Finite matrix; zeros are implicit.
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_matrix) :: a
@@ -107,6 +112,7 @@ contains
     end function coo_from_dense
 
     function coo_from_csr(a, status) result(b)
+        !! Copy compressed-row entries into coordinate storage.
         type(csr_matrix), intent(in) :: a !! Valid, canonical CSR input.
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_matrix) :: b
@@ -122,6 +128,7 @@ contains
     end function coo_from_csr
 
     function coo_from_csc(a, status) result(b)
+        !! Copy compressed-column entries into coordinate storage.
         type(csc_matrix), intent(in) :: a !! Valid, canonical CSC input.
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_matrix) :: b
@@ -137,6 +144,7 @@ contains
     end function coo_from_csc
 
     function coo_to_csr(a, status) result(b)
+        !! Convert coordinates into canonical CSR, summing duplicate entries.
         type(coo_matrix), intent(in) :: a !! Valid COO; duplicates are summed.
         integer, intent(out), optional :: status !! Zero on success.
         type(csr_matrix) :: b
@@ -149,6 +157,7 @@ contains
     end function coo_to_csr
 
     function coo_to_csc(a, status) result(b)
+        !! Convert coordinates into canonical CSC, summing duplicate entries.
         type(coo_matrix), intent(in) :: a !! Valid COO; duplicates are summed.
         integer, intent(out), optional :: status !! Zero on success.
         type(csc_matrix) :: b
@@ -161,6 +170,7 @@ contains
     end function coo_to_csc
 
     function coo_to_dense(a, status) result(dense)
+        !! Expand and sum sparse coordinates into a caller-owned or allocated dense array.
         type(coo_matrix), intent(in) :: a !! Valid COO, including duplicate coordinates.
         integer, intent(out), optional :: status !! Zero on success; overflow rejected.
         real(dp), allocatable :: dense(:,:)
@@ -186,8 +196,10 @@ contains
     end function coo_to_dense
 
     function coo_matvec(a, x, status) result(y)
+        !! Multiply a COO matrix by a finite dense vector, including duplicate contributions.
+        !! n=a%n_cols>=0 for a valid matrix; size(x)=n.
         type(coo_matrix), intent(in) :: a !! Valid COO input, duplicates supported.
-        real(dp), intent(in) :: x(:) !! Finite vector of size n_cols.
+        real(dp), intent(in) :: x(:) !! shape (n); finite dense right-hand vector
         integer, intent(out), optional :: status !! Zero on success.
         real(dp), allocatable :: y(:)
         integer :: k, i
@@ -212,6 +224,7 @@ contains
     end function coo_matvec
 
     function coo_transpose(a, status) result(b)
+        !! Permute coordinate axes without coalescing duplicate entries.
         type(coo_matrix), intent(in) :: a !! Valid COO input.
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_matrix) :: b
@@ -227,6 +240,7 @@ contains
     end function coo_transpose
 
     subroutine coo_sum_duplicates(a, status)
+        !! Sort coordinates and sum duplicates transactionally, retaining explicit zeros.
         type(coo_matrix), intent(inout) :: a !! COO made canonical on success.
         integer, intent(out), optional :: status !! Zero on success; input unchanged on error.
         type(csr_matrix) :: b
@@ -244,6 +258,7 @@ contains
     end subroutine coo_sum_duplicates
 
     subroutine coo_eliminate_zeros(a, status)
+        !! Remove stored zero entries without changing the array shape.
         type(coo_matrix), intent(inout) :: a !! Remove stored zero entries only.
         integer, intent(out), optional :: status !! Zero on success.
         logical, allocatable :: keep(:)
@@ -258,6 +273,7 @@ contains
     end subroutine coo_eliminate_zeros
 
     real(dp) function coo_get(a, row, column, status) result(value)
+        !! Sum stored entries at one coordinate, returning zero for an unstored valid point.
         type(coo_matrix), intent(in) :: a !! Valid COO, including duplicate coordinates.
         integer, intent(in) :: row !! One-based row index.
         integer, intent(in) :: column !! One-based column index.
@@ -280,10 +296,12 @@ contains
     end function coo_get
 
     subroutine coo_find(a, rows, columns, values, status)
+        !! Return sorted nonzero triplets after summing duplicate contributions.
+        !! Successful allocated triplet outputs share length n>=0, the number of nonzero aggregated coordinates.
         type(coo_matrix), intent(in) :: a !! COO array, possibly with duplicates/zeros.
-        integer, allocatable, intent(out) :: rows(:) !! Sorted one-based nonzero rows.
-        integer, allocatable, intent(out) :: columns(:) !! Sorted one-based nonzero columns.
-        real(dp), allocatable, intent(out) :: values(:) !! Summed nonzero values.
+        integer, allocatable, intent(out) :: rows(:) !! shape (n) on success; sorted one-based rows
+        integer, allocatable, intent(out) :: columns(:) !! shape (n) on success; paired one-based columns
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n) on success; finite summed nonzero entries
         integer, intent(out), optional :: status !! Zero on success.
         type(csr_matrix) :: b
         type(coo_matrix) :: canonical
@@ -304,10 +322,12 @@ contains
     end subroutine coo_find
 
     subroutine csr_find(a, rows, columns, values, status)
+        !! Return sorted nonzero triplets after summing duplicate contributions.
+        !! Successful allocated triplet outputs share length n>=0, the number of nonzero aggregated coordinates.
         type(csr_matrix), intent(in) :: a !! CSR matrix.
-        integer, allocatable, intent(out) :: rows(:) !! One-based nonzero rows.
-        integer, allocatable, intent(out) :: columns(:) !! One-based nonzero columns.
-        real(dp), allocatable, intent(out) :: values(:) !! Nonzero values.
+        integer, allocatable, intent(out) :: rows(:) !! shape (n) on success; sorted one-based rows
+        integer, allocatable, intent(out) :: columns(:) !! shape (n) on success; paired one-based columns
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n) on success; finite summed nonzero entries
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_matrix) :: b
         integer :: ierr
@@ -321,10 +341,12 @@ contains
     end subroutine csr_find
 
     subroutine csc_find(a, rows, columns, values, status)
+        !! Return sorted nonzero triplets after summing duplicate contributions.
+        !! Successful allocated triplet outputs share length n>=0, the number of nonzero aggregated coordinates.
         type(csc_matrix), intent(in) :: a !! CSC matrix.
-        integer, allocatable, intent(out) :: rows(:) !! One-based nonzero rows.
-        integer, allocatable, intent(out) :: columns(:) !! One-based nonzero columns.
-        real(dp), allocatable, intent(out) :: values(:) !! Nonzero values.
+        integer, allocatable, intent(out) :: rows(:) !! shape (n) on success; sorted one-based rows
+        integer, allocatable, intent(out) :: columns(:) !! shape (n) on success; paired one-based columns
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n) on success; finite summed nonzero entries
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_matrix) :: b
         integer :: ierr

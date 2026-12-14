@@ -9,12 +9,21 @@ module scifort_sparse_ownership
     use scifort_sparse_complex, only: fb_owned_type_csr_complex => csr_complex_matrix
     use scifort_sparse_complex, only: fb_owned_type_csc_complex => csc_complex_matrix
     use scifort_sparse_coo_nd_complex, only: fb_owned_type_coo_nd_complex => coo_nd_complex_array
+    use scifort_sparse_coo, only: fb_owned_type_coo => coo_matrix
+    use scifort_sparse_coo_nd, only: fb_owned_type_coo_nd => coo_nd_array
+    use scifort_sparse_coo_nd_index, only: fb_owned_type_coo_selector => coo_nd_selector
     implicit none
     private
     public :: bsr_create
     public :: bsr_destroy
+    public :: coo_create
+    public :: coo_destroy
     public :: coo_nd_complex_create
     public :: coo_nd_complex_destroy
+    public :: coo_nd_create
+    public :: coo_nd_destroy
+    public :: coo_selector_create
+    public :: coo_selector_destroy
     public :: csc_complex_create
     public :: csc_complex_destroy
     public :: csc_create
@@ -26,14 +35,20 @@ module scifort_sparse_ownership
     public :: dia_create
     public :: dia_destroy
     public :: fb_owned_box_bsr
+    public :: fb_owned_box_coo
+    public :: fb_owned_box_coo_nd
     public :: fb_owned_box_coo_nd_complex
+    public :: fb_owned_box_coo_selector
     public :: fb_owned_box_csc
     public :: fb_owned_box_csc_complex
     public :: fb_owned_box_csr
     public :: fb_owned_box_csr_complex
     public :: fb_owned_box_dia
     public :: fb_owned_type_bsr
+    public :: fb_owned_type_coo
+    public :: fb_owned_type_coo_nd
     public :: fb_owned_type_coo_nd_complex
+    public :: fb_owned_type_coo_selector
     public :: fb_owned_type_csc
     public :: fb_owned_type_csc_complex
     public :: fb_owned_type_csr
@@ -60,6 +75,15 @@ module scifort_sparse_ownership
     type :: fb_owned_box_coo_nd_complex
         type(fb_owned_type_coo_nd_complex), allocatable :: value
     end type fb_owned_box_coo_nd_complex
+    type :: fb_owned_box_coo
+        type(fb_owned_type_coo), allocatable :: value
+    end type fb_owned_box_coo
+    type :: fb_owned_box_coo_nd
+        type(fb_owned_type_coo_nd), allocatable :: value
+    end type fb_owned_box_coo_nd
+    type :: fb_owned_box_coo_selector
+        type(fb_owned_type_coo_selector), allocatable :: value
+    end type fb_owned_box_coo_selector
 contains
     recursive subroutine csr_create(handle,status)
         !! Allocate one independently owned native value object.
@@ -271,4 +295,94 @@ contains
         end if
         status=0
     end subroutine coo_nd_complex_destroy
+    recursive subroutine coo_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_coo), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine coo_create
+    recursive subroutine coo_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_coo), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine coo_destroy
+    recursive subroutine coo_nd_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_coo_nd), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine coo_nd_create
+    recursive subroutine coo_nd_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_coo_nd), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine coo_nd_destroy
+    recursive subroutine coo_selector_create(handle,status)
+        !! Allocate one independently owned native value object.
+        type(c_ptr), intent(out) :: handle !! owning handle; null on allocation failure
+        integer, intent(out) :: status !! zero success; configured allocation error otherwise
+        type(fb_owned_box_coo_selector), pointer :: object
+        integer :: info
+        handle=c_null_ptr
+        status=8
+        allocate(object,stat=info)
+        if (info/=0) return
+        allocate(object%value,stat=info)
+        if (info/=0) then
+            deallocate(object)
+            return
+        end if
+        handle=c_loc(object)
+        status=0
+    end subroutine coo_selector_create
+    recursive subroutine coo_selector_destroy(handle,status)
+        !! Release an owned box; repeated destruction of a null slot succeeds.
+        type(c_ptr), intent(inout) :: handle !! owning slot; all aliases become invalid
+        integer, intent(out) :: status !! zero on success, including a null slot
+        type(fb_owned_box_coo_selector), pointer :: object
+        if (c_associated(handle)) then
+            call c_f_pointer(handle,object)
+            deallocate(object)
+            handle=c_null_ptr
+        end if
+        status=0
+    end subroutine coo_selector_destroy
 end module scifort_sparse_ownership

@@ -228,6 +228,8 @@ real/complex construction, evaluation, spectra, cleanup and retained diagnostics
 add owned tuples, fitting, calculus, pole controls and rank diagnostics.
 [Core sparse interfaces](docs/sparse_core_c_api.md) add owned real CSR/CSC/DIA/BSR
 and complex CSR/CSC matrices, copied fields, construction, conversion and native operations.
+[COO and multidimensional sparse interfaces](docs/sparse_coo_c_api.md) add
+coordinate storage, tensor reductions/products, selectors, masks and transactional edits.
 Generated wrappers and a module-ordered development build plan are checked in;
 ordinary builds do not require the generator. A single command regenerates or
 checks C/Python artifacts, build inputs and interface coverage.

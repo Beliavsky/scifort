@@ -29,6 +29,28 @@ Scalar native arguments; no array shape constraints.
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_bsr_destroy`; copied aliases become invalid.
 
+## coo_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_coo` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_coo_destroy`; copied aliases become invalid.
+
+## coo_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_coo` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_coo_destroy`; copied aliases become invalid.
+
 ## coo_nd_complex_create
 
 Manage caller-owned native cubic_scalar values.
@@ -50,6 +72,50 @@ Scalar native arguments; no array shape constraints.
 `handle` is an opaque `sparse_coo_nd_complex` handle, transported as `void *` input
 or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
 Release ownership using `scifort_sparse_coo_nd_complex_destroy`; copied aliases become invalid.
+
+## coo_nd_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_coo_nd` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_coo_nd_destroy`; copied aliases become invalid.
+
+## coo_nd_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_coo_nd` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_coo_nd_destroy`; copied aliases become invalid.
+
+## coo_selector_create
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_coo_selector` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_coo_selector_destroy`; copied aliases become invalid.
+
+## coo_selector_destroy
+
+Manage caller-owned native cubic_scalar values.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `sparse_coo_selector` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_sparse_coo_selector_destroy`; copied aliases become invalid.
 
 ## csc_complex_create
 

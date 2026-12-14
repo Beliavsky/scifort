@@ -23,12 +23,14 @@ module scifort_sparse_coo_nd_complex_ops
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both components of a complex number are finite.
         complex(dp), intent(in) :: z !! Input value.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
 
     complex(dp) function coo_nd_complex_sum_all(a, status) result(value)
+        !! Sum all stored contributions, detecting nonfinite accumulated results.
         type(coo_nd_complex_array), intent(in) :: a !! COO array whose entries are summed.
         integer, intent(out), optional :: status !! Zero on success; invalid input on overflow.
         integer :: i
@@ -47,9 +49,11 @@ contains
     end function coo_nd_complex_sum_all
 
     pure subroutine axis_mask(rank_a, axes, mask, ok)
+        !! Validate an axis list and construct its Boolean membership vector.
+        !! k=size(axes)>=0; size(mask)=rank_a; axes are distinct and in 1:rank_a.
         integer, intent(in) :: rank_a !! Number of axes in source.
-        integer, intent(in) :: axes(:) !! One-based axes; must not repeat.
-        logical, intent(out) :: mask(:) !! True for a selected axis.
+        integer, intent(in) :: axes(:) !! shape (k); selected one-based axes
+        logical, intent(out) :: mask(:) !! shape (rank_a); output axis-membership flags
         logical, intent(out) :: ok !! False for an invalid axis list.
         integer :: j
 
@@ -65,8 +69,10 @@ contains
     end subroutine axis_mask
 
     function coo_nd_complex_sum_axes(a, axes, keepdims, status) result(b)
+        !! Sum selected axes and coalesce equal output coordinates.
+        !! d=size(a%shape)>=1, k=size(axes)>=0; k<=d; axes are distinct and in 1:d.
         type(coo_nd_complex_array), intent(in) :: a !! COO array to reduce.
-        integer, intent(in) :: axes(:) !! Selected one-based axes; [] is identity.
+        integer, intent(in) :: axes(:) !! shape (k); selected one-based axes; empty list is identity
         logical, intent(in), optional :: keepdims !! Keep reduced axes as length one.
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_nd_complex_array) :: b
@@ -105,6 +111,7 @@ contains
     end function coo_nd_complex_sum_axes
 
     function coo_nd_complex_sum_axis(a, axis, keepdims, status) result(b)
+        !! Reduce one axis using the multiple-axis reduction implementation.
         type(coo_nd_complex_array), intent(in) :: a !! COO array to reduce.
         integer, intent(in) :: axis !! One-based reduced axis.
         logical, intent(in), optional :: keepdims !! Keep the axis with length one.
@@ -115,9 +122,11 @@ contains
     end function coo_nd_complex_sum_axis
 
     pure subroutine broadcasting_shape(shape_a, shape_b, result_shape, ok)
-        integer, intent(in) :: shape_a(:) !! First input shape.
-        integer, intent(in) :: shape_b(:) !! Second input shape.
-        integer, allocatable, intent(out) :: result_shape(:) !! Common broadcast shape.
+        !! Find the compatible trailing-aligned shape of two dimension vectors.
+        !! da=size(shape_a)>=0, db=size(shape_b)>=0; allocated output length is max(da,db).
+        integer, intent(in) :: shape_a(:) !! shape (da); first nonnegative axis lengths
+        integer, intent(in) :: shape_b(:) !! shape (db); second nonnegative axis lengths
+        integer, allocatable, intent(out) :: result_shape(:) !! shape (max(da,db)) on success; compatible axis lengths
         logical, intent(out) :: ok !! Compatible shapes.
         integer :: rank_a, rank_b, n, i, j, na, nb
 
@@ -147,8 +156,10 @@ contains
     end subroutine broadcasting_shape
 
     function coo_nd_complex_broadcast_to(a, new_shape, status, max_nnz) result(b)
+        !! Replicate sparse coordinates over compatible trailing-aligned target axes.
+        !! r=size(new_shape)>=size(a%shape)>=1; trailing extents must be broadcast-compatible.
         type(coo_nd_complex_array), intent(in) :: a !! Sparse source.
-        integer, intent(in) :: new_shape(:) !! Explicit target shape; trailing axes align.
+        integer, intent(in) :: new_shape(:) !! shape (r); nonnegative target axis lengths
         integer, intent(out), optional :: status !! Zero on success, invalid on overflow.
         integer(int64), intent(in), optional :: max_nnz !! Max generated entries (default 1e6).
         type(coo_nd_complex_array) :: b
@@ -223,6 +234,7 @@ contains
     end function coo_nd_complex_broadcast_to
 
     function coo_nd_complex_add(a, b, status, max_nnz) result(c)
+        !! Broadcast, add and coalesce sparse operands within the configured entry limit.
         type(coo_nd_complex_array), intent(in) :: a !! Left input, with broadcasting.
         type(coo_nd_complex_array), intent(in) :: b !! Right input, with broadcasting.
         integer, intent(out), optional :: status !! Zero on success.
@@ -260,12 +272,15 @@ contains
     end function coo_nd_complex_add
 
     pure integer function compare_columns(coords_a, col_a, coords_b, col_b, axes_a, axes_b) result(cmp)
-        integer, intent(in) :: coords_a(:,:) !! Coordinates for first entry.
+        !! Lexicographically compare selected axis keys from two coordinate columns.
+        !! da=size(coords_a,1), db=size(coords_b,1), na=size(coords_a,2), nb=size(coords_b,2).
+        !! k=size(axes_a)>=0, p=size(axes_b)>=k; 1<=col_a<=na and 1<=col_b<=nb.
+        integer, intent(in) :: coords_a(:,:) !! shape (da,na); first coordinate keys
         integer, intent(in) :: col_a !! First entry index.
-        integer, intent(in) :: coords_b(:,:) !! Coordinates for second entry.
+        integer, intent(in) :: coords_b(:,:) !! shape (db,nb); second coordinate keys
         integer, intent(in) :: col_b !! Second entry index.
-        integer, intent(in) :: axes_a(:) !! First axes to compare, in order.
-        integer, intent(in) :: axes_b(:) !! Second axes to compare, in order.
+        integer, intent(in) :: axes_a(:) !! shape (k); first selected axes within 1:da
+        integer, intent(in) :: axes_b(:) !! shape (p); corresponding axes within 1:db; p>=k
         integer :: j, va, vb
 
         cmp = 0
@@ -284,6 +299,7 @@ contains
     end function compare_columns
 
     function coo_nd_complex_multiply(a, b, status, max_nnz) result(c)
+        !! Broadcast and multiply matching sparse coordinates without a dense intermediate.
         type(coo_nd_complex_array), intent(in) :: a !! Left array, with broadcasting.
         type(coo_nd_complex_array), intent(in) :: b !! Right array, with broadcasting.
         integer, intent(out), optional :: status !! Zero on success.
@@ -346,9 +362,11 @@ contains
     end function coo_nd_complex_multiply
 
     pure subroutine argsort_by_axes(coords, axes, perm)
-        integer, intent(in) :: coords(:,:) !! Coordinate matrix.
-        integer, intent(in) :: axes(:) !! Selected axes, in grouping order.
-        integer, intent(out) :: perm(:) !! Index permutation in key order.
+        !! Stable-sort a coordinate-column prefix using selected axes as keys.
+        !! d=size(coords,1), m=size(coords,2), n=size(perm); 0<=n<=m and n<huge(0).
+        integer, intent(in) :: coords(:,:) !! shape (d,m); coordinate columns; first n columns are sorted
+        integer, intent(in) :: axes(:) !! shape (k); selected axes within 1:d; k=size(axes)>=0
+        integer, intent(out) :: perm(:) !! shape (n); permutation of 1:n in key order
         integer, allocatable :: scratch(:)
         integer :: n, width, left, mid, right, i, j, k
 
@@ -388,10 +406,12 @@ contains
     end subroutine argsort_by_axes
 
     function coo_nd_complex_tensordot(a, b, axes_a, axes_b, status, max_nnz) result(c)
+        !! Contract paired coordinate axes using grouped sparse products and coalescing.
+        !! k=size(axes_a)>=0; size(axes_b)=k; axes are distinct per operand, in bounds, with matching paired extents.
         type(coo_nd_complex_array), intent(in) :: a !! Left COO tensor.
         type(coo_nd_complex_array), intent(in) :: b !! Right COO tensor.
-        integer, intent(in) :: axes_a(:) !! One-based left axes to contract.
-        integer, intent(in) :: axes_b(:) !! Matching right axes to contract, same order.
+        integer, intent(in) :: axes_a(:) !! shape (k); one-based contracted left axes
+        integer, intent(in) :: axes_b(:) !! shape (k); paired one-based contracted right axes
         integer, intent(out), optional :: status !! Zero on success; invalid on overflow.
         integer(int64), intent(in), optional :: max_nnz !! Candidate product cap (default 1e6).
         type(coo_nd_complex_array) :: c
@@ -506,6 +526,7 @@ contains
 
 
     function coo_nd_complex_vdot(a, b, status) result(value)
+        !! Compute the flattened Hermitian inner product of equally shaped complex sparse arrays.
         type(coo_nd_complex_array), intent(in) :: a !! First sparse input (conjugated).
         type(coo_nd_complex_array), intent(in) :: b !! Second sparse input.
         integer, intent(out), optional :: status !! Invalid on shape mismatch/overflow.

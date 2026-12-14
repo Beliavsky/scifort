@@ -1,0 +1,480 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_destroy",
+          "type": "sparse_coo"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_col",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_col"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_destroy",
+          "type": "sparse_coo"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_data",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_data"
+      ]
+    },
+    {
+      "arguments": [
+        "n_rows",
+        "n_cols",
+        "row",
+        "col",
+        "data",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_nonzero"
+      ],
+      "dimensions": {
+        "n_nonzero": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_destroy",
+          "type": "sparse_coo"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_from_fields",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_nonzero": {
+            "argument": "row",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_nonzero": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "col": [
+          "n_nonzero"
+        ],
+        "data": [
+          "n_nonzero"
+        ],
+        "row": [
+          "n_nonzero"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_from_fields"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_destroy",
+          "type": "sparse_coo"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_n_cols",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_n_cols"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_destroy",
+          "type": "sparse_coo"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_n_rows",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_n_rows"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "used_values2",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1",
+        "n_values2"
+      ],
+      "dimensions": {
+        "n_values1": 0,
+        "n_values2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_coords",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          },
+          "n_values2": {
+            "argument": "values",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1",
+          "n_values2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_nd_coords"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_data",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_nd_data"
+      ]
+    },
+    {
+      "arguments": [
+        "shape",
+        "coords",
+        "data",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_dimension",
+        "n_nonzero"
+      ],
+      "dimensions": {
+        "n_dimension": 0,
+        "n_nonzero": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_from_fields",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_dimension": {
+            "argument": "shape",
+            "axis": 1
+          },
+          "n_nonzero": {
+            "argument": "coords",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_dimension": 0,
+          "n_nonzero": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coords": [
+          "n_dimension",
+          "n_nonzero"
+        ],
+        "data": [
+          "n_nonzero"
+        ],
+        "shape": [
+          "n_dimension"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_nd_from_fields"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_shape",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_nd_shape"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "values",
+        "used_values1",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values1"
+      ],
+      "dimensions": {
+        "n_values1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_sparse_coo_destroy",
+          "type": "sparse_coo"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_row",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_values1": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_values1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n_values1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_fields_coo_row"
+      ]
+    }
+  ],
+  "public_api_count": 10,
+  "source": "src/c_api/generated/sparse_coo_fields_bridge.f90",
+  "source_sha256": "e74e6cc8a532ec4b5d125298bf328f6ec2d21b521de6335c7858f0bf40b64543"
+}

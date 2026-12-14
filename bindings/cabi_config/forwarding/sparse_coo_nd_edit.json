@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_coo_nd_edit.f90",
+  "native_module": "scifort_sparse_coo_nd_edit",
+  "module": "scifort_sparse_coo_nd_edit_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "coo_nd_mask_select",
+      "target": "coo_nd_mask_select",
+      "description": "Apply native coo_nd_mask_select with copied/caller-owned sparse storage.",
+      "shapes": {
+        "mask": [
+          "n_mask1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Source N-D COO array, including duplicates.",
+        "mask": "Full boolean mask, flattened in C order.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Maximum stored output entries (default 1e6).",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "logical_array_inputs": {
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_mask_axis",
+      "target": "coo_nd_mask_axis",
+      "description": "Apply native coo_nd_mask_axis with copied/caller-owned sparse storage.",
+      "shapes": {
+        "mask": [
+          "n_mask1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Source N-D COO array.",
+        "axis": "One-based axis to compress by the mask.",
+        "mask": "Mask of exactly shape(axis) elements.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Maximum stored output entries.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "logical_array_inputs": {
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_scatter",
+      "target": "coo_nd_scatter",
+      "description": "Apply native coo_nd_scatter with copied/caller-owned sparse storage.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Updated only on success; unchanged on failure.",
+        "points": "One-based (ndim,nupdates) update coordinates.",
+        "values": "One value per coordinate; finite values only.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "accumulate": "Add to existing values; default overwrite.",
+        "keep_zeros": "Retain touched zeros; default false.",
+        "max_nnz": "Max resulting stored entries, default 1e6."
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "transactional"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
+    },
+    {
+      "name": "coo_nd_mask_assign",
+      "target": "coo_nd_mask_assign",
+      "description": "Apply native coo_nd_mask_assign with copied/caller-owned sparse storage.",
+      "shapes": {
+        "mask": [
+          "n_mask1"
+        ]
+      },
+      "argument_docs": {
+        "a": "COO updated only on success.",
+        "mask": "Full boolean mask flattened in C order.",
+        "value": "Scalar assigned or added to selected elements.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "accumulate": "Add scalar rather than overwrite.",
+        "keep_zeros": "Retain touched explicit zeros.",
+        "max_nnz": "Bound on updates and resulting entries."
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "transactional"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "logical_array_inputs": {
+        "mask": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_coo_nd_edit_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

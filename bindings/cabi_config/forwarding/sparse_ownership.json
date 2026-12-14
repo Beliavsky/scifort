@@ -72,6 +72,36 @@
       "copy_policy": "allocatable_value",
       "allocation_status": 8,
       "component_types": []
+    },
+    "coo": {
+      "source": "src/sparse_coo.f90",
+      "module": "scifort_sparse_coo",
+      "type": "coo_matrix",
+      "create": "coo_create",
+      "destroy": "coo_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "coo_nd": {
+      "source": "src/sparse_coo_nd.f90",
+      "module": "scifort_sparse_coo_nd",
+      "type": "coo_nd_array",
+      "create": "coo_nd_create",
+      "destroy": "coo_nd_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "coo_selector": {
+      "source": "src/sparse_coo_nd_index.f90",
+      "module": "scifort_sparse_coo_nd_index",
+      "type": "coo_nd_selector",
+      "create": "coo_selector_create",
+      "destroy": "coo_selector_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
     }
   },
   "output": "src/c_api/generated/sparse_ownership.f90"

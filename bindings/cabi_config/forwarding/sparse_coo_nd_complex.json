@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_coo_nd_complex.f90",
+  "native_module": "scifort_sparse_coo_nd_complex",
+  "module": "scifort_sparse_coo_nd_complex_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "coo_nd_complex_from_triplets",
+      "target": "coo_nd_complex_from_triplets",
+      "description": "Apply native coo_nd_complex_from_triplets with copied/caller-owned sparse storage.",
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ],
+        "coordinates": [
+          "n_coordinates1",
+          "n_coordinates2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "argument_docs": {
+        "dims": "Dimensions; zero extents allowed, rank >= 1.",
+        "coordinates": "One-based (ndim,nnz) coordinates.",
+        "values": "Finite values, including explicit zeros.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_get",
+      "target": "coo_nd_complex_get",
+      "description": "Apply native coo_nd_complex_get with copied/caller-owned sparse storage.",
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "a": "N-dimensional COO input.",
+        "indices": "One-based coordinate of queried element.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "coo_nd_complex_is_canonical",
+      "target": "coo_nd_complex_is_canonical",
+      "description": "Apply native coo_nd_complex_is_canonical with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "COO array to check.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "result_argument": "values_out"
+    },
+    {
+      "name": "coo_nd_complex_sum_duplicates",
+      "target": "coo_nd_complex_sum_duplicates",
+      "description": "Apply native coo_nd_complex_sum_duplicates with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Array to canonicalize in C-order.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_eliminate_zeros",
+      "target": "coo_nd_complex_eliminate_zeros",
+      "description": "Apply native coo_nd_complex_eliminate_zeros with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "COO array; duplicate positions retained.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "transactional"
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_transpose",
+      "target": "coo_nd_complex_transpose",
+      "description": "Apply native coo_nd_complex_transpose with copied/caller-owned sparse storage.",
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "argument_docs": {
+        "a": "COO input, of any positive rank.",
+        "axes": "One-based output axis order; default reversal.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_reshape",
+      "target": "coo_nd_complex_reshape",
+      "description": "Apply native coo_nd_complex_reshape with copied/caller-owned sparse storage.",
+      "shapes": {
+        "new_shape": [
+          "n_new_shape1"
+        ]
+      },
+      "argument_docs": {
+        "a": "COO input, duplicates and zeros retained.",
+        "new_shape": "Nonnegative new shape, equal element count.",
+        "order": "'C' (default) or 'F'.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_to_dense_flat",
+      "target": "coo_nd_complex_to_dense_flat",
+      "description": "Apply native coo_nd_complex_to_dense_flat with copied/caller-owned sparse storage.",
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "argument_docs": {
+        "a": "COO input with possible duplicates.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "order": "'C' default, or 'F'.",
+        "max_elements": "Dense allocation cap; default 10 million.",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_elements": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "result_argument": "values_out",
+      "result_capacity": {
+        "sizes": [
+          "used_values_out1"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "coo_nd_complex_from_dense_flat",
+      "target": "coo_nd_complex_from_dense_flat",
+      "description": "Apply native coo_nd_complex_from_dense_flat with copied/caller-owned sparse storage.",
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ],
+        "flat": [
+          "n_flat1"
+        ]
+      },
+      "argument_docs": {
+        "dims": "N-dimensional shape, total matches flat size.",
+        "flat": "Dense values in chosen flattening order.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "order": "'C' default, or 'F'.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_from_dense",
+      "target": "coo_nd_complex_from_dense",
+      "description": "Apply native coo_nd_complex_from_dense with copied/caller-owned sparse storage.",
+      "shapes": {
+        "dense": [
+          "n_dense1"
+        ],
+        "dense_shape": [
+          "n_dense_shape1"
+        ]
+      },
+      "argument_docs": {
+        "dense": "Dense assumed-rank complex input (ranks 1 through 7).",
+        "dense_shape": "native extents in Fortran axis order; ranks 1 through 7",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "dense": "dense_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 7
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_to_dense",
+      "target": "coo_nd_complex_to_dense",
+      "description": "Apply native coo_nd_complex_to_dense with copied/caller-owned sparse storage.",
+      "shapes": {
+        "dense": [
+          "n_dense1"
+        ],
+        "dense_shape": [
+          "n_dense_shape1"
+        ]
+      },
+      "argument_docs": {
+        "a": "COO array, ranks 1 through 7.",
+        "dense": "PREALLOCATED dense output, matching shape.",
+        "dense_shape": "native extents in Fortran axis order; ranks 1 through 7",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "dense": "dense_shape"
+        },
+        "minimum_rank": 1,
+        "maximum_rank": 7
+      }
+    },
+    {
+      "name": "coo_nd_complex_from_real",
+      "target": "coo_nd_complex_from_real",
+      "description": "Apply native coo_nd_complex_from_real with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Real N-dimensional sparse input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_to_real",
+      "target": "coo_nd_complex_to_real",
+      "description": "Apply native coo_nd_complex_to_real with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Complex COO; imaginary components must be zero.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_conjugate",
+      "target": "coo_nd_complex_conjugate",
+      "description": "Apply native coo_nd_complex_conjugate with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Input complex COO array.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_complex_hermitian",
+      "target": "coo_nd_complex_hermitian",
+      "description": "Apply native coo_nd_complex_hermitian with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "a": "Complex COO, rank two.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd_complex",
+          "access": "read"
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd_complex",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd_complex.f90",
+            "module": "scifort_sparse_coo_nd_complex",
+            "procedure": "valid_coo_nd_complex"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_coo_nd_complex_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

@@ -78,6 +78,7 @@ from .ode import ODEResult, DenseSolution
 from ._runtime import ArrayResult
 
 from .sparse import SPARSE_GROUPS, Sparse, SparseMatrix
+from .sparse_coo import COO_GROUPS, SparseND
 
 
 class Scifort(API):
@@ -94,7 +95,7 @@ class Scifort(API):
         self.ndimage = NDImage({name:getattr(self,name) for name in NDIMAGE_GROUPS})
         self.cluster = Clustering({name:getattr(self,name) for name in CLUSTER_GROUPS})
         self.interpolate = Interpolation({name:getattr(self,name) for name in INTERPOLATE_GROUPS})
-        self.sparse = Sparse({name:getattr(self,name) for name in SPARSE_GROUPS})
+        self.sparse = Sparse({name:getattr(self,name) for name in SPARSE_GROUPS+COO_GROUPS})
         self.spatial = Spatial(self.spatial_distance,
                                {name: getattr(self, name) for name in
                                 SPATIAL_TRANSFORM_GROUPS+EXTENDED_TRANSFORM_GROUPS+GEOMETRY_GROUPS+OBJECT_GROUPS})
@@ -199,4 +200,4 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'LinearNDInterpolator', 'CloughTocher2DInterpolator', 'PPoly', 'BPoly', 'CubicInterpolator',
            'BSpline', 'Interp1D', 'BarycentricInterpolator', 'KroghInterpolator', 'FloaterHormannInterpolator',
            'FitpackTCK', 'FitpackContinuation', 'BivariateTCK', 'SphereSpline', 'AAA',
-           'RegularGridInterpolator', 'SparseMatrix']
+           'RegularGridInterpolator', 'SparseMatrix', 'SparseND']

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 6601 |
+| exports | 6701 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5183 |
+| array_adapters | 5277 |
 | elementwise | 1192 |
-| python | 6375 |
+| python | 6469 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -5818,6 +5818,94 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_complex_bridge | csr_complex_transpose |  |  | scifort_sparse_complex_csr_complex_transpose |  | sparse_complex.csr_complex_transpose |
 | scifort_sparse_complex_bridge | valid_csc_complex |  |  | scifort_sparse_complex_valid_csc_complex |  | sparse_complex.valid_csc_complex |
 | scifort_sparse_complex_bridge | valid_csr_complex |  |  | scifort_sparse_complex_valid_csr_complex |  | sparse_complex.valid_csr_complex |
+| scifort_sparse_coo_bridge | coo_eliminate_zeros |  |  | scifort_sparse_coo_coo_eliminate_zeros |  | sparse_coo.coo_eliminate_zeros |
+| scifort_sparse_coo_bridge | coo_find |  |  | scifort_sparse_coo_coo_find |  | sparse_coo.coo_find |
+| scifort_sparse_coo_bridge | coo_from_csc |  |  | scifort_sparse_coo_coo_from_csc |  | sparse_coo.coo_from_csc |
+| scifort_sparse_coo_bridge | coo_from_csr |  |  | scifort_sparse_coo_coo_from_csr |  | sparse_coo.coo_from_csr |
+| scifort_sparse_coo_bridge | coo_from_dense |  |  | scifort_sparse_coo_coo_from_dense |  | sparse_coo.coo_from_dense |
+| scifort_sparse_coo_bridge | coo_from_triplets |  |  | scifort_sparse_coo_coo_from_triplets |  | sparse_coo.coo_from_triplets |
+| scifort_sparse_coo_bridge | coo_get |  |  | scifort_sparse_coo_coo_get |  | sparse_coo.coo_get |
+| scifort_sparse_coo_bridge | coo_matvec |  |  | scifort_sparse_coo_coo_matvec |  | sparse_coo.coo_matvec |
+| scifort_sparse_coo_bridge | coo_sum_duplicates |  |  | scifort_sparse_coo_coo_sum_duplicates |  | sparse_coo.coo_sum_duplicates |
+| scifort_sparse_coo_bridge | coo_to_csc |  |  | scifort_sparse_coo_coo_to_csc |  | sparse_coo.coo_to_csc |
+| scifort_sparse_coo_bridge | coo_to_csr |  |  | scifort_sparse_coo_coo_to_csr |  | sparse_coo.coo_to_csr |
+| scifort_sparse_coo_bridge | coo_to_dense |  |  | scifort_sparse_coo_coo_to_dense |  | sparse_coo.coo_to_dense |
+| scifort_sparse_coo_bridge | coo_transpose |  |  | scifort_sparse_coo_coo_transpose |  | sparse_coo.coo_transpose |
+| scifort_sparse_coo_bridge | csc_find |  |  | scifort_sparse_coo_csc_find |  | sparse_coo.csc_find |
+| scifort_sparse_coo_bridge | csr_find |  |  | scifort_sparse_coo_csr_find |  | sparse_coo.csr_find |
+| scifort_sparse_coo_bridge | sparse_find_coo |  |  | scifort_sparse_coo_sparse_find_coo |  | sparse_coo.sparse_find_coo |
+| scifort_sparse_coo_bridge | sparse_find_csc |  |  | scifort_sparse_coo_sparse_find_csc |  | sparse_coo.sparse_find_csc |
+| scifort_sparse_coo_bridge | sparse_find_csr |  |  | scifort_sparse_coo_sparse_find_csr |  | sparse_coo.sparse_find_csr |
+| scifort_sparse_coo_bridge | valid_coo |  |  | scifort_sparse_coo_valid_coo |  | sparse_coo.valid_coo |
+| scifort_sparse_coo_fields_bridge | coo_col |  |  | scifort_sparse_coo_fields_coo_col |  | sparse_coo_fields.coo_col |
+| scifort_sparse_coo_fields_bridge | coo_data |  |  | scifort_sparse_coo_fields_coo_data |  | sparse_coo_fields.coo_data |
+| scifort_sparse_coo_fields_bridge | coo_from_fields |  |  | scifort_sparse_coo_fields_coo_from_fields |  | sparse_coo_fields.coo_from_fields |
+| scifort_sparse_coo_fields_bridge | coo_n_cols |  |  | scifort_sparse_coo_fields_coo_n_cols |  | sparse_coo_fields.coo_n_cols |
+| scifort_sparse_coo_fields_bridge | coo_n_rows |  |  | scifort_sparse_coo_fields_coo_n_rows |  | sparse_coo_fields.coo_n_rows |
+| scifort_sparse_coo_fields_bridge | coo_nd_coords |  |  | scifort_sparse_coo_fields_coo_nd_coords |  | sparse_coo_fields.coo_nd_coords |
+| scifort_sparse_coo_fields_bridge | coo_nd_data |  |  | scifort_sparse_coo_fields_coo_nd_data |  | sparse_coo_fields.coo_nd_data |
+| scifort_sparse_coo_fields_bridge | coo_nd_from_fields |  |  | scifort_sparse_coo_fields_coo_nd_from_fields |  | sparse_coo_fields.coo_nd_from_fields |
+| scifort_sparse_coo_fields_bridge | coo_nd_shape |  |  | scifort_sparse_coo_fields_coo_nd_shape |  | sparse_coo_fields.coo_nd_shape |
+| scifort_sparse_coo_fields_bridge | coo_row |  |  | scifort_sparse_coo_fields_coo_row |  | sparse_coo_fields.coo_row |
+| scifort_sparse_coo_nd_bridge | coo_nd_eliminate_zeros |  |  | scifort_sparse_coo_nd_coo_nd_eliminate_zeros |  | sparse_coo_nd.coo_nd_eliminate_zeros |
+| scifort_sparse_coo_nd_bridge | coo_nd_from_coo |  |  | scifort_sparse_coo_nd_coo_nd_from_coo |  | sparse_coo_nd.coo_nd_from_coo |
+| scifort_sparse_coo_nd_bridge | coo_nd_from_dense |  |  | scifort_sparse_coo_nd_coo_nd_from_dense |  | sparse_coo_nd.coo_nd_from_dense |
+| scifort_sparse_coo_nd_bridge | coo_nd_from_dense_flat |  |  | scifort_sparse_coo_nd_coo_nd_from_dense_flat |  | sparse_coo_nd.coo_nd_from_dense_flat |
+| scifort_sparse_coo_nd_bridge | coo_nd_from_triplets |  |  | scifort_sparse_coo_nd_coo_nd_from_triplets |  | sparse_coo_nd.coo_nd_from_triplets |
+| scifort_sparse_coo_nd_bridge | coo_nd_get |  |  | scifort_sparse_coo_nd_coo_nd_get |  | sparse_coo_nd.coo_nd_get |
+| scifort_sparse_coo_nd_bridge | coo_nd_is_canonical |  |  | scifort_sparse_coo_nd_coo_nd_is_canonical |  | sparse_coo_nd.coo_nd_is_canonical |
+| scifort_sparse_coo_nd_bridge | coo_nd_reshape |  |  | scifort_sparse_coo_nd_coo_nd_reshape |  | sparse_coo_nd.coo_nd_reshape |
+| scifort_sparse_coo_nd_bridge | coo_nd_sum_duplicates |  |  | scifort_sparse_coo_nd_coo_nd_sum_duplicates |  | sparse_coo_nd.coo_nd_sum_duplicates |
+| scifort_sparse_coo_nd_bridge | coo_nd_to_coo |  |  | scifort_sparse_coo_nd_coo_nd_to_coo |  | sparse_coo_nd.coo_nd_to_coo |
+| scifort_sparse_coo_nd_bridge | coo_nd_to_dense |  |  | scifort_sparse_coo_nd_coo_nd_to_dense |  | sparse_coo_nd.coo_nd_to_dense |
+| scifort_sparse_coo_nd_bridge | coo_nd_to_dense_flat |  |  | scifort_sparse_coo_nd_coo_nd_to_dense_flat |  | sparse_coo_nd.coo_nd_to_dense_flat |
+| scifort_sparse_coo_nd_bridge | coo_nd_transpose |  |  | scifort_sparse_coo_nd_coo_nd_transpose |  | sparse_coo_nd.coo_nd_transpose |
+| scifort_sparse_coo_nd_bridge | valid_coo_nd |  |  | scifort_sparse_coo_nd_valid_coo_nd |  | sparse_coo_nd.valid_coo_nd |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_conjugate |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_conjugate |  | sparse_coo_nd_complex.coo_nd_complex_conjugate |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_eliminate_zeros |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_eliminate_zeros |  | sparse_coo_nd_complex.coo_nd_complex_eliminate_zeros |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_from_dense |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_from_dense |  | sparse_coo_nd_complex.coo_nd_complex_from_dense |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_from_dense_flat |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_from_dense_flat |  | sparse_coo_nd_complex.coo_nd_complex_from_dense_flat |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_from_real |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_from_real |  | sparse_coo_nd_complex.coo_nd_complex_from_real |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_from_triplets |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_from_triplets |  | sparse_coo_nd_complex.coo_nd_complex_from_triplets |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_get |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_get |  | sparse_coo_nd_complex.coo_nd_complex_get |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_hermitian |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_hermitian |  | sparse_coo_nd_complex.coo_nd_complex_hermitian |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_is_canonical |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_is_canonical |  | sparse_coo_nd_complex.coo_nd_complex_is_canonical |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_reshape |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_reshape |  | sparse_coo_nd_complex.coo_nd_complex_reshape |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_sum_duplicates |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_sum_duplicates |  | sparse_coo_nd_complex.coo_nd_complex_sum_duplicates |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_to_dense |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_to_dense |  | sparse_coo_nd_complex.coo_nd_complex_to_dense |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_to_dense_flat |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_to_dense_flat |  | sparse_coo_nd_complex.coo_nd_complex_to_dense_flat |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_to_real |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_to_real |  | sparse_coo_nd_complex.coo_nd_complex_to_real |
+| scifort_sparse_coo_nd_complex_bridge | coo_nd_complex_transpose |  |  | scifort_sparse_coo_nd_complex_coo_nd_complex_transpose |  | sparse_coo_nd_complex.coo_nd_complex_transpose |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_add |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_add |  | sparse_coo_nd_complex_ops.coo_nd_complex_add |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_broadcast_to |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_broadcast_to |  | sparse_coo_nd_complex_ops.coo_nd_complex_broadcast_to |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_multiply |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_multiply |  | sparse_coo_nd_complex_ops.coo_nd_complex_multiply |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_sum_all |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_sum_all |  | sparse_coo_nd_complex_ops.coo_nd_complex_sum_all |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_sum_axes |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_sum_axes |  | sparse_coo_nd_complex_ops.coo_nd_complex_sum_axes |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_sum_axis |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_sum_axis |  | sparse_coo_nd_complex_ops.coo_nd_complex_sum_axis |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_tensordot |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_tensordot |  | sparse_coo_nd_complex_ops.coo_nd_complex_tensordot |
+| scifort_sparse_coo_nd_complex_ops_bridge | coo_nd_complex_vdot |  |  | scifort_sparse_coo_nd_complex_ops_coo_nd_complex_vdot |  | sparse_coo_nd_complex_ops.coo_nd_complex_vdot |
+| scifort_sparse_coo_nd_edit_bridge | coo_nd_mask_assign |  |  | scifort_sparse_coo_nd_edit_coo_nd_mask_assign |  | sparse_coo_nd_edit.coo_nd_mask_assign |
+| scifort_sparse_coo_nd_edit_bridge | coo_nd_mask_axis |  |  | scifort_sparse_coo_nd_edit_coo_nd_mask_axis |  | sparse_coo_nd_edit.coo_nd_mask_axis |
+| scifort_sparse_coo_nd_edit_bridge | coo_nd_mask_select |  |  | scifort_sparse_coo_nd_edit_coo_nd_mask_select |  | sparse_coo_nd_edit.coo_nd_mask_select |
+| scifort_sparse_coo_nd_edit_bridge | coo_nd_scatter |  |  | scifort_sparse_coo_nd_edit_coo_nd_scatter |  | sparse_coo_nd_edit.coo_nd_scatter |
+| scifort_sparse_coo_nd_filter_bridge | coo_nd_compare_scalar |  |  | scifort_sparse_coo_nd_filter_coo_nd_compare_scalar |  | sparse_coo_nd_filter.coo_nd_compare_scalar |
+| scifort_sparse_coo_nd_filter_bridge | coo_nd_count_nonzero |  |  | scifort_sparse_coo_nd_filter_coo_nd_count_nonzero |  | sparse_coo_nd_filter.coo_nd_count_nonzero |
+| scifort_sparse_coo_nd_filter_bridge | coo_nd_filter_points |  |  | scifort_sparse_coo_nd_filter_coo_nd_filter_points |  | sparse_coo_nd_filter.coo_nd_filter_points |
+| scifort_sparse_coo_nd_filter_bridge | coo_nd_filter_sparse |  |  | scifort_sparse_coo_nd_filter_coo_nd_filter_sparse |  | sparse_coo_nd_filter.coo_nd_filter_sparse |
+| scifort_sparse_coo_nd_filter_bridge | coo_nd_filter_value |  |  | scifort_sparse_coo_nd_filter_coo_nd_filter_value |  | sparse_coo_nd_filter.coo_nd_filter_value |
+| scifort_sparse_coo_nd_index_bridge | coo_nd_all |  |  | scifort_sparse_coo_nd_index_coo_nd_all |  | sparse_coo_nd_index.coo_nd_all |
+| scifort_sparse_coo_nd_index_bridge | coo_nd_at |  |  | scifort_sparse_coo_nd_index_coo_nd_at |  | sparse_coo_nd_index.coo_nd_at |
+| scifort_sparse_coo_nd_index_bridge | coo_nd_gather |  |  | scifort_sparse_coo_nd_index_coo_nd_gather |  | sparse_coo_nd_index.coo_nd_gather |
+| scifort_sparse_coo_nd_index_bridge | coo_nd_indices |  |  | scifort_sparse_coo_nd_index_coo_nd_indices |  | sparse_coo_nd_index.coo_nd_indices |
+| scifort_sparse_coo_nd_index_bridge | coo_nd_select |  |  | scifort_sparse_coo_nd_index_coo_nd_select |  | sparse_coo_nd_index.coo_nd_select |
+| scifort_sparse_coo_nd_index_bridge | coo_nd_slice |  |  | scifort_sparse_coo_nd_index_coo_nd_slice |  | sparse_coo_nd_index.coo_nd_slice |
+| scifort_sparse_coo_nd_ops_bridge | coo_nd_add |  |  | scifort_sparse_coo_nd_ops_coo_nd_add |  | sparse_coo_nd_ops.coo_nd_add |
+| scifort_sparse_coo_nd_ops_bridge | coo_nd_broadcast_to |  |  | scifort_sparse_coo_nd_ops_coo_nd_broadcast_to |  | sparse_coo_nd_ops.coo_nd_broadcast_to |
+| scifort_sparse_coo_nd_ops_bridge | coo_nd_multiply |  |  | scifort_sparse_coo_nd_ops_coo_nd_multiply |  | sparse_coo_nd_ops.coo_nd_multiply |
+| scifort_sparse_coo_nd_ops_bridge | coo_nd_sum_all |  |  | scifort_sparse_coo_nd_ops_coo_nd_sum_all |  | sparse_coo_nd_ops.coo_nd_sum_all |
+| scifort_sparse_coo_nd_ops_bridge | coo_nd_sum_axes |  |  | scifort_sparse_coo_nd_ops_coo_nd_sum_axes |  | sparse_coo_nd_ops.coo_nd_sum_axes |
+| scifort_sparse_coo_nd_ops_bridge | coo_nd_sum_axis |  |  | scifort_sparse_coo_nd_ops_coo_nd_sum_axis |  | sparse_coo_nd_ops.coo_nd_sum_axis |
+| scifort_sparse_coo_nd_ops_bridge | coo_nd_tensordot |  |  | scifort_sparse_coo_nd_ops_coo_nd_tensordot |  | sparse_coo_nd_ops.coo_nd_tensordot |
 | scifort_sparse_coo_record_bridge | valid_coo_nd_complex |  |  | scifort_sparse_coo_record_valid_coo_nd_complex |  | sparse_coo_record.valid_coo_nd_complex |
 | scifort_sparse_core_bridge | bsr_from_dense |  |  | scifort_sparse_core_bsr_from_dense |  | sparse_core.bsr_from_dense |
 | scifort_sparse_core_bridge | bsr_matvec |  |  | scifort_sparse_core_bsr_matvec |  | sparse_core.bsr_matvec |
@@ -5920,8 +6008,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_fields_bridge | dia_offsets |  |  | scifort_sparse_fields_dia_offsets |  | sparse_fields.dia_offsets |
 | scifort_sparse_ownership | bsr_create |  |  | scifort_sparse_bsr_create |  | sparse_ownership.bsr_create |
 | scifort_sparse_ownership | bsr_destroy |  |  | scifort_sparse_bsr_destroy |  | sparse_ownership.bsr_destroy |
+| scifort_sparse_ownership | coo_create |  |  | scifort_sparse_coo_create |  | sparse_ownership.coo_create |
+| scifort_sparse_ownership | coo_destroy |  |  | scifort_sparse_coo_destroy |  | sparse_ownership.coo_destroy |
 | scifort_sparse_ownership | coo_nd_complex_create |  |  | scifort_sparse_coo_nd_complex_create |  | sparse_ownership.coo_nd_complex_create |
 | scifort_sparse_ownership | coo_nd_complex_destroy |  |  | scifort_sparse_coo_nd_complex_destroy |  | sparse_ownership.coo_nd_complex_destroy |
+| scifort_sparse_ownership | coo_nd_create |  |  | scifort_sparse_coo_nd_create |  | sparse_ownership.coo_nd_create |
+| scifort_sparse_ownership | coo_nd_destroy |  |  | scifort_sparse_coo_nd_destroy |  | sparse_ownership.coo_nd_destroy |
+| scifort_sparse_ownership | coo_selector_create |  |  | scifort_sparse_coo_selector_create |  | sparse_ownership.coo_selector_create |
+| scifort_sparse_ownership | coo_selector_destroy |  |  | scifort_sparse_coo_selector_destroy |  | sparse_ownership.coo_selector_destroy |
 | scifort_sparse_ownership | csc_complex_create |  |  | scifort_sparse_csc_complex_create |  | sparse_ownership.csc_complex_create |
 | scifort_sparse_ownership | csc_complex_destroy |  |  | scifort_sparse_csc_complex_destroy |  | sparse_ownership.csc_complex_destroy |
 | scifort_sparse_ownership | csc_create |  |  | scifort_sparse_csc_create |  | sparse_ownership.csc_create |
@@ -5933,14 +6027,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sparse_ownership | dia_create |  |  | scifort_sparse_dia_create |  | sparse_ownership.dia_create |
 | scifort_sparse_ownership | dia_destroy |  |  | scifort_sparse_dia_destroy |  | sparse_ownership.dia_destroy |
 | scifort_sparse_ownership | fb_owned_box_bsr |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_coo |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_coo_nd |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_coo_nd_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_box_coo_selector |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_csc |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_csc_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_csr |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_csr_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_box_dia |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_bsr |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_coo |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_coo_nd |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_coo_nd_complex |  |  |  |  |  |
+| scifort_sparse_ownership | fb_owned_type_coo_selector |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_csc |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_csc_complex |  |  |  |  |  |
 | scifort_sparse_ownership | fb_owned_type_csr |  |  |  |  |  |

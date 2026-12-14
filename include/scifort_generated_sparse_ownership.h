@@ -38,6 +38,22 @@ void scifort_sparse_bsr_destroy(void ** arg_handle, int *arg_status);
  * Do not dereference/copy ownership; destruction invalidates all aliases.
  * Handle outputs are owning; release exactly once with the configured destructor.
  * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_coo_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native cubic_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_coo_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native cubic_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
 void scifort_sparse_coo_nd_complex_create(void ** arg_handle, int *arg_status);
 
 /* Manage caller-owned native cubic_scalar values.
@@ -47,6 +63,38 @@ void scifort_sparse_coo_nd_complex_create(void ** arg_handle, int *arg_status);
  * Handle outputs are owning; release exactly once with the configured destructor.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_sparse_coo_nd_complex_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native cubic_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_coo_nd_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native cubic_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_coo_nd_destroy(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native cubic_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_coo_selector_create(void ** arg_handle, int *arg_status);
+
+/* Manage caller-owned native cubic_scalar values.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_sparse_coo_selector_destroy(void ** arg_handle, int *arg_status);
 
 /* Manage caller-owned native cubic_scalar values.
  * All scalar output pointers must also be valid and non-NULL.

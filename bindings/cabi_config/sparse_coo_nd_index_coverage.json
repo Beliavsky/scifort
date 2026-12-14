@@ -1,0 +1,306 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_selector_destroy",
+          "type": "sparse_coo_selector"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_all",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_index_coo_nd_all"
+      ]
+    },
+    {
+      "arguments": [
+        "index",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_selector_destroy",
+          "type": "sparse_coo_selector"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_at",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_index_coo_nd_at"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "points",
+        "status",
+        "has_max_nnz",
+        "max_nnz",
+        "destination"
+      ],
+      "dimension_order": [
+        "n_points1",
+        "n_points2"
+      ],
+      "dimensions": {
+        "n_points1": 0,
+        "n_points2": 0
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "max_nnz": "has_max_nnz"
+      },
+      "procedure": "coo_nd_gather",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_points1": {
+            "argument": "points",
+            "axis": 1
+          },
+          "n_points2": {
+            "argument": "points",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_points1": 0,
+          "n_points2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_index_coo_nd_gather"
+      ]
+    },
+    {
+      "arguments": [
+        "indices",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_indices1"
+      ],
+      "dimensions": {
+        "n_indices1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_selector_destroy",
+          "type": "sparse_coo_selector"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "coo_nd_indices",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_indices1": {
+            "argument": "indices",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_indices1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_index_coo_nd_indices"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "selectors",
+        "status",
+        "has_keepdims",
+        "keepdims",
+        "has_max_nnz",
+        "max_nnz",
+        "destination"
+      ],
+      "borrowed_handle_arrays": {
+        "selectors": {
+          "release_symbol": "scifort_sparse_coo_selector_destroy",
+          "type": "sparse_coo_selector"
+        }
+      },
+      "dimension_order": [
+        "n_selectors1"
+      ],
+      "dimensions": {
+        "n_selectors1": 0
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "keepdims": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "a": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        },
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_nd_destroy",
+          "type": "sparse_coo_nd"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "keepdims": "has_keepdims",
+        "max_nnz": "has_max_nnz"
+      },
+      "procedure": "coo_nd_select",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_selectors1": {
+            "argument": "selectors",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_selectors1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "selectors": [
+          "n_selectors1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_index_coo_nd_select"
+      ]
+    },
+    {
+      "arguments": [
+        "has_first",
+        "first",
+        "has_last",
+        "last",
+        "has_stride",
+        "stride",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_sparse_coo_selector_destroy",
+          "type": "sparse_coo_selector"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "first": "has_first",
+        "last": "has_last",
+        "stride": "has_stride"
+      },
+      "procedure": "coo_nd_slice",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sparse_coo_nd_index_coo_nd_slice"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/generated/sparse_coo_nd_index_bridge.f90",
+  "source_sha256": "0f79f24eb81894f4d80db01f99b3f06f08435c2123967533972771109fb71e74"
+}

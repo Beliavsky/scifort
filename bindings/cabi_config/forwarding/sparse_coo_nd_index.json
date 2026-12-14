@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_coo_nd_index.f90",
+  "native_module": "scifort_sparse_coo_nd_index",
+  "module": "scifort_sparse_coo_nd_index_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [
+    {
+      "name": "coo_nd_all",
+      "target": "coo_nd_all",
+      "description": "Apply native coo_nd_all with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_selector",
+        "completion": null
+      }
+    },
+    {
+      "name": "coo_nd_at",
+      "target": "coo_nd_at",
+      "description": "Apply native coo_nd_at with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "index": "One-based integer coordinate.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_selector",
+        "completion": null
+      }
+    },
+    {
+      "name": "coo_nd_slice",
+      "target": "coo_nd_slice",
+      "description": "Apply native coo_nd_slice with copied/caller-owned sparse storage.",
+      "shapes": {},
+      "argument_docs": {
+        "first": "Inclusive one-based start; defaults to first/last element.",
+        "last": "Inclusive one-based end; defaults to last/first element.",
+        "stride": "Nonzero step; default 1, negative steps reverse the axis.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_selector",
+        "completion": null
+      }
+    },
+    {
+      "name": "coo_nd_indices",
+      "target": "coo_nd_indices",
+      "description": "Apply native coo_nd_indices with copied/caller-owned sparse storage.",
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "argument_docs": {
+        "indices": "One-based selected coordinates, repeated values allowed.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_selector",
+        "completion": null
+      }
+    },
+    {
+      "name": "coo_nd_select",
+      "target": "coo_nd_select",
+      "description": "Apply native coo_nd_select with copied/caller-owned sparse storage.",
+      "shapes": {
+        "selectors": [
+          "n_selectors1"
+        ]
+      },
+      "argument_docs": {
+        "a": "Source N-dimensional COO array.",
+        "selectors": "One selector per source axis (orthogonal indexing).",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "keepdims": "Keep integer-indexed axes as size one (default false).",
+        "max_nnz": "Maximum output stored entries, default one million.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "owned_array_arguments": {
+        "selectors": {
+          "type": "coo_selector",
+          "access": "snapshot"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    },
+    {
+      "name": "coo_nd_gather",
+      "target": "coo_nd_gather",
+      "description": "Apply native coo_nd_gather with copied/caller-owned sparse storage.",
+      "shapes": {
+        "points": [
+          "n_points1",
+          "n_points2"
+        ]
+      },
+      "argument_docs": {
+        "a": "Source COO array, unsorted entries and duplicates allowed.",
+        "points": "One-based (ndim,npoints) point coordinates.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "max_nnz": "Maximum stored entries generated, default one million.",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "owned_arguments": {
+        "a": {
+          "type": "coo_nd",
+          "access": "read"
+        }
+      },
+      "integer_kinds": {
+        "max_nnz": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "coo_nd",
+        "completion": {
+          "function": {
+            "source": "src/sparse_coo_nd.f90",
+            "module": "scifort_sparse_coo_nd",
+            "procedure": "valid_coo_nd"
+          },
+          "success": true,
+          "failure_status": 1
+        }
+      }
+    }
+  ],
+  "output": "src/c_api/generated/sparse_coo_nd_index_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json"
+}

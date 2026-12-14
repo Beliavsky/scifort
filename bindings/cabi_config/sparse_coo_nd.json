@@ -1,0 +1,547 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/sparse_coo_nd_bridge.f90",
+  "module": "scifort_sparse_coo_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sparse_coo_nd",
+  "header_guard": "SCIFORT_GENERATED_SPARSE_COO_ND_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "valid_coo_nd": {
+      "symbol": "scifort_sparse_coo_nd_valid_coo_nd",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native valid_coo_nd with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Candidate N-dimensional COO array.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "coo_nd_from_triplets": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_from_triplets",
+      "dimensions": [
+        {
+          "name": "n_dims1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coordinates1",
+          "minimum": 0
+        },
+        {
+          "name": "n_coordinates2",
+          "minimum": 0
+        },
+        {
+          "name": "n_values1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ],
+        "coordinates": [
+          "n_coordinates1",
+          "n_coordinates2"
+        ],
+        "values": [
+          "n_values1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_from_triplets with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dims": "Dimensions; zero extents allowed, rank >= 1.",
+        "coordinates": "One-based (ndim,nnz) coordinates.",
+        "values": "Finite values, including explicit zeros.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      }
+    },
+    "coo_nd_from_coo": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_from_coo",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_from_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Existing two-dimensional COO input.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo",
+          "release_symbol": "scifort_sparse_coo_destroy"
+        },
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "coo_nd_to_coo": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_to_coo",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_to_coo with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "N-dimensional COO, must have rank two.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        },
+        "destination": {
+          "type": "sparse_coo",
+          "release_symbol": "scifort_sparse_coo_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "coo_nd_get": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_get",
+      "dimensions": [
+        {
+          "name": "n_indices1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "indices": [
+          "n_indices1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_get with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "N-dimensional COO input.",
+        "indices": "One-based coordinate of queried element.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      }
+    },
+    "coo_nd_is_canonical": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_is_canonical",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_is_canonical with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "COO array to check.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "values_out": "native result copied into caller-owned storage"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "values_out": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "coo_nd_sum_duplicates": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_sum_duplicates",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_sum_duplicates with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "Array to canonicalize in C-order.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "coo_nd_eliminate_zeros": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_eliminate_zeros",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_eliminate_zeros with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "COO array; duplicate positions retained.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "coo_nd_transpose": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_transpose",
+      "dimensions": [
+        {
+          "name": "n_axes1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "axes": [
+          "n_axes1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_transpose with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "COO input, of any positive rank.",
+        "axes": "One-based output axis order; default reversal.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure",
+        "has_axes": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        },
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "optional_arrays": {
+        "axes": "has_axes"
+      }
+    },
+    "coo_nd_reshape": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_reshape",
+      "dimensions": [
+        {
+          "name": "n_new_shape1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "new_shape": [
+          "n_new_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_reshape with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "COO input, duplicates and zeros retained.",
+        "new_shape": "Nonnegative new shape, equal element count.",
+        "order": "'C' (default) or 'F'.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure",
+        "has_order": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        },
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "character_inputs": {
+        "order": {
+          "C": 0,
+          "F": 1,
+          "c": 2,
+          "f": 3
+        }
+      },
+      "optional_scalars": {
+        "order": "has_order"
+      }
+    },
+    "coo_nd_to_dense_flat": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_to_dense_flat",
+      "dimensions": [
+        {
+          "name": "n_values_out1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values_out": [
+          "n_values_out1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_to_dense_flat with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "COO input with possible duplicates.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "order": "'C' default, or 'F'.",
+        "max_elements": "Dense allocation cap; default 10 million.",
+        "values_out": "native result copied into caller-owned storage",
+        "used_values_out1": "required native result extent",
+        "has_order": "zero absent; one present",
+        "has_max_elements": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "integer_kinds": {
+        "max_elements": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      },
+      "character_inputs": {
+        "order": {
+          "C": 0,
+          "F": 1,
+          "c": 2,
+          "f": 3
+        }
+      },
+      "optional_scalars": {
+        "order": "has_order",
+        "max_elements": "has_max_elements"
+      }
+    },
+    "coo_nd_from_dense_flat": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_from_dense_flat",
+      "dimensions": [
+        {
+          "name": "n_dims1",
+          "minimum": 0
+        },
+        {
+          "name": "n_flat1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dims": [
+          "n_dims1"
+        ],
+        "flat": [
+          "n_flat1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_from_dense_flat with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dims": "N-dimensional shape, total matches flat size.",
+        "flat": "Dense values in chosen flattening order.",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "order": "'C' default, or 'F'.",
+        "destination": "distinct live destination; preserved on failure",
+        "has_order": "zero absent; one present"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "character_inputs": {
+        "order": {
+          "C": 0,
+          "F": 1,
+          "c": 2,
+          "f": 3
+        }
+      },
+      "optional_scalars": {
+        "order": "has_order"
+      }
+    },
+    "coo_nd_from_dense": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_from_dense",
+      "dimensions": [
+        {
+          "name": "n_dense1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dense_shape1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dense": [
+          "n_dense1"
+        ],
+        "dense_shape": [
+          "n_dense_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_from_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "dense": "Dense assumed-rank real input (ranks 1 through 7).",
+        "dense_shape": "native extents in Fortran axis order; ranks 1 through 7",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9",
+        "destination": "distinct live destination; preserved on failure"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "native_array_attributes": {
+        "dense": [
+          "contiguous",
+          "target"
+        ]
+      }
+    },
+    "coo_nd_to_dense": {
+      "symbol": "scifort_sparse_coo_nd_coo_nd_to_dense",
+      "dimensions": [
+        {
+          "name": "n_dense1",
+          "minimum": 0
+        },
+        {
+          "name": "n_dense_shape1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dense": [
+          "n_dense1"
+        ],
+        "dense_shape": [
+          "n_dense_shape1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Apply native coo_nd_to_dense with copied/caller-owned sparse storage.",
+      "argument_docs": {
+        "a": "COO array, ranks 1 through 7.",
+        "dense": "PREALLOCATED dense output, matching shape.",
+        "dense_shape": "native extents in Fortran axis order; ranks 1 through 7",
+        "status": "zero success; invalid matrix/parameters 1; transport allocation 8; invalid handle/capacity 9"
+      },
+      "opaque_handles": {
+        "a": {
+          "type": "sparse_coo_nd",
+          "release_symbol": "scifort_sparse_coo_nd_destroy"
+        }
+      },
+      "native_array_attributes": {
+        "dense": [
+          "contiguous",
+          "target"
+        ]
+      }
+    }
+  },
+  "argument_docs": {
+    "n_dims1": "explicit buffer extent",
+    "n_coordinates1": "explicit buffer extent",
+    "n_coordinates2": "explicit buffer extent",
+    "n_values1": "explicit buffer extent",
+    "n_indices1": "explicit buffer extent",
+    "n_axes1": "explicit buffer extent",
+    "n_new_shape1": "explicit buffer extent",
+    "n_values_out1": "explicit buffer extent",
+    "n_flat1": "explicit buffer extent",
+    "n_dense1": "explicit buffer extent",
+    "n_dense_shape1": "explicit buffer extent"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/sparse_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/sparse_coo_nd_generated.f90",
+    "header": "include/scifort_generated_sparse_coo_nd.h",
+    "coverage": "bindings/cabi_config/sparse_coo_nd_coverage.json",
+    "shape_documentation": "docs/sparse_coo_nd_shapes.md"
+  }
+}

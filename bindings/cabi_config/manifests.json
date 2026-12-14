@@ -740,5 +740,14 @@
   "sparse_core.json",
   "sparse_complex.json",
   "sparse_coo_record.json",
-  "sparse_fields.json"
+  "sparse_fields.json",
+  "sparse_coo.json",
+  "sparse_coo_nd.json",
+  "sparse_coo_nd_complex.json",
+  "sparse_coo_nd_ops.json",
+  "sparse_coo_nd_complex_ops.json",
+  "sparse_coo_nd_index.json",
+  "sparse_coo_nd_edit.json",
+  "sparse_coo_nd_filter.json",
+  "sparse_coo_fields.json"
 ]

@@ -22,6 +22,7 @@ module scifort_sparse_coo_nd_filter
 contains
 
     pure logical function compare_value(x, op, threshold) result(match)
+        !! Apply one supported scalar comparison to aggregated real values.
         real(dp), intent(in) :: x !! Aggregated coordinate value.
         character(*), intent(in) :: op !! One of >, >=, <, <=, ==, /=, abs>.
         real(dp), intent(in) :: threshold !! Finite real comparison value.
@@ -47,6 +48,7 @@ contains
     end function compare_value
 
     pure logical function supported_comparison(op) result(ok)
+        !! Recognize supported sparse scalar-comparison operator spellings.
         character(*), intent(in) :: op !! Comparison operator.
 
         select case (trim(op))
@@ -58,6 +60,7 @@ contains
     end function supported_comparison
 
     function coo_nd_compare_scalar(a, op, threshold, status, max_nnz) result(mask)
+        !! Construct a sparse Boolean-valued coordinate mask for a scalar comparison.
         type(coo_nd_array), intent(in) :: a !! Input with possible duplicates and stored zeros.
         character(*), intent(in) :: op !! Comparison: >, >=, <, <=, ==, /=, abs>.
         real(dp), intent(in) :: threshold !! Scalar threshold; must be finite.
@@ -101,6 +104,7 @@ contains
     end function coo_nd_compare_scalar
 
     function coo_nd_count_nonzero(a, status) result(n)
+        !! Count nonzero coordinates after summing duplicate contributions.
         type(coo_nd_array), intent(in) :: a !! Input; duplicate coordinates are summed.
         integer, intent(out), optional :: status !! Zero on success.
         integer(int64) :: n !! Count of nonzero logical entries; -1 on invalid input.
@@ -118,8 +122,10 @@ contains
     end function coo_nd_count_nonzero
 
     pure integer function compare_point(point, coords, j) result(relation)
-        integer, intent(in) :: point(:) !! One-based query coordinate tuple.
-        integer, intent(in) :: coords(:,:) !! Sorted COO coordinate storage.
+        !! Compare a point tuple against a stored coordinate-column prefix.
+        !! d=size(point)>=0, r=size(coords,1)>=d, n=size(coords,2); 1<=j<=n.
+        integer, intent(in) :: point(:) !! shape (d); query tuple compared against the column prefix
+        integer, intent(in) :: coords(:,:) !! shape (r,n); coordinate-column keys; r>=d
         integer, intent(in) :: j !! Column of coordinates to compare.
         integer :: ax
 
@@ -136,7 +142,9 @@ contains
     end function compare_point
 
     pure logical function mask_lookup(point, mask) result(found)
-        integer, intent(in) :: point(:) !! One-based tuple.
+        !! Binary-search a canonical coordinate mask for one same-dimensional point.
+        !! d=size(mask%shape)>=1 for a valid canonical mask; size(point)=d.
+        integer, intent(in) :: point(:) !! shape (d); one-based query tuple
         type(coo_nd_array), intent(in) :: mask !! Canonical sorted mask.
         integer :: low, high, mid, relation
 
@@ -158,6 +166,7 @@ contains
     end function mask_lookup
 
     function coo_nd_filter_sparse(a, mask, status, complement, max_nnz) result(b)
+        !! Retain or complement positions selected by a same-shaped sparse coordinate mask.
         type(coo_nd_array), intent(in) :: a !! Entries to retain/discard, including duplicates/zeros.
         type(coo_nd_array), intent(in) :: mask !! Real COO mask: summed nonzero=true, zero=false.
         integer, intent(out), optional :: status !! Zero on success.
@@ -203,8 +212,10 @@ contains
     end function coo_nd_filter_sparse
 
     function coo_nd_filter_points(a, points, status, complement, max_nnz) result(b)
+        !! Retain or complement a set of coordinate points without a dense mask.
+        !! d=size(a%shape)>=1, q=size(points,2)>=0; size(points,1)=d; coordinates are in bounds.
         type(coo_nd_array), intent(in) :: a !! Sparse source data.
-        integer, intent(in) :: points(:,:) !! Coordinates (ndim,npoints), duplicates allowed.
+        integer, intent(in) :: points(:,:) !! shape (d,q); paired one-based query coordinates; repeats permitted
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: complement !! Invert coordinate-set membership.
         integer(int64), intent(in), optional :: max_nnz !! Max stored output entries.
@@ -221,6 +232,7 @@ contains
     end function coo_nd_filter_points
 
     function coo_nd_filter_value(a, op, threshold, status, max_nnz) result(b)
+        !! Filter aggregated sparse values by a scalar comparison.
         type(coo_nd_array), intent(in) :: a !! Sparse source data.
         character(*), intent(in) :: op !! Same comparison operators as compare_scalar.
         real(dp), intent(in) :: threshold !! Finite scalar threshold.

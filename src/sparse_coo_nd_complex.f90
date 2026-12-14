@@ -34,12 +34,14 @@ module scifort_sparse_coo_nd_complex
 contains
 
     pure elemental logical function finite_complex(z) result(ok)
+        !! Check that both components of a complex number are finite.
         complex(dp), intent(in) :: z !! Value; both components must be finite.
         ok = ieee_is_finite(real(z,dp)) .and. ieee_is_finite(aimag(z))
     end function finite_complex
 
 
     pure logical function valid_coo_nd_complex(a) result(ok)
+        !! Check allocated complex COO storage and both finite value components.
         type(coo_nd_complex_array), intent(in) :: a !! Candidate N-dimensional COO array.
         integer :: ax
 
@@ -61,9 +63,11 @@ contains
     end function valid_coo_nd_complex
 
     function coo_nd_complex_from_triplets(dims, coordinates, values, status) result(a)
-        integer, intent(in) :: dims(:) !! Dimensions; zero extents allowed, rank >= 1.
-        integer, intent(in) :: coordinates(:,:) !! One-based (ndim,nnz) coordinates.
-        complex(dp), intent(in) :: values(:) !! Finite values, including explicit zeros.
+        !! Copy finite coordinates and values, retaining duplicate entries and explicit zeros.
+        !! d=size(dims)>=1, n=size(values)>=0; size(coordinates,1)=d, size(coordinates,2)=n.
+        integer, intent(in) :: dims(:) !! shape (d); nonnegative axis lengths
+        integer, intent(in) :: coordinates(:,:) !! shape (d,n); one-based coordinates within each axis
+        complex(dp), intent(in) :: values(:) !! shape (n); finite paired entries; duplicates and zeros retained
         integer, intent(out), optional :: status !! Zero on success, invalid input otherwise.
         type(coo_nd_complex_array) :: a
 
@@ -88,8 +92,10 @@ contains
     end function coo_nd_complex_from_triplets
 
     complex(dp) function coo_nd_complex_get(a, indices, status) result(value)
+        !! Sum stored entries at one coordinate, returning zero for an unstored valid point.
+        !! d=size(a%shape)>=1 for valid input; size(indices)=d.
         type(coo_nd_complex_array), intent(in) :: a !! N-dimensional COO input.
-        integer, intent(in) :: indices(:) !! One-based coordinate of queried element.
+        integer, intent(in) :: indices(:) !! shape (d); one-based queried coordinates
         integer, intent(out), optional :: status !! Zero on success.
         integer :: k
 
@@ -110,7 +116,9 @@ contains
     end function coo_nd_complex_get
 
     pure logical function coords_less(coords, i, j) result(less)
-        integer, intent(in) :: coords(:,:) !! Coordinate storage (ndim,nnz).
+        !! Compare two stored coordinate columns lexicographically.
+        !! d=size(coords,1)>=0, n=size(coords,2)>=0; compared column indices lie in 1:n.
+        integer, intent(in) :: coords(:,:) !! shape (d,n); lexicographic coordinate keys
         integer, intent(in) :: i !! First entry index.
         integer, intent(in) :: j !! Second entry index.
         integer :: ax
@@ -126,6 +134,7 @@ contains
     end function coords_less
 
     pure logical function coo_nd_complex_is_canonical(a) result(ok)
+        !! Check validity and strict lexicographic coordinate ordering.
         type(coo_nd_complex_array), intent(in) :: a !! COO array to check.
         integer :: k
 
@@ -138,6 +147,7 @@ contains
     end function coo_nd_complex_is_canonical
 
     subroutine coo_nd_complex_sum_duplicates(a, status)
+        !! Sort coordinates and sum duplicates transactionally, retaining explicit zeros.
         type(coo_nd_complex_array), intent(inout) :: a !! Array to canonicalize in C-order.
         integer, intent(out), optional :: status !! Zero on success; unchanged on failure.
         integer, allocatable :: index(:), scratch(:), canon_coords(:,:)
@@ -203,6 +213,7 @@ contains
     end subroutine coo_nd_complex_sum_duplicates
 
     subroutine coo_nd_complex_eliminate_zeros(a, status)
+        !! Remove stored zero entries without changing the array shape.
         type(coo_nd_complex_array), intent(inout) :: a !! COO array; duplicate positions retained.
         integer, intent(out), optional :: status !! Zero on success.
         logical, allocatable :: keep(:)
@@ -226,8 +237,10 @@ contains
     end subroutine coo_nd_complex_eliminate_zeros
 
     function coo_nd_complex_transpose(a, axes, status) result(b)
+        !! Permute coordinate axes without coalescing duplicate entries.
+        !! d=size(a%shape)>=1; optional axes is a permutation of 1:d, otherwise axis order is reversed.
         type(coo_nd_complex_array), intent(in) :: a !! COO input, of any positive rank.
-        integer, intent(in), optional :: axes(:) !! One-based output axis order; default reversal.
+        integer, intent(in), optional :: axes(:) !! shape (d) when present; one-based output-axis permutation
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_nd_complex_array) :: b
         integer, allocatable :: permutation(:)
@@ -256,7 +269,9 @@ contains
     ! Compute total number of cells without overflowing int64. It is valid
     ! to have enormous *sparse* arrays; this bound applies only to flat indices.
     pure subroutine extent_product(dims, total, ok)
-        integer, intent(in) :: dims(:) !! Candidate nonnegative shape.
+        !! Compute a nonnegative shape product with checked signed-int64 multiplication.
+        !! d=size(dims)>=1 for a valid shape; zero extents produce zero total.
+        integer, intent(in) :: dims(:) !! shape (d); nonnegative candidate axis lengths
         integer(int64), intent(out) :: total !! Total elements, if representable.
         logical, intent(out) :: ok !! Success flag.
         integer :: ax
@@ -278,14 +293,17 @@ contains
     end subroutine extent_product
 
     pure logical function valid_order(order) result(ok)
+        !! Recognize C/Fortran layout spellings in either letter case.
         character(len=1), intent(in) :: order !! Storage order 'C' or 'F'.
         ok = (order == 'C' .or. order == 'c' .or. &
               order == 'F' .or. order == 'f')
     end function valid_order
 
     pure integer(int64) function flatten_coords(coordinates, dims, order) result(offset)
-        integer, intent(in) :: coordinates(:) !! One-based element coordinate.
-        integer, intent(in) :: dims(:) !! Extents whose product fits int64.
+        !! Compute a zero-based flattened coordinate in the requested layout.
+        !! d=size(dims)>=1, p=size(coordinates)>=d; only the coordinate prefix 1:d is used.
+        integer, intent(in) :: coordinates(:) !! shape (p); one-based coordinates within the corresponding axis; p>=d
+        integer, intent(in) :: dims(:) !! shape (d); positive axis lengths whose product fits int64
         character(len=1), intent(in) :: order !! 'C' or 'F', already validated.
         integer(int64) :: stride
         integer :: ax
@@ -305,10 +323,13 @@ contains
     end function flatten_coords
 
     pure subroutine unflatten_coords(offset, dims, order, coordinates)
+        !! Decode a valid flat offset into one-based coordinates.
+        !! d=size(dims)>=1, p=size(coordinates)>=d; only the coordinate prefix 1:d is used.
+        !! 0<=offset<product(dims); coordinate positions beyond d are unspecified.
         integer(int64), intent(in) :: offset !! Zero-based flattened index.
-        integer, intent(in) :: dims(:) !! Nonzero extents whose product fits int64.
+        integer, intent(in) :: dims(:) !! shape (d); positive axis lengths whose product fits int64
         character(len=1), intent(in) :: order !! 'C' or 'F', already validated.
-        integer, intent(out) :: coordinates(:) !! Result, one-based coordinates.
+        integer, intent(out) :: coordinates(:) !! shape (p); one-based coordinates within the corresponding axis; p>=d
         integer(int64) :: work
         integer :: ax
 
@@ -327,8 +348,10 @@ contains
     end subroutine unflatten_coords
 
     function coo_nd_complex_reshape(a, new_shape, order, status) result(b)
+        !! Change dimensions while retaining flattened element positions in C or Fortran order.
+        !! r=size(new_shape)>=1; all extents are nonnegative and the int64 element count equals the input count.
         type(coo_nd_complex_array), intent(in) :: a !! COO input, duplicates and zeros retained.
-        integer, intent(in) :: new_shape(:) !! Nonnegative new shape, equal element count.
+        integer, intent(in) :: new_shape(:) !! shape (r); target axis lengths
         character(len=1), intent(in), optional :: order !! 'C' (default) or 'F'.
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_nd_complex_array) :: b
@@ -357,6 +380,7 @@ contains
     end function coo_nd_complex_reshape
 
     function coo_nd_complex_to_dense_flat(a, status, order, max_elements) result(flat)
+        !! Sum duplicate entries into a dense flat buffer with an explicit allocation limit.
         type(coo_nd_complex_array), intent(in) :: a !! COO input with possible duplicates.
         integer, intent(out), optional :: status !! Zero on success.
         character(len=1), intent(in), optional :: order !! 'C' default, or 'F'.
@@ -395,8 +419,10 @@ contains
     end function coo_nd_complex_to_dense_flat
 
     function coo_nd_complex_from_dense_flat(dims, flat, status, order) result(a)
-        integer, intent(in) :: dims(:) !! N-dimensional shape, total matches flat size.
-        complex(dp), intent(in) :: flat(:) !! Dense values in chosen flattening order.
+        !! Decode a finite dense flat buffer in the requested order into coordinate storage.
+        !! d=size(dims)>=1, n=size(flat)>=0; the checked dimension product equals n.
+        integer, intent(in) :: dims(:) !! shape (d); nonnegative target axis lengths
+        complex(dp), intent(in) :: flat(:) !! shape (n); finite dense entries in the requested order
         integer, intent(out), optional :: status !! Zero on success.
         character(len=1), intent(in), optional :: order !! 'C' default, or 'F'.
         type(coo_nd_complex_array) :: a
@@ -435,6 +461,8 @@ contains
     end function coo_nd_complex_from_dense_flat
 
     function coo_nd_complex_from_dense(dense, status) result(a)
+        !! Copy nonzero finite dense values into coordinate storage.
+        !! Dense input extents are unrestricted; assumed-rank entry points accept ranks 1 through 7.
         complex(dp), intent(in) :: dense(..) !! Dense assumed-rank complex input (ranks 1 through 7).
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_nd_complex_array) :: a
@@ -465,8 +493,10 @@ contains
     end function coo_nd_complex_from_dense
 
     subroutine coo_nd_complex_to_dense(a, dense, status)
+        !! Expand and sum sparse coordinates into a caller-owned or allocated dense array.
+        !! d=size(a%shape) must be in 1:7; every output extent equals the corresponding source extent.
         type(coo_nd_complex_array), intent(in) :: a !! COO array, ranks 1 through 7.
-        complex(dp), intent(out) :: dense(..) !! PREALLOCATED dense output, matching shape.
+        complex(dp), intent(out) :: dense(..) !! shape (a%shape(1),...,a%shape(d)); preallocated dense output
         integer, intent(out), optional :: status !! Zero on success.
         complex(dp), allocatable :: flat(:)
         integer :: ierr
@@ -500,6 +530,7 @@ contains
 
 
     function coo_nd_complex_from_real(a, status) result(b)
+        !! Copy real coordinate data into complex storage with zero imaginary components.
         type(coo_nd_array), intent(in) :: a !! Real N-dimensional sparse input.
         integer, intent(out), optional :: status !! Success if real input is valid.
         type(coo_nd_complex_array) :: b
@@ -513,6 +544,7 @@ contains
     end function coo_nd_complex_from_real
 
     function coo_nd_complex_to_real(a, status) result(b)
+        !! Copy complex coordinate data into real storage only when all imaginary parts are zero.
         type(coo_nd_complex_array), intent(in) :: a !! Complex COO; imaginary components must be zero.
         integer, intent(out), optional :: status !! Invalid when any imaginary part is nonzero.
         type(coo_nd_array) :: b
@@ -527,6 +559,7 @@ contains
     end function coo_nd_complex_to_real
 
     function coo_nd_complex_conjugate(a, status) result(b)
+        !! Copy coordinate storage and conjugate every stored value.
         type(coo_nd_complex_array), intent(in) :: a !! Input complex COO array.
         integer, intent(out), optional :: status !! Zero on success.
         type(coo_nd_complex_array) :: b
@@ -539,6 +572,7 @@ contains
     end function coo_nd_complex_conjugate
 
     function coo_nd_complex_hermitian(a, status) result(b)
+        !! Conjugate and transpose a rank-two complex coordinate array.
         type(coo_nd_complex_array), intent(in) :: a !! Complex COO, rank two.
         integer, intent(out), optional :: status !! Invalid if input is not rank two.
         type(coo_nd_complex_array) :: b

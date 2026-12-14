@@ -6037,3 +6037,8 @@ owned real CSR/CSC/DIA/BSR and complex CSR/CSC matrices, copied fields, native
 construction, conversions, arithmetic, selection, updates and block assembly.
 Python uses zero-based indices and context-managed owners; raw generated groups
 retain native one-based indices, explicit capacities and transactional updates.
+
+[COO and multidimensional sparse interfaces](../../docs/sparse_coo_c_api.md)
+add real COO matrices and `api.sparse.nd` real/complex arrays, including native
+reductions, broadcasting, contractions and real selectors, masks and edits.
+Coordinate matrices remain dimension-first; Python indices/axes are zero-based.

@@ -46,11 +46,13 @@ module scifort_sparse_coo_nd_index
 contains
 
     pure function coo_nd_all() result(selection)
+        !! Construct an opaque selector for the whole axis; application validates its source extent.
         type(coo_nd_selector) :: selection
         ! Default-initialized to the entire axis.
     end function coo_nd_all
 
     pure function coo_nd_at(index) result(selection)
+        !! Construct an opaque scalar-coordinate selector; application checks the coordinate.
         integer, intent(in) :: index !! One-based integer coordinate.
         type(coo_nd_selector) :: selection
         selection%mode = selector_scalar
@@ -58,6 +60,7 @@ contains
     end function coo_nd_at
 
     pure function coo_nd_slice(first, last, stride) result(selection)
+        !! Construct an opaque inclusive signed-slice selector; application checks bounds and stride.
         integer, intent(in), optional :: first !! Inclusive one-based start; defaults to first/last element.
         integer, intent(in), optional :: last !! Inclusive one-based end; defaults to last/first element.
         integer, intent(in), optional :: stride !! Nonzero step; default 1, negative steps reverse the axis.
@@ -76,6 +79,7 @@ contains
     end function coo_nd_slice
 
     pure function coo_nd_indices(indices) result(selection)
+        !! Copy an integer selector vector; application validates coordinates and preserves repeats.
         integer, intent(in) :: indices(:) !! One-based selected coordinates, repeated values allowed.
         type(coo_nd_selector) :: selection
 
@@ -84,6 +88,7 @@ contains
     end function coo_nd_indices
 
     pure subroutine prepare_axis(selection, extent, plan, ok)
+        !! Validate one opaque selector and prepare its extent and signed slice bounds.
         type(coo_nd_selector), intent(in) :: selection !! Index selector for a source axis.
         integer, intent(in) :: extent !! Size of the source axis.
         type(selected_axis), intent(out) :: plan !! Derived length and slice bounds.
@@ -138,6 +143,7 @@ contains
     end subroutine prepare_axis
 
     subroutine locate_positions(selection, plan, coordinate, matches)
+        !! Allocate the destination positions matching one source coordinate and selector.
         type(coo_nd_selector), intent(in) :: selection !! Prepared axis selection.
         type(selected_axis), intent(in) :: plan !! Prepared axis information.
         integer, intent(in) :: coordinate !! One-based source coordinate.
@@ -182,10 +188,12 @@ contains
     end subroutine locate_positions
 
     subroutine entry_matches(selectors, plans, coordinate, matches, count_out, limit, ok)
-        type(coo_nd_selector), intent(in) :: selectors(:) !! Axis selectors, one per dimension.
-        type(selected_axis), intent(in) :: plans(:) !! Prepared selectors.
-        integer, intent(in) :: coordinate(:) !! Original entry coordinates.
-        type(coordinate_matches), intent(inout) :: matches(:) !! Per-axis destination matches.
+        !! Build per-axis coordinate matches and bound their Cartesian replication count.
+        !! d=size(selectors)>=0; size(plans), size(coordinate), size(matches) are each at least d.
+        type(coo_nd_selector), intent(in) :: selectors(:) !! shape (d); prepared per-axis selectors
+        type(selected_axis), intent(in) :: plans(:) !! shape (p); prepared axis plans; p=size(plans)>=d
+        integer, intent(in) :: coordinate(:) !! shape (q); source coordinates; q=size(coordinate)>=d
+        type(coordinate_matches), intent(inout) :: matches(:) !! shape (m); per-axis allocated matches; m=size(matches)>=d
         integer(int64), intent(out) :: count_out !! Replication count, bounded by limit.
         integer(int64), intent(in) :: limit !! Maximum generated entries.
         logical, intent(out) :: ok !! False when the count exceeds limit.
@@ -210,8 +218,10 @@ contains
     end subroutine entry_matches
 
     function coo_nd_select(a, selectors, status, keepdims, max_nnz) result(b)
+        !! Apply orthogonal per-axis selectors, optionally retaining scalar-indexed axes.
+        !! d=size(a%shape)>=1; size(selectors)=d; each selector is validated against its corresponding axis.
         type(coo_nd_array), intent(in) :: a !! Source N-dimensional COO array.
-        type(coo_nd_selector), intent(in) :: selectors(:) !! One selector per source axis (orthogonal indexing).
+        type(coo_nd_selector), intent(in) :: selectors(:) !! shape (d); one opaque selector per source axis
         integer, intent(out), optional :: status !! Zero on success, invalid input otherwise.
         logical, intent(in), optional :: keepdims !! Keep integer-indexed axes as size one (default false).
         integer(int64), intent(in), optional :: max_nnz !! Maximum output stored entries, default one million.
@@ -291,8 +301,10 @@ contains
     end function coo_nd_select
 
     function coo_nd_gather(a, points, status, max_nnz) result(b)
+        !! Gather paired coordinate points into a rank-one sparse result, preserving repeated points.
+        !! d=size(a%shape)>=1, q=size(points,2)>=0; size(points,1)=d; coordinates are in bounds.
         type(coo_nd_array), intent(in) :: a !! Source COO array, unsorted entries and duplicates allowed.
-        integer, intent(in) :: points(:,:) !! One-based (ndim,npoints) point coordinates.
+        integer, intent(in) :: points(:,:) !! shape (d,q); paired one-based query coordinates; repeats permitted
         integer, intent(out), optional :: status !! Zero on success.
         integer(int64), intent(in), optional :: max_nnz !! Maximum stored entries generated, default one million.
         type(coo_nd_array) :: b

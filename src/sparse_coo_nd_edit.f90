@@ -21,7 +21,9 @@ module scifort_sparse_coo_nd_edit
 contains
 
     pure logical function valid_flat_mask(shape, mask_size) result(ok)
-        integer, intent(in) :: shape(:) !! Source dimensions (each nonnegative).
+        !! Check whether a nonnegative shape product equals a flat mask length.
+        !! d=size(shape)>=1 for success; all dimensions are nonnegative; their product must equal mask_size.
+        integer, intent(in) :: shape(:) !! shape (d); candidate axis lengths
         integer(int64), intent(in) :: mask_size !! Number of flat mask elements.
         integer(int64) :: product
         integer :: ax
@@ -41,8 +43,10 @@ contains
     end function valid_flat_mask
 
     pure integer(int64) function c_order_offset(shape, coordinates) result(index)
-        integer, intent(in) :: shape(:) !! Dimensions of the COO array.
-        integer, intent(in) :: coordinates(:) !! Valid one-based coordinates.
+        !! Compute a one-based C-order flat coordinate with checked caller preconditions.
+        !! d=size(shape)>=1; size(coordinates)>=d; coordinates are in bounds and the total product fits int64.
+        integer, intent(in) :: shape(:) !! shape (d); positive axis lengths
+        integer, intent(in) :: coordinates(:) !! shape (p); paired one-based coordinates; p=size(coordinates)>=d
         integer :: ax
 
         index = int(coordinates(1),int64)
@@ -52,8 +56,10 @@ contains
     end function c_order_offset
 
     function coo_nd_mask_select(a, mask, status, max_nnz) result(b)
+        !! Select a full C-order Boolean mask into a rank-one sparse result.
+        !! n=product(a%shape)>=0 in checked int64 arithmetic; size(mask)=n; flatten in C order.
         type(coo_nd_array), intent(in) :: a !! Source N-D COO array, including duplicates.
-        logical, intent(in) :: mask(:) !! Full boolean mask, flattened in C order.
+        logical, intent(in) :: mask(:) !! shape (n); full Boolean selection mask
         integer, intent(out), optional :: status !! Zero on success; invalid input otherwise.
         integer(int64), intent(in), optional :: max_nnz !! Maximum stored output entries (default 1e6).
         type(coo_nd_array) :: b
@@ -96,9 +102,11 @@ contains
     end function coo_nd_mask_select
 
     function coo_nd_mask_axis(a, axis, mask, status, max_nnz) result(b)
+        !! Compress one source axis using a Boolean selection vector.
+        !! 1<=axis<=size(a%shape); n=a%shape(axis)>=0; size(mask)=n.
         type(coo_nd_array), intent(in) :: a !! Source N-D COO array.
         integer, intent(in) :: axis !! One-based axis to compress by the mask.
-        logical, intent(in) :: mask(:) !! Mask of exactly shape(axis) elements.
+        logical, intent(in) :: mask(:) !! shape (n); Boolean membership of the selected source axis
         integer, intent(out), optional :: status !! Zero on success.
         integer(int64), intent(in), optional :: max_nnz !! Maximum stored output entries.
         type(coo_nd_array) :: b
@@ -120,7 +128,9 @@ contains
     end function coo_nd_mask_axis
 
     pure logical function coordinates_less(coords, left, right) result(less)
-        integer, intent(in) :: coords(:,:) !! Coordinates of update events.
+        !! Compare coordinate columns lexicographically for stable update ordering.
+        !! d=size(coords,1)>=0, n=size(coords,2)>=0; compared column indices lie in 1:n.
+        integer, intent(in) :: coords(:,:) !! shape (d,n); lexicographic coordinate keys
         integer, intent(in) :: left !! First event index.
         integer, intent(in) :: right !! Second event index.
         integer :: ax
@@ -136,9 +146,11 @@ contains
     end function coordinates_less
 
     subroutine stable_coordinate_order(coords, order, scratch)
-        integer, intent(in) :: coords(:,:) !! Coordinate keys, (ndim,nevents).
-        integer, intent(out) :: order(:) !! Sorted permutation, stable for equal keys.
-        integer, intent(out) :: scratch(:) !! Reusable sorting workspace.
+        !! Stable-sort the event-coordinate prefix while preserving duplicate-event order.
+        !! d=size(coords,1), m=size(coords,2), n=size(order); 0<=n<=m, n<huge(0), size(scratch)=n.
+        integer, intent(in) :: coords(:,:) !! shape (d,m); first n event-coordinate columns are sorted
+        integer, intent(out) :: order(:) !! shape (n); stable index permutation of 1:n
+        integer, intent(out) :: scratch(:) !! shape (n); merge workspace
         integer :: n, width, left, mid, right, i, j, k
 
         n = size(order)
@@ -178,9 +190,11 @@ contains
     end subroutine stable_coordinate_order
 
     subroutine coo_nd_scatter(a, points, values, status, accumulate, keep_zeros, max_nnz)
+        !! Apply paired coordinate updates atomically, with overwrite or accumulation semantics.
+        !! d=size(a%shape)>=1, q=size(values)>=0; size(points,1)=d and size(points,2)=q.
         type(coo_nd_array), intent(inout) :: a !! Updated only on success; unchanged on failure.
-        integer, intent(in) :: points(:,:) !! One-based (ndim,nupdates) update coordinates.
-        real(dp), intent(in) :: values(:) !! One value per coordinate; finite values only.
+        integer, intent(in) :: points(:,:) !! shape (d,q); paired one-based update coordinates in bounds
+        real(dp), intent(in) :: values(:) !! shape (q); finite replacement/addition events; repeated points follow input order
         integer, intent(out), optional :: status !! Zero on success; invalid input otherwise.
         logical, intent(in), optional :: accumulate !! Add to existing values; default overwrite.
         logical, intent(in), optional :: keep_zeros !! Retain touched zeros; default false.
@@ -266,8 +280,10 @@ contains
     end subroutine coo_nd_scatter
 
     subroutine coo_nd_mask_assign(a, mask, value, status, accumulate, keep_zeros, max_nnz)
+        !! Assign or accumulate a scalar at full-mask positions transactionally.
+        !! n=product(a%shape)>=0 in checked int64 arithmetic; size(mask)=n; flatten in C order.
         type(coo_nd_array), intent(inout) :: a !! COO updated only on success.
-        logical, intent(in) :: mask(:) !! Full boolean mask flattened in C order.
+        logical, intent(in) :: mask(:) !! shape (n); full Boolean selection mask
         real(dp), intent(in) :: value !! Scalar assigned or added to selected elements.
         integer, intent(out), optional :: status !! Zero on success.
         logical, intent(in), optional :: accumulate !! Add scalar rather than overwrite.

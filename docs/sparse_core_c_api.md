@@ -10,12 +10,16 @@ work; this batch does not imply that all sparse functionality is wrapped.
 
 | Group | Entries | Operations |
 | --- | ---: | --- |
-| `sparse_ownership` | 14 | Create/release seven independently owned native record types |
+| `sparse_ownership` (core types) | 14 | Create/release seven independently owned native record types |
 | `sparse_core` | 58 | All public real core procedures and the `csr_block`/`csr_assign` generic entry forms |
 | `sparse_complex` | 21 | All public complex CSR/CSC procedures, including CSR/COO-ND conversion |
 | `sparse_coo_record` | 1 | Complex COO-ND record validity |
 | `sparse_fields` | 41 | Seven validated field constructors and 34 copied component getters |
 | Total | 135 | Generated C and Python entry points |
+
+These counts describe the core batch. The shared ownership group additionally
+provides six COO/ND/selector factories covered by the
+[coordinate-array interfaces](sparse_coo_c_api.md).
 
 Real CSR covers triplets/dense construction, identity/diagonals, conversion,
 selection, slicing, reshape, transpose, addition, scaling, elementwise and matrix

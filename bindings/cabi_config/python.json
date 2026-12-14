@@ -39643,6 +39643,167 @@
       },
       "dimension_defaults": {},
       "input_names": {}
+    },
+    "sparse_coo": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "coo_to_dense": {
+          "n_values_out1": 0,
+          "n_values_out2": 0
+        },
+        "coo_matvec": {
+          "n_values_out1": 0
+        },
+        "coo_find": {
+          "n_rows1": 0,
+          "n_columns1": 0,
+          "n_values1": 0
+        },
+        "csr_find": {
+          "n_rows1": 0,
+          "n_columns1": 0,
+          "n_values1": 0
+        },
+        "csc_find": {
+          "n_rows1": 0,
+          "n_columns1": 0,
+          "n_values1": 0
+        },
+        "sparse_find_coo": {
+          "n_rows1": 0,
+          "n_columns1": 0,
+          "n_values1": 0
+        },
+        "sparse_find_csr": {
+          "n_rows1": 0,
+          "n_columns1": 0,
+          "n_values1": 0
+        },
+        "sparse_find_csc": {
+          "n_rows1": 0,
+          "n_columns1": 0,
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_nd": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "coo_nd_to_dense_flat": {
+          "n_values_out1": 0
+        },
+        "coo_nd_to_dense": {
+          "n_dense1": 0
+        }
+      },
+      "dimension_defaults": {
+        "coo_nd_transpose": {
+          "n_axes1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "sparse_coo_nd_complex": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_complex.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "coo_nd_complex_to_dense_flat": {
+          "n_values_out1": 0
+        },
+        "coo_nd_complex_to_dense": {
+          "n_dense1": 0
+        }
+      },
+      "dimension_defaults": {
+        "coo_nd_complex_transpose": {
+          "n_axes1": 0
+        }
+      },
+      "input_names": {}
+    },
+    "sparse_coo_nd_ops": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_ops.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_nd_complex_ops": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_complex_ops.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_nd_index": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_index.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_nd_edit": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_edit.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_nd_filter": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_nd_filter.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {},
+      "dimension_defaults": {},
+      "input_names": {}
+    },
+    "sparse_coo_fields": {
+      "manifests": [
+        "bindings/cabi_config/sparse_coo_fields.json"
+      ],
+      "defaults": {},
+      "output_dimensions": {
+        "coo_row": {
+          "n_values1": 0
+        },
+        "coo_col": {
+          "n_values1": 0
+        },
+        "coo_data": {
+          "n_values1": 0
+        },
+        "coo_nd_shape": {
+          "n_values1": 0
+        },
+        "coo_nd_coords": {
+          "n_values1": 0,
+          "n_values2": 0
+        },
+        "coo_nd_data": {
+          "n_values1": 0
+        }
+      },
+      "dimension_defaults": {},
+      "input_names": {}
     }
   },
   "reduction_facades": {

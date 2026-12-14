@@ -1,3 +1,14 @@
+## 2026-12-13 - COO and multidimensional sparse foreign interfaces
+
+- Add 94 generated entries for real COO matrices, real/complex ND coordinate
+  arrays, tensor operations, selectors, masks, filtering and transactional edits.
+- Add `api.sparse.nd` with copied fields, zero-based coordinate/axis conventions,
+  Python slices and native reductions, broadcasting and contraction.
+- Preserve native duplicate/zero semantics, character layouts, exact int64
+  counts/limits, rank constraints and explicit owner/capacity behavior.
+- Document purposes and constrained arrays for 107 procedures in eight native
+  providers without changing executable syntax or numerical formulas.
+
 ## 2026-12-13 - Pure opaque value constructors
 
 - Permit explicitly reviewed status-free pure constructors to transfer owned

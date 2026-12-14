@@ -1,3 +1,16 @@
+## COO and ND sparse foreign interfaces (2026-12-13)
+
+The consuming policies, generated ownership/forwarding/C/Python adapters,
+Python coordinate-array facade and integration tests are original MIT code.
+They call the existing numerical implementations; no numerical algorithm,
+third-party implementation or dependency is imported. Eight native source files
+gain procedure/shape comments and line folding with identical comment-free syntax
+trees. Existing numerical provenance and license notices remain authoritative.
+NumPy/SciPy supply black-box references and optional copied-storage interchange;
+their implementation source is not copied. The generic pure-constructor and
+fixed-character prerequisites are recorded separately below. Index conventions,
+selector semantics and numerical limits remain in SciFort's integration layer.
+
 ## Pure opaque value constructors (2026-12-13)
 
 The reviewed unconditional pure-result policy, fixed-length character forwarding

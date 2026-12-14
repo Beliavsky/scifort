@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "source": "src/sparse_coo.f90",
+  "native_module": "scifort_sparse_coo",
+  "module": "scifort_sparse_coo_fields_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "entries": [],
+  "output": "src/c_api/generated/sparse_coo_fields_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/sparse_ownership.json",
+  "value_constructors": [
+    {
+      "name": "coo_from_fields",
+      "type": "coo",
+      "destination": "destination",
+      "components": {
+        "n_rows": [],
+        "n_cols": [],
+        "row": [
+          "n_nonzero"
+        ],
+        "col": [
+          "n_nonzero"
+        ],
+        "data": [
+          "n_nonzero"
+        ]
+      },
+      "completion": {
+        "function": {
+          "source": "src/sparse_coo.f90",
+          "module": "scifort_sparse_coo",
+          "procedure": "valid_coo"
+        },
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Copy and validate all public coo_matrix fields.",
+      "argument_docs": {
+        "n_rows": "number of rows, >=0",
+        "n_cols": "number of columns, >=0",
+        "row": "paired one-based row indices; duplicates and unsorted entries permitted",
+        "col": "paired one-based column indices",
+        "data": "finite stored entries; explicit zeros and duplicates permitted",
+        "destination": "distinct live destination; preserved on invalid record",
+        "status": "zero success; invalid native record 1; allocation 8; invalid owner/shape 9"
+      }
+    },
+    {
+      "name": "coo_nd_from_fields",
+      "type": "coo_nd",
+      "destination": "destination",
+      "components": {
+        "shape": [
+          "n_dimension"
+        ],
+        "coords": [
+          "n_dimension",
+          "n_nonzero"
+        ],
+        "data": [
+          "n_nonzero"
+        ]
+      },
+      "completion": {
+        "function": {
+          "source": "src/sparse_coo_nd.f90",
+          "module": "scifort_sparse_coo_nd",
+          "procedure": "valid_coo_nd"
+        },
+        "success": true,
+        "failure_status": 1
+      },
+      "description": "Copy and validate all public coo_nd_array fields.",
+      "argument_docs": {
+        "shape": "nonempty vector of nonnegative axis lengths",
+        "coords": "one-based paired coordinates within each axis",
+        "data": "finite stored entries; explicit zeros and duplicates permitted",
+        "destination": "distinct live destination; preserved on invalid record",
+        "status": "zero success; invalid native record 1; allocation 8; invalid owner/shape 9"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "coo_n_rows",
+      "type": "coo",
+      "component": "n_rows",
+      "argument": "state",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy coo_matrix n_rows.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native n_rows component",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    },
+    {
+      "name": "coo_n_cols",
+      "type": "coo",
+      "component": "n_cols",
+      "argument": "state",
+      "output": "values",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy coo_matrix n_cols.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native n_cols component",
+        "status": "zero success; invalid owner/capacity 9"
+      }
+    },
+    {
+      "name": "coo_row",
+      "type": "coo",
+      "component": "row",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy coo_matrix row.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native row component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "coo_col",
+      "type": "coo",
+      "component": "col",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy coo_matrix col.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native col component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "coo_data",
+      "type": "coo",
+      "component": "data",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy coo_matrix data.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native data component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "coo_nd_shape",
+      "type": "coo_nd",
+      "component": "shape",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy coo_nd_array shape.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native shape component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    },
+    {
+      "name": "coo_nd_coords",
+      "type": "coo_nd",
+      "component": "coords",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1",
+        "n_values2"
+      ],
+      "sizes": [
+        "used_values1",
+        "used_values2"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy coo_nd_array coords.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native coords component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent",
+        "used_values2": "required component extent"
+      }
+    },
+    {
+      "name": "coo_nd_data",
+      "type": "coo_nd",
+      "component": "data",
+      "argument": "state",
+      "output": "values",
+      "shape": [
+        "n_values1"
+      ],
+      "sizes": [
+        "used_values1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy coo_nd_array data.",
+      "argument_docs": {
+        "state": "live native sparse owner",
+        "values": "copied native data component",
+        "status": "zero success; invalid owner/capacity 9",
+        "used_values1": "required component extent"
+      }
+    }
+  ]
+}
