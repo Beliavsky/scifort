@@ -11,6 +11,7 @@ import generate
 
 
 class AutomaticRecordTests(unittest.TestCase):
+    result_extent='size(x)'
     setup_fixture=fixture.LaneRecordTests.setup_fixture
     python_outputs=fixture.LaneRecordTests.python_outputs
     emit=fixture.LaneRecordTests.emit
@@ -21,6 +22,7 @@ class AutomaticRecordTests(unittest.TestCase):
         text=text.replace('public::packet,grid,evaluate,layout',
                           'public::packet,grid,evaluate,layout,automatic')
         text=text.replace('end module',NATIVE+'\nend module')
+        text=text.replace('values(size(x))','values('+self.result_extent+')')
         self.native.write_text(text,encoding='ascii')
         entry=self.bridge['entries'][0]
         entry.update(name='automatic',target='automatic')
@@ -47,8 +49,12 @@ class AutomaticRecordTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.emit()
         self.bridge=original
         text=self.native.read_text()
-        for changed in (text.replace('values(size(x))','values(size(x)+1)'),
-                        text.replace('values(size(x))','values(3)'),
+        declaration='values('+self.result_extent+')'
+        for changed in (text.replace(declaration,'values(size(x)+1)'),
+                        text.replace(declaration,'values(3)'),
+                        text.replace(declaration,'values(size(x,0))'),
+                        text.replace(declaration,'values(size(x,2))'),
+                        text.replace(declaration,'values(size(x,1)+1)'),
                         text.replace('intent(in) :: x(:)','intent(in),optional :: x(:)')):
             self.native.write_text(changed,encoding='ascii')
             with self.assertRaises(ValueError):self.emit()
@@ -81,6 +87,10 @@ class AutomaticRecordTests(unittest.TestCase):
                      client,library,'-o',executable],directory)
                 run([executable],directory)
             run(['python',script,self.root/'python',library],directory)
+
+
+class DimensionOneRecordTests(AutomaticRecordTests):
+    result_extent='size(x,1)'
 
 
 NATIVE='''recursive function automatic(x,mode) result(values)

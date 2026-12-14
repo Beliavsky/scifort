@@ -40,6 +40,7 @@ class RecordArrayTests(unittest.TestCase):
                 description='Flatten a native result.',argument_docs=docs,result_record=record))
             dimensions=[dict(name=d,minimum=0) for d in ('p','q','r')[:3 if array else 2]]
             self.config['subroutines'][name]=dict(symbol='example_'+name,dimensions=dimensions,
+                recursive_adapter=True,
                 shapes=shapes,status_argument='status',invalid_status=9,
                 description='Flatten a native result.',shape_contract=True,argument_docs=docs)
             self.policy['array_groups']['optional']['output_dimensions'][name]={d['name']:0 for d in dimensions}
@@ -143,9 +144,11 @@ if(mode==2.and.present(status))status=5
 end function
 end module
 '''
-PYTHON='''import ctypes as C,sys
+PYTHON='''import ctypes as C,sys,os,shutil
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
+if os.name=='nt':_dll=os.add_dll_directory(str(Path(shutil.which('gfortran')).parent))
 sys.path.insert(0,sys.argv[1])
 from example._generated import Optional
 api=Optional(C.CDLL(sys.argv[2]))

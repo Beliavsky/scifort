@@ -43,7 +43,8 @@ encoded scalar logical components. Text encodings, allocated components and
 owned nested records inside a record array require separate reviewed support.
 Native record layouts and Fortran logical representations never cross the C ABI.
 
-For an automatic record-array result declared with exact extent `size(x)`, add
+For an automatic record-array result declared with exact extent `size(x)` or
+`size(x,1)`, add
 `"automatic_array": {"argument": "x"}` to the same record policy. The extent
 argument must be a required numeric input vector declared with assumed shape
 and `intent(in)`. The generator checks the exact result extent; arbitrary
@@ -111,9 +112,10 @@ The bridge validates every selected text value and every result capacity before
 publishing field data. An unknown text value returns the configured invalid
 status with initialized outputs; it is never mapped to a guessed code. Native
 record storage and logical representation stay inside Fortran. Numeric fields
-keep their existing contracts. Encodings currently support scalar fields of
-scalar record results; record arrays and allocated logical/text fields require
-separate reviewed support. Omitting an encoding does not silently drop a field.
+keep their existing contracts. Encodings support scalar fields of scalar record
+results and the scalar logical fields of record arrays described above. Text
+fields in record arrays and allocated logical/text fields require separate
+reviewed support. Omitting an encoding does not silently drop a field.
 
 By default, the record's integer `status` field retains its existing completion
 behavior: nonzero status stops result publication. A record policy can instead

@@ -45,7 +45,8 @@ def prepare(policy,result,native_tree,node,config,root,names,dtype,*,owned_types
                 or (source_argument.get('shape') or '').replace(' ','')!=':'
                 or not re.match(r'^(real|complex|integer)(\(|$)',source_argument.get('type') or '')
                 or result['rank']!=1 or result['attributes']
-                or (result.get('shape') or '').lower().replace(' ','')!='size('+argument+')'):
+                or (result.get('shape') or '').lower().replace(' ','')
+                    not in ('size('+argument+')','size('+argument+',1)')):
             raise ValueError('automatic record arrays require exact size(required numeric input vector)')
     typename=policy['type'];module=policy['module']
     match=re.fullmatch(r'type\s*\(\s*([a-z][a-z0-9_]*)\s*\)',result['type'])

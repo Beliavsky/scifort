@@ -1,3 +1,11 @@
+## 2026-12-14 - Explicit dimension in automatic record extents
+
+- Accept reviewed `size(x,1)` result extents for required rank-one input arrays,
+  alongside `size(x)`, without accepting arbitrary expressions or other axes.
+- Compile both forms through C11, C++11 and Python in checked and optimized builds.
+- Register the GNU runtime DLL directory in record-array test clients on Windows
+  and explicitly enable recursive adapters for their concurrent-call checks.
+
 ## 2026-12-14 - Input-sized automatic record results
 
 - Review rank-one automatic record-array results with exact extent `size(x)`
