@@ -1,3 +1,10 @@
+## 2026-12-13 - Optional exact-width forwarding scalars
+
+- Preserve presence and exact signed 32/64-bit values for optional read-only
+  native scalars; continue rejecting optional outputs and arrays in this rule.
+- Exercise absence, zero, values above the default-integer range, signed int64
+  endpoints and invalid presence flags through checked/optimized C/C++/Python clients.
+
 ## 2026-12-13 - Free completion predicates and array-only Python generation
 
 - Review pure public scalar-logical functions as owned-result, input-precondition

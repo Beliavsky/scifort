@@ -23,14 +23,15 @@ def prepare(policies,args,node,tree,config):
         for field in ('module','kind'):generate.identifier(rule[field])
         info=native[name]
         match=re.fullmatch(r'integer\((?:kind=)?([a-z][a-z0-9_]*)\)',info['type'].replace(' ',''))
-        rank=info['rank'];attrs=set(info['attributes'])
+        rank=info['rank'];attrs=set(info['attributes'])-{'optional'}
         scalar=rank==0 and attrs in ({'intent(in)'},{'intent(out)'})
         array=(type(rank) is int and 1<=rank<=15 and not info.get('assumed_rank')
                and info['shape'].replace(' ','')==','.join(':' for _ in range(rank))
                and attrs in ({'intent(in)'},{'intent(out)'},{'intent(out)','allocatable'}))
-        if (not match or match[1]!=rule['kind'] or not (scalar or array) or info['optional']
+        if (not match or match[1]!=rule['kind'] or not (scalar or array)
+                or info['optional'] and not (scalar and attrs=={'intent(in)'})
                 or name==config['status_argument']):
-            raise ValueError('forward integer kinds require required ordinary scalars or numeric arrays')
+            raise ValueError('forward integer kinds require ordinary scalars or required numeric arrays')
         identity=imports.get(rule['kind'],(config['native_module'],rule['kind']))
         if identity!=(rule['module'],rule['kind']):
             raise ValueError('forward integer kind disagrees with the native import')

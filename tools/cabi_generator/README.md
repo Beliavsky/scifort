@@ -289,8 +289,12 @@ status convention is embedded in the generator.
 
 ## Exact-width integer function results and arrays
 
-Forwarding `integer_kinds` policies support required 32/64-bit scalar arguments
-and required assumed-shape integer arrays of ranks 1..15. Allocated output arrays
+Forwarding `integer_kinds` policies support required 32/64-bit scalar arguments,
+optional read-only scalar arguments and required assumed-shape integer arrays of
+ranks 1..15. Optional scalars use the existing independent presence flag: absence
+differs from a supplied zero, and signed endpoints remain exact. Configure the
+matching `optional_scalars` and `integer_kinds` rules in the C policy. Optional
+output scalars and optional exact-width arrays are rejected. Allocated output arrays
 require the ordinary reviewed capacity/allocated-output protocol. Optional arrays,
 pointer ownership and assumed-rank integer transport are not enabled by this rule.
 The exact kind import is checked against the original provider.

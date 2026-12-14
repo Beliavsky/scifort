@@ -1,3 +1,10 @@
+## Optional exact-width forwarding scalars (2026-12-13)
+
+The optional read-only scalar kind review and standalone compiled fixture are
+original MIT code. They combine existing integer-width and optional-presence
+transport without numerical algorithms, third-party code or new dependencies.
+No project-specific type, symbol or numerical policy is embedded in the tool.
+
 ## Free-predicate completion and array-only generation (2026-12-13)
 
 The predicate metadata review, module-import collection, array-only Python policy
