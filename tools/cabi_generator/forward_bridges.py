@@ -200,8 +200,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     objects['integer_imports']=(forward_integer_kinds.prepare(entry['integer_kinds'],args,node,tree,config)
                                 if 'integer_kinds' in entry else {})
     if 'owned_array_arguments' in entry:
-        if entry.get('callback_adapters') or entry.get('rank_dispatch'):
-            raise ValueError('owned array snapshots do not support callbacks or runtime rank dispatch')
+        if entry.get('callback_adapters'):
+            raise ValueError('owned array snapshots do not support callbacks')
         forward_object_arrays.bind(entry['owned_array_arguments'],args,node,tree,config,
                                   owned_types or {},objects)
     objects['value_imports']=(forward_values.prepare(entry['value_arguments'],args,node,tree,config,root)

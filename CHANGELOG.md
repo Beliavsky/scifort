@@ -1,3 +1,12 @@
+## 2026-12-13 - Generic record copies and runtime-rank owned-array inputs
+
+- Permit explicitly reviewed data-only public record constructors with
+  `completion: null`, retaining all component, shape, allocation and commit checks.
+- Combine immutable owned-record array snapshots with numeric runtime-rank
+  dispatch for native subroutines and owned/capacity-result functions.
+- Validate ranks 1 through 15, empty inputs, copied fields, native failure
+  rollback, handle aliasing and capacities through checked/optimized C/C++/Python clients.
+
 ## 2026-12-13 - AAA rational approximation foreign interfaces
 
 - Add 42 generated C/Python entry points for real/complex AAA construction,

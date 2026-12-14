@@ -1,3 +1,13 @@
+## Generic record-copy and owned-array rank transport (2026-12-13)
+
+The generator extensions and standalone compiled regression fixtures are original
+MIT code. They combine existing ownership snapshots, numerical rank dispatch and
+public-record copying. No numerical implementation, dependency or external code
+is imported. Data-only completion is explicitly configured and makes no claim
+about the copied record's numerical validity. Native consumers retain validation.
+The implementation contains no SciFort type or algorithm policy and is intended
+for later generator extraction; integrations with other projects remain deferred.
+
 ## AAA foreign interfaces (2026-12-13)
 
 The ownership/forwarding/C/Python policies, generated adapters, object facade

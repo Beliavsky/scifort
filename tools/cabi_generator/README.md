@@ -26,6 +26,16 @@ destination must already be a live owning box. Failure preserves its previous
 value; no descriptors or allocator ownership cross C. Numerical validation and
 status policies belong in the consuming configuration/native completion method.
 
+For data records with no numerical completion method, explicitly set
+`completion: null`. The generator still reviews every public component, checks
+shared dimensions, allocates/copies each field and commits atomically. This
+policy accepts the copied data, including empty arrays and nonfinite numeric
+values; it does not assert numerical validity. Native consumers must validate
+their inputs. Omission of `completion` remains invalid, and null completion is
+not enabled for ordinary `owned_result` functions or object preconditions.
+`test_raw_value_constructors.py` covers this data-only protocol with checked
+and optimized native/C/C++/Python clients, copied fields and schema rejection.
+
 `test_forward_value_constructors.py` covers metadata rejection, all-component
 review, copied real/complex arrays, empty extents, invalid completion, failure
 preservation and concurrent checked/optimized C/C++/Python clients.
@@ -1546,9 +1556,16 @@ ordinary owned input. Repetition within input lists is allowed. A scalar input
 may also appear in a list: the list holds an independent snapshot. Python uses
 the existing frozen borrowed-list validation and deterministic handle locking;
 C callers keep all objects alive and synchronize shared access during calls.
-Mutable/optional/higher-rank object arrays, callbacks and runtime rank dispatch
-are deliberately rejected by this forwarding policy. No project-specific
-native types or numerical operations are built into the generator.
+Mutable/optional object arrays and callbacks are rejected. Reviewed numeric
+`rank_dispatch` can accompany the snapshots: shape validation, destination/list
+alias checks and copying occur before the selected native call. Function
+dispatch retains its existing single required numeric-input and owned/capacity
+result restrictions. The object array itself remains fixed-rank; see the
+multidimensional-object-array policy below for its additional shape review.
+No project-specific native types or numerical operations are built into the
+generator. `test_owned_array_rank_dispatch.py` verifies ranks 1..15, empty and
+repeated lists, rollback, alias/null/wrong/closed handles, invalid shapes,
+capacity outputs and threaded checked/optimized C/C++/Python calls.
 
 `test_forward_object_arrays.py` checks independent nested-value counters,
 optional numerical weights, empty/repeated inputs, scalar/list overlap,

@@ -110,8 +110,13 @@ def prepare(entry, config, tree, root, types, comment, dtype):
             body += ['        allocate(fb_value%'+name+'('+extents+'),stat=fb_allocation)',
                      '        if (fb_allocation/=0) return']
         body += ['        fb_value%'+name+'='+name]
-    body += forward_owned_results.completion_lines(entry['completion'], label, tree,
-                                                  config, root, types, actual='fb_value')
+    if entry['completion'] is None:
+        # This is a reviewed data copy, not a numerical constructor. Native
+        # consumers remain responsible for interpreting/validating the record.
+        body += ['        '+status+'=0']
+    else:
+        body += forward_owned_results.completion_lines(entry['completion'], label, tree,
+                                                      config, root, types, actual='fb_value')
     body += ['        if ('+status+'/=0) return',
              '        call move_alloc(fb_value,fb_destination%value)',
              '    end subroutine '+entry['name']]
