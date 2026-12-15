@@ -253,6 +253,7 @@
     "lambert_values",
     "ldl_complex",
     "ldl_real",
+    "least_squares",
     "legendre_elliptic_values",
     "likelihood_bridge",
     "likelihood_nd",
@@ -3367,6 +3368,32 @@
       "src/kinds.f90",
       "src/linalg_ldl.f90"
     ],
+    "src/c_api/generated/least_squares_ownership.f90": [
+      "src/optimize/least_squares.f90"
+    ],
+    "src/c_api/generated/least_squares_ownership_generated.f90": [
+      "src/c_api/generated/least_squares_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/least_squares_results_bridge.f90": [
+      "src/c_api/generated/least_squares_ownership.f90",
+      "src/c_api/least_squares_support.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/least_squares_results_generated.f90": [
+      "src/c_api/generated/least_squares_results_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/least_squares_solvers_bridge.f90": [
+      "src/c_api/generated/least_squares_ownership.f90",
+      "src/c_api/least_squares_support.f90",
+      "src/kinds.f90",
+      "src/optimize/least_squares.f90"
+    ],
+    "src/c_api/generated/least_squares_solvers_generated.f90": [
+      "src/c_api/generated/least_squares_solvers_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/legendre_elliptic_values_generated.f90": [
       "src/c_api/legendre_elliptic_values_bridge.f90",
       "src/kinds.f90"
@@ -6258,6 +6285,9 @@
       "src/kinds.f90",
       "src/stats/laplace_asymmetric.f90"
     ],
+    "src/c_api/least_squares_support.f90": [
+      "src/optimize/least_squares.f90"
+    ],
     "src/c_api/legendre_elliptic_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/legendre_elliptic.f90"
@@ -7795,6 +7825,12 @@
     ],
     "src/optimize/krylov_rank_ls.f90": [
       "src/kinds.f90"
+    ],
+    "src/optimize/least_squares.f90": [
+      "build/cabi-dependencies/minpack/src/minpack.f90",
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/optimize/lsmr.f90"
     ],
     "src/optimize/lsmr.f90": [
       "src/kinds.f90"
@@ -10509,6 +10545,9 @@
     "scifort_c_api_generated_laplace_asymmetric": "src/c_api/generated/laplace_asymmetric_generated.f90",
     "scifort_c_api_generated_ldl_complex": "src/c_api/generated/ldl_complex_generated.f90",
     "scifort_c_api_generated_ldl_real": "src/c_api/generated/ldl_real_generated.f90",
+    "scifort_c_api_generated_least_squares_ownership": "src/c_api/generated/least_squares_ownership_generated.f90",
+    "scifort_c_api_generated_least_squares_results": "src/c_api/generated/least_squares_results_generated.f90",
+    "scifort_c_api_generated_least_squares_solvers": "src/c_api/generated/least_squares_solvers_generated.f90",
     "scifort_c_api_generated_legendre_elliptic_values": "src/c_api/generated/legendre_elliptic_values_generated.f90",
     "scifort_c_api_generated_levy": "src/c_api/generated/levy_generated.f90",
     "scifort_c_api_generated_levy_l": "src/c_api/generated/levy_l_generated.f90",
@@ -11342,6 +11381,10 @@
     "scifort_laplace": "src/stats/laplace.f90",
     "scifort_laplace_asymmetric": "src/stats/laplace_asymmetric.f90",
     "scifort_laplace_asymmetric_probability_bridge": "src/c_api/laplace_asymmetric_probability_bridge.f90",
+    "scifort_least_squares_ownership": "src/c_api/generated/least_squares_ownership.f90",
+    "scifort_least_squares_results_bridge": "src/c_api/generated/least_squares_results_bridge.f90",
+    "scifort_least_squares_solvers_bridge": "src/c_api/generated/least_squares_solvers_bridge.f90",
+    "scifort_least_squares_support": "src/c_api/least_squares_support.f90",
     "scifort_legendre_elliptic": "src/special/legendre_elliptic.f90",
     "scifort_legendre_elliptic_values_bridge": "src/c_api/legendre_elliptic_values_bridge.f90",
     "scifort_levy": "src/stats/levy.f90",
@@ -11502,6 +11545,7 @@
     "scifort_optimize_krylov_augmentation": "src/optimize/krylov_augmentation.f90",
     "scifort_optimize_krylov_iterative": "src/optimize/krylov_iterative.f90",
     "scifort_optimize_krylov_rank_ls": "src/optimize/krylov_rank_ls.f90",
+    "scifort_optimize_least_squares": "src/optimize/least_squares.f90",
     "scifort_optimize_lsmr": "src/optimize/lsmr.f90",
     "scifort_optimize_minimize_scalar": "src/optimize/minimize_scalar.f90",
     "scifort_optimize_nonlin": "src/optimize/nonlin.f90",
@@ -12595,6 +12639,12 @@
     "src/c_api/generated/laplace_generated.f90": "5b0bf36703d45e03211e0f6b86f0a3429c6a9e93ae1a9209e6360d4f13510042",
     "src/c_api/generated/ldl_complex_generated.f90": "d07fdd7235b72ba2404c75d176b0a6f24c015eae4077051a8d0fc23a0017ab6b",
     "src/c_api/generated/ldl_real_generated.f90": "3029d46d60ed816a4da2be109cb41b7c4919646957e7591b95dbf581a8db7834",
+    "src/c_api/generated/least_squares_ownership.f90": "fda4cf0e5d199c4a038773d6a0a41778320044797a4f3c77f61dcba3b6683b1f",
+    "src/c_api/generated/least_squares_ownership_generated.f90": "47c908e0843dd0b6efa309dc909d0ff11a851f6812c6433b99ae2c6e4b40b145",
+    "src/c_api/generated/least_squares_results_bridge.f90": "a550720fe5afd5ae0aebccd87111fcadcecf1931ff81959df70db9632995f5cd",
+    "src/c_api/generated/least_squares_results_generated.f90": "6151be07871f00712ee0b0101b385c0b161a8b5270da21cd261b784f3bb99cd7",
+    "src/c_api/generated/least_squares_solvers_bridge.f90": "a73f67cf43158112de992356f12dbd7748b3b9a3a48e1e652f3daf4b5872af36",
+    "src/c_api/generated/least_squares_solvers_generated.f90": "b4d33b583d97c073525027175da1292da8cb7118f1469c735e64d5f9200c9f88",
     "src/c_api/generated/legendre_elliptic_values_generated.f90": "4cd5bde303cd7dee190dc8452fcce092756600c2da0e48d1ecfc383e32533928",
     "src/c_api/generated/levy_generated.f90": "e64c5246d70e52c387e5dc60a234e23d569494a119f6e864bede805cf034d248",
     "src/c_api/generated/levy_l_generated.f90": "c9d042cf0ad52ef474bcf04cb93a69c70f3d3d365033f4d17252088498713091",
@@ -13269,6 +13319,7 @@
     "src/c_api/lambert_values_bridge.f90": "240b72c65c415a2b89337ce8e8c3783580cb6672c5963af0d9a2b9152896f9e3",
     "src/c_api/landau_probability_bridge.f90": "8be40a19796304cbd4fb96ed9b58af377c4ec8a3bc548b1e7d9c91fa26fdf948",
     "src/c_api/laplace_asymmetric_probability_bridge.f90": "9fbe3a236689501bc1f4cb078017b56aeea9ac5d47c2f0a109976176e9cd3fad",
+    "src/c_api/least_squares_support.f90": "63cf17fcc2c9ad0ca8baebc6f0345f7cc18b165bf4e648a00e5c9e40430318a2",
     "src/c_api/legendre_elliptic_values_bridge.f90": "c52bd4cdef6eb2c6da88d2e3366d70fb2e40894f8012528f8a38cc151ceae935",
     "src/c_api/levy_l_probability_bridge.f90": "b953de2979492faa230517f94821c519034c51af8c1da022c6caf85e156f3aaa",
     "src/c_api/levy_probability_bridge.f90": "09c8073229fa60f5a9d5c9d316e9ce0bdd7cdfe07658dcc480a9752f988816f0",
@@ -13549,6 +13600,7 @@
     "src/optimize/krylov_augmentation.f90": "9041a33344febc33afee9e0c2e3c01900a1521cf7a7fdd0f1b4af24086dc0f48",
     "src/optimize/krylov_iterative.f90": "e0997d15e9b814def7a70bd24727726523c6f5f1f384378f6ce6fc8232799181",
     "src/optimize/krylov_rank_ls.f90": "bb7f07931f05601150131025d459a4d2a6ef0dd9a9a5ce138e5264a06415f5e4",
+    "src/optimize/least_squares.f90": "573f891053d12bbf7c38112a20e22b0d90ce1fa384c9afc3006fe96bce6ba848",
     "src/optimize/lsmr.f90": "4219e34edd5ea4a315750718721b1f700f960fbc84d0520a8944fe3355dded6d",
     "src/optimize/minimize_scalar.f90": "6d7a73a1703e996d4ff6a86d4b17e44efdaad8eb3234f3c528eedff8e3c514ab",
     "src/optimize/nonlin.f90": "baee469824ab3a64bd863cb6aca7a9cfb9c622e88bc73d682d7a7a746b5794d9",
@@ -14980,6 +15032,16 @@
     "src/c_api/generated/laplace_generated.f90",
     "src/c_api/generated/ldl_complex_generated.f90",
     "src/c_api/generated/ldl_real_generated.f90",
+    "build/cabi-dependencies/minpack/src/minpack.f90",
+    "src/optimize/lsmr.f90",
+    "src/optimize/least_squares.f90",
+    "src/c_api/generated/least_squares_ownership.f90",
+    "src/c_api/generated/least_squares_ownership_generated.f90",
+    "src/c_api/least_squares_support.f90",
+    "src/c_api/generated/least_squares_results_bridge.f90",
+    "src/c_api/generated/least_squares_results_generated.f90",
+    "src/c_api/generated/least_squares_solvers_bridge.f90",
+    "src/c_api/generated/least_squares_solvers_generated.f90",
     "src/c_api/legendre_elliptic_values_bridge.f90",
     "src/c_api/generated/legendre_elliptic_values_generated.f90",
     "src/c_api/generated/levy_generated.f90",
@@ -15571,7 +15633,6 @@
     "src/sparse_coo_nd_index.f90",
     "src/sparse_dok_lil.f90",
     "src/sparse_laplacian_nd.f90",
-    "src/optimize/lsmr.f90",
     "src/sparse_linalg.f90",
     "src/sparse_linalg_complex_direct.f90",
     "src/sparse_linalg_complex_eigs.f90",
@@ -15811,7 +15872,6 @@
     "src/c_api/generated/uniform_generated.f90",
     "src/stats/unitary_group.f90",
     "src/c_api/generated/unitary_group_generated.f90",
-    "build/cabi-dependencies/minpack/src/minpack.f90",
     "src/optimize/df_sane.f90",
     "src/optimize/krylov_augmentation.f90",
     "src/optimize/krylov_iterative.f90",
