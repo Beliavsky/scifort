@@ -14,12 +14,15 @@ def interface_name(rule):
 
 def prepare(rule,arg,tree,imports,config,root):
     fields={'source','module','interface','mode','arguments','lifetime'}
-    if (not isinstance(rule,dict) or set(rule)-{'native_status_argument','promote_optional'}!=fields
+    if (not isinstance(rule,dict) or set(rule)-{'native_status_argument','promote_optional','preserve_optional'}!=fields
             or rule['mode']!='array_subroutine' or rule['lifetime']!='call' or not arg.get('_procedure')
             or set(arg['attributes'])-{'intent(in)','optional'}
             or ('promote_optional' in rule and (rule['promote_optional'] is not True or not arg['optional']))
-            or arg['optional']!=rule.get('promote_optional',False)):
-        raise ValueError('array_subroutine requires a required or explicitly promoted synchronous native procedure')
+            or ('preserve_optional' in rule and
+                (rule['preserve_optional'] is not True or not arg['optional']))
+            or ('preserve_optional' in rule and 'promote_optional' in rule)
+            or arg['optional']!=(rule.get('promote_optional',False) or rule.get('preserve_optional',False))):
+        raise ValueError('array_subroutine requires reviewed required, promoted or preserved optional presence')
     if not isinstance(rule['source'],str) or not rule['source']:
         raise ValueError('callback source must name plain Fortran')
     for k in ('module','interface'):generate.identifier(rule[k])
@@ -48,5 +51,7 @@ def prepare(rule,arg,tree,imports,config,root):
     if status:
         lines+=['            integer, intent(out) :: '+status+' !! native callback outcome; zero on success']
     lines+=['        end subroutine '+paired,'    end interface']
-    arg.update(type='procedure('+paired+')',attributes=['intent(in)'],optional=False,_paired_procedure=paired)
+    optional=rule.get('preserve_optional',False)
+    arg.update(type='procedure('+paired+')',attributes=['intent(in)']+(['optional'] if optional else []),
+               optional=optional,_paired_procedure=paired)
     return dict(interfaces={paired:lines},adapters=[],declarations=[],initialize=[],actual=arg['name'])

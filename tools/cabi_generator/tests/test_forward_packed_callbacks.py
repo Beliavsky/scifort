@@ -176,11 +176,12 @@ class PackedCallbackTests(unittest.TestCase):
             run(['python',self.root/'check.py',self.root/'python',library],folder)
 
 
-PYTHON='''import ctypes as C,itertools,sys
+PYTHON='''import ctypes as C,itertools,sys,os,shutil
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0,sys.argv[1])
 from example._generated import Optional
+if os.name=='nt':_dll=os.add_dll_directory(os.path.dirname(shutil.which('gfortran')))
 api=Optional(C.CDLL(sys.argv[2]))
 def shape(rank,empty=False):
  s=np.ones(rank,np.intc)

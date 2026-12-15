@@ -1,5 +1,20 @@
 # C ABI generator prototype
 
+## Preserving optional array callbacks
+
+An `array_subroutine` callback rule can set `preserve_optional: true` when the
+native procedure dummy is optional. Its generated forwarding dummy remains
+optional, and an absent callback reaches the provider as absent. Review the
+corresponding C manifest `nullable_callbacks` separately to expose NULL and
+Python `None`. The original array argument ranks, types and intents are checked
+as for required callbacks; the native interface is not rewritten.
+
+`preserve_optional` and `promote_optional` are mutually exclusive opt-in rules.
+The existing promotion rule continues to require a callback at the forwarding
+boundary. Neither rule is permitted on a required native dummy, and an optional
+native callback with neither rule is rejected. Callback error handling, borrowed
+buffer lifetime, output staging and per-call state retain their existing contracts.
+
 ## Iteration-record stopping callbacks
 
 A synchronous native callback of the form `subroutine observer(state,stop)` can

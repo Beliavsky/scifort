@@ -1,3 +1,10 @@
+## 2026-12-14 - Optional packed array callback presence
+
+- Add an opt-in generator policy preserving optional native array callbacks,
+  independently of the existing policy promoting them to required callbacks.
+- Preserve NULL/Python None, native fallback behavior and callback failures with
+  unchanged output buffers, including empty, nested and concurrent calls.
+
 ## 2026-12-14 - Generated elementwise refinement interfaces
 
 - Generate root/minimum batch refinement adapters with independently broadcast
