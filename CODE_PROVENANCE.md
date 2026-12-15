@@ -1,3 +1,15 @@
+## Complete nonlinear dispatcher interfaces (2026-12-15)
+
+The `vector_root_dispatch` policies and generated adapters call the existing
+`root` and `newton_krylov` native procedures, preserving every argument and
+callback. They import no numerical implementation. The generic nested-operator
+transport, conditional C extent guards, Python callback conveniences and new
+test/reference cases are original MIT-licensed interface code. Native root,
+MINPACK and nonlinear-solver implementation notices and provenance remain
+unchanged. Shape edits in `src/optimize/nonlin.f90` only document existing array
+relationships. Direct native reference cases invoke the original numerical APIs;
+their simple linear systems are original integration fixtures.
+
 ## Vector nonlinear solver interface adapters (2026-12-14)
 
 The vector-root ownership, forwarding and C adapters are generated from reviewed

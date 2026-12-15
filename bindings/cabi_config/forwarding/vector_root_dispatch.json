@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/root.f90",
+  "native_module": "scifort_optimize_root",
+  "module": "scifort_vector_root_dispatch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/vector_root_dispatch_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/vector_root_ownership.json",
+  "entries": [
+    {
+      "name": "root",
+      "target": "root",
+      "description": "Run native root with every original option and callback.",
+      "shapes": {
+        "x0": [
+          "n"
+        ],
+        "band": [
+          "n_band"
+        ],
+        "diag": [
+          "n_diag"
+        ],
+        "inner_m_diag": [
+          "n_inner_m_diag"
+        ],
+        "inner_m_diag_rank_one_right": [
+          "n_inner_m_diag_rank_one_right"
+        ],
+        "inner_m_diag_rank_two_right": [
+          "n_inner_m_diag_rank_two_right_1",
+          "n_inner_m_diag_rank_two_right_2"
+        ],
+        "inner_m_diag_rank_two_symmetric_base": [
+          "n_inner_m_diag_rank_two_symmetric_base"
+        ],
+        "inner_m_diag_rank_two_nonsymmetric_base": [
+          "n_inner_m_diag_rank_two_nonsymmetric_base"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "method": "hybr or lm; default hybr",
+        "jac": "analytic Jacobian callback",
+        "m": "residual count for lm; default size(x0)",
+        "tol": "generic SciPy root tolerance",
+        "xtol": "relative parameter tolerance",
+        "ftol": "lm relative objective tolerance",
+        "gtol": "lm orthogonality tolerance",
+        "maxfev": "hybr function-evaluation cap",
+        "maxiter": "lm function-evaluation cap",
+        "band": "hybr [subdiagonals, superdiagonals] when used",
+        "eps": "finite-difference step control",
+        "factor": "initial trust-region scale, (0.1,100)",
+        "diag": "positive variable scaling factors when used",
+        "nit": "exact inexact-Newton iteration count",
+        "fatol": "absolute inexact-Newton residual tolerance",
+        "xatol": "absolute inexact-Newton step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial inexact-Newton Jacobian scaling",
+        "anderson_m": "Anderson retained history, default 5",
+        "w0": "Anderson regularization, default 0.01",
+        "alphamax": "exciting-mixing maximum scale",
+        "sane_m": "DF-SANE nonmonotone window, default 10",
+        "sigma_eps": "DF-SANE spectral safeguard",
+        "sigma_0": "DF-SANE initial spectral coefficient",
+        "rdiff": "Krylov numerical-Jacobian step scale",
+        "inner_method": "lgmres, gmres, bicgstab, cgs, minres, or tfqmr",
+        "inner_maxiter": "Krylov inner dimension, default 20",
+        "outer_k": "retained LGMRES vectors, default 10",
+        "reduction_method": "Broyden rank reduction",
+        "max_rank": "Broyden maximum inverse rank",
+        "tol_norm": "custom stopping norm",
+        "inner_m": "Krylov inverse-Jacobian action",
+        "inner_m_update": "accepted-step update",
+        "inner_solver": "custom Krylov linear solve",
+        "inner_verify_residual": "verify original TFQMR residual",
+        "inner_tfqmr_right_preconditioned": "use consistent right TFQMR",
+        "jacobian_diff_scheme": "Krylov 2-point or 3-point",
+        "jacobian_step_mode": "global (default), adaptive, or componentwise",
+        "jacobian_product": "direct J(x)*vec callback",
+        "inner_check_residual": "require true linear residual before accepting a step",
+        "inner_orthogonalization": "once (default), selective, or twice",
+        "outer_prune_tol": "opt-in retained LGMRES dependence threshold",
+        "outer_image_prune_tol": "current-Jacobian LGMRES dependence",
+        "outer_image_prune_auto": "automatically infer image-space dependence cutoff",
+        "outer_image_reuse": "reuse current-Jacobian pruning images in Arnoldi",
+        "outer_candidate_image_reuse": "reconstruct candidate Jv from Arnoldi images",
+        "outer_fifo_prune_fast": "use QR downdates for full solution-pruning history",
+        "outer_image_basis_reuse": "reuse current-Jacobian image basis",
+        "outer_candidate_cache_max_mib": "max raw Jv cache MiB; zero unlimited",
+        "inner_restart": "GMRES/LGMRES restart subspace dimension",
+        "inner_restart_adaptive": "grow LGMRES restart width on stagnation",
+        "inner_restart_max": "maximum adaptive LGMRES restart width",
+        "inner_m_diag": "diagonal inverse-Jacobian preconditioner",
+        "inner_m_diag_auto": "automatically estimate a diagonal inverse Jacobian",
+        "inner_m_diag_update_interval": "accepted steps between refreshes; zero initial only",
+        "inner_m_diag_floor": "relative floor for tiny estimated diagonal entries",
+        "inner_m_diag_probes": "zero exact; positive Walsh probe count",
+        "inner_m_diag_probe_scheme": "walsh (default) or rademacher",
+        "inner_m_diag_probe_seed": "reproducible Rademacher seed",
+        "inner_m_diag_verify_samples": "diagonal spot checks; fall back if biased",
+        "inner_m_diag_verify_rtol": "relative spot-check discrepancy limit",
+        "inner_m_diag_probe_max": "progressive Rademacher probe budget",
+        "inner_m_diag_rank_one": "opt-in checked D + u*1^T inverse",
+        "inner_m_diag_rank_one_right": "fixed right coupling weights",
+        "inner_m_diag_rank_two": "checked rank-two Woodbury inverse",
+        "inner_m_diag_rank_two_right": "known right factors",
+        "inner_m_diag_rank_two_sketch": "opt-in 3-probe diagonal estimate",
+        "inner_m_diag_rank_one_discover": "learn unknown right weights",
+        "inner_m_diag_rank_two_discover": "learn unknown rank-two factors",
+        "inner_m_diag_rank_two_stream": "O(n)-memory discovery",
+        "inner_m_diag_rank_two_symmetric_base": "known diagonal D in symmetric J=D+L",
+        "inner_m_diag_rank_two_nonsymmetric_base": "known D for nonsymmetric rank-two L",
+        "jacobian_transpose_product": "analytic J(x)^T*v",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "check two adjoint directions",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "J^T*v cost / Jv cost (> 0)",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": "D(x) callback",
+        "inner_m_diag_update_adaptive": "refresh early on weak residual reduction",
+        "inner_m_diag_update_stall_ratio": "poor-step ratio threshold in (0,1]",
+        "inner_m_diag_update_work_growth": "inner preconditioner work growth factor",
+        "inner_m_diag_update_rebuild_cost": "rebuild cost in inner actions",
+        "inner_m_diag_update_measured_cost": "count actual setup products",
+        "inner_m_diag_update_transpose_cost": "J^T*v weight relative to Jv",
+        "inner_m_diag_update_timed_cost": "time setup and inner solve",
+        "inner_m_diag_update_timed_min_seconds": "minimum reliable timing interval",
+        "inner_m_diag_update_wall_clock": "use wall seconds for timed refresh",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jac": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_jacobian",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "tol_norm": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "pure": false,
+          "category": "real",
+          "result_category": "real",
+          "preserve_optional": true
+        },
+        "inner_m": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_linear_operator",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        },
+        "inner_m_update": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_preconditioner_update",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "inner_solver": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_inner_solver",
+          "mode": "nested_operator_solver_subroutine",
+          "preserve_optional": true
+        },
+        "jacobian_product": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_jacobian_product",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        },
+        "jacobian_transpose_product": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_jacobian_product",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        },
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_base_diagonal",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    },
+    {
+      "name": "newton_krylov",
+      "target": "newton_krylov",
+      "description": "Run native newton_krylov with every original option and callback.",
+      "shapes": {
+        "x0": [
+          "n"
+        ],
+        "inner_m_diag": [
+          "n_inner_m_diag"
+        ],
+        "inner_m_diag_rank_one_right": [
+          "n_inner_m_diag_rank_one_right"
+        ],
+        "inner_m_diag_rank_two_right": [
+          "n_inner_m_diag_rank_two_right_1",
+          "n_inner_m_diag_rank_two_right_2"
+        ],
+        "inner_m_diag_rank_two_symmetric_base": [
+          "n_inner_m_diag_rank_two_symmetric_base"
+        ],
+        "inner_m_diag_rank_two_nonsymmetric_base": [
+          "n_inner_m_diag_rank_two_nonsymmetric_base"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of nonlinear iterations",
+        "rdiff": "numerical-Jacobian relative step",
+        "inner_method": "lgmres, gmres, bicgstab, cgs, minres, or tfqmr",
+        "inner_maxiter": "inner Krylov dimension",
+        "outer_k": "retained LGMRES augmentation vectors",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "tol_norm": "custom stopping norm",
+        "inner_m": "Krylov preconditioner",
+        "inner_m_update": "accepted-step update",
+        "inner_solver": "custom inner linear solver",
+        "inner_verify_residual": "verify original TFQMR residual",
+        "inner_tfqmr_right_preconditioned": "use consistent right TFQMR",
+        "jacobian_diff_scheme": "Krylov 2-point or 3-point",
+        "jacobian_step_mode": "global (default), adaptive, or componentwise",
+        "jacobian_product": "direct J(x)*vec callback",
+        "inner_check_residual": "require true linear residual before accepting a step",
+        "inner_orthogonalization": "once (default), selective, or twice",
+        "outer_prune_tol": "opt-in retained LGMRES dependence threshold",
+        "outer_image_prune_tol": "current-Jacobian LGMRES dependence",
+        "outer_image_prune_auto": "automatically infer image-space dependence cutoff",
+        "outer_image_reuse": "reuse current-Jacobian pruning images in Arnoldi",
+        "outer_candidate_image_reuse": "reconstruct candidate Jv from Arnoldi images",
+        "outer_fifo_prune_fast": "use QR downdates for full solution-pruning history",
+        "outer_image_basis_reuse": "reuse current-Jacobian image basis",
+        "outer_candidate_cache_max_mib": "max raw Jv cache MiB; zero unlimited",
+        "inner_restart": "GMRES/LGMRES restart subspace dimension",
+        "inner_restart_adaptive": "grow LGMRES restart width on stagnation",
+        "inner_restart_max": "maximum adaptive LGMRES restart width",
+        "inner_m_diag": "diagonal inverse-Jacobian preconditioner",
+        "inner_m_diag_auto": "automatically estimate a diagonal inverse Jacobian",
+        "inner_m_diag_update_interval": "accepted steps between refreshes; zero initial only",
+        "inner_m_diag_floor": "relative floor for tiny estimated diagonal entries",
+        "inner_m_diag_probes": "zero exact; positive Walsh probe count",
+        "inner_m_diag_probe_scheme": "walsh (default) or rademacher",
+        "inner_m_diag_probe_seed": "reproducible Rademacher seed",
+        "inner_m_diag_verify_samples": "diagonal spot checks; fall back if biased",
+        "inner_m_diag_verify_rtol": "relative spot-check discrepancy limit",
+        "inner_m_diag_probe_max": "progressive Rademacher probe budget",
+        "inner_m_diag_rank_one": "opt-in checked D + u*1^T inverse",
+        "inner_m_diag_rank_one_right": "fixed right coupling weights",
+        "inner_m_diag_rank_two": "checked rank-two Woodbury inverse",
+        "inner_m_diag_rank_two_right": "known right factors",
+        "inner_m_diag_rank_two_sketch": "opt-in 3-probe diagonal estimate",
+        "inner_m_diag_rank_one_discover": "learn unknown right weights",
+        "inner_m_diag_rank_two_discover": "learn unknown rank-two factors",
+        "inner_m_diag_rank_two_stream": "O(n)-memory discovery",
+        "inner_m_diag_rank_two_symmetric_base": "known diagonal D in symmetric J=D+L",
+        "inner_m_diag_rank_two_nonsymmetric_base": "known D for nonsymmetric rank-two L",
+        "jacobian_transpose_product": "analytic J(x)^T*v",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "check two adjoint directions",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "J^T*v cost / Jv cost (> 0)",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": "D(x) callback",
+        "inner_m_diag_update_adaptive": "refresh early on weak residual reduction",
+        "inner_m_diag_update_stall_ratio": "poor-step ratio threshold in (0,1]",
+        "inner_m_diag_update_work_growth": "inner preconditioner work growth factor",
+        "inner_m_diag_update_rebuild_cost": "rebuild cost in inner actions",
+        "inner_m_diag_update_measured_cost": "count actual setup products",
+        "inner_m_diag_update_transpose_cost": "J^T*v weight relative to Jv",
+        "inner_m_diag_update_timed_cost": "time setup and inner solve",
+        "inner_m_diag_update_timed_min_seconds": "minimum reliable timing interval",
+        "inner_m_diag_update_wall_clock": "use wall seconds for timed refresh",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "tol_norm": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "pure": false,
+          "category": "real",
+          "result_category": "real",
+          "preserve_optional": true
+        },
+        "inner_m": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_linear_operator",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        },
+        "inner_m_update": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_preconditioner_update",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "inner_solver": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_inner_solver",
+          "mode": "nested_operator_solver_subroutine",
+          "preserve_optional": true
+        },
+        "jacobian_product": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_jacobian_product",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        },
+        "jacobian_transpose_product": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_jacobian_product",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        },
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": {
+          "lifetime": "call",
+          "capture_status": true,
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_base_diagonal",
+          "mode": "array_logical_status_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "logical_status_argument": "ok",
+          "preserve_optional": true
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    }
+  ]
+}

@@ -41857,13 +41857,32 @@
       "manifests": [
         "bindings/cabi_config/vector_root_ownership.json",
         "bindings/cabi_config/vector_root_solvers.json",
-        "bindings/cabi_config/vector_root_results.json"
+        "bindings/cabi_config/vector_root_results.json",
+        "bindings/cabi_config/vector_root_dispatch.json"
       ],
       "defaults": {},
       "dimension_defaults": {
         "fsolve": {
           "n_band": 0,
           "n_diag": 0
+        },
+        "root": {
+          "n_band": 0,
+          "n_diag": 0,
+          "n_inner_m_diag": 0,
+          "n_inner_m_diag_rank_one_right": 0,
+          "n_inner_m_diag_rank_two_right_1": 0,
+          "n_inner_m_diag_rank_two_right_2": 0,
+          "n_inner_m_diag_rank_two_symmetric_base": 0,
+          "n_inner_m_diag_rank_two_nonsymmetric_base": 0
+        },
+        "newton_krylov": {
+          "n_inner_m_diag": 0,
+          "n_inner_m_diag_rank_one_right": 0,
+          "n_inner_m_diag_rank_two_right_1": 0,
+          "n_inner_m_diag_rank_two_right_2": 0,
+          "n_inner_m_diag_rank_two_symmetric_base": 0,
+          "n_inner_m_diag_rank_two_nonsymmetric_base": 0
         }
       },
       "output_dimensions": {

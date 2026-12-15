@@ -4,13 +4,14 @@ module vector_root_reference_module
     use iso_c_binding, only : c_int, c_double
     use scifort_kinds, only : dp
     use scifort_optimize_root, only : vector_root_result, fsolve, broyden1, broyden2, &
-        anderson, linearmixing, diagbroyden, excitingmixing
+        anderson, linearmixing, diagbroyden, excitingmixing, root, newton_krylov, &
+        vector_root_linear_operator
     implicit none
     private
     public :: vector_root_reference
 contains
     recursive subroutine vector_root_reference(which, custom, data, counts, text) bind(c)
-        integer(c_int), value, intent(in) :: which !! method index, zero through six
+        integer(c_int), value, intent(in) :: which !! reviewed test case index, zero through thirteen
         integer(c_int), value, intent(in) :: custom !! one uses analytic Jacobian/custom norm
         real(c_double), intent(out) :: data(15) !! copied numeric fields, zero for absent workspaces
         integer(c_int), intent(out) :: counts(13) !! counters, native status, success and extents
@@ -47,6 +48,25 @@ contains
         case (6)
             value = excitingmixing(residual, [0.0_dp, 0.0_dp], alpha=1.0_dp, &
                 maxiter=100, f_tol=1.0e-10_dp, tol_norm=norm_ptr)
+        case (7)
+            value = root(residual, [0.0_dp, 0.0_dp], method='lm', jac=jac_ptr)
+        case (8)
+            value = root(residual, [0.0_dp, 0.0_dp], method='df-sane')
+        case (9)
+            value = root(residual, [0.0_dp, 0.0_dp], method='krylov', tol_norm=norm_ptr)
+        case (10)
+            value = newton_krylov(residual, [0.0_dp, 0.0_dp], tol_norm=norm_ptr)
+        case (11)
+            value = root(residual, [0.0_dp, 0.0_dp], method='krylov', &
+                inner_solver=linear_solver, inner_m=identity_operator, &
+                inner_m_update=accepted_update, jacobian_product=exact_product)
+        case (12)
+            value = newton_krylov(residual, [0.0_dp, 0.0_dp], &
+                inner_solver=linear_solver, inner_m=identity_operator, &
+                inner_m_update=accepted_update, jacobian_product=exact_product)
+        case (13)
+            value = root(nonsymmetric_residual, [0.0_dp, 0.0_dp], method='lm', &
+                jac=nonsymmetric_jacobian)
         end select
         data = 0.0_c_double
         counts = 0_c_int
@@ -97,4 +117,65 @@ contains
         real(dp) :: value
         value = maxval(abs(x))
     end function norm
+
+    recursive subroutine identity_operator(x, y, ok)
+        !! n = size(x) >= 1.
+        real(dp), intent(in) :: x(:) !! shape (n); input vector
+        real(dp), intent(out) :: y(:) !! shape (n); identity product
+        logical, intent(out) :: ok !! true for successful evaluation
+        y = x
+        ok = .true.
+    end subroutine identity_operator
+
+    recursive subroutine exact_product(x, v, y, ok)
+        !! n = size(x) >= 1.
+        real(dp), intent(in) :: x(:) !! shape (n); current nonlinear point
+        real(dp), intent(in) :: v(:) !! shape (n); product direction
+        real(dp), intent(out) :: y(:) !! shape (n); exact J(x)*v for this linear system
+        logical, intent(out) :: ok !! true for successful evaluation
+        y = -v
+        ok = .true.
+    end subroutine exact_product
+
+    recursive subroutine accepted_update(x, f)
+        !! n = size(x) >= 1; this reference preconditioner requires no update.
+        real(dp), intent(in) :: x(:) !! shape (n); accepted point
+        real(dp), intent(in) :: f(:) !! shape (n); corresponding residual
+    end subroutine accepted_update
+
+    recursive subroutine linear_solver(action, preconditioner, rhs, rtol, budget, solution, ok)
+        !! n = size(rhs) = 2; both operators act on vectors of length n.
+        procedure(vector_root_linear_operator) :: action !! native Jacobian action
+        procedure(vector_root_linear_operator) :: preconditioner !! native preconditioner action
+        real(dp), intent(in) :: rhs(:) !! shape (n); requested right-hand side
+        real(dp), intent(in) :: rtol !! requested relative tolerance
+        integer, intent(in) :: budget !! requested iteration budget
+        real(dp), intent(out) :: solution(:) !! shape (n); solution for J=-I
+        logical, intent(out) :: ok !! true when all native operator calls succeeded
+        real(dp) :: work(size(rhs)), basis(size(rhs))
+        logical :: success
+        integer :: i
+        call preconditioner(rhs, work, ok)
+        do i = 1, size(rhs)
+            basis = 0.0_dp
+            basis(i) = 1.0_dp
+            call action(basis, work, success)
+            ok = ok.and.success
+        end do
+        solution = -rhs
+    end subroutine linear_solver
+
+    recursive subroutine nonsymmetric_residual(x, f)
+        !! n = size(x) = 2.
+        real(dp), intent(in) :: x(:) !! shape (n); current point
+        real(dp), intent(out) :: f(:) !! shape (n); nonsymmetric linear-system residual
+        f = [x(1)+2*x(2)-5, 3*x(1)+4*x(2)-11]
+    end subroutine nonsymmetric_residual
+
+    recursive subroutine nonsymmetric_jacobian(x, jac)
+        !! n = size(x) = 2.
+        real(dp), intent(in) :: x(:) !! shape (n); current point
+        real(dp), intent(out) :: jac(:, :) !! shape (n,n); exact nonsymmetric Jacobian
+        jac = reshape([1.0_dp, 3.0_dp, 2.0_dp, 4.0_dp], [2,2])
+    end subroutine nonsymmetric_jacobian
 end module vector_root_reference_module

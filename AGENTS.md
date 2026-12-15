@@ -281,6 +281,8 @@ Never trade away correctness or provenance merely to add more functions.
   also opt into the prototype.
   Reviewed flat elementwise bracketing, refinement and packed objective bridges
   also opt into the prototype.
+  Reviewed vector nonlinear solver, root-dispatch and Newton-Krylov ownership,
+  callback and copied-result bridges also opt into the prototype.
   Reviewed independently shaped real and foreign-identifier argument ownership,
   typed/indexed callback and flat solver bridges also opt into the prototype.
   Keep readable shape comments

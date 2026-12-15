@@ -1,8 +1,9 @@
 # SciFort Python interface
 
 [Vector nonlinear solver policies](../../docs/vector_root_c_api.md) add generated
-interfaces for `fsolve`, Broyden 1/2, Anderson and three mixing methods, with
-complete copied diagnostics and optional Jacobian/norm callbacks. Full SDK
+interfaces for `root`, `newton_krylov`, `fsolve`, Broyden 1/2, Anderson and three
+mixing methods, with complete copied diagnostics, all native optional controls
+and call-scoped custom inner-solver operators. Full SDK
 publication and final native-suite integration are separate validation gates.
 
 [Scalar solver interfaces](../../docs/scalar_solvers_c_api.md) expose root finding,

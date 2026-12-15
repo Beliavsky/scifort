@@ -15,8 +15,11 @@ import test_quadrature_c_api as fixture
 
 
 class VectorRootsTests(unittest.TestCase):
+    methods = ('fsolve', 'broyden1', 'broyden2', 'anderson', 'linearmixing',
+               'diagbroyden', 'excitingmixing')
     roots = tuple('src/c_api/generated/'+stem+'_generated.f90' for stem in
-                  ('vector_root_ownership', 'vector_root_solvers', 'vector_root_results'))
+                  ('vector_root_ownership', 'vector_root_solvers', 'vector_root_results',
+                   'vector_root_dispatch'))
     build_label = os.environ.get('SCIFORT_VECTOR_ROOT_BUILD_LABEL', 'vector-roots')
 
     @classmethod
@@ -33,7 +36,8 @@ class VectorRootsTests(unittest.TestCase):
         finally:
             fixture._generated, fixture.PLAN = original, plan
         cls.api = VectorRoots(SimpleNamespace(vector_roots=cls.raw))
-        reference = cls.folder/('vector-root-reference'+('.dll' if os.name == 'nt' else '.so'))
+        reference = cls.folder/('vector-root-reference-'+cls.__name__+
+                               ('.dll' if os.name == 'nt' else '.so'))
         fixture.run([cls.compiler, *cls.flags, '-shared', '-fPIC', '-I', cls.folder,
                      '-J', cls.folder, fixture.ROOT/'test/vector_root_reference.f90',
                      *cls.objects, '-o', reference], cwd=cls.folder)
@@ -52,7 +56,7 @@ class VectorRootsTests(unittest.TestCase):
         return np.array([1., 2.])-x
 
     def test_all_fields_match_native_with_optional_callbacks_present_and_absent(self):
-        for which, name in enumerate(self.api.methods):
+        for which, name in enumerate(self.methods):
             for custom in (0, 1):
                 with self.subTest(method=name, custom=custom):
                     data = np.zeros(15)
@@ -84,7 +88,7 @@ class VectorRootsTests(unittest.TestCase):
         try:
             self.assertEqual(self.raw.fsolve(self.residual, [0., 0.], destination=handle).status, 0)
             baseline = self.raw.result_x(handle, capacity_1=2).outputs['value'].copy()
-            for name in self.api.methods:
+            for name in self.methods:
                 error = KeyboardInterrupt(name)
                 calls = []
                 def fail(x):
@@ -113,7 +117,7 @@ class VectorRootsTests(unittest.TestCase):
             handle.close()
 
     def test_numerical_failure_empty_shapes_options_and_capacity_queries(self):
-        for name in self.api.methods:
+        for name in self.methods:
             result = getattr(self.api, name)(self.residual, [])
             self.assertFalse(result.success)
             self.assertEqual(result.x.size, 0)
@@ -140,7 +144,7 @@ class VectorRootsTests(unittest.TestCase):
         result = self.api.broyden1(nested, [0., 0.], alpha=1.)
         np.testing.assert_allclose(result.x, [1., 2.], atol=1e-12)
         def work(index):
-            name = self.api.methods[index % len(self.api.methods)]
+            name = self.methods[index % len(self.methods)]
             options = {} if name == 'fsolve' else dict(alpha=1.)
             result = getattr(self.api, name)(self.residual, [0., 0.], **options)
             self.assertTrue(result.success)
@@ -170,7 +174,7 @@ class VectorRootsTests(unittest.TestCase):
             'int main(void){void*handle=NULL;int status=0,fail=0,band[1]={0},used=0;',
             'double initial[2]={0,0},diag[1]={1},values[3]={91,92,93};',
             'scifort_vector_root_result_create(&handle,&status);if(status||!handle)return 1;']
-        for index, name in enumerate(self.api.methods):
+        for index, name in enumerate(self.methods):
             client += ['fail=0;', call(name), 'if(status)return '+str(10+index)+';',
                 'scifort_vector_roots_result_x(3,handle,values,&used,&status);',
                 'if(status||used!=2||values[0]!=1||values[1]!=2||values[2]!=0)return 30;',

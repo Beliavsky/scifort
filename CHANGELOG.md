@@ -1,3 +1,16 @@
+## 2026-12-15 - Complete root and Newton-Krylov interface policies
+
+- Generate complete root/newton_krylov forwarding and C adapters, preserving all
+  87/68 native arguments, 9/8 callbacks and 7/5 optional arrays.
+- Add Python operator outcome conveniences, case-insensitive selectors from the
+  reviewed ABI enums and call-scoped custom inner-solver operators.
+- Bound hybrid packed-workspace arithmetic without restricting large matrix-free
+  Krylov calls; document native callback array constraints and lifetime rules.
+- Compare every result field with direct native calls across ten root methods,
+  Newton-Krylov and custom inner solves; cover nonsymmetric/rectangular LM,
+  50,000-variable Krylov calls, optional arrays, nested exceptions and threads.
+- Full generated SDK publication and final native-suite integration remain gates.
+
 ## 2026-12-15 - Conditional ABI extent ceilings
 
 - Add reviewed method/presence-specific dimension maxima without restricting

@@ -10,7 +10,7 @@ class VectorRoots:
     """Run native vector solvers once; numerical nonconvergence returns diagnostics."""
 
     methods = ('fsolve', 'broyden1', 'broyden2', 'anderson', 'linearmixing',
-               'diagbroyden', 'excitingmixing')
+               'diagbroyden', 'excitingmixing', 'root', 'newton_krylov')
 
     def __init__(self, api):
         self._raw = api.vector_roots
@@ -65,17 +65,32 @@ class VectorRoots:
         parameters = [p for p in sig.parameters.values()
                       if p.name not in ('destination', 'out')]
         bound = sig.replace(parameters=parameters).bind(*args, **kwargs)
-        for parameter, choices in (
-                ('line_search', ('armijo', 'wolfe', 'none')),
-                ('reduction_method', ('restart', 'simple', 'svd'))):
+        for parameter, choices in self._raw._specs[name].get('character_inputs', {}).items():
             value = bound.arguments.get(parameter)
             if value is not None:
                 if not isinstance(value, str):
                     raise TypeError(parameter+' must be a string or None')
                 try:
-                    bound.arguments[parameter] = choices.index(value.strip().lower())+1
-                except ValueError:
+                    normalized = {literal.strip().lower(): code for literal, code in choices.items()}
+                    bound.arguments[parameter] = normalized[value.strip().lower()]
+                except KeyError:
                     raise ValueError('Unknown '+parameter+': '+value) from None
+        for parameter in ('inner_m', 'jacobian_product', 'jacobian_transpose_product',
+                          'inner_m_diag_rank_two_nonsymmetric_base_fun'):
+            function = bound.arguments.get(parameter)
+            if function is None:
+                continue
+            if not callable(function):
+                raise TypeError(parameter+' must be callable or None')
+            def paired_operator(*values, _function=function):
+                result = _function(*values)
+                if (isinstance(result, tuple) and len(result) == 2
+                        and isinstance(result[1], (bool, np.bool_))):
+                    result, success = result
+                else:
+                    success = True
+                return result, np.array([int(success)], dtype=np.intc)
+            bound.arguments[parameter] = paired_operator
         norm = bound.arguments.get('tol_norm')
         if norm is not None:
             if not callable(norm):

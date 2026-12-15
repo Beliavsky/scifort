@@ -808,5 +808,6 @@
   "vector_root_solvers.json",
   "vector_root_results.json",
   "elementwise_vectorized_roots.json",
-  "elementwise_vectorized_minimize.json"
+  "elementwise_vectorized_minimize.json",
+  "vector_root_dispatch.json"
 ]

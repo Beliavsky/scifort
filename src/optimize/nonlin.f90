@@ -39,52 +39,58 @@ module scifort_optimize_nonlin
         function nonlin_norm_function(values) result(value)
             import dp
             implicit none
-            real(dp), intent(in) :: values(:) !! vector to measure
+            real(dp), intent(in) :: values(:) !! vector to measure; length is unrestricted
             real(dp) :: value !! nonnegative vector norm
         end function nonlin_norm_function
 
         subroutine nonlin_linear_operator(vec, product, ok)
+            !! n = size(vec); nonlinear solver calls use n >= 1.
             import dp
             implicit none
-            real(dp), intent(in) :: vec(:) !! vector to transform
-            real(dp), intent(out) :: product(:) !! transformed vector
+            real(dp), intent(in) :: vec(:) !! shape (n); vector to transform
+            real(dp), intent(out) :: product(:) !! shape (n); transformed vector
             logical, intent(out) :: ok !! false if operator application fails
         end subroutine nonlin_linear_operator
 
         subroutine nonlin_jacobian_product(x, vec, product, ok)
+            !! n = size(x); nonlinear solver calls use n >= 1.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! current nonlinear point
-            real(dp), intent(in) :: vec(:) !! Jacobian multiplication direction
-            real(dp), intent(out) :: product(:) !! exact or user-computed J(x)*vec
+            real(dp), intent(in) :: x(:) !! shape (n); current nonlinear point
+            real(dp), intent(in) :: vec(:) !! shape (n); Jacobian multiplication direction
+            real(dp), intent(out) :: product(:) !! shape (n); exact or user-computed J(x)*vec
             logical, intent(out) :: ok !! false when the action cannot be evaluated
         end subroutine nonlin_jacobian_product
 
         subroutine nonlin_base_diagonal(x, diagonal, ok)
+            !! n = size(x); nonlinear solver calls use n >= 1.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! current nonlinear iterate
-            real(dp), intent(out) :: diagonal(:) !! uncoupled diagonal D(x), not diag(J(x))
+            real(dp), intent(in) :: x(:) !! shape (n); current nonlinear iterate
+            real(dp), intent(out) :: diagonal(:) !! shape (n); uncoupled diagonal D(x), not diag(J(x))
             logical, intent(out) :: ok !! false when the diagonal cannot be evaluated
         end subroutine nonlin_base_diagonal
 
         subroutine nonlin_preconditioner_update(x, fvec)
+            !! n = size(x); nonlinear solver calls use n >= 1.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! accepted nonlinear iterate
-            real(dp), intent(in) :: fvec(:) !! corresponding residual
+            real(dp), intent(in) :: x(:) !! shape (n); accepted nonlinear iterate
+            real(dp), intent(in) :: fvec(:) !! shape (n); corresponding residual
         end subroutine nonlin_preconditioner_update
 
         subroutine nonlin_inner_solver(matvec, preconditioner, rhs, rtol, &
                 maxiter, solution, ok)
+            !! n = size(rhs); nonlinear solver calls use n >= 1.
+            !! Both operators map vectors of length n to vectors of length n.
             import dp, nonlin_linear_operator
             implicit none
             procedure(nonlin_linear_operator) :: matvec !! matrix-free Jacobian product
             procedure(nonlin_linear_operator) :: preconditioner !! inverse-Jacobian approximation or identity
-            real(dp), intent(in) :: rhs(:) !! unnormalized right-hand side
+            real(dp), intent(in) :: rhs(:) !! shape (n); unnormalized right-hand side
             real(dp), intent(in) :: rtol !! requested relative linear tolerance
             integer, intent(in) :: maxiter !! inner iteration budget
-            real(dp), intent(out) :: solution(:) !! approximate J**(-1) * rhs
+            real(dp), intent(out) :: solution(:) !! shape (n); approximate J**(-1) * rhs
             logical, intent(out) :: ok !! false if inner linear solve fails
         end subroutine nonlin_inner_solver
     end interface
@@ -134,9 +140,10 @@ contains
         ! outside the internal Krylov callback.  Some compilers diagnose that
         ! nested call as having an implicit interface even though the dummy
         ! has the explicit nonlin_linear_operator interface.
+        !! n = size(vec); product must have the same extent.
         procedure(nonlin_linear_operator) :: operator !! supplied linear operator callback
-        real(dp), intent(in) :: vec(:) !! vector to transform
-        real(dp), intent(out) :: product(:) !! operator action on the vector
+        real(dp), intent(in) :: vec(:) !! shape (n); vector to transform
+        real(dp), intent(out) :: product(:) !! shape (n); operator action on the vector
         logical, intent(out) :: ok !! true if the operator application succeeded
 
         call operator(vec, product, ok)

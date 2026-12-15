@@ -1,0 +1,1355 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_iter",
+        "iter",
+        "has_rdiff",
+        "rdiff",
+        "has_inner_method",
+        "inner_method",
+        "has_inner_maxiter",
+        "inner_maxiter",
+        "has_outer_k",
+        "outer_k",
+        "has_maxiter",
+        "maxiter",
+        "has_f_tol",
+        "f_tol",
+        "has_f_rtol",
+        "f_rtol",
+        "has_x_tol",
+        "x_tol",
+        "has_x_rtol",
+        "x_rtol",
+        "has_line_search",
+        "line_search",
+        "tol_norm",
+        "tol_norm_context",
+        "inner_m",
+        "inner_m_context",
+        "inner_m_update",
+        "inner_m_update_context",
+        "inner_solver",
+        "inner_solver_context",
+        "has_inner_verify_residual",
+        "inner_verify_residual",
+        "has_inner_tfqmr_right_preconditioned",
+        "inner_tfqmr_right_preconditioned",
+        "has_jacobian_diff_scheme",
+        "jacobian_diff_scheme",
+        "has_jacobian_step_mode",
+        "jacobian_step_mode",
+        "jacobian_product",
+        "jacobian_product_context",
+        "has_inner_check_residual",
+        "inner_check_residual",
+        "has_inner_orthogonalization",
+        "inner_orthogonalization",
+        "has_outer_prune_tol",
+        "outer_prune_tol",
+        "has_outer_image_prune_tol",
+        "outer_image_prune_tol",
+        "has_outer_image_prune_auto",
+        "outer_image_prune_auto",
+        "has_outer_image_reuse",
+        "outer_image_reuse",
+        "has_outer_candidate_image_reuse",
+        "outer_candidate_image_reuse",
+        "has_outer_fifo_prune_fast",
+        "outer_fifo_prune_fast",
+        "has_outer_image_basis_reuse",
+        "outer_image_basis_reuse",
+        "has_outer_candidate_cache_max_mib",
+        "outer_candidate_cache_max_mib",
+        "has_inner_restart",
+        "inner_restart",
+        "has_inner_restart_adaptive",
+        "inner_restart_adaptive",
+        "has_inner_restart_max",
+        "inner_restart_max",
+        "has_inner_m_diag",
+        "inner_m_diag",
+        "has_inner_m_diag_auto",
+        "inner_m_diag_auto",
+        "has_inner_m_diag_update_interval",
+        "inner_m_diag_update_interval",
+        "has_inner_m_diag_floor",
+        "inner_m_diag_floor",
+        "has_inner_m_diag_probes",
+        "inner_m_diag_probes",
+        "has_inner_m_diag_probe_scheme",
+        "inner_m_diag_probe_scheme",
+        "has_inner_m_diag_probe_seed",
+        "inner_m_diag_probe_seed",
+        "has_inner_m_diag_verify_samples",
+        "inner_m_diag_verify_samples",
+        "has_inner_m_diag_verify_rtol",
+        "inner_m_diag_verify_rtol",
+        "has_inner_m_diag_probe_max",
+        "inner_m_diag_probe_max",
+        "has_inner_m_diag_rank_one",
+        "inner_m_diag_rank_one",
+        "has_inner_m_diag_rank_one_right",
+        "inner_m_diag_rank_one_right",
+        "has_inner_m_diag_rank_two",
+        "inner_m_diag_rank_two",
+        "has_inner_m_diag_rank_two_right",
+        "inner_m_diag_rank_two_right",
+        "has_inner_m_diag_rank_two_sketch",
+        "inner_m_diag_rank_two_sketch",
+        "has_inner_m_diag_rank_one_discover",
+        "inner_m_diag_rank_one_discover",
+        "has_inner_m_diag_rank_two_discover",
+        "inner_m_diag_rank_two_discover",
+        "has_inner_m_diag_rank_two_stream",
+        "inner_m_diag_rank_two_stream",
+        "has_inner_m_diag_rank_two_symmetric_base",
+        "inner_m_diag_rank_two_symmetric_base",
+        "has_inner_m_diag_rank_two_nonsymmetric_base",
+        "inner_m_diag_rank_two_nonsymmetric_base",
+        "jacobian_transpose_product",
+        "jacobian_transpose_product_context",
+        "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun_context",
+        "has_inner_m_diag_update_adaptive",
+        "inner_m_diag_update_adaptive",
+        "has_inner_m_diag_update_stall_ratio",
+        "inner_m_diag_update_stall_ratio",
+        "has_inner_m_diag_update_work_growth",
+        "inner_m_diag_update_work_growth",
+        "has_inner_m_diag_update_rebuild_cost",
+        "inner_m_diag_update_rebuild_cost",
+        "has_inner_m_diag_update_measured_cost",
+        "inner_m_diag_update_measured_cost",
+        "has_inner_m_diag_update_transpose_cost",
+        "inner_m_diag_update_transpose_cost",
+        "has_inner_m_diag_update_timed_cost",
+        "inner_m_diag_update_timed_cost",
+        "has_inner_m_diag_update_timed_min_seconds",
+        "inner_m_diag_update_timed_min_seconds",
+        "has_inner_m_diag_update_wall_clock",
+        "inner_m_diag_update_wall_clock",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_m": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "inner_m_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "inner_m_diag_rank_two_nonsymmetric_base_fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_m_update": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            }
+          ],
+          "context": "inner_m_update_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1n_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_solver": {
+          "context": "inner_solver_context",
+          "error_status": 8,
+          "interface": "fb_two_operator_solver_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "two_operators_and_vector_to_vector"
+        },
+        "jacobian_product": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "jacobian_product_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "jacobian_transpose_product": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "jacobian_transpose_product_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "inner_m_diag_probe_scheme": {
+          "rademacher": 2,
+          "walsh": 1
+        },
+        "inner_method": {
+          "bicgstab": 3,
+          "cgs": 4,
+          "gmres": 2,
+          "lgmres": 1,
+          "minres": 5,
+          "tfqmr": 6
+        },
+        "inner_orthogonalization": {
+          "once": 1,
+          "selective": 2,
+          "twice": 3
+        },
+        "jacobian_diff_scheme": {
+          "2-point": 1,
+          "3-point": 2
+        },
+        "jacobian_step_mode": {
+          "adaptive": 2,
+          "componentwise": 3,
+          "global": 1
+        },
+        "line_search": {
+          "armijo": 1,
+          "cheng": 5,
+          "cruz": 4,
+          "none": 3,
+          "wolfe": 2
+        }
+      },
+      "dimension_order": [
+        "n",
+        "n_inner_m_diag",
+        "n_inner_m_diag_rank_one_right",
+        "n_inner_m_diag_rank_two_right_1",
+        "n_inner_m_diag_rank_two_right_2",
+        "n_inner_m_diag_rank_two_symmetric_base",
+        "n_inner_m_diag_rank_two_nonsymmetric_base"
+      ],
+      "dimensions": {
+        "n": 0,
+        "n_inner_m_diag": 0,
+        "n_inner_m_diag_rank_one_right": 0,
+        "n_inner_m_diag_rank_two_nonsymmetric_base": 0,
+        "n_inner_m_diag_rank_two_right_1": 0,
+        "n_inner_m_diag_rank_two_right_2": 0,
+        "n_inner_m_diag_rank_two_symmetric_base": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "inner_check_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_sketch": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_stream": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_measured_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_timed_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_wall_clock": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_restart_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_tfqmr_right_preconditioned": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_verify_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_candidate_image_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_fifo_prune_fast": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_basis_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_prune_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_reuse": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "tol_norm",
+        "inner_m",
+        "inner_m_update",
+        "inner_solver",
+        "jacobian_product",
+        "jacobian_transpose_product",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_arrays": {
+        "inner_m_diag": "has_inner_m_diag",
+        "inner_m_diag_rank_one_right": "has_inner_m_diag_rank_one_right",
+        "inner_m_diag_rank_two_nonsymmetric_base": "has_inner_m_diag_rank_two_nonsymmetric_base",
+        "inner_m_diag_rank_two_right": "has_inner_m_diag_rank_two_right",
+        "inner_m_diag_rank_two_symmetric_base": "has_inner_m_diag_rank_two_symmetric_base"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "f_rtol": "has_f_rtol",
+        "f_tol": "has_f_tol",
+        "inner_check_residual": "has_inner_check_residual",
+        "inner_m_diag_auto": "has_inner_m_diag_auto",
+        "inner_m_diag_floor": "has_inner_m_diag_floor",
+        "inner_m_diag_probe_max": "has_inner_m_diag_probe_max",
+        "inner_m_diag_probe_scheme": "has_inner_m_diag_probe_scheme",
+        "inner_m_diag_probe_seed": "has_inner_m_diag_probe_seed",
+        "inner_m_diag_probes": "has_inner_m_diag_probes",
+        "inner_m_diag_rank_one": "has_inner_m_diag_rank_one",
+        "inner_m_diag_rank_one_discover": "has_inner_m_diag_rank_one_discover",
+        "inner_m_diag_rank_two": "has_inner_m_diag_rank_two",
+        "inner_m_diag_rank_two_discover": "has_inner_m_diag_rank_two_discover",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "inner_m_diag_rank_two_sketch": "has_inner_m_diag_rank_two_sketch",
+        "inner_m_diag_rank_two_stream": "has_inner_m_diag_rank_two_stream",
+        "inner_m_diag_update_adaptive": "has_inner_m_diag_update_adaptive",
+        "inner_m_diag_update_interval": "has_inner_m_diag_update_interval",
+        "inner_m_diag_update_measured_cost": "has_inner_m_diag_update_measured_cost",
+        "inner_m_diag_update_rebuild_cost": "has_inner_m_diag_update_rebuild_cost",
+        "inner_m_diag_update_stall_ratio": "has_inner_m_diag_update_stall_ratio",
+        "inner_m_diag_update_timed_cost": "has_inner_m_diag_update_timed_cost",
+        "inner_m_diag_update_timed_min_seconds": "has_inner_m_diag_update_timed_min_seconds",
+        "inner_m_diag_update_transpose_cost": "has_inner_m_diag_update_transpose_cost",
+        "inner_m_diag_update_wall_clock": "has_inner_m_diag_update_wall_clock",
+        "inner_m_diag_update_work_growth": "has_inner_m_diag_update_work_growth",
+        "inner_m_diag_verify_rtol": "has_inner_m_diag_verify_rtol",
+        "inner_m_diag_verify_samples": "has_inner_m_diag_verify_samples",
+        "inner_maxiter": "has_inner_maxiter",
+        "inner_method": "has_inner_method",
+        "inner_orthogonalization": "has_inner_orthogonalization",
+        "inner_restart": "has_inner_restart",
+        "inner_restart_adaptive": "has_inner_restart_adaptive",
+        "inner_restart_max": "has_inner_restart_max",
+        "inner_tfqmr_right_preconditioned": "has_inner_tfqmr_right_preconditioned",
+        "inner_verify_residual": "has_inner_verify_residual",
+        "iter": "has_iter",
+        "jacobian_diff_scheme": "has_jacobian_diff_scheme",
+        "jacobian_step_mode": "has_jacobian_step_mode",
+        "line_search": "has_line_search",
+        "maxiter": "has_maxiter",
+        "outer_candidate_cache_max_mib": "has_outer_candidate_cache_max_mib",
+        "outer_candidate_image_reuse": "has_outer_candidate_image_reuse",
+        "outer_fifo_prune_fast": "has_outer_fifo_prune_fast",
+        "outer_image_basis_reuse": "has_outer_image_basis_reuse",
+        "outer_image_prune_auto": "has_outer_image_prune_auto",
+        "outer_image_prune_tol": "has_outer_image_prune_tol",
+        "outer_image_reuse": "has_outer_image_reuse",
+        "outer_k": "has_outer_k",
+        "outer_prune_tol": "has_outer_prune_tol",
+        "rdiff": "has_rdiff",
+        "x_rtol": "has_x_rtol",
+        "x_tol": "has_x_tol"
+      },
+      "procedure": "newton_krylov",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_inner_m_diag": {
+            "argument": "inner_m_diag",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_one_right": {
+            "argument": "inner_m_diag_rank_one_right",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_two_nonsymmetric_base": {
+            "argument": "inner_m_diag_rank_two_nonsymmetric_base",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_two_right_1": {
+            "argument": "inner_m_diag_rank_two_right",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_two_right_2": {
+            "argument": "inner_m_diag_rank_two_right",
+            "axis": 2
+          },
+          "n_inner_m_diag_rank_two_symmetric_base": {
+            "argument": "inner_m_diag_rank_two_symmetric_base",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "n_inner_m_diag": 0,
+          "n_inner_m_diag_rank_one_right": 0,
+          "n_inner_m_diag_rank_two_nonsymmetric_base": 0,
+          "n_inner_m_diag_rank_two_right_1": 0,
+          "n_inner_m_diag_rank_two_right_2": 0,
+          "n_inner_m_diag_rank_two_symmetric_base": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "inner_m_diag": [
+          "n_inner_m_diag"
+        ],
+        "inner_m_diag_rank_one_right": [
+          "n_inner_m_diag_rank_one_right"
+        ],
+        "inner_m_diag_rank_two_nonsymmetric_base": [
+          "n_inner_m_diag_rank_two_nonsymmetric_base"
+        ],
+        "inner_m_diag_rank_two_right": [
+          "n_inner_m_diag_rank_two_right_1",
+          "n_inner_m_diag_rank_two_right_2"
+        ],
+        "inner_m_diag_rank_two_symmetric_base": [
+          "n_inner_m_diag_rank_two_symmetric_base"
+        ],
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_newton_krylov_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_method",
+        "method",
+        "jac",
+        "jac_context",
+        "has_m",
+        "m",
+        "has_tol",
+        "tol",
+        "has_xtol",
+        "xtol",
+        "has_ftol",
+        "ftol",
+        "has_gtol",
+        "gtol",
+        "has_maxfev",
+        "maxfev",
+        "has_maxiter",
+        "maxiter",
+        "has_band",
+        "band",
+        "has_eps",
+        "eps",
+        "has_factor",
+        "factor",
+        "has_diag",
+        "diag",
+        "has_nit",
+        "nit",
+        "has_fatol",
+        "fatol",
+        "has_xatol",
+        "xatol",
+        "has_line_search",
+        "line_search",
+        "has_alpha",
+        "alpha",
+        "has_anderson_m",
+        "anderson_m",
+        "has_w0",
+        "w0",
+        "has_alphamax",
+        "alphamax",
+        "has_sane_m",
+        "sane_m",
+        "has_sigma_eps",
+        "sigma_eps",
+        "has_sigma_0",
+        "sigma_0",
+        "has_rdiff",
+        "rdiff",
+        "has_inner_method",
+        "inner_method",
+        "has_inner_maxiter",
+        "inner_maxiter",
+        "has_outer_k",
+        "outer_k",
+        "has_reduction_method",
+        "reduction_method",
+        "has_max_rank",
+        "max_rank",
+        "tol_norm",
+        "tol_norm_context",
+        "inner_m",
+        "inner_m_context",
+        "inner_m_update",
+        "inner_m_update_context",
+        "inner_solver",
+        "inner_solver_context",
+        "has_inner_verify_residual",
+        "inner_verify_residual",
+        "has_inner_tfqmr_right_preconditioned",
+        "inner_tfqmr_right_preconditioned",
+        "has_jacobian_diff_scheme",
+        "jacobian_diff_scheme",
+        "has_jacobian_step_mode",
+        "jacobian_step_mode",
+        "jacobian_product",
+        "jacobian_product_context",
+        "has_inner_check_residual",
+        "inner_check_residual",
+        "has_inner_orthogonalization",
+        "inner_orthogonalization",
+        "has_outer_prune_tol",
+        "outer_prune_tol",
+        "has_outer_image_prune_tol",
+        "outer_image_prune_tol",
+        "has_outer_image_prune_auto",
+        "outer_image_prune_auto",
+        "has_outer_image_reuse",
+        "outer_image_reuse",
+        "has_outer_candidate_image_reuse",
+        "outer_candidate_image_reuse",
+        "has_outer_fifo_prune_fast",
+        "outer_fifo_prune_fast",
+        "has_outer_image_basis_reuse",
+        "outer_image_basis_reuse",
+        "has_outer_candidate_cache_max_mib",
+        "outer_candidate_cache_max_mib",
+        "has_inner_restart",
+        "inner_restart",
+        "has_inner_restart_adaptive",
+        "inner_restart_adaptive",
+        "has_inner_restart_max",
+        "inner_restart_max",
+        "has_inner_m_diag",
+        "inner_m_diag",
+        "has_inner_m_diag_auto",
+        "inner_m_diag_auto",
+        "has_inner_m_diag_update_interval",
+        "inner_m_diag_update_interval",
+        "has_inner_m_diag_floor",
+        "inner_m_diag_floor",
+        "has_inner_m_diag_probes",
+        "inner_m_diag_probes",
+        "has_inner_m_diag_probe_scheme",
+        "inner_m_diag_probe_scheme",
+        "has_inner_m_diag_probe_seed",
+        "inner_m_diag_probe_seed",
+        "has_inner_m_diag_verify_samples",
+        "inner_m_diag_verify_samples",
+        "has_inner_m_diag_verify_rtol",
+        "inner_m_diag_verify_rtol",
+        "has_inner_m_diag_probe_max",
+        "inner_m_diag_probe_max",
+        "has_inner_m_diag_rank_one",
+        "inner_m_diag_rank_one",
+        "has_inner_m_diag_rank_one_right",
+        "inner_m_diag_rank_one_right",
+        "has_inner_m_diag_rank_two",
+        "inner_m_diag_rank_two",
+        "has_inner_m_diag_rank_two_right",
+        "inner_m_diag_rank_two_right",
+        "has_inner_m_diag_rank_two_sketch",
+        "inner_m_diag_rank_two_sketch",
+        "has_inner_m_diag_rank_one_discover",
+        "inner_m_diag_rank_one_discover",
+        "has_inner_m_diag_rank_two_discover",
+        "inner_m_diag_rank_two_discover",
+        "has_inner_m_diag_rank_two_stream",
+        "inner_m_diag_rank_two_stream",
+        "has_inner_m_diag_rank_two_symmetric_base",
+        "inner_m_diag_rank_two_symmetric_base",
+        "has_inner_m_diag_rank_two_nonsymmetric_base",
+        "inner_m_diag_rank_two_nonsymmetric_base",
+        "jacobian_transpose_product",
+        "jacobian_transpose_product_context",
+        "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun_context",
+        "has_inner_m_diag_update_adaptive",
+        "inner_m_diag_update_adaptive",
+        "has_inner_m_diag_update_stall_ratio",
+        "inner_m_diag_update_stall_ratio",
+        "has_inner_m_diag_update_work_growth",
+        "inner_m_diag_update_work_growth",
+        "has_inner_m_diag_update_rebuild_cost",
+        "inner_m_diag_update_rebuild_cost",
+        "has_inner_m_diag_update_measured_cost",
+        "inner_m_diag_update_measured_cost",
+        "has_inner_m_diag_update_transpose_cost",
+        "inner_m_diag_update_transpose_cost",
+        "has_inner_m_diag_update_timed_cost",
+        "inner_m_diag_update_timed_cost",
+        "has_inner_m_diag_update_timed_min_seconds",
+        "inner_m_diag_update_timed_min_seconds",
+        "has_inner_m_diag_update_wall_clock",
+        "inner_m_diag_update_wall_clock",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_m": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "inner_m_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "inner_m_diag_rank_two_nonsymmetric_base_fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_m_update": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            }
+          ],
+          "context": "inner_m_update_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1n_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "inner_solver": {
+          "context": "inner_solver_context",
+          "error_status": 8,
+          "interface": "fb_two_operator_solver_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "two_operators_and_vector_to_vector"
+        },
+        "jac": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "jac_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "jacobian_product": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "jacobian_product_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "jacobian_transpose_product": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "jacobian_transpose_product_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "inner_m_diag_probe_scheme": {
+          "rademacher": 2,
+          "walsh": 1
+        },
+        "inner_method": {
+          "bicgstab": 3,
+          "cgs": 4,
+          "gmres": 2,
+          "lgmres": 1,
+          "minres": 5,
+          "tfqmr": 6
+        },
+        "inner_orthogonalization": {
+          "once": 1,
+          "selective": 2,
+          "twice": 3
+        },
+        "jacobian_diff_scheme": {
+          "2-point": 1,
+          "3-point": 2
+        },
+        "jacobian_step_mode": {
+          "adaptive": 2,
+          "componentwise": 3,
+          "global": 1
+        },
+        "line_search": {
+          "armijo": 1,
+          "cheng": 5,
+          "cruz": 4,
+          "none": 3,
+          "wolfe": 2
+        },
+        "method": {
+          " ": 0,
+          "anderson": 5,
+          "broyden1": 3,
+          "broyden2": 4,
+          "df-sane": 9,
+          "diagbroyden": 7,
+          "excitingmixing": 8,
+          "hybr": 1,
+          "krylov": 10,
+          "linearmixing": 6,
+          "lm": 2
+        },
+        "reduction_method": {
+          "restart": 1,
+          "simple": 2,
+          "svd": 3
+        }
+      },
+      "conditional_dimension_maxima": [
+        {
+          "maxima": {
+            "n": 46340
+          },
+          "when": {
+            "has_method": [
+              0
+            ]
+          }
+        },
+        {
+          "maxima": {
+            "n": 46340
+          },
+          "when": {
+            "has_method": [
+              1
+            ],
+            "method": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "dimension_order": [
+        "n",
+        "n_band",
+        "n_diag",
+        "n_inner_m_diag",
+        "n_inner_m_diag_rank_one_right",
+        "n_inner_m_diag_rank_two_right_1",
+        "n_inner_m_diag_rank_two_right_2",
+        "n_inner_m_diag_rank_two_symmetric_base",
+        "n_inner_m_diag_rank_two_nonsymmetric_base"
+      ],
+      "dimensions": {
+        "n": 0,
+        "n_band": 0,
+        "n_diag": 0,
+        "n_inner_m_diag": 0,
+        "n_inner_m_diag_rank_one_right": 0,
+        "n_inner_m_diag_rank_two_nonsymmetric_base": 0,
+        "n_inner_m_diag_rank_two_right_1": 0,
+        "n_inner_m_diag_rank_two_right_2": 0,
+        "n_inner_m_diag_rank_two_symmetric_base": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "inner_check_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_sketch": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_stream": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_measured_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_timed_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_wall_clock": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_restart_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_tfqmr_right_preconditioned": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_verify_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_candidate_image_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_fifo_prune_fast": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_basis_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_prune_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_reuse": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "jac",
+        "tol_norm",
+        "inner_m",
+        "inner_m_update",
+        "inner_solver",
+        "jacobian_product",
+        "jacobian_transpose_product",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_arrays": {
+        "band": "has_band",
+        "diag": "has_diag",
+        "inner_m_diag": "has_inner_m_diag",
+        "inner_m_diag_rank_one_right": "has_inner_m_diag_rank_one_right",
+        "inner_m_diag_rank_two_nonsymmetric_base": "has_inner_m_diag_rank_two_nonsymmetric_base",
+        "inner_m_diag_rank_two_right": "has_inner_m_diag_rank_two_right",
+        "inner_m_diag_rank_two_symmetric_base": "has_inner_m_diag_rank_two_symmetric_base"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "alphamax": "has_alphamax",
+        "anderson_m": "has_anderson_m",
+        "eps": "has_eps",
+        "factor": "has_factor",
+        "fatol": "has_fatol",
+        "ftol": "has_ftol",
+        "gtol": "has_gtol",
+        "inner_check_residual": "has_inner_check_residual",
+        "inner_m_diag_auto": "has_inner_m_diag_auto",
+        "inner_m_diag_floor": "has_inner_m_diag_floor",
+        "inner_m_diag_probe_max": "has_inner_m_diag_probe_max",
+        "inner_m_diag_probe_scheme": "has_inner_m_diag_probe_scheme",
+        "inner_m_diag_probe_seed": "has_inner_m_diag_probe_seed",
+        "inner_m_diag_probes": "has_inner_m_diag_probes",
+        "inner_m_diag_rank_one": "has_inner_m_diag_rank_one",
+        "inner_m_diag_rank_one_discover": "has_inner_m_diag_rank_one_discover",
+        "inner_m_diag_rank_two": "has_inner_m_diag_rank_two",
+        "inner_m_diag_rank_two_discover": "has_inner_m_diag_rank_two_discover",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "inner_m_diag_rank_two_sketch": "has_inner_m_diag_rank_two_sketch",
+        "inner_m_diag_rank_two_stream": "has_inner_m_diag_rank_two_stream",
+        "inner_m_diag_update_adaptive": "has_inner_m_diag_update_adaptive",
+        "inner_m_diag_update_interval": "has_inner_m_diag_update_interval",
+        "inner_m_diag_update_measured_cost": "has_inner_m_diag_update_measured_cost",
+        "inner_m_diag_update_rebuild_cost": "has_inner_m_diag_update_rebuild_cost",
+        "inner_m_diag_update_stall_ratio": "has_inner_m_diag_update_stall_ratio",
+        "inner_m_diag_update_timed_cost": "has_inner_m_diag_update_timed_cost",
+        "inner_m_diag_update_timed_min_seconds": "has_inner_m_diag_update_timed_min_seconds",
+        "inner_m_diag_update_transpose_cost": "has_inner_m_diag_update_transpose_cost",
+        "inner_m_diag_update_wall_clock": "has_inner_m_diag_update_wall_clock",
+        "inner_m_diag_update_work_growth": "has_inner_m_diag_update_work_growth",
+        "inner_m_diag_verify_rtol": "has_inner_m_diag_verify_rtol",
+        "inner_m_diag_verify_samples": "has_inner_m_diag_verify_samples",
+        "inner_maxiter": "has_inner_maxiter",
+        "inner_method": "has_inner_method",
+        "inner_orthogonalization": "has_inner_orthogonalization",
+        "inner_restart": "has_inner_restart",
+        "inner_restart_adaptive": "has_inner_restart_adaptive",
+        "inner_restart_max": "has_inner_restart_max",
+        "inner_tfqmr_right_preconditioned": "has_inner_tfqmr_right_preconditioned",
+        "inner_verify_residual": "has_inner_verify_residual",
+        "jacobian_diff_scheme": "has_jacobian_diff_scheme",
+        "jacobian_step_mode": "has_jacobian_step_mode",
+        "line_search": "has_line_search",
+        "m": "has_m",
+        "max_rank": "has_max_rank",
+        "maxfev": "has_maxfev",
+        "maxiter": "has_maxiter",
+        "method": "has_method",
+        "nit": "has_nit",
+        "outer_candidate_cache_max_mib": "has_outer_candidate_cache_max_mib",
+        "outer_candidate_image_reuse": "has_outer_candidate_image_reuse",
+        "outer_fifo_prune_fast": "has_outer_fifo_prune_fast",
+        "outer_image_basis_reuse": "has_outer_image_basis_reuse",
+        "outer_image_prune_auto": "has_outer_image_prune_auto",
+        "outer_image_prune_tol": "has_outer_image_prune_tol",
+        "outer_image_reuse": "has_outer_image_reuse",
+        "outer_k": "has_outer_k",
+        "outer_prune_tol": "has_outer_prune_tol",
+        "rdiff": "has_rdiff",
+        "reduction_method": "has_reduction_method",
+        "sane_m": "has_sane_m",
+        "sigma_0": "has_sigma_0",
+        "sigma_eps": "has_sigma_eps",
+        "tol": "has_tol",
+        "w0": "has_w0",
+        "xatol": "has_xatol",
+        "xtol": "has_xtol"
+      },
+      "procedure": "root",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_band": {
+            "argument": "band",
+            "axis": 1
+          },
+          "n_diag": {
+            "argument": "diag",
+            "axis": 1
+          },
+          "n_inner_m_diag": {
+            "argument": "inner_m_diag",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_one_right": {
+            "argument": "inner_m_diag_rank_one_right",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_two_nonsymmetric_base": {
+            "argument": "inner_m_diag_rank_two_nonsymmetric_base",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_two_right_1": {
+            "argument": "inner_m_diag_rank_two_right",
+            "axis": 1
+          },
+          "n_inner_m_diag_rank_two_right_2": {
+            "argument": "inner_m_diag_rank_two_right",
+            "axis": 2
+          },
+          "n_inner_m_diag_rank_two_symmetric_base": {
+            "argument": "inner_m_diag_rank_two_symmetric_base",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "n_band": 0,
+          "n_diag": 0,
+          "n_inner_m_diag": 0,
+          "n_inner_m_diag_rank_one_right": 0,
+          "n_inner_m_diag_rank_two_nonsymmetric_base": 0,
+          "n_inner_m_diag_rank_two_right_1": 0,
+          "n_inner_m_diag_rank_two_right_2": 0,
+          "n_inner_m_diag_rank_two_symmetric_base": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "band": [
+          "n_band"
+        ],
+        "diag": [
+          "n_diag"
+        ],
+        "inner_m_diag": [
+          "n_inner_m_diag"
+        ],
+        "inner_m_diag_rank_one_right": [
+          "n_inner_m_diag_rank_one_right"
+        ],
+        "inner_m_diag_rank_two_nonsymmetric_base": [
+          "n_inner_m_diag_rank_two_nonsymmetric_base"
+        ],
+        "inner_m_diag_rank_two_right": [
+          "n_inner_m_diag_rank_two_right_1",
+          "n_inner_m_diag_rank_two_right_2"
+        ],
+        "inner_m_diag_rank_two_symmetric_base": [
+          "n_inner_m_diag_rank_two_symmetric_base"
+        ],
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_root_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/vector_root_dispatch_bridge.f90",
+  "source_sha256": "ddc783cbf0f6a77dd7e1568a56247c65592d133fbc46799fa37c76d3d9c3e144"
+}

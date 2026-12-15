@@ -1,0 +1,1310 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/vector_root_dispatch_bridge.f90",
+  "module": "scifort_vector_root_dispatch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_vector_root_dispatch",
+  "header_guard": "SCIFORT_GENERATED_VECTOR_ROOT_DISPATCH_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "root": {
+      "symbol": "scifort_vector_roots_root_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "n_band",
+          "minimum": 0
+        },
+        {
+          "name": "n_diag",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_one_right",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_right_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_right_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_symmetric_base",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_nonsymmetric_base",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ],
+        "band": [
+          "n_band"
+        ],
+        "diag": [
+          "n_diag"
+        ],
+        "inner_m_diag": [
+          "n_inner_m_diag"
+        ],
+        "inner_m_diag_rank_one_right": [
+          "n_inner_m_diag_rank_one_right"
+        ],
+        "inner_m_diag_rank_two_right": [
+          "n_inner_m_diag_rank_two_right_1",
+          "n_inner_m_diag_rank_two_right_2"
+        ],
+        "inner_m_diag_rank_two_symmetric_base": [
+          "n_inner_m_diag_rank_two_symmetric_base"
+        ],
+        "inner_m_diag_rank_two_nonsymmetric_base": [
+          "n_inner_m_diag_rank_two_nonsymmetric_base"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native root with every original option and callback.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "method": "hybr or lm; default hybr",
+        "jac": "analytic Jacobian callback",
+        "m": "residual count for lm; default size(x0)",
+        "tol": "generic SciPy root tolerance",
+        "xtol": "relative parameter tolerance",
+        "ftol": "lm relative objective tolerance",
+        "gtol": "lm orthogonality tolerance",
+        "maxfev": "hybr function-evaluation cap",
+        "maxiter": "lm function-evaluation cap",
+        "band": "hybr [subdiagonals, superdiagonals] when used",
+        "eps": "finite-difference step control",
+        "factor": "initial trust-region scale, (0.1,100)",
+        "diag": "positive variable scaling factors when used",
+        "nit": "exact inexact-Newton iteration count",
+        "fatol": "absolute inexact-Newton residual tolerance",
+        "xatol": "absolute inexact-Newton step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial inexact-Newton Jacobian scaling",
+        "anderson_m": "Anderson retained history, default 5",
+        "w0": "Anderson regularization, default 0.01",
+        "alphamax": "exciting-mixing maximum scale",
+        "sane_m": "DF-SANE nonmonotone window, default 10",
+        "sigma_eps": "DF-SANE spectral safeguard",
+        "sigma_0": "DF-SANE initial spectral coefficient",
+        "rdiff": "Krylov numerical-Jacobian step scale",
+        "inner_method": "lgmres, gmres, bicgstab, cgs, minres, or tfqmr",
+        "inner_maxiter": "Krylov inner dimension, default 20",
+        "outer_k": "retained LGMRES vectors, default 10",
+        "reduction_method": "Broyden rank reduction",
+        "max_rank": "Broyden maximum inverse rank",
+        "tol_norm": "custom stopping norm",
+        "inner_m": "Krylov inverse-Jacobian action",
+        "inner_m_update": "accepted-step update",
+        "inner_solver": "custom Krylov linear solve",
+        "inner_verify_residual": "verify original TFQMR residual",
+        "inner_tfqmr_right_preconditioned": "use consistent right TFQMR",
+        "jacobian_diff_scheme": "Krylov 2-point or 3-point",
+        "jacobian_step_mode": "global (default), adaptive, or componentwise",
+        "jacobian_product": "direct J(x)*vec callback",
+        "inner_check_residual": "require true linear residual before accepting a step",
+        "inner_orthogonalization": "once (default), selective, or twice",
+        "outer_prune_tol": "opt-in retained LGMRES dependence threshold",
+        "outer_image_prune_tol": "current-Jacobian LGMRES dependence",
+        "outer_image_prune_auto": "automatically infer image-space dependence cutoff",
+        "outer_image_reuse": "reuse current-Jacobian pruning images in Arnoldi",
+        "outer_candidate_image_reuse": "reconstruct candidate Jv from Arnoldi images",
+        "outer_fifo_prune_fast": "use QR downdates for full solution-pruning history",
+        "outer_image_basis_reuse": "reuse current-Jacobian image basis",
+        "outer_candidate_cache_max_mib": "max raw Jv cache MiB; zero unlimited",
+        "inner_restart": "GMRES/LGMRES restart subspace dimension",
+        "inner_restart_adaptive": "grow LGMRES restart width on stagnation",
+        "inner_restart_max": "maximum adaptive LGMRES restart width",
+        "inner_m_diag": "diagonal inverse-Jacobian preconditioner",
+        "inner_m_diag_auto": "automatically estimate a diagonal inverse Jacobian",
+        "inner_m_diag_update_interval": "accepted steps between refreshes; zero initial only",
+        "inner_m_diag_floor": "relative floor for tiny estimated diagonal entries",
+        "inner_m_diag_probes": "zero exact; positive Walsh probe count",
+        "inner_m_diag_probe_scheme": "walsh (default) or rademacher",
+        "inner_m_diag_probe_seed": "reproducible Rademacher seed",
+        "inner_m_diag_verify_samples": "diagonal spot checks; fall back if biased",
+        "inner_m_diag_verify_rtol": "relative spot-check discrepancy limit",
+        "inner_m_diag_probe_max": "progressive Rademacher probe budget",
+        "inner_m_diag_rank_one": "opt-in checked D + u*1^T inverse",
+        "inner_m_diag_rank_one_right": "fixed right coupling weights",
+        "inner_m_diag_rank_two": "checked rank-two Woodbury inverse",
+        "inner_m_diag_rank_two_right": "known right factors",
+        "inner_m_diag_rank_two_sketch": "opt-in 3-probe diagonal estimate",
+        "inner_m_diag_rank_one_discover": "learn unknown right weights",
+        "inner_m_diag_rank_two_discover": "learn unknown rank-two factors",
+        "inner_m_diag_rank_two_stream": "O(n)-memory discovery",
+        "inner_m_diag_rank_two_symmetric_base": "known diagonal D in symmetric J=D+L",
+        "inner_m_diag_rank_two_nonsymmetric_base": "known D for nonsymmetric rank-two L",
+        "jacobian_transpose_product": "analytic J(x)^T*v",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "check two adjoint directions",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "J^T*v cost / Jv cost (> 0)",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": "D(x) callback",
+        "inner_m_diag_update_adaptive": "refresh early on weak residual reduction",
+        "inner_m_diag_update_stall_ratio": "poor-step ratio threshold in (0,1]",
+        "inner_m_diag_update_work_growth": "inner preconditioner work growth factor",
+        "inner_m_diag_update_rebuild_cost": "rebuild cost in inner actions",
+        "inner_m_diag_update_measured_cost": "count actual setup products",
+        "inner_m_diag_update_transpose_cost": "J^T*v weight relative to Jv",
+        "inner_m_diag_update_timed_cost": "time setup and inner solve",
+        "inner_m_diag_update_timed_min_seconds": "minimum reliable timing interval",
+        "inner_m_diag_update_wall_clock": "use wall seconds for timed refresh",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "jac_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "inner_m_context": "borrowed synchronous callback context",
+        "inner_m_update_context": "borrowed synchronous callback context",
+        "inner_solver_context": "borrowed synchronous callback context",
+        "jacobian_product_context": "borrowed synchronous callback context",
+        "jacobian_transpose_product_context": "borrowed synchronous callback context",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun_context": "borrowed synchronous callback context",
+        "has_method": "zero omits method; one passes its supplied value",
+        "has_m": "zero omits m; one passes its supplied value",
+        "has_tol": "zero omits tol; one passes its supplied value",
+        "has_xtol": "zero omits xtol; one passes its supplied value",
+        "has_ftol": "zero omits ftol; one passes its supplied value",
+        "has_gtol": "zero omits gtol; one passes its supplied value",
+        "has_maxfev": "zero omits maxfev; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_eps": "zero omits eps; one passes its supplied value",
+        "has_factor": "zero omits factor; one passes its supplied value",
+        "has_nit": "zero omits nit; one passes its supplied value",
+        "has_fatol": "zero omits fatol; one passes its supplied value",
+        "has_xatol": "zero omits xatol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_alpha": "zero omits alpha; one passes its supplied value",
+        "has_anderson_m": "zero omits anderson_m; one passes its supplied value",
+        "has_w0": "zero omits w0; one passes its supplied value",
+        "has_alphamax": "zero omits alphamax; one passes its supplied value",
+        "has_sane_m": "zero omits sane_m; one passes its supplied value",
+        "has_sigma_eps": "zero omits sigma_eps; one passes its supplied value",
+        "has_sigma_0": "zero omits sigma_0; one passes its supplied value",
+        "has_rdiff": "zero omits rdiff; one passes its supplied value",
+        "has_inner_method": "zero omits inner_method; one passes its supplied value",
+        "has_inner_maxiter": "zero omits inner_maxiter; one passes its supplied value",
+        "has_outer_k": "zero omits outer_k; one passes its supplied value",
+        "has_reduction_method": "zero omits reduction_method; one passes its supplied value",
+        "has_max_rank": "zero omits max_rank; one passes its supplied value",
+        "has_inner_verify_residual": "zero omits inner_verify_residual; one passes its supplied value",
+        "has_inner_tfqmr_right_preconditioned": "zero omits inner_tfqmr_right_preconditioned; one passes its supplied value",
+        "has_jacobian_diff_scheme": "zero omits jacobian_diff_scheme; one passes its supplied value",
+        "has_jacobian_step_mode": "zero omits jacobian_step_mode; one passes its supplied value",
+        "has_inner_check_residual": "zero omits inner_check_residual; one passes its supplied value",
+        "has_inner_orthogonalization": "zero omits inner_orthogonalization; one passes its supplied value",
+        "has_outer_prune_tol": "zero omits outer_prune_tol; one passes its supplied value",
+        "has_outer_image_prune_tol": "zero omits outer_image_prune_tol; one passes its supplied value",
+        "has_outer_image_prune_auto": "zero omits outer_image_prune_auto; one passes its supplied value",
+        "has_outer_image_reuse": "zero omits outer_image_reuse; one passes its supplied value",
+        "has_outer_candidate_image_reuse": "zero omits outer_candidate_image_reuse; one passes its supplied value",
+        "has_outer_fifo_prune_fast": "zero omits outer_fifo_prune_fast; one passes its supplied value",
+        "has_outer_image_basis_reuse": "zero omits outer_image_basis_reuse; one passes its supplied value",
+        "has_outer_candidate_cache_max_mib": "zero omits outer_candidate_cache_max_mib; one passes its supplied value",
+        "has_inner_restart": "zero omits inner_restart; one passes its supplied value",
+        "has_inner_restart_adaptive": "zero omits inner_restart_adaptive; one passes its supplied value",
+        "has_inner_restart_max": "zero omits inner_restart_max; one passes its supplied value",
+        "has_inner_m_diag_auto": "zero omits inner_m_diag_auto; one passes its supplied value",
+        "has_inner_m_diag_update_interval": "zero omits inner_m_diag_update_interval; one passes its supplied value",
+        "has_inner_m_diag_floor": "zero omits inner_m_diag_floor; one passes its supplied value",
+        "has_inner_m_diag_probes": "zero omits inner_m_diag_probes; one passes its supplied value",
+        "has_inner_m_diag_probe_scheme": "zero omits inner_m_diag_probe_scheme; one passes its supplied value",
+        "has_inner_m_diag_probe_seed": "zero omits inner_m_diag_probe_seed; one passes its supplied value",
+        "has_inner_m_diag_verify_samples": "zero omits inner_m_diag_verify_samples; one passes its supplied value",
+        "has_inner_m_diag_verify_rtol": "zero omits inner_m_diag_verify_rtol; one passes its supplied value",
+        "has_inner_m_diag_probe_max": "zero omits inner_m_diag_probe_max; one passes its supplied value",
+        "has_inner_m_diag_rank_one": "zero omits inner_m_diag_rank_one; one passes its supplied value",
+        "has_inner_m_diag_rank_two": "zero omits inner_m_diag_rank_two; one passes its supplied value",
+        "has_inner_m_diag_rank_two_sketch": "zero omits inner_m_diag_rank_two_sketch; one passes its supplied value",
+        "has_inner_m_diag_rank_one_discover": "zero omits inner_m_diag_rank_one_discover; one passes its supplied value",
+        "has_inner_m_diag_rank_two_discover": "zero omits inner_m_diag_rank_two_discover; one passes its supplied value",
+        "has_inner_m_diag_rank_two_stream": "zero omits inner_m_diag_rank_two_stream; one passes its supplied value",
+        "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose": "zero omits inner_m_diag_rank_two_nonsymmetric_verify_transpose; one passes its supplied value",
+        "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "zero omits inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost; one passes its supplied value",
+        "has_inner_m_diag_update_adaptive": "zero omits inner_m_diag_update_adaptive; one passes its supplied value",
+        "has_inner_m_diag_update_stall_ratio": "zero omits inner_m_diag_update_stall_ratio; one passes its supplied value",
+        "has_inner_m_diag_update_work_growth": "zero omits inner_m_diag_update_work_growth; one passes its supplied value",
+        "has_inner_m_diag_update_rebuild_cost": "zero omits inner_m_diag_update_rebuild_cost; one passes its supplied value",
+        "has_inner_m_diag_update_measured_cost": "zero omits inner_m_diag_update_measured_cost; one passes its supplied value",
+        "has_inner_m_diag_update_transpose_cost": "zero omits inner_m_diag_update_transpose_cost; one passes its supplied value",
+        "has_inner_m_diag_update_timed_cost": "zero omits inner_m_diag_update_timed_cost; one passes its supplied value",
+        "has_inner_m_diag_update_timed_min_seconds": "zero omits inner_m_diag_update_timed_min_seconds; one passes its supplied value",
+        "has_inner_m_diag_update_wall_clock": "zero omits inner_m_diag_update_wall_clock; one passes its supplied value",
+        "has_band": "zero omits band; one passes its supplied value",
+        "has_diag": "zero omits diag; one passes its supplied value",
+        "has_inner_m_diag": "zero omits inner_m_diag; one passes its supplied value",
+        "has_inner_m_diag_rank_one_right": "zero omits inner_m_diag_rank_one_right; one passes its supplied value",
+        "has_inner_m_diag_rank_two_right": "zero omits inner_m_diag_rank_two_right; one passes its supplied value",
+        "has_inner_m_diag_rank_two_symmetric_base": "zero omits inner_m_diag_rank_two_symmetric_base; one passes its supplied value",
+        "has_inner_m_diag_rank_two_nonsymmetric_base": "zero omits inner_m_diag_rank_two_nonsymmetric_base; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jac": {
+          "interface": "fb_arrays_multir1nr2t_status",
+          "signature": "arrays_to_arrays",
+          "context": "jac_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ]
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "inner_m": {
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "inner_m_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "inner_m_update": {
+          "interface": "fb_arrays_multir1nr1n_status",
+          "signature": "arrays_to_arrays",
+          "context": "inner_m_update_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            }
+          ]
+        },
+        "inner_solver": {
+          "interface": "fb_two_operator_solver_status",
+          "signature": "two_operators_and_vector_to_vector",
+          "context": "inner_solver_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jacobian_product": {
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "jacobian_product_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jacobian_transpose_product": {
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "jacobian_transpose_product_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": {
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "inner_m_diag_rank_two_nonsymmetric_base_fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "jac",
+        "tol_norm",
+        "inner_m",
+        "inner_m_update",
+        "inner_solver",
+        "jacobian_product",
+        "jacobian_transpose_product",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun"
+      ],
+      "optional_scalars": {
+        "method": "has_method",
+        "m": "has_m",
+        "tol": "has_tol",
+        "xtol": "has_xtol",
+        "ftol": "has_ftol",
+        "gtol": "has_gtol",
+        "maxfev": "has_maxfev",
+        "maxiter": "has_maxiter",
+        "eps": "has_eps",
+        "factor": "has_factor",
+        "nit": "has_nit",
+        "fatol": "has_fatol",
+        "xatol": "has_xatol",
+        "line_search": "has_line_search",
+        "alpha": "has_alpha",
+        "anderson_m": "has_anderson_m",
+        "w0": "has_w0",
+        "alphamax": "has_alphamax",
+        "sane_m": "has_sane_m",
+        "sigma_eps": "has_sigma_eps",
+        "sigma_0": "has_sigma_0",
+        "rdiff": "has_rdiff",
+        "inner_method": "has_inner_method",
+        "inner_maxiter": "has_inner_maxiter",
+        "outer_k": "has_outer_k",
+        "reduction_method": "has_reduction_method",
+        "max_rank": "has_max_rank",
+        "inner_verify_residual": "has_inner_verify_residual",
+        "inner_tfqmr_right_preconditioned": "has_inner_tfqmr_right_preconditioned",
+        "jacobian_diff_scheme": "has_jacobian_diff_scheme",
+        "jacobian_step_mode": "has_jacobian_step_mode",
+        "inner_check_residual": "has_inner_check_residual",
+        "inner_orthogonalization": "has_inner_orthogonalization",
+        "outer_prune_tol": "has_outer_prune_tol",
+        "outer_image_prune_tol": "has_outer_image_prune_tol",
+        "outer_image_prune_auto": "has_outer_image_prune_auto",
+        "outer_image_reuse": "has_outer_image_reuse",
+        "outer_candidate_image_reuse": "has_outer_candidate_image_reuse",
+        "outer_fifo_prune_fast": "has_outer_fifo_prune_fast",
+        "outer_image_basis_reuse": "has_outer_image_basis_reuse",
+        "outer_candidate_cache_max_mib": "has_outer_candidate_cache_max_mib",
+        "inner_restart": "has_inner_restart",
+        "inner_restart_adaptive": "has_inner_restart_adaptive",
+        "inner_restart_max": "has_inner_restart_max",
+        "inner_m_diag_auto": "has_inner_m_diag_auto",
+        "inner_m_diag_update_interval": "has_inner_m_diag_update_interval",
+        "inner_m_diag_floor": "has_inner_m_diag_floor",
+        "inner_m_diag_probes": "has_inner_m_diag_probes",
+        "inner_m_diag_probe_scheme": "has_inner_m_diag_probe_scheme",
+        "inner_m_diag_probe_seed": "has_inner_m_diag_probe_seed",
+        "inner_m_diag_verify_samples": "has_inner_m_diag_verify_samples",
+        "inner_m_diag_verify_rtol": "has_inner_m_diag_verify_rtol",
+        "inner_m_diag_probe_max": "has_inner_m_diag_probe_max",
+        "inner_m_diag_rank_one": "has_inner_m_diag_rank_one",
+        "inner_m_diag_rank_two": "has_inner_m_diag_rank_two",
+        "inner_m_diag_rank_two_sketch": "has_inner_m_diag_rank_two_sketch",
+        "inner_m_diag_rank_one_discover": "has_inner_m_diag_rank_one_discover",
+        "inner_m_diag_rank_two_discover": "has_inner_m_diag_rank_two_discover",
+        "inner_m_diag_rank_two_stream": "has_inner_m_diag_rank_two_stream",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_update_adaptive": "has_inner_m_diag_update_adaptive",
+        "inner_m_diag_update_stall_ratio": "has_inner_m_diag_update_stall_ratio",
+        "inner_m_diag_update_work_growth": "has_inner_m_diag_update_work_growth",
+        "inner_m_diag_update_rebuild_cost": "has_inner_m_diag_update_rebuild_cost",
+        "inner_m_diag_update_measured_cost": "has_inner_m_diag_update_measured_cost",
+        "inner_m_diag_update_transpose_cost": "has_inner_m_diag_update_transpose_cost",
+        "inner_m_diag_update_timed_cost": "has_inner_m_diag_update_timed_cost",
+        "inner_m_diag_update_timed_min_seconds": "has_inner_m_diag_update_timed_min_seconds",
+        "inner_m_diag_update_wall_clock": "has_inner_m_diag_update_wall_clock"
+      },
+      "optional_arrays": {
+        "band": "has_band",
+        "diag": "has_diag",
+        "inner_m_diag": "has_inner_m_diag",
+        "inner_m_diag_rank_one_right": "has_inner_m_diag_rank_one_right",
+        "inner_m_diag_rank_two_right": "has_inner_m_diag_rank_two_right",
+        "inner_m_diag_rank_two_symmetric_base": "has_inner_m_diag_rank_two_symmetric_base",
+        "inner_m_diag_rank_two_nonsymmetric_base": "has_inner_m_diag_rank_two_nonsymmetric_base"
+      },
+      "logical_inputs": {
+        "inner_verify_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_tfqmr_right_preconditioned": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_check_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_prune_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_candidate_image_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_fifo_prune_fast": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_basis_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_restart_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_sketch": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_stream": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_measured_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_timed_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_wall_clock": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          " ": 0,
+          "hybr": 1,
+          "lm": 2,
+          "broyden1": 3,
+          "broyden2": 4,
+          "anderson": 5,
+          "linearmixing": 6,
+          "diagbroyden": 7,
+          "excitingmixing": 8,
+          "df-sane": 9,
+          "krylov": 10
+        },
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3,
+          "cruz": 4,
+          "cheng": 5
+        },
+        "inner_method": {
+          "lgmres": 1,
+          "gmres": 2,
+          "bicgstab": 3,
+          "cgs": 4,
+          "minres": 5,
+          "tfqmr": 6
+        },
+        "reduction_method": {
+          "restart": 1,
+          "simple": 2,
+          "svd": 3
+        },
+        "jacobian_diff_scheme": {
+          "2-point": 1,
+          "3-point": 2
+        },
+        "jacobian_step_mode": {
+          "global": 1,
+          "adaptive": 2,
+          "componentwise": 3
+        },
+        "inner_orthogonalization": {
+          "once": 1,
+          "selective": 2,
+          "twice": 3
+        },
+        "inner_m_diag_probe_scheme": {
+          "walsh": 1,
+          "rademacher": 2
+        }
+      },
+      "conditional_dimension_maxima": [
+        {
+          "when": {
+            "has_method": [
+              0
+            ]
+          },
+          "maxima": {
+            "n": 46340
+          }
+        },
+        {
+          "when": {
+            "has_method": [
+              1
+            ],
+            "method": [
+              0,
+              1
+            ]
+          },
+          "maxima": {
+            "n": 46340
+          }
+        }
+      ]
+    },
+    "newton_krylov": {
+      "symbol": "scifort_vector_roots_newton_krylov_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_one_right",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_right_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_right_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_symmetric_base",
+          "minimum": 0
+        },
+        {
+          "name": "n_inner_m_diag_rank_two_nonsymmetric_base",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ],
+        "inner_m_diag": [
+          "n_inner_m_diag"
+        ],
+        "inner_m_diag_rank_one_right": [
+          "n_inner_m_diag_rank_one_right"
+        ],
+        "inner_m_diag_rank_two_right": [
+          "n_inner_m_diag_rank_two_right_1",
+          "n_inner_m_diag_rank_two_right_2"
+        ],
+        "inner_m_diag_rank_two_symmetric_base": [
+          "n_inner_m_diag_rank_two_symmetric_base"
+        ],
+        "inner_m_diag_rank_two_nonsymmetric_base": [
+          "n_inner_m_diag_rank_two_nonsymmetric_base"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native newton_krylov with every original option and callback.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of nonlinear iterations",
+        "rdiff": "numerical-Jacobian relative step",
+        "inner_method": "lgmres, gmres, bicgstab, cgs, minres, or tfqmr",
+        "inner_maxiter": "inner Krylov dimension",
+        "outer_k": "retained LGMRES augmentation vectors",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "tol_norm": "custom stopping norm",
+        "inner_m": "Krylov preconditioner",
+        "inner_m_update": "accepted-step update",
+        "inner_solver": "custom inner linear solver",
+        "inner_verify_residual": "verify original TFQMR residual",
+        "inner_tfqmr_right_preconditioned": "use consistent right TFQMR",
+        "jacobian_diff_scheme": "Krylov 2-point or 3-point",
+        "jacobian_step_mode": "global (default), adaptive, or componentwise",
+        "jacobian_product": "direct J(x)*vec callback",
+        "inner_check_residual": "require true linear residual before accepting a step",
+        "inner_orthogonalization": "once (default), selective, or twice",
+        "outer_prune_tol": "opt-in retained LGMRES dependence threshold",
+        "outer_image_prune_tol": "current-Jacobian LGMRES dependence",
+        "outer_image_prune_auto": "automatically infer image-space dependence cutoff",
+        "outer_image_reuse": "reuse current-Jacobian pruning images in Arnoldi",
+        "outer_candidate_image_reuse": "reconstruct candidate Jv from Arnoldi images",
+        "outer_fifo_prune_fast": "use QR downdates for full solution-pruning history",
+        "outer_image_basis_reuse": "reuse current-Jacobian image basis",
+        "outer_candidate_cache_max_mib": "max raw Jv cache MiB; zero unlimited",
+        "inner_restart": "GMRES/LGMRES restart subspace dimension",
+        "inner_restart_adaptive": "grow LGMRES restart width on stagnation",
+        "inner_restart_max": "maximum adaptive LGMRES restart width",
+        "inner_m_diag": "diagonal inverse-Jacobian preconditioner",
+        "inner_m_diag_auto": "automatically estimate a diagonal inverse Jacobian",
+        "inner_m_diag_update_interval": "accepted steps between refreshes; zero initial only",
+        "inner_m_diag_floor": "relative floor for tiny estimated diagonal entries",
+        "inner_m_diag_probes": "zero exact; positive Walsh probe count",
+        "inner_m_diag_probe_scheme": "walsh (default) or rademacher",
+        "inner_m_diag_probe_seed": "reproducible Rademacher seed",
+        "inner_m_diag_verify_samples": "diagonal spot checks; fall back if biased",
+        "inner_m_diag_verify_rtol": "relative spot-check discrepancy limit",
+        "inner_m_diag_probe_max": "progressive Rademacher probe budget",
+        "inner_m_diag_rank_one": "opt-in checked D + u*1^T inverse",
+        "inner_m_diag_rank_one_right": "fixed right coupling weights",
+        "inner_m_diag_rank_two": "checked rank-two Woodbury inverse",
+        "inner_m_diag_rank_two_right": "known right factors",
+        "inner_m_diag_rank_two_sketch": "opt-in 3-probe diagonal estimate",
+        "inner_m_diag_rank_one_discover": "learn unknown right weights",
+        "inner_m_diag_rank_two_discover": "learn unknown rank-two factors",
+        "inner_m_diag_rank_two_stream": "O(n)-memory discovery",
+        "inner_m_diag_rank_two_symmetric_base": "known diagonal D in symmetric J=D+L",
+        "inner_m_diag_rank_two_nonsymmetric_base": "known D for nonsymmetric rank-two L",
+        "jacobian_transpose_product": "analytic J(x)^T*v",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "check two adjoint directions",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "J^T*v cost / Jv cost (> 0)",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": "D(x) callback",
+        "inner_m_diag_update_adaptive": "refresh early on weak residual reduction",
+        "inner_m_diag_update_stall_ratio": "poor-step ratio threshold in (0,1]",
+        "inner_m_diag_update_work_growth": "inner preconditioner work growth factor",
+        "inner_m_diag_update_rebuild_cost": "rebuild cost in inner actions",
+        "inner_m_diag_update_measured_cost": "count actual setup products",
+        "inner_m_diag_update_transpose_cost": "J^T*v weight relative to Jv",
+        "inner_m_diag_update_timed_cost": "time setup and inner solve",
+        "inner_m_diag_update_timed_min_seconds": "minimum reliable timing interval",
+        "inner_m_diag_update_wall_clock": "use wall seconds for timed refresh",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "inner_m_context": "borrowed synchronous callback context",
+        "inner_m_update_context": "borrowed synchronous callback context",
+        "inner_solver_context": "borrowed synchronous callback context",
+        "jacobian_product_context": "borrowed synchronous callback context",
+        "jacobian_transpose_product_context": "borrowed synchronous callback context",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun_context": "borrowed synchronous callback context",
+        "has_iter": "zero omits iter; one passes its supplied value",
+        "has_rdiff": "zero omits rdiff; one passes its supplied value",
+        "has_inner_method": "zero omits inner_method; one passes its supplied value",
+        "has_inner_maxiter": "zero omits inner_maxiter; one passes its supplied value",
+        "has_outer_k": "zero omits outer_k; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_f_tol": "zero omits f_tol; one passes its supplied value",
+        "has_f_rtol": "zero omits f_rtol; one passes its supplied value",
+        "has_x_tol": "zero omits x_tol; one passes its supplied value",
+        "has_x_rtol": "zero omits x_rtol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_inner_verify_residual": "zero omits inner_verify_residual; one passes its supplied value",
+        "has_inner_tfqmr_right_preconditioned": "zero omits inner_tfqmr_right_preconditioned; one passes its supplied value",
+        "has_jacobian_diff_scheme": "zero omits jacobian_diff_scheme; one passes its supplied value",
+        "has_jacobian_step_mode": "zero omits jacobian_step_mode; one passes its supplied value",
+        "has_inner_check_residual": "zero omits inner_check_residual; one passes its supplied value",
+        "has_inner_orthogonalization": "zero omits inner_orthogonalization; one passes its supplied value",
+        "has_outer_prune_tol": "zero omits outer_prune_tol; one passes its supplied value",
+        "has_outer_image_prune_tol": "zero omits outer_image_prune_tol; one passes its supplied value",
+        "has_outer_image_prune_auto": "zero omits outer_image_prune_auto; one passes its supplied value",
+        "has_outer_image_reuse": "zero omits outer_image_reuse; one passes its supplied value",
+        "has_outer_candidate_image_reuse": "zero omits outer_candidate_image_reuse; one passes its supplied value",
+        "has_outer_fifo_prune_fast": "zero omits outer_fifo_prune_fast; one passes its supplied value",
+        "has_outer_image_basis_reuse": "zero omits outer_image_basis_reuse; one passes its supplied value",
+        "has_outer_candidate_cache_max_mib": "zero omits outer_candidate_cache_max_mib; one passes its supplied value",
+        "has_inner_restart": "zero omits inner_restart; one passes its supplied value",
+        "has_inner_restart_adaptive": "zero omits inner_restart_adaptive; one passes its supplied value",
+        "has_inner_restart_max": "zero omits inner_restart_max; one passes its supplied value",
+        "has_inner_m_diag_auto": "zero omits inner_m_diag_auto; one passes its supplied value",
+        "has_inner_m_diag_update_interval": "zero omits inner_m_diag_update_interval; one passes its supplied value",
+        "has_inner_m_diag_floor": "zero omits inner_m_diag_floor; one passes its supplied value",
+        "has_inner_m_diag_probes": "zero omits inner_m_diag_probes; one passes its supplied value",
+        "has_inner_m_diag_probe_scheme": "zero omits inner_m_diag_probe_scheme; one passes its supplied value",
+        "has_inner_m_diag_probe_seed": "zero omits inner_m_diag_probe_seed; one passes its supplied value",
+        "has_inner_m_diag_verify_samples": "zero omits inner_m_diag_verify_samples; one passes its supplied value",
+        "has_inner_m_diag_verify_rtol": "zero omits inner_m_diag_verify_rtol; one passes its supplied value",
+        "has_inner_m_diag_probe_max": "zero omits inner_m_diag_probe_max; one passes its supplied value",
+        "has_inner_m_diag_rank_one": "zero omits inner_m_diag_rank_one; one passes its supplied value",
+        "has_inner_m_diag_rank_two": "zero omits inner_m_diag_rank_two; one passes its supplied value",
+        "has_inner_m_diag_rank_two_sketch": "zero omits inner_m_diag_rank_two_sketch; one passes its supplied value",
+        "has_inner_m_diag_rank_one_discover": "zero omits inner_m_diag_rank_one_discover; one passes its supplied value",
+        "has_inner_m_diag_rank_two_discover": "zero omits inner_m_diag_rank_two_discover; one passes its supplied value",
+        "has_inner_m_diag_rank_two_stream": "zero omits inner_m_diag_rank_two_stream; one passes its supplied value",
+        "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose": "zero omits inner_m_diag_rank_two_nonsymmetric_verify_transpose; one passes its supplied value",
+        "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "zero omits inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost; one passes its supplied value",
+        "has_inner_m_diag_update_adaptive": "zero omits inner_m_diag_update_adaptive; one passes its supplied value",
+        "has_inner_m_diag_update_stall_ratio": "zero omits inner_m_diag_update_stall_ratio; one passes its supplied value",
+        "has_inner_m_diag_update_work_growth": "zero omits inner_m_diag_update_work_growth; one passes its supplied value",
+        "has_inner_m_diag_update_rebuild_cost": "zero omits inner_m_diag_update_rebuild_cost; one passes its supplied value",
+        "has_inner_m_diag_update_measured_cost": "zero omits inner_m_diag_update_measured_cost; one passes its supplied value",
+        "has_inner_m_diag_update_transpose_cost": "zero omits inner_m_diag_update_transpose_cost; one passes its supplied value",
+        "has_inner_m_diag_update_timed_cost": "zero omits inner_m_diag_update_timed_cost; one passes its supplied value",
+        "has_inner_m_diag_update_timed_min_seconds": "zero omits inner_m_diag_update_timed_min_seconds; one passes its supplied value",
+        "has_inner_m_diag_update_wall_clock": "zero omits inner_m_diag_update_wall_clock; one passes its supplied value",
+        "has_inner_m_diag": "zero omits inner_m_diag; one passes its supplied value",
+        "has_inner_m_diag_rank_one_right": "zero omits inner_m_diag_rank_one_right; one passes its supplied value",
+        "has_inner_m_diag_rank_two_right": "zero omits inner_m_diag_rank_two_right; one passes its supplied value",
+        "has_inner_m_diag_rank_two_symmetric_base": "zero omits inner_m_diag_rank_two_symmetric_base; one passes its supplied value",
+        "has_inner_m_diag_rank_two_nonsymmetric_base": "zero omits inner_m_diag_rank_two_nonsymmetric_base; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "inner_m": {
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "inner_m_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "inner_m_update": {
+          "interface": "fb_arrays_multir1nr1n_status",
+          "signature": "arrays_to_arrays",
+          "context": "inner_m_update_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            }
+          ]
+        },
+        "inner_solver": {
+          "interface": "fb_two_operator_solver_status",
+          "signature": "two_operators_and_vector_to_vector",
+          "context": "inner_solver_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jacobian_product": {
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "jacobian_product_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jacobian_transpose_product": {
+          "interface": "fb_arrays_multir1nr1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "jacobian_transpose_product_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "inner_m_diag_rank_two_nonsymmetric_base_fun": {
+          "interface": "fb_arrays_multir1nr1ti1t_logical_status",
+          "signature": "arrays_to_arrays",
+          "context": "inner_m_diag_rank_two_nonsymmetric_base_fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "tol_norm",
+        "inner_m",
+        "inner_m_update",
+        "inner_solver",
+        "jacobian_product",
+        "jacobian_transpose_product",
+        "inner_m_diag_rank_two_nonsymmetric_base_fun"
+      ],
+      "optional_scalars": {
+        "iter": "has_iter",
+        "rdiff": "has_rdiff",
+        "inner_method": "has_inner_method",
+        "inner_maxiter": "has_inner_maxiter",
+        "outer_k": "has_outer_k",
+        "maxiter": "has_maxiter",
+        "f_tol": "has_f_tol",
+        "f_rtol": "has_f_rtol",
+        "x_tol": "has_x_tol",
+        "x_rtol": "has_x_rtol",
+        "line_search": "has_line_search",
+        "inner_verify_residual": "has_inner_verify_residual",
+        "inner_tfqmr_right_preconditioned": "has_inner_tfqmr_right_preconditioned",
+        "jacobian_diff_scheme": "has_jacobian_diff_scheme",
+        "jacobian_step_mode": "has_jacobian_step_mode",
+        "inner_check_residual": "has_inner_check_residual",
+        "inner_orthogonalization": "has_inner_orthogonalization",
+        "outer_prune_tol": "has_outer_prune_tol",
+        "outer_image_prune_tol": "has_outer_image_prune_tol",
+        "outer_image_prune_auto": "has_outer_image_prune_auto",
+        "outer_image_reuse": "has_outer_image_reuse",
+        "outer_candidate_image_reuse": "has_outer_candidate_image_reuse",
+        "outer_fifo_prune_fast": "has_outer_fifo_prune_fast",
+        "outer_image_basis_reuse": "has_outer_image_basis_reuse",
+        "outer_candidate_cache_max_mib": "has_outer_candidate_cache_max_mib",
+        "inner_restart": "has_inner_restart",
+        "inner_restart_adaptive": "has_inner_restart_adaptive",
+        "inner_restart_max": "has_inner_restart_max",
+        "inner_m_diag_auto": "has_inner_m_diag_auto",
+        "inner_m_diag_update_interval": "has_inner_m_diag_update_interval",
+        "inner_m_diag_floor": "has_inner_m_diag_floor",
+        "inner_m_diag_probes": "has_inner_m_diag_probes",
+        "inner_m_diag_probe_scheme": "has_inner_m_diag_probe_scheme",
+        "inner_m_diag_probe_seed": "has_inner_m_diag_probe_seed",
+        "inner_m_diag_verify_samples": "has_inner_m_diag_verify_samples",
+        "inner_m_diag_verify_rtol": "has_inner_m_diag_verify_rtol",
+        "inner_m_diag_probe_max": "has_inner_m_diag_probe_max",
+        "inner_m_diag_rank_one": "has_inner_m_diag_rank_one",
+        "inner_m_diag_rank_two": "has_inner_m_diag_rank_two",
+        "inner_m_diag_rank_two_sketch": "has_inner_m_diag_rank_two_sketch",
+        "inner_m_diag_rank_one_discover": "has_inner_m_diag_rank_one_discover",
+        "inner_m_diag_rank_two_discover": "has_inner_m_diag_rank_two_discover",
+        "inner_m_diag_rank_two_stream": "has_inner_m_diag_rank_two_stream",
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": "has_inner_m_diag_rank_two_nonsymmetric_verify_transpose",
+        "inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost": "has_inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost",
+        "inner_m_diag_update_adaptive": "has_inner_m_diag_update_adaptive",
+        "inner_m_diag_update_stall_ratio": "has_inner_m_diag_update_stall_ratio",
+        "inner_m_diag_update_work_growth": "has_inner_m_diag_update_work_growth",
+        "inner_m_diag_update_rebuild_cost": "has_inner_m_diag_update_rebuild_cost",
+        "inner_m_diag_update_measured_cost": "has_inner_m_diag_update_measured_cost",
+        "inner_m_diag_update_transpose_cost": "has_inner_m_diag_update_transpose_cost",
+        "inner_m_diag_update_timed_cost": "has_inner_m_diag_update_timed_cost",
+        "inner_m_diag_update_timed_min_seconds": "has_inner_m_diag_update_timed_min_seconds",
+        "inner_m_diag_update_wall_clock": "has_inner_m_diag_update_wall_clock"
+      },
+      "optional_arrays": {
+        "inner_m_diag": "has_inner_m_diag",
+        "inner_m_diag_rank_one_right": "has_inner_m_diag_rank_one_right",
+        "inner_m_diag_rank_two_right": "has_inner_m_diag_rank_two_right",
+        "inner_m_diag_rank_two_symmetric_base": "has_inner_m_diag_rank_two_symmetric_base",
+        "inner_m_diag_rank_two_nonsymmetric_base": "has_inner_m_diag_rank_two_nonsymmetric_base"
+      },
+      "logical_inputs": {
+        "inner_verify_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_tfqmr_right_preconditioned": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_check_residual": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_prune_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_candidate_image_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_fifo_prune_fast": {
+          "false": 0,
+          "true": 1
+        },
+        "outer_image_basis_reuse": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_restart_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_auto": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_sketch": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_one_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_discover": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_stream": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_rank_two_nonsymmetric_verify_transpose": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_adaptive": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_measured_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_timed_cost": {
+          "false": 0,
+          "true": 1
+        },
+        "inner_m_diag_update_wall_clock": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3,
+          "cruz": 4,
+          "cheng": 5
+        },
+        "inner_method": {
+          "lgmres": 1,
+          "gmres": 2,
+          "bicgstab": 3,
+          "cgs": 4,
+          "minres": 5,
+          "tfqmr": 6
+        },
+        "jacobian_diff_scheme": {
+          "2-point": 1,
+          "3-point": 2
+        },
+        "jacobian_step_mode": {
+          "global": 1,
+          "adaptive": 2,
+          "componentwise": 3
+        },
+        "inner_orthogonalization": {
+          "once": 1,
+          "selective": 2,
+          "twice": 3
+        },
+        "inner_m_diag_probe_scheme": {
+          "walsh": 1,
+          "rademacher": 2
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "caller array extent, >=0",
+    "n_band": "caller array extent, >=0",
+    "n_diag": "caller array extent, >=0",
+    "n_inner_m_diag": "caller array extent, >=0",
+    "n_inner_m_diag_rank_one_right": "caller array extent, >=0",
+    "n_inner_m_diag_rank_two_right_1": "caller array extent, >=0",
+    "n_inner_m_diag_rank_two_right_2": "caller array extent, >=0",
+    "n_inner_m_diag_rank_two_symmetric_base": "caller array extent, >=0",
+    "n_inner_m_diag_rank_two_nonsymmetric_base": "caller array extent, >=0"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/vector_root_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/vector_root_dispatch_generated.f90",
+    "header": "include/scifort_generated_vector_root_dispatch.h",
+    "coverage": "bindings/cabi_config/vector_root_dispatch_coverage.json"
+  }
+}
