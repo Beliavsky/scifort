@@ -506,6 +506,10 @@ authoritative distributed license text (including its literal template fields):
 
 ## SLSQP 1.6.0
 
+Standalone C/Python interface builds pin commit
+`bfdc349e4043be3a25424d931551bde4867d12ea`. Its complete upstream license is
+retained in [LICENSES/slsqp.BSD-3-Clause.txt](LICENSES/slsqp.BSD-3-Clause.txt).
+
 SciFort depends through FPM on Jacob Williams' `slsqp` release 1.6.0 for the
 `scifort_optimize` SLSQP numerical kernel. The dependency is not vendored. The
 release is BSD-3-Clause, Copyright (c) 2016-2025 Jacob Williams, and its LICENSE

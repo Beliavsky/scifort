@@ -45,13 +45,15 @@ contains
 
     function milp(c, integrality, a, b_l, b_u, lower, upper, node_limit, &
             mip_rel_gap, tol, lp_maxiter, time_limit) result(res)
-        real(dp), intent(in) :: c(:) !! objective coefficients, length n
-        integer, intent(in), optional :: integrality(:) !! n entries: 0 continuous, 1 integer, 2 semi-continuous, 3 semi-integer
-        real(dp), intent(in), optional :: a(:, :) !! m-by-n constraint matrix, dense
-        real(dp), intent(in), optional :: b_l(:) !! m lower row bounds, -infinity permitted
-        real(dp), intent(in), optional :: b_u(:) !! m upper row bounds, +infinity permitted
-        real(dp), intent(in), optional :: lower(:) !! n variable lower bounds, default zero
-        real(dp), intent(in), optional :: upper(:) !! n variable upper bounds, default +infinity
+        !! n=size(c)>=0; m=size(a,1)>=0 when present, otherwise m=0.
+        !! a, b_l and b_u must all be present together. Optional variable arrays have length n.
+        real(dp), intent(in) :: c(:) !! shape (n); objective coefficients
+        integer, intent(in), optional :: integrality(:) !! shape (n); 0 continuous, 1 integer, 2 semi-cont., 3 semi-integer
+        real(dp), intent(in), optional :: a(:, :) !! shape (m,n); dense constraint matrix
+        real(dp), intent(in), optional :: b_l(:) !! shape (m); lower row bounds, -infinity permitted
+        real(dp), intent(in), optional :: b_u(:) !! shape (m); upper row bounds, +infinity permitted
+        real(dp), intent(in), optional :: lower(:) !! shape (n); variable lower bounds, default zero
+        real(dp), intent(in), optional :: upper(:) !! shape (n); variable upper bounds, default +infinity
         integer, intent(in), optional :: node_limit !! maximum LP relaxations, default 10000
         real(dp), intent(in), optional :: mip_rel_gap !! stopping gap, default 1.0e-4
         real(dp), intent(in), optional :: tol !! feasibility/LP tolerance, default 1.0e-9

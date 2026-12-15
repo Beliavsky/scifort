@@ -2601,7 +2601,9 @@ The new integer output retains the original native code. Reviewed completed
 codes map the bridge call status to zero, allowing allocated results to be
 validated and published even when a native completion code conveys a warning.
 Other native codes retain their call status. Completed codes must be distinct
-nonnegative C integers and include zero. The new output cannot shadow an existing
+signed C integers and include zero. Negative codes must be explicitly listed;
+this permits native failure diagnostics to be transferred when their buffers are
+valid. No negative code is accepted implicitly. The new output cannot shadow an existing
 argument. Read completion metadata only when the final C call status is zero;
 transport, capacity or callback errors can prevent result publication.
 Choosing which native codes have valid data belongs to the consuming project.
@@ -2609,7 +2611,7 @@ Choosing which native codes have valid data belongs to the consuming project.
 For a reviewed native contract in which every nonnegative status carries usable
 results, `"completed": "nonnegative"` accepts the entire nonnegative C-integer
 range. This supports iteration counts and other open-ended completion codes
-without enumerating them. Negative native codes remain call failures. The exact
+without enumerating them. With this selector, negative native codes remain call failures. The exact
 native code is retained; accepted codes still require successful result
 validation and sufficient output capacities before publication or owner commit.
 The generator assigns no mathematical meaning to the codes. The consumer must

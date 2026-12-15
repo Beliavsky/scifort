@@ -104,6 +104,61 @@
           ]
         }
       }
+    },
+    {
+      "name": "slsqp",
+      "url": "https://github.com/jacobwilliams/slsqp.git",
+      "revision": "bfdc349e4043be3a25424d931551bde4867d12ea",
+      "directory": "build/cabi-dependencies/slsqp",
+      "license_file": "LICENSE",
+      "license_sha256": "ec67e3b03b5f2b786bd4719327e948fe2842fca32b3907376ae97e432ba781ea",
+      "files": {
+        "src/slsqp_kinds.F90": {
+          "sha256": "1a2d5acb5a6b770fe592b1a77a83ba39a9979dfb73eca9a9845138324737ca35",
+          "modules": [
+            "slsqp_kinds"
+          ],
+          "uses": [
+            "iso_fortran_env"
+          ],
+          "includes": [],
+          "flags": [
+            "-frecursive",
+            "-std=gnu",
+            "-DREAL64"
+          ]
+        },
+        "src/slsqp_support.F90": {
+          "sha256": "d7fabcd45732d71a7e09ca9577e957c1eede797d97313932a2c8958e07b66178",
+          "modules": [
+            "slsqp_support"
+          ],
+          "uses": [
+            "slsqp_kinds"
+          ],
+          "includes": [],
+          "flags": [
+            "-frecursive",
+            "-std=gnu",
+            "-DREAL64"
+          ]
+        },
+        "src/bvls_module.f90": {
+          "sha256": "d01ea70a1b555dc9710f89d1fbe63116f9b46d5dcd20780479d6d70a3bff2b0b",
+          "modules": [
+            "bvls_module"
+          ],
+          "uses": [
+            "slsqp_kinds",
+            "slsqp_support"
+          ],
+          "includes": [],
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ]
+        }
+      }
     }
   ]
 }

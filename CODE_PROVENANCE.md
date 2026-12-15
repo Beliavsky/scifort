@@ -1,3 +1,22 @@
+## Linear-optimization interface dependency preparation (2026-12-15)
+
+Standalone interface builds now register the existing SLSQP 1.6.0 dependency at
+commit `bfdc349e4043be3a25424d931551bde4867d12ea`, verified against the peeled
+upstream release tag. The reviewed original inputs are `src/slsqp_kinds.F90`,
+`src/slsqp_support.F90` and `src/bvls_module.f90` from
+<https://github.com/jacobwilliams/slsqp/tree/bfdc349e4043be3a25424d931551bde4867d12ea>.
+The registry records normalized UTF-8 SHA-256 hashes, module dependencies and
+binary64/recursive build flags. Numerical files remain external build inputs;
+no implementation is copied into tracked SciFort source or the generator.
+The complete upstream LICENSE, including Jacob Williams' BSD notice and the
+original Kraft/ACM notice, is retained in `LICENSES/slsqp.BSD-3-Clause.txt`.
+The BVLS source retains its Lawson/Hanson attribution. Existing native adapters
+and their numerical implementation/provenance remain unchanged.
+
+Signed completion-code handling is original MIT-licensed generator code. The
+array-comment edits in seven optimization modules only document existing shapes;
+they introduce no numerical implementation or coefficient changes.
+
 ## Nonlinear least-squares interface adapters (2026-12-15)
 
 The least_squares ownership/solver/result policies call the existing native

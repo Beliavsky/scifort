@@ -34,13 +34,16 @@ module scifort_optimize_linprog
 contains
 
     function linprog(c, a_ub, b_ub, a_eq, b_eq, lower, upper, tol, maxiter) result(res)
-        real(dp), intent(in) :: c(:) !! length-n objective to minimize
-        real(dp), intent(in), optional :: a_ub(:, :) !! m_ub-by-n inequality coefficients
-        real(dp), intent(in), optional :: b_ub(:) !! length-m_ub upper right-hand sides
-        real(dp), intent(in), optional :: a_eq(:, :) !! m_eq-by-n equality coefficients
-        real(dp), intent(in), optional :: b_eq(:) !! length-m_eq equality right-hand sides
-        real(dp), intent(in), optional :: lower(:) !! length-n lower bounds; default zero; -infinity permitted
-        real(dp), intent(in), optional :: upper(:) !! length-n upper bounds; default +infinity
+        !! n=size(c)>=0; nub=size(a_ub,1)>=0 and neq=size(a_eq,1)>=0 when present.
+        !! a_ub/b_ub and a_eq/b_eq must each be present together; absent row counts are zero.
+        !! Each optional bound array must have length n, including when n=0.
+        real(dp), intent(in) :: c(:) !! shape (n); length-n objective to minimize
+        real(dp), intent(in), optional :: a_ub(:, :) !! shape (nub,n); m_ub-by-n inequality coefficients
+        real(dp), intent(in), optional :: b_ub(:) !! shape (nub); length-m_ub upper right-hand sides
+        real(dp), intent(in), optional :: a_eq(:, :) !! shape (neq,n); m_eq-by-n equality coefficients
+        real(dp), intent(in), optional :: b_eq(:) !! shape (neq); length-m_eq equality right-hand sides
+        real(dp), intent(in), optional :: lower(:) !! shape (n); length-n lower bounds; default zero; -infinity permitted
+        real(dp), intent(in), optional :: upper(:) !! shape (n); length-n upper bounds; default +infinity
         real(dp), intent(in), optional :: tol !! simplex pivot and feasibility tolerance, default 1e-9
         integer, intent(in), optional :: maxiter !! maximum total simplex pivots across both phases
         type(linprog_result) :: res

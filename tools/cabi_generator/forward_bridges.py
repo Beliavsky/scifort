@@ -366,7 +366,7 @@ def procedure(config,entry,tree,source,root,owned_types=None):
         completed=completion.get('completed') if isinstance(completion,dict) else None
         nonnegative=isinstance(completed,str) and completed=='nonnegative'
         finite_codes=(isinstance(completed,list) and bool(completed)
-            and all(type(v) is int and 0<=v<2**31 for v in completed)
+            and all(type(v) is int and -2**31<=v<2**31 for v in completed)
             and len(set(completed))==len(completed) and 0 in completed)
         if (not isinstance(completion,dict) or set(completion)!={'argument','completed'} or not native_status
                 or not (nonnegative or finite_codes)):
@@ -695,7 +695,8 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     lines+=object_status
     if completion:
         condition=(status+'>=0' if completion['completed']=='nonnegative' else
-            'any('+status+'==['+','.join(str(v) for v in completion['completed'])+'])')
+            'any('+status+'==['+','.join('(-2147483647-1)' if v==-2**31 else str(v)
+                for v in completion['completed'])+'])')
         lines+=['        '+completion['argument']+'='+status,'        if ('+condition+') '+status+'=0']
     if result and result['rank'] and not result_capacity:
         status_code=str(config['invalid_status'])

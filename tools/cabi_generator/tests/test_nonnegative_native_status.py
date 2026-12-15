@@ -30,7 +30,7 @@ class NonnegativeNativeStatusTests(unittest.TestCase):
         text = self.source.read_text(encoding='ascii')
         self.assertIn('if (status>=0) status=0', text)
         baseline = copy.deepcopy(self.entry['native_status_output'])
-        for codes in ('positive', '', True, 1, None, [], [1], [0, -1],
+        for codes in ('positive', '', True, 1, None, [], [1], [0, -2**31-1],
                       [0, 0], [0, True], [0, 2**31]):
             with self.subTest(codes=codes):
                 self.entry['native_status_output']['completed'] = codes
@@ -50,7 +50,7 @@ class NonnegativeNativeStatusTests(unittest.TestCase):
         for path, text in outputs.items():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding='utf-8')
-        (self.root/'check.py').write_text(PYTHON, encoding='ascii')
+        (self.root/'check.py').write_text(getattr(self, 'python_script', PYTHON), encoding='ascii')
         header = (self.root/'adapter.h').read_text()
 
         def call(name, **overrides):
@@ -65,15 +65,17 @@ class NonnegativeNativeStatusTests(unittest.TestCase):
             args.update(overrides)
             return symbol+'('+','.join(args[n] for n in names)+');'
 
+        accepted = getattr(self, 'c_success', 'INT_MAX')
+        rejected = getattr(self, 'c_failure', 'INT_MIN')
         client = ['#include "adapter.h"', '#include <limits.h>',
                   'int main(void){void *handle=NULL;',
                   'double x[3]={1,2,3},values[3],times[3],checksum;',
                   'int status,position,used_values,used_times,native_status;',
                   call('counter_create'), 'if(status||!handle)return 1;',
                   call('initialize'), 'if(status)return 2;',
-                  call('push', mode='INT_MAX'),
-                  'if(status||native_status!=INT_MAX||values[2]!=3)return 3;',
-                  call('push', mode='INT_MIN'), 'if(status!=INT_MIN)return 4;',
+                  call('push', mode=accepted),
+                  'if(status||native_status!='+accepted+'||values[2]!=3)return 3;',
+                  call('push', mode=rejected), 'if(status!='+rejected+')return 4;',
                   call('query'), 'if(status||position!=3||checksum!=3)return 5;',
                   call('push', p='2'),
                   'if(status!=9||native_status!=17||used_values!=3)return 6;',

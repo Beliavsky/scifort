@@ -82,9 +82,11 @@ class OwnedCompletionCodeTests(unittest.TestCase):
                 run([executable],folder)
 
 
-PYTHON='''import ctypes as C,sys
+PYTHON='''import ctypes as C,sys,os,shutil
 sys.path.insert(0,sys.argv[1])
 from example._generated import Optional
+if os.name=='nt':
+ directory=os.add_dll_directory(os.path.dirname(shutil.which('gfortran')))
 api=Optional(C.CDLL(sys.argv[2]))
 h=api.counter_create().outputs['handle']
 try:

@@ -26,8 +26,9 @@ module scifort_optimize_isotonic
 contains
 
     pure function isotonic_regression(y, weights, increasing) result(res)
-        real(dp), intent(in) :: y(:) !! finite observations in their given order
-        real(dp), intent(in), optional :: weights(:) !! finite strictly positive case weights
+        !! n=size(y)>=0; empty observations and matching empty weights are permitted.
+        real(dp), intent(in) :: y(:) !! shape (n); finite observations in their given order
+        real(dp), intent(in), optional :: weights(:) !! shape (n); finite strictly positive case weights
         logical, intent(in), optional :: increasing !! nondecreasing if true (default true)
         type(isotonic_result) :: res
 

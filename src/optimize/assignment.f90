@@ -21,9 +21,11 @@ module scifort_optimize_assignment
 contains
 
     pure subroutine linear_sum_assignment(cost_matrix, row_ind, col_ind, status, maximize)
-        real(dp), intent(in) :: cost_matrix(:, :) !! finite costs; +Inf forbids a minimum-cost edge
-        integer, allocatable, intent(out) :: row_ind(:) !! sorted one-based row indices of pairs
-        integer, allocatable, intent(out) :: col_ind(:) !! corresponding one-based column indices
+        !! nr=size(cost_matrix,1)>=0, nc=size(cost_matrix,2)>=0; empty axes are permitted.
+        !! k=min(nr,nc) on success; both allocated output lengths are zero on failure.
+        real(dp), intent(in) :: cost_matrix(:, :) !! shape (nr,nc); finite costs; +Inf forbids a minimum-cost edge
+        integer, allocatable, intent(out) :: row_ind(:) !! shape (k); sorted one-based row indices of pairs
+        integer, allocatable, intent(out) :: col_ind(:) !! shape (k); corresponding one-based column indices
         integer, intent(out) :: status !! zero if feasible, otherwise invalid or infeasible
         logical, intent(in), optional :: maximize !! maximize weights rather than minimize (default false)
 

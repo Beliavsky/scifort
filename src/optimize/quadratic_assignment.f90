@@ -29,13 +29,16 @@ contains
 
     pure function quadratic_assignment(a, b, method, maximize, partial_match, &
             partial_guess, p0, maxiter, tol) result(res)
-        real(dp), intent(in) :: a(:, :) !! square, finite matrix of interaction weights
-        real(dp), intent(in) :: b(:, :) !! equally sized, square, finite matrix
+        !! n=size(a,1)>=0; 0<=s<=n and 0<=g<=n. Empty matrices/pair lists are permitted.
+        !! s=size(partial_match,1) when present, otherwise 0; nf=n-s.
+        !! g=size(partial_guess,1); partial_guess is for 2opt and p0 for FAQ only.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square, finite matrix of interaction weights
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); equally sized, square, finite matrix
         character(len=*), intent(in), optional :: method !! 'faq' (default) or '2opt'
         logical, intent(in), optional :: maximize !! maximize objective (default false)
-        integer, intent(in), optional :: partial_match(:, :) !! fixed one-based (A,B) pairs, (m,2)
-        integer, intent(in), optional :: partial_guess(:, :) !! initial pairs for 2opt, shape (g,2)
-        real(dp), intent(in), optional :: p0(:, :) !! initial doubly stochastic free block for FAQ
+        integer, intent(in), optional :: partial_match(:, :) !! shape (s,2); fixed one-based (A,B) pairs, (m,2)
+        integer, intent(in), optional :: partial_guess(:, :) !! shape (g,2); initial pairs for 2opt, shape (g,2)
+        real(dp), intent(in), optional :: p0(:, :) !! shape (nf,nf); initial doubly stochastic free block for FAQ
         integer, intent(in), optional :: maxiter !! FAQ steps=30 or 2opt swaps=10000, by default
         real(dp), intent(in), optional :: tol !! FAQ movement tolerance (default 0.03)
         type(qap_result) :: res !! permutation, objective, iterations and status
@@ -297,9 +300,10 @@ contains
     end function quadratic_assignment
 
     pure function quadratic_assignment_score(a, b, col_ind) result(value)
-        real(dp), intent(in) :: a(:, :) !! square interaction weights
-        real(dp), intent(in) :: b(:, :) !! square interaction weights, same dimension
-        integer, intent(in) :: col_ind(:) !! complete one-based permutation
+        !! n=size(col_ind)>=0; an empty permutation with empty square matrices has score zero.
+        real(dp), intent(in) :: a(:, :) !! shape (n,n); square interaction weights
+        real(dp), intent(in) :: b(:, :) !! shape (n,n); square interaction weights, same dimension
+        integer, intent(in) :: col_ind(:) !! shape (n); complete one-based permutation
         real(dp) :: value !! sum of A(i,j)*B(col_ind(i),col_ind(j)), or NaN if invalid
         integer :: i, j, n
         n = size(col_ind)

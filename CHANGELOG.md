@@ -1,4 +1,16 @@
 ## 2026-12-15 - Complete root and Newton-Krylov interface policies
+## 2026-12-15 - Linear-optimization interface foundations
+
+- Permit explicit signed native completion-code lists, retaining diagnostic
+  buffers for reviewed numerical failures while keeping transport status separate.
+- Cover signed endpoints, unlisted-code rejection and transactional publication
+  with checked/O3 C, C++ and Python clients; fix the existing completion test's
+  Windows compiler-runtime DLL lookup.
+- Pin the existing SLSQP 1.6.0 BVLS dependency for standalone interface builds,
+  with exact source/license hashes and its complete upstream license.
+- Document array constraints for ten public linear-optimization procedures.
+  These foundations do not yet publish their C/Python interfaces.
+
 ## 2026-12-15 - Complete nonlinear least-squares interface policies
 
 - Generate opaque ownership, forwarding/C adapters and complete copied-result

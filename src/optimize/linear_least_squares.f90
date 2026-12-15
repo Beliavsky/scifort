@@ -37,9 +37,10 @@ module scifort_optimize_linear_least_squares
 contains
 
     subroutine nnls(a, b, x, rnorm, status, maxiter, tol)
-        real(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix
-        real(dp), intent(in) :: b(:) !! length-m right-hand side
-        real(dp), intent(out) :: x(:) !! length-n nonnegative solution
+        !! m=size(a,1), n=size(a,2); m,n>=0; empty systems are permitted.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix
+        real(dp), intent(in) :: b(:) !! shape (m); length-m right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); length-n nonnegative solution
         real(dp), intent(out) :: rnorm !! Euclidean residual norm
         integer, intent(out) :: status !! 0 success; negative for invalid/nonconvergence
         integer, intent(in), optional :: maxiter !! active-set iteration limit
@@ -71,10 +72,12 @@ contains
     end subroutine nnls
 
     function lsq_linear(a, b, lower, upper, tol, maxiter, method) result(res)
-        real(dp), intent(in) :: a(:, :) !! m-by-n coefficient matrix
-        real(dp), intent(in) :: b(:) !! length-m right-hand side
-        real(dp), intent(in), optional :: lower(:) !! n lower bounds, default -infinity
-        real(dp), intent(in), optional :: upper(:) !! n upper bounds, default +infinity
+        !! m=size(a,1), n=size(a,2); m,n>=0; empty systems are permitted.
+        !! Each bound array must match n when present.
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n coefficient matrix
+        real(dp), intent(in) :: b(:) !! shape (m); length-m right-hand side
+        real(dp), intent(in), optional :: lower(:) !! shape (n); n lower bounds, default -infinity
+        real(dp), intent(in), optional :: upper(:) !! shape (n); n upper bounds, default +infinity
         real(dp), intent(in), optional :: tol !! relative KKT tolerance, default 1e-10
         integer, intent(in), optional :: maxiter !! outer active-set limit, default max(100,20*n)
         character(len=*), intent(in), optional :: method !! 'bvls' only (TRF not yet implemented)
