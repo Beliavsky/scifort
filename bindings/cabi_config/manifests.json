@@ -791,5 +791,7 @@
   "scalar_roots.json",
   "scalar_minimize.json",
   "elementwise_roots.json",
-  "elementwise_minimize.json"
+  "elementwise_minimize.json",
+  "elementwise_root_refinement.json",
+  "elementwise_minimum_refinement.json"
 ]

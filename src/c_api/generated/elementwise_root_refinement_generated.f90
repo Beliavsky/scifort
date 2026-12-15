@@ -59,7 +59,7 @@ contains
         integer(c_int), value, intent(in) :: has_frtol !! zero absent; one present
         real(c_double), intent(in) :: frtol(n_frtol) !! optional flat frtol values; native trailing-axis broadcasting
         integer(c_int), value, intent(in) :: has_maxiter !! zero absent; one present
-        integer(c_int), value, intent(in) :: maxiter !! shared expansion limit >=0; native default when absent
+        integer(c_int), value, intent(in) :: maxiter !! shared refinement limit >=0; native default when absent
         type(c_funptr), value, intent(in) :: callback !! borrowed scalar lane record; stop code zero continue, one stop
         type(c_ptr), value, intent(in) :: callback_context !! borrowed lane callback context
         integer(c_int), intent(inout) :: used !! number of returned lane records

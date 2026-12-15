@@ -2002,7 +2002,7 @@ contains
         ! Scalar form of SciPy elementwise.find_root, using Chandrupatla's method.
         ! A two-point bracket with opposite function signs is required.
         procedure(scalar_root_function) :: f !! function of one real variable
-        real(dp), intent(in) :: bracket(:) !! two initial endpoints (either order)
+        real(dp), intent(in) :: bracket(:) !! shape (2); initial endpoints, either order
         real(dp), intent(in), optional :: xatol !! absolute abscissa tolerance
         real(dp), intent(in), optional :: xrtol !! relative abscissa tolerance
         real(dp), intent(in), optional :: fatol !! absolute function tolerance

@@ -108,6 +108,8 @@
 #include "scifort_generated_eig_real_basis_real_values_batch.h"
 #include "scifort_generated_elementary.h"
 #include "scifort_generated_elementwise_minimize.h"
+#include "scifort_generated_elementwise_minimum_refinement.h"
+#include "scifort_generated_elementwise_root_refinement.h"
 #include "scifort_generated_elementwise_roots.h"
 #include "scifort_generated_ellipsoidal_values.h"
 #include "scifort_generated_erlang.h"
