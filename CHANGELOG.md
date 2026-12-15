@@ -1,3 +1,8 @@
+## 2026-12-14 - Published bracketing test inputs
+
+- Run elementwise bracketing integration tests against the checked-in Python
+  bindings and build manifest, without temporary focused-generation artifacts.
+
 ## 2026-12-14 - Reviewed C extent ceilings
 
 - Add opt-in dimension maxima to C adapters, headers, coverage and Python array
