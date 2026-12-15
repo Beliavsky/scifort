@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5791,
+    "array_adapters": 5815,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7249,
-    "python": 6983,
+    "exports": 7275,
+    "python": 7007,
     "scalar": 1192
   },
   "procedures": [
@@ -47658,6 +47658,164 @@
       "module": "scifort_unitary_group",
       "procedure": "unitary_group_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_vector_roots_newton_krylov_f64",
+      "module": "scifort_vector_root_dispatch_bridge",
+      "procedure": "newton_krylov",
+      "python": "vector_roots.newton_krylov"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_root_f64",
+      "module": "scifort_vector_root_dispatch_bridge",
+      "procedure": "root",
+      "python": "vector_roots.root"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses an opaque handle.",
+      "module": "scifort_vector_root_ownership",
+      "procedure": "fb_owned_box_vector_root",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal value; C uses an opaque handle.",
+      "module": "scifort_vector_root_ownership",
+      "procedure": "fb_owned_type_vector_root",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_vector_root_result_create",
+      "module": "scifort_vector_root_ownership",
+      "procedure": "root_result_create",
+      "python": "vector_roots.root_result_create"
+    },
+    {
+      "array_adapter": "scifort_vector_root_result_destroy",
+      "module": "scifort_vector_root_ownership",
+      "procedure": "root_result_destroy",
+      "python": "vector_roots.root_result_destroy"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_fjac",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_fjac",
+      "python": "vector_roots.result_fjac"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_fun",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_fun",
+      "python": "vector_roots.result_fun"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_ipvt",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_ipvt",
+      "python": "vector_roots.result_ipvt"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_message",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_message",
+      "python": "vector_roots.result_message"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_method",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_method",
+      "python": "vector_roots.result_method"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_nfev",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_nfev",
+      "python": "vector_roots.result_nfev"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_nit",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_nit",
+      "python": "vector_roots.result_nit"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_njev",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_njev",
+      "python": "vector_roots.result_njev"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_qtf",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_qtf",
+      "python": "vector_roots.result_qtf"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_r",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_r",
+      "python": "vector_roots.result_r"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_status",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_status",
+      "python": "vector_roots.result_status"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_success",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_success",
+      "python": "vector_roots.result_success"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_result_x",
+      "module": "scifort_vector_root_results_bridge",
+      "procedure": "result_x",
+      "python": "vector_roots.result_x"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_anderson_f64",
+      "module": "scifort_vector_root_solvers_bridge",
+      "procedure": "anderson",
+      "python": "vector_roots.anderson"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_broyden1_f64",
+      "module": "scifort_vector_root_solvers_bridge",
+      "procedure": "broyden1",
+      "python": "vector_roots.broyden1"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_broyden2_f64",
+      "module": "scifort_vector_root_solvers_bridge",
+      "procedure": "broyden2",
+      "python": "vector_roots.broyden2"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_diagbroyden_f64",
+      "module": "scifort_vector_root_solvers_bridge",
+      "procedure": "diagbroyden",
+      "python": "vector_roots.diagbroyden"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_excitingmixing_f64",
+      "module": "scifort_vector_root_solvers_bridge",
+      "procedure": "excitingmixing",
+      "python": "vector_roots.excitingmixing"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_fsolve_f64",
+      "module": "scifort_vector_root_solvers_bridge",
+      "procedure": "fsolve",
+      "python": "vector_roots.fsolve"
+    },
+    {
+      "array_adapter": "scifort_vector_roots_linearmixing_f64",
+      "module": "scifort_vector_root_solvers_bridge",
+      "procedure": "linearmixing",
+      "python": "vector_roots.linearmixing"
     },
     {
       "array_adapter": "scifort_vonmises_fisher_entropy_f64",
