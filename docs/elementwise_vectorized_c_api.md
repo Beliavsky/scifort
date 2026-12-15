@@ -92,5 +92,8 @@ controller bodies are retained verbatim. Native function compatibility is checke
 with the FPM debug bounds profile; full runtime checks and integer-overflow traps
 are used for C/Python subroutine dispatch. Higher-rank native array-valued function
 calls still have compiler-generated descriptor limitations with overflow trapping.
-The experimental GNU 17.0.0 20261129 build also fails the existing character-snapshot
-regression with `-frecursive` on the unchanged baseline; GNU 16 passes that test.
+Typed character snapshots use a statically typed copy path, preserving element
+boundaries and lengths, including empty strings. This avoids incorrect character
+strides observed with polymorphic array subscripting in the experimental GNU
+17.0.0 20261129 build. Native character snapshots and active-lane packing have
+separate regression coverage; typed/indexed C/Python interfaces remain pending.

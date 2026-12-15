@@ -47,12 +47,148 @@ contains
     function elementwise_box_value(value) result(item)
         class(*), intent(in) :: value !! typed scalar input
         type(elementwise_typed_value) :: item !! owned polymorphic copy
-        allocate(item%value, source=value)
+        select type(value)
+        type is(character(len=*))
+            allocate(character(len=len(value)) :: item%value)
+            select type(copy => item%value)
+            type is(character(len=*))
+                copy=value
+            end select
+        class default
+            allocate(item%value, source=value)
+        end select
     end function elementwise_box_value
 
+    recursive subroutine elementwise_box_characters(values,boxes)
+        !! Copy typed character scalars without polymorphic character-stride arithmetic.
+        !! n=size(values)>=0; size(boxes)=n; character lengths may be zero.
+        character(len=*), intent(in) :: values(:) !! shape (n); values in Fortran element order
+        type(elementwise_typed_value), intent(out) :: boxes(:) !! shape (n); owned scalar copies
+        integer :: i
+
+        do i=1,size(values)
+            allocate(character(len=len(values)) :: boxes(i)%value)
+            select type(value => boxes(i)%value)
+            type is(character(len=*))
+                value=values(i)
+            end select
+        end do
+    end subroutine elementwise_box_characters
+
+    recursive function elementwise_copy_characters(arg,boxes) result(copied)
+        !! Copy default-kind character inputs using a statically typed array view.
+        !! n=size(arg)>=0; size(boxes)=n; ranks zero through fifteen are supported.
+        class(*), intent(in) :: arg(..) !! source of unrestricted type and shape
+        type(elementwise_typed_value), intent(inout) :: boxes(:) !! shape (n); destination scalars
+        logical :: copied
+
+        copied=.false.
+        select rank(arg)
+        rank(0)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters([arg],boxes)
+                copied=.true.
+            end select
+        rank(1)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(2)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(3)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(4)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(5)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(6)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(7)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(8)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(9)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(10)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(11)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(12)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(13)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(14)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        rank(15)
+            select type(arg)
+            type is(character(len=*))
+                call elementwise_box_characters(reshape(arg,[size(arg)]),boxes)
+                copied=.true.
+            end select
+        end select
+    end function elementwise_copy_characters
+
     function elementwise_typed_argument_from(arg) result(a)
-        ! Flatten any rank in Fortran element order without using polymorphic
-        ! RESHAPE (miscompiled by GNU Fortran 14.2 for CLASS(*) arrays).
+        !! Snapshot scalar or array values in Fortran element order, retaining
+        !! dynamic types and character lengths, including zero-length strings.
+        !! Array extents are unrestricted and may be empty; supported ranks are 0:15.
+        ! Avoid polymorphic RESHAPE and character subscripting: GNU Fortran
+        ! 14/17 have miscompiled these CLASS(*) operations. Typed RESHAPE is safe.
         class(*), intent(in) :: arg(..) !! arbitrary type and rank
         type(elementwise_typed_argument) :: a !! flattened typed parameter
         integer :: pos
@@ -60,6 +196,7 @@ contains
 
         a%dims = shape(arg)
         allocate(a%values(size(arg)))
+        if (elementwise_copy_characters(arg,a%values)) return
         pos = 0
         select rank(arg)
         rank(0)
@@ -350,7 +487,7 @@ contains
             end do
             end do
         rank default
-            error stop 'Unsupported argument rank'
+            deallocate(a%values,a%dims)
         end select
     end function elementwise_typed_argument_from
 

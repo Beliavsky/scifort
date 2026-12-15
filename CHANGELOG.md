@@ -1,3 +1,12 @@
+## 2026-12-14 - Typed character argument snapshots
+
+- Preserve character element boundaries through a statically typed copy path,
+  avoiding corrupted polymorphic array subscripts with experimental GNU 17.
+- Allocate character lengths explicitly, including zero-length strings, during
+  construction and active-lane packing.
+- Cover scalar, strided, matrix, rank-fifteen, empty and broadcast snapshots,
+  copy independence and repeated active-lane selection.
+
 ## 2026-12-14 - Reviewed C extent ceilings
 
 - Add opt-in dimension maxima to C adapters, headers, coverage and Python array
