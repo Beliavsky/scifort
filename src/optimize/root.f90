@@ -115,8 +115,10 @@ contains
             inner_m_diag_update_measured_cost, inner_m_diag_update_transpose_cost, &
             inner_m_diag_update_timed_cost, inner_m_diag_update_timed_min_seconds, &
             inner_m_diag_update_wall_clock) result(res)
+        !! n = size(x0), n >= 1; invalid dimensions return an unsuccessful result.
+        !! LM residuals and Jacobian rows use m >= n; root defaults m to n.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         character(len=*), intent(in), optional :: method !! hybr or lm; default hybr
         procedure(vector_root_jacobian), optional :: jac !! analytic Jacobian callback
         integer, intent(in), optional :: m !! residual count for lm; default size(x0)
@@ -126,10 +128,10 @@ contains
         real(dp), intent(in), optional :: gtol !! lm orthogonality tolerance
         integer, intent(in), optional :: maxfev !! hybr function-evaluation cap
         integer, intent(in), optional :: maxiter !! lm function-evaluation cap
-        integer, intent(in), optional :: band(:) !! hybr [subdiagonals, superdiagonals]
+        integer, intent(in), optional :: band(:) !! shape (2); hybr [subdiagonals, superdiagonals] when used
         real(dp), intent(in), optional :: eps !! finite-difference step control
         real(dp), intent(in), optional :: factor !! initial trust-region scale, (0.1,100)
-        real(dp), intent(in), optional :: diag(:) !! positive variable scaling factors
+        real(dp), intent(in), optional :: diag(:) !! shape (n); positive variable scaling factors when used
         integer, intent(in), optional :: nit !! exact inexact-Newton iteration count
         real(dp), intent(in), optional :: fatol !! absolute inexact-Newton residual tolerance
         real(dp), intent(in), optional :: xatol !! absolute inexact-Newton step tolerance
@@ -169,7 +171,7 @@ contains
         integer, intent(in), optional :: inner_restart !! GMRES/LGMRES restart subspace dimension
         logical, intent(in), optional :: inner_restart_adaptive !! grow LGMRES restart width on stagnation
         integer, intent(in), optional :: inner_restart_max !! maximum adaptive LGMRES restart width
-        real(dp), intent(in), optional :: inner_m_diag(:) !! diagonal inverse-Jacobian preconditioner
+        real(dp), intent(in), optional :: inner_m_diag(:) !! shape (n); diagonal inverse-Jacobian preconditioner
         logical, intent(in), optional :: inner_m_diag_auto !! automatically estimate a diagonal inverse Jacobian
         integer, intent(in), optional :: inner_m_diag_update_interval !! accepted steps between refreshes; zero initial only
         real(dp), intent(in), optional :: inner_m_diag_floor !! relative floor for tiny estimated diagonal entries
@@ -178,15 +180,17 @@ contains
         integer, intent(in), optional :: inner_m_diag_probe_seed !! reproducible Rademacher seed
         integer, intent(in), optional :: inner_m_diag_probe_max !! progressive Rademacher probe budget
         logical, intent(in), optional :: inner_m_diag_rank_one !! opt-in checked D + u*1^T inverse
-        real(dp), intent(in), optional :: inner_m_diag_rank_one_right(:) !! fixed right coupling weights
+        real(dp), intent(in), optional :: inner_m_diag_rank_one_right(:) !! shape (n); fixed right coupling weights
         logical, intent(in), optional :: inner_m_diag_rank_one_discover !! learn unknown right weights
         logical, intent(in), optional :: inner_m_diag_rank_two !! checked rank-two Woodbury inverse
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_right(:,:) !! known n-by-2 right factors
+        real(dp), intent(in), optional :: inner_m_diag_rank_two_right(:,:) !! shape (n,2); known right factors
         logical, intent(in), optional :: inner_m_diag_rank_two_sketch !! opt-in 3-probe diagonal estimate
         logical, intent(in), optional :: inner_m_diag_rank_two_discover !! learn unknown rank-two factors
         logical, intent(in), optional :: inner_m_diag_rank_two_stream !! O(n)-memory discovery
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_symmetric_base(:) !! known diagonal D in symmetric J=D+L
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_base(:) !! known D for nonsymmetric rank-two L
+        real(dp), intent(in), optional &
+            :: inner_m_diag_rank_two_symmetric_base(:) !! shape (n); known diagonal D in symmetric J=D+L
+        real(dp), intent(in), optional &
+            :: inner_m_diag_rank_two_nonsymmetric_base(:) !! shape (n); known D for nonsymmetric rank-two L
         procedure(vector_root_jacobian_product), optional :: jacobian_transpose_product !! analytic J(x)^T*v
         logical, intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_verify_transpose !! check two adjoint directions
         real(dp), intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost !! J^T*v cost / Jv cost (> 0)
@@ -560,16 +564,17 @@ contains
 
     function solve_hybr(fun, x0, jac, tol, xtol, maxfev, band, eps, factor, &
             diag) result(res)
+        !! n = size(x0), n >= 1; invalid dimensions return an unsuccessful result.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         procedure(vector_root_jacobian), optional :: jac !! analytic Jacobian callback
         real(dp), intent(in), optional :: tol !! generic SciPy root tolerance
         real(dp), intent(in), optional :: xtol !! relative parameter tolerance
         integer, intent(in), optional :: maxfev !! function-evaluation cap
-        integer, intent(in), optional :: band(:) !! [subdiagonals, superdiagonals]
+        integer, intent(in), optional :: band(:) !! shape (2); [subdiagonals, superdiagonals]
         real(dp), intent(in), optional :: eps !! finite-difference step control
         real(dp), intent(in), optional :: factor !! initial trust-region scale
-        real(dp), intent(in), optional :: diag(:) !! positive variable scaling factors
+        real(dp), intent(in), optional :: diag(:) !! shape (n); positive variable scaling factors when used
         type(vector_root_result) :: res
 
         procedure(vector_root_function), pointer :: fun_ptr
@@ -697,8 +702,10 @@ contains
 
     function solve_lm(fun, x0, jac, m, tol, xtol, ftol, gtol, maxiter, eps, &
             factor, diag) result(res)
+        !! n = size(x0), n >= 1; invalid dimensions return an unsuccessful result.
+        !! LM residuals and Jacobian rows use m >= n; root defaults m to n.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         procedure(vector_root_jacobian), optional :: jac !! analytic Jacobian callback
         integer, intent(in), optional :: m !! residual count; default size(x0)
         real(dp), intent(in), optional :: tol !! generic SciPy root tolerance
@@ -708,7 +715,7 @@ contains
         integer, intent(in), optional :: maxiter !! function-evaluation cap
         real(dp), intent(in), optional :: eps !! finite-difference step control
         real(dp), intent(in), optional :: factor !! initial trust-region scale
-        real(dp), intent(in), optional :: diag(:) !! positive variable scaling factors
+        real(dp), intent(in), optional :: diag(:) !! shape (n); positive variable scaling factors when used
         type(vector_root_result) :: res
 
         procedure(vector_root_function), pointer :: fun_ptr
@@ -858,8 +865,9 @@ contains
             inner_m_diag_update_measured_cost, inner_m_diag_update_transpose_cost, &
             inner_m_diag_update_timed_cost, inner_m_diag_update_timed_min_seconds, &
             inner_m_diag_update_wall_clock) result(res)
+        !! n = size(x0), n >= 1; invalid dimensions return an unsuccessful result.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         integer, intent(in), optional :: iter !! exact number of nonlinear iterations
         real(dp), intent(in), optional :: rdiff !! numerical-Jacobian relative step
         character(len=*), intent(in), optional :: inner_method !! lgmres, gmres, bicgstab, cgs, minres, or tfqmr
@@ -893,7 +901,7 @@ contains
         integer, intent(in), optional :: inner_restart !! GMRES/LGMRES restart subspace dimension
         logical, intent(in), optional :: inner_restart_adaptive !! grow LGMRES restart width on stagnation
         integer, intent(in), optional :: inner_restart_max !! maximum adaptive LGMRES restart width
-        real(dp), intent(in), optional :: inner_m_diag(:) !! diagonal inverse-Jacobian preconditioner
+        real(dp), intent(in), optional :: inner_m_diag(:) !! shape (n); diagonal inverse-Jacobian preconditioner
         logical, intent(in), optional :: inner_m_diag_auto !! automatically estimate a diagonal inverse Jacobian
         integer, intent(in), optional :: inner_m_diag_update_interval !! accepted steps between refreshes; zero initial only
         real(dp), intent(in), optional :: inner_m_diag_floor !! relative floor for tiny estimated diagonal entries
@@ -902,15 +910,17 @@ contains
         integer, intent(in), optional :: inner_m_diag_probe_seed !! reproducible Rademacher seed
         integer, intent(in), optional :: inner_m_diag_probe_max !! progressive Rademacher probe budget
         logical, intent(in), optional :: inner_m_diag_rank_one !! opt-in checked D + u*1^T inverse
-        real(dp), intent(in), optional :: inner_m_diag_rank_one_right(:) !! fixed right coupling weights
+        real(dp), intent(in), optional :: inner_m_diag_rank_one_right(:) !! shape (n); fixed right coupling weights
         logical, intent(in), optional :: inner_m_diag_rank_one_discover !! learn unknown right weights
         logical, intent(in), optional :: inner_m_diag_rank_two !! checked rank-two Woodbury inverse
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_right(:,:) !! known n-by-2 right factors
+        real(dp), intent(in), optional :: inner_m_diag_rank_two_right(:,:) !! shape (n,2); known right factors
         logical, intent(in), optional :: inner_m_diag_rank_two_sketch !! opt-in 3-probe diagonal estimate
         logical, intent(in), optional :: inner_m_diag_rank_two_discover !! learn unknown rank-two factors
         logical, intent(in), optional :: inner_m_diag_rank_two_stream !! O(n)-memory discovery
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_symmetric_base(:) !! known diagonal D in symmetric J=D+L
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_base(:) !! known D for nonsymmetric rank-two L
+        real(dp), intent(in), optional &
+            :: inner_m_diag_rank_two_symmetric_base(:) !! shape (n); known diagonal D in symmetric J=D+L
+        real(dp), intent(in), optional &
+            :: inner_m_diag_rank_two_nonsymmetric_base(:) !! shape (n); known D for nonsymmetric rank-two L
         procedure(vector_root_jacobian_product), optional :: jacobian_transpose_product !! analytic J(x)^T*v
         logical, intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_verify_transpose !! check two adjoint directions
         real(dp), intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost !! J^T*v cost / Jv cost (> 0)
@@ -1013,8 +1023,9 @@ contains
             inner_m_diag_update_measured_cost, inner_m_diag_update_transpose_cost, &
             inner_m_diag_update_timed_cost, inner_m_diag_update_timed_min_seconds, &
             inner_m_diag_update_wall_clock) result(res)
+        !! n = size(x0), n >= 1; invalid dimensions return an unsuccessful result.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         real(dp), intent(in), optional :: tol !! generic root tolerance
         real(dp), intent(in), optional :: ftol !! relative residual tolerance
         real(dp), intent(in), optional :: fatol !! absolute residual tolerance
@@ -1049,7 +1060,7 @@ contains
         integer, intent(in), optional :: inner_restart !! GMRES/LGMRES restart subspace dimension
         logical, intent(in), optional :: inner_restart_adaptive !! grow LGMRES restart width on stagnation
         integer, intent(in), optional :: inner_restart_max !! maximum adaptive LGMRES restart width
-        real(dp), intent(in), optional :: inner_m_diag(:) !! diagonal inverse-Jacobian preconditioner
+        real(dp), intent(in), optional :: inner_m_diag(:) !! shape (n); diagonal inverse-Jacobian preconditioner
         logical, intent(in), optional :: inner_m_diag_auto !! automatically estimate a diagonal inverse Jacobian
         integer, intent(in), optional :: inner_m_diag_update_interval !! accepted steps between refreshes; zero initial only
         real(dp), intent(in), optional :: inner_m_diag_floor !! relative floor for tiny estimated diagonal entries
@@ -1058,15 +1069,17 @@ contains
         integer, intent(in), optional :: inner_m_diag_probe_seed !! reproducible Rademacher seed
         integer, intent(in), optional :: inner_m_diag_probe_max !! progressive Rademacher probe budget
         logical, intent(in), optional :: inner_m_diag_rank_one !! opt-in checked D + u*1^T inverse
-        real(dp), intent(in), optional :: inner_m_diag_rank_one_right(:) !! fixed right coupling weights
+        real(dp), intent(in), optional :: inner_m_diag_rank_one_right(:) !! shape (n); fixed right coupling weights
         logical, intent(in), optional :: inner_m_diag_rank_one_discover !! learn unknown right weights
         logical, intent(in), optional :: inner_m_diag_rank_two !! checked rank-two Woodbury inverse
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_right(:,:) !! known n-by-2 right factors
+        real(dp), intent(in), optional :: inner_m_diag_rank_two_right(:,:) !! shape (n,2); known right factors
         logical, intent(in), optional :: inner_m_diag_rank_two_sketch !! opt-in 3-probe diagonal estimate
         logical, intent(in), optional :: inner_m_diag_rank_two_discover !! learn unknown rank-two factors
         logical, intent(in), optional :: inner_m_diag_rank_two_stream !! O(n)-memory discovery
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_symmetric_base(:) !! known diagonal D in symmetric J=D+L
-        real(dp), intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_base(:) !! known D for nonsymmetric rank-two L
+        real(dp), intent(in), optional &
+            :: inner_m_diag_rank_two_symmetric_base(:) !! shape (n); known diagonal D in symmetric J=D+L
+        real(dp), intent(in), optional &
+            :: inner_m_diag_rank_two_nonsymmetric_base(:) !! shape (n); known D for nonsymmetric rank-two L
         procedure(vector_root_jacobian_product), optional :: jacobian_transpose_product !! analytic J(x)^T*v
         logical, intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_verify_transpose !! check two adjoint directions
         real(dp), intent(in), optional :: inner_m_diag_rank_two_nonsymmetric_adaptive_transpose_cost !! J^T*v cost / Jv cost (> 0)
@@ -1123,8 +1136,9 @@ contains
 
     function solve_sane(fun, x0, tol, ftol, fatol, maxfev, history, sigma_eps, &
             sigma_0, line_search) result(res)
+        !! n = size(x0), n >= 1; invalid dimensions return an unsuccessful result.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         real(dp), intent(in), optional :: tol !! generic root tolerance, mapped to ftol
         real(dp), intent(in), optional :: ftol !! relative residual norm tolerance
         real(dp), intent(in), optional :: fatol !! absolute residual norm tolerance
@@ -1149,8 +1163,9 @@ contains
     function solve_inexact(fun, x0, method, tol, ftol, fatol, xtol, xatol, &
             maxiter, iterations, line_search, alpha, anderson_m, w0, alphamax, &
             reduction_method, max_rank, tol_norm) result(res)
+        !! n = size(x0), n >= 1; invalid dimensions return an unsuccessful result.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         character(len=*), intent(in) :: method !! inexact-Newton method name
         real(dp), intent(in), optional :: tol !! generic root tolerance
         real(dp), intent(in), optional :: ftol !! relative residual tolerance

@@ -1,3 +1,10 @@
+## 2026-12-14 - Root and Newton-Krylov array contracts
+
+- Document every remaining constrained assumed-shape input in the root dispatcher,
+  Newton-Krylov entry and dependent hybrid, LM, Krylov, DF-SANE and inexact helpers.
+- State variable/residual dimensions, band length and rank-one/rank-two factor
+  shapes beside declarations; preserve numerical behavior and existing notices.
+
 ## 2026-12-14 - Optional array snapshots with captured callbacks
 
 - Allow linear-size forwarding of many optional numeric arrays alongside
