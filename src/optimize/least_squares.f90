@@ -69,40 +69,45 @@ module scifort_optimize_least_squares
 
     abstract interface
         subroutine least_squares_residual_function(x, fvec)
+            !! n=size(x), m=size(fvec); counts are supplied by the enclosing solver.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! parameter vector
-            real(dp), intent(out) :: fvec(:) !! residual vector
+            real(dp), intent(in) :: x(:) !! shape (n); parameter vector
+            real(dp), intent(out) :: fvec(:) !! shape (m); residual vector
         end subroutine least_squares_residual_function
 
         subroutine least_squares_complex_residual_function(x, fvec)
+            !! n=size(x), m=size(fvec); counts are supplied by the enclosing solver.
             import dp
             implicit none
-            complex(dp), intent(in) :: x(:) !! complex-step parameter vector
-            complex(dp), intent(out) :: fvec(:) !! analytic residual continuation
+            complex(dp), intent(in) :: x(:) !! shape (n); complex-step parameter vector
+            complex(dp), intent(out) :: fvec(:) !! shape (m); analytic residual continuation
         end subroutine least_squares_complex_residual_function
 
         subroutine least_squares_jacobian_function(x, fjac)
+            !! n=size(x); m is the enclosing solver residual count.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! parameter vector
-            real(dp), intent(out) :: fjac(:, :) !! residual-by-parameter Jacobian
+            real(dp), intent(in) :: x(:) !! shape (n); parameter vector
+            real(dp), intent(out) :: fjac(:, :) !! shape (m,n); residual-by-parameter Jacobian
         end subroutine least_squares_jacobian_function
 
         subroutine least_squares_jacobian_matvec_function(x, v, jv)
+            !! n=size(x); m is the enclosing solver residual count.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! parameter vector
-            real(dp), intent(in) :: v(:) !! parameter-space vector
-            real(dp), intent(out) :: jv(:) !! Jacobian-vector product
+            real(dp), intent(in) :: x(:) !! shape (n); parameter vector
+            real(dp), intent(in) :: v(:) !! shape (n); parameter-space vector
+            real(dp), intent(out) :: jv(:) !! shape (m); Jacobian-vector product
         end subroutine least_squares_jacobian_matvec_function
 
         subroutine least_squares_jacobian_rmatvec_function(x, w, jtw)
+            !! n=size(x); m is the enclosing solver residual count.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! parameter vector
-            real(dp), intent(in) :: w(:) !! residual-space vector
-            real(dp), intent(out) :: jtw(:) !! transposed-Jacobian-vector product
+            real(dp), intent(in) :: x(:) !! shape (n); parameter vector
+            real(dp), intent(in) :: w(:) !! shape (m); residual-space vector
+            real(dp), intent(out) :: jtw(:) !! shape (n); transposed-Jacobian-vector product
         end subroutine least_squares_jacobian_rmatvec_function
 
         subroutine least_squares_linear_operator_function(v, y)
@@ -113,43 +118,48 @@ module scifort_optimize_least_squares
         end subroutine least_squares_linear_operator_function
 
         subroutine curve_model_function(xdata, params, ymodel)
+            !! m=size(xdata), n=size(params); output contains one value per datum.
             import dp
             implicit none
-            real(dp), intent(in) :: xdata(:) !! independent data
-            real(dp), intent(in) :: params(:) !! model parameters
-            real(dp), intent(out) :: ymodel(:) !! model values
+            real(dp), intent(in) :: xdata(:) !! shape (m); independent data
+            real(dp), intent(in) :: params(:) !! shape (n); model parameters
+            real(dp), intent(out) :: ymodel(:) !! shape (m); model values
         end subroutine curve_model_function
 
         subroutine curve_model_complex_function(xdata, params, ymodel)
+            !! m=size(xdata), n=size(params); output contains one value per datum.
             import dp
             implicit none
-            real(dp), intent(in) :: xdata(:) !! independent data
-            complex(dp), intent(in) :: params(:) !! complex-step model parameters
-            complex(dp), intent(out) :: ymodel(:) !! analytic model continuation
+            real(dp), intent(in) :: xdata(:) !! shape (m); independent data
+            complex(dp), intent(in) :: params(:) !! shape (n); complex-step model parameters
+            complex(dp), intent(out) :: ymodel(:) !! shape (m); analytic model continuation
         end subroutine curve_model_complex_function
 
         subroutine curve_model_jacobian(xdata, params, fjac)
+            !! m=size(xdata), n=size(params); rows follow data and columns parameters.
             import dp
             implicit none
-            real(dp), intent(in) :: xdata(:) !! independent data
-            real(dp), intent(in) :: params(:) !! model parameters
-            real(dp), intent(out) :: fjac(:, :) !! model-value Jacobian
+            real(dp), intent(in) :: xdata(:) !! shape (m); independent data
+            real(dp), intent(in) :: params(:) !! shape (n); model parameters
+            real(dp), intent(out) :: fjac(:, :) !! shape (m,n); model-value Jacobian
         end subroutine curve_model_jacobian
 
         subroutine robust_loss_function(z, rho0, rho1, rho2)
+            !! m=size(z)>=0; all outputs have exactly the input length; empty arrays are allowed.
             import dp
             implicit none
-            real(dp), intent(in) :: z(:) !! squared residuals scaled by f_scale
-            real(dp), intent(out) :: rho0(:) !! loss values rho(z)
-            real(dp), intent(out) :: rho1(:) !! first derivatives with respect to z
-            real(dp), intent(out) :: rho2(:) !! second derivatives with respect to z
+            real(dp), intent(in) :: z(:) !! shape (m); squared residuals scaled by f_scale
+            real(dp), intent(out) :: rho0(:) !! shape (m); loss values rho(z)
+            real(dp), intent(out) :: rho1(:) !! shape (m); first derivatives with respect to z
+            real(dp), intent(out) :: rho2(:) !! shape (m); second derivatives with respect to z
         end subroutine robust_loss_function
 
         logical function least_squares_callback(x, fvec, cost, nit, nfev) result(stop)
+            !! n=size(x), m=size(fvec); these are the enclosing solver dimensions.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! current parameter vector
-            real(dp), intent(in) :: fvec(:) !! true residual vector at x
+            real(dp), intent(in) :: x(:) !! shape (n); current parameter vector
+            real(dp), intent(in) :: fvec(:) !! shape (m); true residual vector at x
             real(dp), intent(in) :: cost !! current robust or linear cost
             integer, intent(in) :: nit !! completed outer iterations
             integer, intent(in) :: nfev !! residual evaluations reported by the solver
@@ -180,8 +190,9 @@ contains
     function least_squares_numeric_scale(fun, x0, m, jac, method, ftol, xtol, gtol, max_nfev, &
             x_scale, diff_step, lower, upper, loss, f_scale, loss_fun, diff_scheme, callback, &
             complex_fun, tr_solver, tr_regularize, jac_matvec, jac_rmatvec, jac_sparsity) result(res)
+        !! n=size(x0)>=1, m>=1; method lm additionally requires m>=n.
         procedure(least_squares_residual_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting parameter vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting parameter vector
         integer, intent(in) :: m !! residual count
         procedure(least_squares_jacobian_function), optional :: jac !! analytic Jacobian
         character(len=*), intent(in), optional :: method !! trf, dogbox, or lm; default trf
@@ -189,10 +200,10 @@ contains
         real(dp), intent(in), optional :: xtol !! relative parameter tolerance; default 1e-8
         real(dp), intent(in), optional :: gtol !! first-order tolerance; default 1e-8
         integer, intent(in), optional :: max_nfev !! maximum reported residual evaluations
-        real(dp), intent(in), optional :: x_scale(:) !! positive variable scales
+        real(dp), intent(in), optional :: x_scale(:) !! shape (n); positive variable scales
         real(dp), intent(in), optional :: diff_step !! relative finite-difference step
-        real(dp), intent(in), optional :: lower(:) !! lower parameter bounds; default -infinity
-        real(dp), intent(in), optional :: upper(:) !! upper parameter bounds; default +infinity
+        real(dp), intent(in), optional :: lower(:) !! shape (n); lower parameter bounds; default -infinity
+        real(dp), intent(in), optional :: upper(:) !! shape (n); upper parameter bounds; default +infinity
         character(len=*), intent(in), optional :: loss !! built-in robust loss name
         real(dp), intent(in), optional :: f_scale !! positive robust-loss scale; default 1
         procedure(robust_loss_function), optional :: loss_fun !! custom robust loss
@@ -203,7 +214,7 @@ contains
         logical, intent(in), optional :: tr_regularize !! regularize LSMR subproblem; default true
         procedure(least_squares_jacobian_matvec_function), optional :: jac_matvec !! compute J(x)*v without forming J
         procedure(least_squares_jacobian_rmatvec_function), optional :: jac_rmatvec !! compute transpose(J(x))*w
-        logical, intent(in), optional :: jac_sparsity(:, :) !! structural nonzeros for grouped numerical differences
+        logical, intent(in), optional :: jac_sparsity(:, :) !! shape (m,n); structural nonzeros for grouped numerical differences
         type(least_squares_result) :: res
 
         res = least_squares_impl(fun, x0, m, jac, method, ftol, xtol, gtol, max_nfev, &
@@ -214,8 +225,9 @@ contains
     function least_squares_jac_scale(fun, x0, m, jac, method, ftol, xtol, gtol, max_nfev, &
             x_scale, diff_step, lower, upper, loss, f_scale, loss_fun, diff_scheme, callback, &
             complex_fun, tr_solver, tr_regularize, jac_matvec, jac_rmatvec, jac_sparsity) result(res)
+        !! n=size(x0)>=1, m>=1; method lm additionally requires m>=n.
         procedure(least_squares_residual_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting parameter vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting parameter vector
         integer, intent(in) :: m !! residual count
         procedure(least_squares_jacobian_function), optional :: jac !! analytic Jacobian
         character(len=*), intent(in), optional :: method !! trf, dogbox, or lm; default trf
@@ -225,8 +237,8 @@ contains
         integer, intent(in), optional :: max_nfev !! maximum reported residual evaluations
         character(len=*), intent(in) :: x_scale !! Jacobian scaling selector; must be 'jac'
         real(dp), intent(in), optional :: diff_step !! relative finite-difference step
-        real(dp), intent(in), optional :: lower(:) !! lower parameter bounds; default -infinity
-        real(dp), intent(in), optional :: upper(:) !! upper parameter bounds; default +infinity
+        real(dp), intent(in), optional :: lower(:) !! shape (n); lower parameter bounds; default -infinity
+        real(dp), intent(in), optional :: upper(:) !! shape (n); upper parameter bounds; default +infinity
         character(len=*), intent(in), optional :: loss !! built-in robust loss name
         real(dp), intent(in), optional :: f_scale !! positive robust-loss scale; default 1
         procedure(robust_loss_function), optional :: loss_fun !! custom robust loss
@@ -237,7 +249,7 @@ contains
         logical, intent(in), optional :: tr_regularize !! regularize LSMR subproblem; default true
         procedure(least_squares_jacobian_matvec_function), optional :: jac_matvec !! matrix-free J(x)*v callback
         procedure(least_squares_jacobian_rmatvec_function), optional :: jac_rmatvec !! matrix-free transpose(J(x))*w callback
-        logical, intent(in), optional :: jac_sparsity(:, :) !! structural nonzeros for grouped numerical differences
+        logical, intent(in), optional :: jac_sparsity(:, :) !! shape (m,n); structural nonzeros for grouped numerical differences
         type(least_squares_result) :: res
 
         if (trim(lowercase(x_scale)) /= 'jac') then
@@ -1338,8 +1350,9 @@ contains
 
     function leastsq(fun, x0, m, jac, ftol, xtol, gtol, maxfev, epsfcn, factor, &
             diag) result(res)
+        !! n=size(x0)>=1, m>=n; optional arrays must match n when present.
         procedure(least_squares_residual_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting parameter vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting parameter vector
         integer, intent(in) :: m !! residual count; must be at least size(x0)
         procedure(least_squares_jacobian_function), optional :: jac !! analytic Jacobian
         real(dp), intent(in), optional :: ftol !! relative cost tolerance
@@ -1348,7 +1361,7 @@ contains
         integer, intent(in), optional :: maxfev !! maximum residual evaluations
         real(dp), intent(in), optional :: epsfcn !! lmdif finite-difference error estimate
         real(dp), intent(in), optional :: factor !! initial trust-region scale
-        real(dp), intent(in), optional :: diag(:) !! positive variable scaling factors
+        real(dp), intent(in), optional :: diag(:) !! shape (n); positive variable scaling factors
         type(leastsq_result) :: res
 
         procedure(least_squares_residual_function), pointer :: fun_ptr
@@ -1465,22 +1478,23 @@ contains
     function curve_fit(model, xdata, ydata, p0, jac, sigma, absolute_sigma, ftol, &
             xtol, gtol, maxfev, factor, diag, method, lower, upper, loss, f_scale, &
             diff_step, diff_scheme, complex_model) result(res)
+        !! m=size(ydata)>=1, n=size(p0)>=1; method lm additionally requires m>=n.
         procedure(curve_model_function) :: model !! model values for xdata and parameters
-        real(dp), intent(in) :: xdata(:) !! independent data vector
-        real(dp), intent(in) :: ydata(:) !! observed dependent data vector
-        real(dp), intent(in) :: p0(:) !! required initial parameter vector
+        real(dp), intent(in) :: xdata(:) !! shape (m); independent data vector
+        real(dp), intent(in) :: ydata(:) !! shape (m); observed dependent data vector
+        real(dp), intent(in) :: p0(:) !! shape (n); required initial parameter vector
         procedure(curve_model_jacobian), optional :: jac !! analytic model Jacobian
-        real(dp), intent(in), optional :: sigma(:) !! positive one-sigma errors for ydata
+        real(dp), intent(in), optional :: sigma(:) !! shape (m); positive one-sigma errors for ydata
         logical, intent(in), optional :: absolute_sigma !! retain absolute sigma covariance scale
         real(dp), intent(in), optional :: ftol !! relative cost tolerance
         real(dp), intent(in), optional :: xtol !! relative parameter tolerance
         real(dp), intent(in), optional :: gtol !! first-order tolerance
         integer, intent(in), optional :: maxfev !! maximum reported residual evaluations
         real(dp), intent(in), optional :: factor !! LM initial trust-region scale
-        real(dp), intent(in), optional :: diag(:) !! positive LM parameter scales
+        real(dp), intent(in), optional :: diag(:) !! shape (n); positive LM parameter scales
         character(len=*), intent(in), optional :: method !! lm, trf, or dogbox
-        real(dp), intent(in), optional :: lower(:) !! lower parameter bounds
-        real(dp), intent(in), optional :: upper(:) !! upper parameter bounds
+        real(dp), intent(in), optional :: lower(:) !! shape (n); lower parameter bounds
+        real(dp), intent(in), optional :: upper(:) !! shape (n); upper parameter bounds
         character(len=*), intent(in), optional :: loss !! robust loss for TRF/dogbox
         real(dp), intent(in), optional :: f_scale !! positive robust-loss scale
         real(dp), intent(in), optional :: diff_step !! relative difference step for TRF/dogbox

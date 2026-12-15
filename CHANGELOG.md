@@ -7,6 +7,8 @@
   preserving absence, empty arrays and rollback on invalid mask encodings.
 - These generic facilities prepare the nonlinear least-squares interfaces; they
   do not yet publish those solver interfaces.
+- Document the parameter/residual/Jacobian dimensions of both least_squares
+  overloads, leastsq, curve_fit and their ten constrained callback interfaces.
 
 - Generate complete root/newton_krylov forwarding and C adapters, preserving all
   87/68 native arguments, 9/8 callbacks and 7/5 optional arrays.
