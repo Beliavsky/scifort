@@ -355,5 +355,5 @@
   ],
   "public_api_count": 1,
   "source": "src/c_api/generated/elementwise_minimum_refinement_bridge.f90",
-  "source_sha256": "6a427f03c34666d236623f12fae41ee812a95b529f6990c6d5feb7671771e76f"
+  "source_sha256": "f97cdf40027ed815758eed8ae78e650bbc96b0aedbb55b5c13e411f60dfb3e36"
 }

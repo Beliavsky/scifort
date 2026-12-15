@@ -75,6 +75,8 @@
     "eig_real_basis_real_values",
     "eig_real_basis_real_values_batch",
     "elementwise_minimize",
+    "elementwise_minimum_refinement",
+    "elementwise_root_refinement",
     "elementwise_roots",
     "ellipsoidal_values",
     "fft_hankel",
@@ -2010,6 +2012,22 @@
     ],
     "src/c_api/generated/elementwise_minimize_generated.f90": [
       "src/c_api/generated/elementwise_minimize_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/elementwise_minimum_refinement_bridge.f90": [
+      "src/kinds.f90",
+      "src/optimize/minimize_scalar.f90"
+    ],
+    "src/c_api/generated/elementwise_minimum_refinement_generated.f90": [
+      "src/c_api/generated/elementwise_minimum_refinement_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/elementwise_root_refinement_bridge.f90": [
+      "src/kinds.f90",
+      "src/optimize/root_scalar.f90"
+    ],
+    "src/c_api/generated/elementwise_root_refinement_generated.f90": [
+      "src/c_api/generated/elementwise_root_refinement_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/elementwise_roots_bridge.f90": [
@@ -10016,6 +10034,8 @@
     "scifort_c_api_generated_eig_real_basis_real_values_batch": "src/c_api/generated/eig_real_basis_real_values_batch_generated.f90",
     "scifort_c_api_generated_elementary": "src/c_api/generated/elementary_generated.f90",
     "scifort_c_api_generated_elementwise_minimize": "src/c_api/generated/elementwise_minimize_generated.f90",
+    "scifort_c_api_generated_elementwise_minimum_refinement": "src/c_api/generated/elementwise_minimum_refinement_generated.f90",
+    "scifort_c_api_generated_elementwise_root_refinement": "src/c_api/generated/elementwise_root_refinement_generated.f90",
     "scifort_c_api_generated_elementwise_roots": "src/c_api/generated/elementwise_roots_generated.f90",
     "scifort_c_api_generated_ellipsoidal_values": "src/c_api/generated/ellipsoidal_values_generated.f90",
     "scifort_c_api_generated_erlang": "src/c_api/generated/erlang_generated.f90",
@@ -10816,6 +10836,8 @@
     "scifort_ecdf_bridge": "src/c_api/ecdf_bridge.f90",
     "scifort_elementary_bridge": "src/c_api/elementary_bridge.f90",
     "scifort_elementwise_minimize_bridge": "src/c_api/generated/elementwise_minimize_bridge.f90",
+    "scifort_elementwise_minimum_refinement_bridge": "src/c_api/generated/elementwise_minimum_refinement_bridge.f90",
+    "scifort_elementwise_root_refinement_bridge": "src/c_api/generated/elementwise_root_refinement_bridge.f90",
     "scifort_elementwise_roots_bridge": "src/c_api/generated/elementwise_roots_bridge.f90",
     "scifort_ellipsoidal_harmonics": "src/special/ellipsoidal_harmonics.f90",
     "scifort_ellipsoidal_values_bridge": "src/c_api/ellipsoidal_values_bridge.f90",
@@ -11974,6 +11996,10 @@
     "src/c_api/generated/elementary_generated.f90": "cfbb6080992e9e7dc28400703cd8af7f5d7bfb80cb6d37aad931700f282338e1",
     "src/c_api/generated/elementwise_minimize_bridge.f90": "24bc01592cd515c5fa1bd66d19059b3a41d3a952175ba1e7f3c9ce9a38a53c3b",
     "src/c_api/generated/elementwise_minimize_generated.f90": "b0b5170f5e6acf70174a0d91b0b4a09576f1b8eef3c8ba450dba7c32785beb35",
+    "src/c_api/generated/elementwise_minimum_refinement_bridge.f90": "f97cdf40027ed815758eed8ae78e650bbc96b0aedbb55b5c13e411f60dfb3e36",
+    "src/c_api/generated/elementwise_minimum_refinement_generated.f90": "a69b795c0470b7ebdcf67a2f0d14185eeaf77543b2f2a0f6eeb54f02820ec1c6",
+    "src/c_api/generated/elementwise_root_refinement_bridge.f90": "53798ffb859a3327adc2f86eba00630c5ee69768d6e9cbc3bf879f10323f5300",
+    "src/c_api/generated/elementwise_root_refinement_generated.f90": "c12d657c0db49d6b75cee66ce9291f8d3fd5de43a5877e8e7cea3db3a135cb51",
     "src/c_api/generated/elementwise_roots_bridge.f90": "331b625206faf9b1c199766ad6bfd40dcaa8b0c1357d43960305c4a7f0bb8f1c",
     "src/c_api/generated/elementwise_roots_generated.f90": "3440e374efdaa0f4e4c0626154589c93f099f63538f99ca96ec8beffb5075d77",
     "src/c_api/generated/ellipsoidal_values_generated.f90": "42c285dc0da2331e25a3ecae2817f6a2013f2a7e56a1a65b321aaf5d5d5ebb88",
@@ -13204,8 +13230,8 @@
     "src/ndimage_watershed.f90": "d8592fb71145530798651623f0368c18a88c985d52ef5a0e11bbc1c94ddb4a4c",
     "src/optimize/elementwise_batch.f90": "1b9882b16f8cd08dde4344e8f392bd8d6197fa21c7fa061145e8c623b6a6c4eb",
     "src/optimize/lsmr.f90": "4219e34edd5ea4a315750718721b1f700f960fbc84d0520a8944fe3355dded6d",
-    "src/optimize/minimize_scalar.f90": "9dcc7e39cdbf2f8a48a203c2cefdb7eef1af73e3358a6d69c3a4c21092156517",
-    "src/optimize/root_scalar.f90": "e37ffe755475d3471e4c68150c3a7612abac1e65be77a675d6072717c19c4f2c",
+    "src/optimize/minimize_scalar.f90": "635057698cb0360fbf33e607c0dcbecc77cba5e7a9ef7f02fad990aff8d79810",
+    "src/optimize/root_scalar.f90": "192085f6ec280ad9db884443b9dd36ce332c2e66300219817e52652aedf1c0a3",
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
@@ -14238,8 +14264,12 @@
     "src/optimize/minimize_scalar.f90",
     "src/c_api/generated/elementwise_minimize_bridge.f90",
     "src/c_api/generated/elementwise_minimize_generated.f90",
+    "src/c_api/generated/elementwise_minimum_refinement_bridge.f90",
+    "src/c_api/generated/elementwise_minimum_refinement_generated.f90",
     "src/differentiate.f90",
     "src/optimize/root_scalar.f90",
+    "src/c_api/generated/elementwise_root_refinement_bridge.f90",
+    "src/c_api/generated/elementwise_root_refinement_generated.f90",
     "src/c_api/generated/elementwise_roots_bridge.f90",
     "src/c_api/generated/elementwise_roots_generated.f90",
     "src/special/ellipsoidal_harmonics.f90",

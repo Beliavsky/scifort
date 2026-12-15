@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5767,
+    "array_adapters": 5769,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7221,
-    "python": 6959,
+    "exports": 7223,
+    "python": 6961,
     "scalar": 1192
   },
   "procedures": [
@@ -13428,6 +13428,18 @@
       "module": "scifort_elementwise_minimize_bridge",
       "procedure": "bracket_minimum",
       "python": "elementwise_minimize.bracket_minimum"
+    },
+    {
+      "array_adapter": "scifort_elementwise_minimum_refinement_find_minimum_f64",
+      "module": "scifort_elementwise_minimum_refinement_bridge",
+      "procedure": "find_minimum",
+      "python": "elementwise_minimum_refinement.find_minimum"
+    },
+    {
+      "array_adapter": "scifort_elementwise_root_refinement_find_root_f64",
+      "module": "scifort_elementwise_root_refinement_bridge",
+      "procedure": "find_root",
+      "python": "elementwise_root_refinement.find_root"
     },
     {
       "array_adapter": "scifort_elementwise_roots_bracket_root_f64",

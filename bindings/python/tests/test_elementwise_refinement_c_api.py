@@ -20,12 +20,11 @@ class ElementwiseRefinementTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from elementwise_refinement_focused import _generated as focused
-        original=fixture._generated;plan=fixture.PLAN
+        from scifort import _generated as focused
+        original=fixture._generated
         fixture._generated=SimpleNamespace(Quadrature=focused.Elementwise_root_refinement)
-        fixture.PLAN=json.loads((fixture.ROOT/'build/elementwise-refinement-focused-plan.json').read_text())
         try:fixture.QuadratureTests.setUpClass.__func__(cls)
-        finally:fixture._generated=original;fixture.PLAN=plan
+        finally:fixture._generated=original
         minimum=focused.Elementwise_minimum_refinement(cls.library)
         cls.methods=(cls.raw.find_root,minimum.find_minimum)
         empty=SimpleNamespace(_specs={})
@@ -54,7 +53,7 @@ class ElementwiseRefinementTests(unittest.TestCase):
 
     @property
     def minimum_spec(self):
-        from elementwise_refinement_focused import _generated as focused
+        from scifort import _generated as focused
         return focused.Elementwise_minimum_refinement(self.library)._specs['find_minimum']
 
     def test_native_fields_and_record_stop_semantics(self):

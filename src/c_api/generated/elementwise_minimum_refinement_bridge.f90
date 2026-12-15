@@ -103,7 +103,7 @@ contains
         !! trailing-axis broadcasting
         real(kind=dp), intent(in), optional, contiguous, target :: frtol(:) !! shape (n_frtol); optional flat frtol values; native
         !! trailing-axis broadcasting
-        integer, intent(in), optional :: maxiter !! shared expansion limit >=0; native default when absent
+        integer, intent(in), optional :: maxiter !! shared refinement limit >=0; native default when absent
         procedure(fb_record_arrays_ab6efd6ab934c46052a4), optional :: callback !! borrowed scalar lane record; stop code zero
         !! continue, one stop
         integer, intent(out) :: used !! number of returned lane records

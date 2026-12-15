@@ -1714,7 +1714,7 @@ contains
         ! Scalar version of SciPy elementwise.find_minimum (Chandrupatla).
         ! The initial bracket must have three abscissae around a local minimum.
         procedure(scalar_objective_function) :: f !! scalar objective
-        real(dp), intent(in) :: bracket(:) !! three initial points, any order
+        real(dp), intent(in) :: bracket(:) !! shape (3); initial points, any order
         real(dp), intent(in), optional :: xatol !! absolute abscissa tolerance
         real(dp), intent(in), optional :: xrtol !! relative abscissa tolerance
         real(dp), intent(in), optional :: fatol !! absolute function tolerance

@@ -84,7 +84,7 @@
       "argument_docs": {
         "f": "common scalar objective, borrowed until return",
         "batch_shape": "nonnegative grid extents in Fortran axis order",
-        "maxiter": "shared expansion limit >=0; native default when absent",
+        "maxiter": "shared refinement limit >=0; native default when absent",
         "used": "number of returned lane records",
         "status": "zero transport success; nine invalid metadata or capacity",
         "bracket": "initial bracket columns in Fortran element order",
