@@ -1,0 +1,251 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "has_method",
+        "method",
+        "has_maximize",
+        "maximize",
+        "has_partial_match",
+        "partial_match",
+        "has_partial_guess",
+        "partial_guess",
+        "has_p0",
+        "p0",
+        "has_maxiter",
+        "maxiter",
+        "has_tol",
+        "tol",
+        "destination",
+        "status"
+      ],
+      "character_inputs": {
+        "method": {
+          "2opt": 2,
+          "faq": 1
+        }
+      },
+      "dimension_order": [
+        "n_a_1",
+        "n_a_2",
+        "n_b_1",
+        "n_b_2",
+        "n_partial_match_1",
+        "n_partial_match_2",
+        "n_partial_guess_1",
+        "n_partial_guess_2",
+        "n_p0_1",
+        "n_p0_2"
+      ],
+      "dimensions": {
+        "n_a_1": 0,
+        "n_a_2": 0,
+        "n_b_1": 0,
+        "n_b_2": 0,
+        "n_p0_1": 0,
+        "n_p0_2": 0,
+        "n_partial_guess_1": 0,
+        "n_partial_guess_2": 0,
+        "n_partial_match_1": 0,
+        "n_partial_match_2": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "maximize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_qap_result_destroy",
+          "type": "qap"
+        }
+      },
+      "optional_arrays": {
+        "p0": "has_p0",
+        "partial_guess": "has_partial_guess",
+        "partial_match": "has_partial_match"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maximize": "has_maximize",
+        "maxiter": "has_maxiter",
+        "method": "has_method",
+        "tol": "has_tol"
+      },
+      "procedure": "quadratic_assignment",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a_1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a_2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b_1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b_2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_p0_1": {
+            "argument": "p0",
+            "axis": 1
+          },
+          "n_p0_2": {
+            "argument": "p0",
+            "axis": 2
+          },
+          "n_partial_guess_1": {
+            "argument": "partial_guess",
+            "axis": 1
+          },
+          "n_partial_guess_2": {
+            "argument": "partial_guess",
+            "axis": 2
+          },
+          "n_partial_match_1": {
+            "argument": "partial_match",
+            "axis": 1
+          },
+          "n_partial_match_2": {
+            "argument": "partial_match",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_a_1": 0,
+          "n_a_2": 0,
+          "n_b_1": 0,
+          "n_b_2": 0,
+          "n_p0_1": 0,
+          "n_p0_2": 0,
+          "n_partial_guess_1": 0,
+          "n_partial_guess_2": 0,
+          "n_partial_match_1": 0,
+          "n_partial_match_2": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b_1",
+          "n_b_2"
+        ],
+        "p0": [
+          "n_p0_1",
+          "n_p0_2"
+        ],
+        "partial_guess": [
+          "n_partial_guess_1",
+          "n_partial_guess_2"
+        ],
+        "partial_match": [
+          "n_partial_match_1",
+          "n_partial_match_2"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_quadratic_assignment_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "col_ind",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_a_1",
+        "n_a_2",
+        "n_b_1",
+        "n_b_2",
+        "n_col_ind"
+      ],
+      "dimensions": {
+        "n_a_1": 0,
+        "n_a_2": 0,
+        "n_b_1": 0,
+        "n_b_2": 0,
+        "n_col_ind": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadratic_assignment_score",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a_1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a_2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b_1": {
+            "argument": "b",
+            "axis": 1
+          },
+          "n_b_2": {
+            "argument": "b",
+            "axis": 2
+          },
+          "n_col_ind": {
+            "argument": "col_ind",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a_1": 0,
+          "n_a_2": 0,
+          "n_b_1": 0,
+          "n_b_2": 0,
+          "n_col_ind": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b_1",
+          "n_b_2"
+        ],
+        "col_ind": [
+          "n_col_ind"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_quadratic_assignment_score_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/generated/linear_optimization_qap_bridge.f90",
+  "source_sha256": "e4cb7485328a935b20f1767d8fe7d6305b7eb6d41f1c3f6929bc25a313f9958d"
+}

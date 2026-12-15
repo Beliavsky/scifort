@@ -812,5 +812,14 @@
   "vector_root_dispatch.json",
   "least_squares_ownership.json",
   "least_squares_solvers.json",
-  "least_squares_results.json"
+  "least_squares_results.json",
+  "linear_optimization_ownership.json",
+  "linear_optimization_lsq.json",
+  "linear_optimization_lsq_slsqp.json",
+  "linear_optimization_isotonic.json",
+  "linear_optimization_assignment.json",
+  "linear_optimization_qap.json",
+  "linear_optimization_linprog.json",
+  "linear_optimization_milp.json",
+  "linear_optimization_results.json"
 ]

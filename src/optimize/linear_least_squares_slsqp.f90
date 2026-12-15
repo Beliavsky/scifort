@@ -22,9 +22,9 @@ contains
 
     subroutine nnls_slsqp(a,b,x,rnorm,status,maxiter)
         !! m=size(a,1), n=size(a,2); m,n>=1; empty systems are rejected.
-        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n real coefficient matrix
-        real(dp), intent(in) :: b(:) !! shape (m); length-m right-hand side
-        real(dp), intent(out) :: x(:) !! shape (n); length-n solution constrained x>=0
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); coefficient matrix
+        real(dp), intent(in) :: b(:) !! shape (m); right-hand side
+        real(dp), intent(out) :: x(:) !! shape (n); solution constrained x>=0
         real(dp), intent(out) :: rnorm !! residual norm
         integer, intent(out) :: status !! zero success, negative error
         integer, intent(in), optional :: maxiter !! BVLS iteration limit
@@ -54,10 +54,10 @@ contains
     function lsq_linear_slsqp(a,b,lower,upper,maxiter) result(res)
         !! m=size(a,1), n=size(a,2); m,n>=1; empty systems are rejected.
         !! Each bound array must match n when present.
-        real(dp), intent(in) :: a(:, :) !! shape (m,n); m-by-n input matrix
-        real(dp), intent(in) :: b(:) !! shape (m); length-m target
-        real(dp), intent(in) :: lower(:) !! shape (n); n lower bounds (may contain -infinity)
-        real(dp), intent(in) :: upper(:) !! shape (n); n upper bounds (may contain +infinity)
+        real(dp), intent(in) :: a(:, :) !! shape (m,n); coefficient matrix
+        real(dp), intent(in) :: b(:) !! shape (m); target values
+        real(dp), intent(in) :: lower(:) !! shape (n); lower bounds (may contain -infinity)
+        real(dp), intent(in) :: upper(:) !! shape (n); upper bounds (may contain +infinity)
         integer, intent(in), optional :: maxiter !! BVLS iteration cap
         type(linear_lsq_result) :: res
         real(wp), allocatable :: awork(:,:),bwork(:),bnd(:,:),xwork(:),w(:)

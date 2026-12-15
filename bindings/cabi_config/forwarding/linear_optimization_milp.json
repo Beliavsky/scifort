@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/milp.f90",
+  "native_module": "scifort_optimize_milp",
+  "module": "scifort_linear_optimization_milp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/linear_optimization_milp_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/linear_optimization_ownership.json",
+  "entries": [
+    {
+      "name": "milp",
+      "target": "milp",
+      "description": "Call native milp with all original options.",
+      "shapes": {
+        "c": [
+          "n_c"
+        ],
+        "integrality": [
+          "n_integrality"
+        ],
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b_l": [
+          "n_b_l"
+        ],
+        "b_u": [
+          "n_b_u"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "argument_docs": {
+        "c": "objective coefficients",
+        "integrality": "0 continuous, 1 integer, 2 semi-cont., 3 semi-integer",
+        "a": "dense constraint matrix",
+        "b_l": "lower row bounds, -infinity permitted",
+        "b_u": "upper row bounds, +infinity permitted",
+        "lower": "variable lower bounds, default zero",
+        "upper": "variable upper bounds, default +infinity",
+        "node_limit": "maximum LP relaxations, default 10000",
+        "mip_rel_gap": "stopping gap, default 1.0e-4",
+        "tol": "feasibility/LP tolerance, default 1.0e-9",
+        "lp_maxiter": "maximum simplex pivots per node, default solver-dependent",
+        "time_limit": "approximate CPU-seconds limit, checked between nodes",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "milp",
+        "completion": {
+          "function": {
+            "source": "src/c_api/linear_optimization_support.f90",
+            "module": "scifort_linear_optimization_support",
+            "procedure": "milp_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    }
+  ]
+}

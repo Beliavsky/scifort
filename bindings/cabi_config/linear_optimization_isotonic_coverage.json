@@ -1,0 +1,81 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "y",
+        "has_weights",
+        "weights",
+        "has_increasing",
+        "increasing",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_y",
+        "n_weights"
+      ],
+      "dimensions": {
+        "n_weights": 0,
+        "n_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "increasing": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_isotonic_result_destroy",
+          "type": "isotonic"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "increasing": "has_increasing"
+      },
+      "procedure": "isotonic_regression",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_weights": {
+            "argument": "weights",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_weights": 0,
+          "n_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "weights": [
+          "n_weights"
+        ],
+        "y": [
+          "n_y"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_isotonic_regression_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/linear_optimization_isotonic_bridge.f90",
+  "source_sha256": "07aa215aaca61ac250365cb637ddcb24dfa2b1cc5f17195271daedc333813454"
+}

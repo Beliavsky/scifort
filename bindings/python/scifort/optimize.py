@@ -69,6 +69,14 @@ class ScalarSolvers:
         return self._vector_roots
 
     @property
+    def linear(self):
+        """Dense linear optimization, monotone regression and assignment procedures."""
+        if '_linear' not in self.__dict__:
+            from .linear_optimization import LinearOptimization
+            self._linear = LinearOptimization(self._api)
+        return self._linear
+
+    @property
     def least_squares(self):
         """Nonlinear least squares and curve fitting with copied native diagnostics."""
         if '_least_squares' not in self.__dict__:

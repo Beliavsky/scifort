@@ -1,0 +1,240 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_ownership.f90",
+  "module": "scifort_linear_optimization_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_ownership",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_linear_lsq": "Internal native value; C uses an opaque owner.",
+    "fb_owned_box_linear_lsq": "Internal native value; C uses an opaque owner.",
+    "fb_owned_type_isotonic": "Internal native value; C uses an opaque owner.",
+    "fb_owned_box_isotonic": "Internal native value; C uses an opaque owner.",
+    "fb_owned_type_qap": "Internal native value; C uses an opaque owner.",
+    "fb_owned_box_qap": "Internal native value; C uses an opaque owner.",
+    "fb_owned_type_linprog": "Internal native value; C uses an opaque owner.",
+    "fb_owned_box_linprog": "Internal native value; C uses an opaque owner.",
+    "fb_owned_type_milp": "Internal native value; C uses an opaque owner.",
+    "fb_owned_box_milp": "Internal native value; C uses an opaque owner."
+  },
+  "subroutines": {
+    "linear_lsq_create": {
+      "symbol": "scifort_linear_lsq_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native linear_lsq_result_create.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      }
+    },
+    "linear_lsq_destroy": {
+      "symbol": "scifort_linear_lsq_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native linear_lsq_result_destroy.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      }
+    },
+    "isotonic_create": {
+      "symbol": "scifort_isotonic_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native isotonic_result_create.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "isotonic",
+          "release_symbol": "scifort_isotonic_result_destroy"
+        }
+      }
+    },
+    "isotonic_destroy": {
+      "symbol": "scifort_isotonic_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native isotonic_result_destroy.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "isotonic",
+          "release_symbol": "scifort_isotonic_result_destroy"
+        }
+      }
+    },
+    "qap_create": {
+      "symbol": "scifort_qap_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native qap_result_create.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      }
+    },
+    "qap_destroy": {
+      "symbol": "scifort_qap_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native qap_result_destroy.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      }
+    },
+    "linprog_create": {
+      "symbol": "scifort_linprog_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native linprog_result_create.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      }
+    },
+    "linprog_destroy": {
+      "symbol": "scifort_linprog_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native linprog_result_destroy.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      }
+    },
+    "milp_create": {
+      "symbol": "scifort_milp_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native milp_result_create.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      }
+    },
+    "milp_destroy": {
+      "symbol": "scifort_milp_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native milp_result_destroy.",
+      "argument_docs": {
+        "handle": "caller-owned native result slot",
+        "status": "zero success; invalid 9; allocation failure 8"
+      },
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_ownership_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_ownership.h",
+    "coverage": "bindings/cabi_config/linear_optimization_ownership_coverage.json"
+  }
+}

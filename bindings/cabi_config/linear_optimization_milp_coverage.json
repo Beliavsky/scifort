@@ -1,0 +1,160 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "c",
+        "has_integrality",
+        "integrality",
+        "has_a",
+        "a",
+        "has_b_l",
+        "b_l",
+        "has_b_u",
+        "b_u",
+        "has_lower",
+        "lower",
+        "has_upper",
+        "upper",
+        "has_node_limit",
+        "node_limit",
+        "has_mip_rel_gap",
+        "mip_rel_gap",
+        "has_tol",
+        "tol",
+        "has_lp_maxiter",
+        "lp_maxiter",
+        "has_time_limit",
+        "time_limit",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_c",
+        "n_integrality",
+        "n_a_1",
+        "n_a_2",
+        "n_b_l",
+        "n_b_u",
+        "n_lower",
+        "n_upper"
+      ],
+      "dimensions": {
+        "n_a_1": 0,
+        "n_a_2": 0,
+        "n_b_l": 0,
+        "n_b_u": 0,
+        "n_c": 0,
+        "n_integrality": 0,
+        "n_lower": 0,
+        "n_upper": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_arrays": {
+        "a": "has_a",
+        "b_l": "has_b_l",
+        "b_u": "has_b_u",
+        "integrality": "has_integrality",
+        "lower": "has_lower",
+        "upper": "has_upper"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "lp_maxiter": "has_lp_maxiter",
+        "mip_rel_gap": "has_mip_rel_gap",
+        "node_limit": "has_node_limit",
+        "time_limit": "has_time_limit",
+        "tol": "has_tol"
+      },
+      "procedure": "milp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a_1": {
+            "argument": "a",
+            "axis": 1
+          },
+          "n_a_2": {
+            "argument": "a",
+            "axis": 2
+          },
+          "n_b_l": {
+            "argument": "b_l",
+            "axis": 1
+          },
+          "n_b_u": {
+            "argument": "b_u",
+            "axis": 1
+          },
+          "n_c": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_integrality": {
+            "argument": "integrality",
+            "axis": 1
+          },
+          "n_lower": {
+            "argument": "lower",
+            "axis": 1
+          },
+          "n_upper": {
+            "argument": "upper",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a_1": 0,
+          "n_a_2": 0,
+          "n_b_l": 0,
+          "n_b_u": 0,
+          "n_c": 0,
+          "n_integrality": 0,
+          "n_lower": 0,
+          "n_upper": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b_l": [
+          "n_b_l"
+        ],
+        "b_u": [
+          "n_b_u"
+        ],
+        "c": [
+          "n_c"
+        ],
+        "integrality": [
+          "n_integrality"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/linear_optimization_milp_bridge.f90",
+  "source_sha256": "fbae251681bc3de718d8f836f7da828a4b628134ac7680da0cf918c97507dc56"
+}

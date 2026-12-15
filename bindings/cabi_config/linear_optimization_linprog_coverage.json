@@ -1,0 +1,159 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "c",
+        "has_a_ub",
+        "a_ub",
+        "has_b_ub",
+        "b_ub",
+        "has_a_eq",
+        "a_eq",
+        "has_b_eq",
+        "b_eq",
+        "has_lower",
+        "lower",
+        "has_upper",
+        "upper",
+        "has_tol",
+        "tol",
+        "has_maxiter",
+        "maxiter",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n_c",
+        "n_a_ub_1",
+        "n_a_ub_2",
+        "n_b_ub",
+        "n_a_eq_1",
+        "n_a_eq_2",
+        "n_b_eq",
+        "n_lower",
+        "n_upper"
+      ],
+      "dimensions": {
+        "n_a_eq_1": 0,
+        "n_a_eq_2": 0,
+        "n_a_ub_1": 0,
+        "n_a_ub_2": 0,
+        "n_b_eq": 0,
+        "n_b_ub": 0,
+        "n_c": 0,
+        "n_lower": 0,
+        "n_upper": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_arrays": {
+        "a_eq": "has_a_eq",
+        "a_ub": "has_a_ub",
+        "b_eq": "has_b_eq",
+        "b_ub": "has_b_ub",
+        "lower": "has_lower",
+        "upper": "has_upper"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "tol": "has_tol"
+      },
+      "procedure": "linprog",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_a_eq_1": {
+            "argument": "a_eq",
+            "axis": 1
+          },
+          "n_a_eq_2": {
+            "argument": "a_eq",
+            "axis": 2
+          },
+          "n_a_ub_1": {
+            "argument": "a_ub",
+            "axis": 1
+          },
+          "n_a_ub_2": {
+            "argument": "a_ub",
+            "axis": 2
+          },
+          "n_b_eq": {
+            "argument": "b_eq",
+            "axis": 1
+          },
+          "n_b_ub": {
+            "argument": "b_ub",
+            "axis": 1
+          },
+          "n_c": {
+            "argument": "c",
+            "axis": 1
+          },
+          "n_lower": {
+            "argument": "lower",
+            "axis": 1
+          },
+          "n_upper": {
+            "argument": "upper",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_a_eq_1": 0,
+          "n_a_eq_2": 0,
+          "n_a_ub_1": 0,
+          "n_a_ub_2": 0,
+          "n_b_eq": 0,
+          "n_b_ub": 0,
+          "n_c": 0,
+          "n_lower": 0,
+          "n_upper": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a_eq": [
+          "n_a_eq_1",
+          "n_a_eq_2"
+        ],
+        "a_ub": [
+          "n_a_ub_1",
+          "n_a_ub_2"
+        ],
+        "b_eq": [
+          "n_b_eq"
+        ],
+        "b_ub": [
+          "n_b_ub"
+        ],
+        "c": [
+          "n_c"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/linear_optimization_linprog_bridge.f90",
+  "source_sha256": "4f69468f21c462852828425ff27bd145d5a478bfaae6e7c9147a1369de4cb1d3"
+}

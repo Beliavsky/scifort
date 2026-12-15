@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_assignment_bridge.f90",
+  "module": "scifort_linear_optimization_assignment_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_assignment",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_ASSIGNMENT_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "linear_sum_assignment": {
+      "symbol": "scifort_linear_sum_assignment_f64",
+      "dimensions": [
+        {
+          "name": "n_cost_matrix_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_cost_matrix_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_row_ind",
+          "minimum": 0
+        },
+        {
+          "name": "n_col_ind",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cost_matrix": [
+          "n_cost_matrix_1",
+          "n_cost_matrix_2"
+        ],
+        "row_ind": [
+          "n_row_ind"
+        ],
+        "col_ind": [
+          "n_col_ind"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native linear_sum_assignment.",
+      "argument_docs": {
+        "cost_matrix": "finite costs; +Inf forbids a minimum-cost edge",
+        "row_ind": "sorted one-based row indices of pairs",
+        "col_ind": "corresponding one-based column indices",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "maximize": "maximize weights rather than minimize (default false)",
+        "native_code": "original native numerical completion code",
+        "row_ind_used": "native returned pair count",
+        "col_ind_used": "native returned pair count",
+        "has_maximize": "zero omits maximize; one passes the supplied value"
+      },
+      "optional_scalars": {
+        "maximize": "has_maximize"
+      },
+      "logical_inputs": {
+        "maximize": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_cost_matrix_1": "caller array extent/capacity, >=0",
+    "n_cost_matrix_2": "caller array extent/capacity, >=0",
+    "n_row_ind": "caller array extent/capacity, >=0",
+    "n_col_ind": "caller array extent/capacity, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_assignment_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_assignment.h",
+    "coverage": "bindings/cabi_config/linear_optimization_assignment_coverage.json"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "module": "scifort_linear_optimization_ownership",
+  "status_argument": "status",
+  "output": "src/c_api/generated/linear_optimization_ownership.f90",
+  "owned_types": {
+    "linear_lsq": {
+      "source": "src/optimize/linear_least_squares.f90",
+      "module": "scifort_optimize_linear_least_squares",
+      "type": "linear_lsq_result",
+      "create": "linear_lsq_create",
+      "destroy": "linear_lsq_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "isotonic": {
+      "source": "src/optimize/isotonic.f90",
+      "module": "scifort_optimize_isotonic",
+      "type": "isotonic_result",
+      "create": "isotonic_create",
+      "destroy": "isotonic_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "qap": {
+      "source": "src/optimize/quadratic_assignment.f90",
+      "module": "scifort_optimize_quadratic_assignment",
+      "type": "qap_result",
+      "create": "qap_create",
+      "destroy": "qap_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "linprog": {
+      "source": "src/optimize/linprog.f90",
+      "module": "scifort_optimize_linprog",
+      "type": "linprog_result",
+      "create": "linprog_create",
+      "destroy": "linprog_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "milp": {
+      "source": "src/optimize/milp.f90",
+      "module": "scifort_optimize_milp",
+      "type": "milp_result",
+      "create": "milp_create",
+      "destroy": "milp_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  }
+}

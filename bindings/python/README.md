@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+[Dense linear optimization interfaces](../../docs/linear_optimization_c_api.md)
+cover native/BVLS least squares, isotonic regression, linear/quadratic assignment,
+LP and MILP through `api.optimize.linear`, retaining native diagnostics and using
+zero-based Python indices.
+
 [Nonlinear least-squares interfaces](../../docs/least_squares_c_api.md) cover both
 `least_squares` overloads, `leastsq` and `curve_fit`, with all native options,
 callbacks and copied result fields through `api.optimize.least_squares`.

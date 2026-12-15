@@ -285,6 +285,8 @@ Never trade away correctness or provenance merely to add more functions.
   callback and copied-result bridges also opt into the prototype.
   Reviewed nonlinear least-squares ownership, solver/callback and copied-result
   bridges also opt into the prototype.
+  Reviewed linear-optimization, assignment and monotone-regression ownership,
+  solver and copied-result bridges also opt into the prototype.
   Reviewed independently shaped real and foreign-identifier argument ownership,
   typed/indexed callback and flat solver bridges also opt into the prototype.
   Keep readable shape comments

@@ -1,0 +1,976 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_results_bridge.f90",
+  "module": "scifort_linear_optimization_results_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_results",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_RESULTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "linear_lsq_result_x": {
+      "symbol": "scifort_linear_lsq_result_x",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      }
+    },
+    "linear_lsq_result_fun": {
+      "symbol": "scifort_linear_lsq_result_fun",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      }
+    },
+    "linear_lsq_result_grad": {
+      "symbol": "scifort_linear_lsq_result_grad",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq grad.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native grad",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      }
+    },
+    "linear_lsq_result_active_mask": {
+      "symbol": "scifort_linear_lsq_result_active_mask",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq active_mask.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native active_mask",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      }
+    },
+    "linear_lsq_result_cost": {
+      "symbol": "scifort_linear_lsq_result_cost",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq cost.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native cost",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "linear_lsq_result_optimality": {
+      "symbol": "scifort_linear_lsq_result_optimality",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq optimality.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native optimality",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "linear_lsq_result_nit": {
+      "symbol": "scifort_linear_lsq_result_nit",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "linear_lsq_result_status": {
+      "symbol": "scifort_linear_lsq_result_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "linear_lsq_result_success": {
+      "symbol": "scifort_linear_lsq_result_success",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linear_lsq success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "linear_lsq_result_message": {
+      "symbol": "scifort_linear_lsq_result_message",
+      "dimensions": [
+        {
+          "name": "capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy complete native message.",
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "value": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      }
+    },
+    "isotonic_result_x": {
+      "symbol": "scifort_isotonic_result_x",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native isotonic x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "isotonic",
+          "release_symbol": "scifort_isotonic_result_destroy"
+        }
+      }
+    },
+    "isotonic_result_weights": {
+      "symbol": "scifort_isotonic_result_weights",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native isotonic weights.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native weights",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "isotonic",
+          "release_symbol": "scifort_isotonic_result_destroy"
+        }
+      }
+    },
+    "isotonic_result_blocks": {
+      "symbol": "scifort_isotonic_result_blocks",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native isotonic blocks.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native blocks",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "isotonic",
+          "release_symbol": "scifort_isotonic_result_destroy"
+        }
+      }
+    },
+    "isotonic_result_status": {
+      "symbol": "scifort_isotonic_result_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native isotonic status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "isotonic",
+          "release_symbol": "scifort_isotonic_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "qap_result_col_ind": {
+      "symbol": "scifort_qap_result_col_ind",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native qap col_ind.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native col_ind",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      }
+    },
+    "qap_result_fun": {
+      "symbol": "scifort_qap_result_fun",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native qap fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "qap_result_nit": {
+      "symbol": "scifort_qap_result_nit",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native qap nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "qap_result_status": {
+      "symbol": "scifort_qap_result_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native qap status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "qap_result_success": {
+      "symbol": "scifort_qap_result_success",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native qap success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "linprog_result_x": {
+      "symbol": "scifort_linprog_result_x",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linprog x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      }
+    },
+    "linprog_result_slack": {
+      "symbol": "scifort_linprog_result_slack",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linprog slack.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native slack",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      }
+    },
+    "linprog_result_con": {
+      "symbol": "scifort_linprog_result_con",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linprog con.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native con",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      }
+    },
+    "linprog_result_fun": {
+      "symbol": "scifort_linprog_result_fun",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linprog fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "linprog_result_status": {
+      "symbol": "scifort_linprog_result_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linprog status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "linprog_result_nit": {
+      "symbol": "scifort_linprog_result_nit",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linprog nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "linprog_result_success": {
+      "symbol": "scifort_linprog_result_success",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native linprog success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "linprog_result_message": {
+      "symbol": "scifort_linprog_result_message",
+      "dimensions": [
+        {
+          "name": "capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy complete native message.",
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "value": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      }
+    },
+    "milp_result_x": {
+      "symbol": "scifort_milp_result_x",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      }
+    },
+    "milp_result_fun": {
+      "symbol": "scifort_milp_result_fun",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "milp_result_mip_dual_bound": {
+      "symbol": "scifort_milp_result_mip_dual_bound",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp mip_dual_bound.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native mip_dual_bound",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "milp_result_mip_gap": {
+      "symbol": "scifort_milp_result_mip_gap",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp mip_gap.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native mip_gap",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "milp_result_mip_node_count": {
+      "symbol": "scifort_milp_result_mip_node_count",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp mip_node_count.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native mip_node_count",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "milp_result_nit": {
+      "symbol": "scifort_milp_result_nit",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "milp_result_status": {
+      "symbol": "scifort_milp_result_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "milp_result_success": {
+      "symbol": "scifort_milp_result_success",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native milp success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "milp_result_message": {
+      "symbol": "scifort_milp_result_message",
+      "dimensions": [
+        {
+          "name": "capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy complete native message.",
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "value": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "capacity": "caller output capacity, >=0",
+    "capacity_1": "caller output capacity, >=0"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/linear_optimization_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_results_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_results.h",
+    "coverage": "bindings/cabi_config/linear_optimization_results_coverage.json"
+  }
+}

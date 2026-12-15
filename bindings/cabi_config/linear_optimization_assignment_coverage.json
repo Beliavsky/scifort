@@ -1,0 +1,92 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "cost_matrix",
+        "row_ind",
+        "col_ind",
+        "status",
+        "has_maximize",
+        "maximize",
+        "row_ind_used",
+        "col_ind_used",
+        "native_code"
+      ],
+      "dimension_order": [
+        "n_cost_matrix_1",
+        "n_cost_matrix_2",
+        "n_row_ind",
+        "n_col_ind"
+      ],
+      "dimensions": {
+        "n_col_ind": 0,
+        "n_cost_matrix_1": 0,
+        "n_cost_matrix_2": 0,
+        "n_row_ind": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "maximize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maximize": "has_maximize"
+      },
+      "procedure": "linear_sum_assignment",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_col_ind": {
+            "argument": "col_ind",
+            "axis": 1
+          },
+          "n_cost_matrix_1": {
+            "argument": "cost_matrix",
+            "axis": 1
+          },
+          "n_cost_matrix_2": {
+            "argument": "cost_matrix",
+            "axis": 2
+          },
+          "n_row_ind": {
+            "argument": "row_ind",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_col_ind": 0,
+          "n_cost_matrix_1": 0,
+          "n_cost_matrix_2": 0,
+          "n_row_ind": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "col_ind": [
+          "n_col_ind"
+        ],
+        "cost_matrix": [
+          "n_cost_matrix_1",
+          "n_cost_matrix_2"
+        ],
+        "row_ind": [
+          "n_row_ind"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_sum_assignment_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/linear_optimization_assignment_bridge.f90",
+  "source_sha256": "df324e3d8d8f1b749ed25c2078e16dc6758245be890313e54f3ec67e0ecce188"
+}

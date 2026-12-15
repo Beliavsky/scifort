@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/isotonic.f90",
+  "native_module": "scifort_optimize_isotonic",
+  "module": "scifort_linear_optimization_isotonic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/linear_optimization_isotonic_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/linear_optimization_ownership.json",
+  "entries": [
+    {
+      "name": "isotonic_regression",
+      "target": "isotonic_regression",
+      "description": "Call native isotonic_regression with all original options.",
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "weights": [
+          "n_weights"
+        ]
+      },
+      "argument_docs": {
+        "y": "finite observations in their given order",
+        "weights": "finite strictly positive case weights",
+        "increasing": "nondecreasing if true (default true)",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "isotonic",
+        "completion": {
+          "function": {
+            "source": "src/c_api/linear_optimization_support.f90",
+            "module": "scifort_linear_optimization_support",
+            "procedure": "isotonic_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    }
+  ]
+}

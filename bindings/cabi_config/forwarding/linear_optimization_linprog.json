@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/linprog.f90",
+  "native_module": "scifort_optimize_linprog",
+  "module": "scifort_linear_optimization_linprog_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/linear_optimization_linprog_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/linear_optimization_ownership.json",
+  "entries": [
+    {
+      "name": "linprog",
+      "target": "linprog",
+      "description": "Call native linprog with all original options.",
+      "shapes": {
+        "c": [
+          "n_c"
+        ],
+        "a_ub": [
+          "n_a_ub_1",
+          "n_a_ub_2"
+        ],
+        "b_ub": [
+          "n_b_ub"
+        ],
+        "a_eq": [
+          "n_a_eq_1",
+          "n_a_eq_2"
+        ],
+        "b_eq": [
+          "n_b_eq"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "argument_docs": {
+        "c": "objective coefficients to minimize",
+        "a_ub": "inequality coefficients",
+        "b_ub": "upper right-hand sides",
+        "a_eq": "equality coefficients",
+        "b_eq": "equality right-hand sides",
+        "lower": "lower bounds; default zero; -infinity permitted",
+        "upper": "upper bounds; default +infinity",
+        "tol": "simplex pivot and feasibility tolerance, default 1e-9",
+        "maxiter": "maximum total simplex pivots across both phases",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "linprog",
+        "completion": {
+          "function": {
+            "source": "src/c_api/linear_optimization_support.f90",
+            "module": "scifort_linear_optimization_support",
+            "procedure": "linprog_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    }
+  ]
+}

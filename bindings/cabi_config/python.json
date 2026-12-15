@@ -42101,6 +42101,113 @@
           "capacity": 0
         }
       }
+    },
+    "linear_optimization": {
+      "manifests": [
+        "bindings/cabi_config/linear_optimization_ownership.json",
+        "bindings/cabi_config/linear_optimization_lsq.json",
+        "bindings/cabi_config/linear_optimization_lsq_slsqp.json",
+        "bindings/cabi_config/linear_optimization_isotonic.json",
+        "bindings/cabi_config/linear_optimization_assignment.json",
+        "bindings/cabi_config/linear_optimization_qap.json",
+        "bindings/cabi_config/linear_optimization_linprog.json",
+        "bindings/cabi_config/linear_optimization_milp.json",
+        "bindings/cabi_config/linear_optimization_results.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "lsq_linear": {
+          "n_lower": 0,
+          "n_upper": 0
+        },
+        "isotonic_regression": {
+          "n_weights": 0
+        },
+        "quadratic_assignment": {
+          "n_partial_match_1": 0,
+          "n_partial_match_2": 0,
+          "n_partial_guess_1": 0,
+          "n_partial_guess_2": 0,
+          "n_p0_1": 0,
+          "n_p0_2": 0
+        },
+        "linprog": {
+          "n_a_ub_1": 0,
+          "n_a_ub_2": 0,
+          "n_b_ub": 0,
+          "n_a_eq_1": 0,
+          "n_a_eq_2": 0,
+          "n_b_eq": 0,
+          "n_lower": 0,
+          "n_upper": 0
+        },
+        "milp": {
+          "n_integrality": 0,
+          "n_a_1": 0,
+          "n_a_2": 0,
+          "n_b_l": 0,
+          "n_b_u": 0,
+          "n_lower": 0,
+          "n_upper": 0
+        }
+      },
+      "output_dimensions": {
+        "nnls": {
+          "n_x": 0
+        },
+        "nnls_slsqp": {
+          "n_x": 0
+        },
+        "linear_sum_assignment": {
+          "n_row_ind": 0,
+          "n_col_ind": 0
+        },
+        "linear_lsq_result_x": {
+          "capacity_1": 0
+        },
+        "linear_lsq_result_fun": {
+          "capacity_1": 0
+        },
+        "linear_lsq_result_grad": {
+          "capacity_1": 0
+        },
+        "linear_lsq_result_active_mask": {
+          "capacity_1": 0
+        },
+        "linear_lsq_result_message": {
+          "capacity": 0
+        },
+        "isotonic_result_x": {
+          "capacity_1": 0
+        },
+        "isotonic_result_weights": {
+          "capacity_1": 0
+        },
+        "isotonic_result_blocks": {
+          "capacity_1": 0
+        },
+        "qap_result_col_ind": {
+          "capacity_1": 0
+        },
+        "linprog_result_x": {
+          "capacity_1": 0
+        },
+        "linprog_result_slack": {
+          "capacity_1": 0
+        },
+        "linprog_result_con": {
+          "capacity_1": 0
+        },
+        "linprog_result_message": {
+          "capacity": 0
+        },
+        "milp_result_x": {
+          "capacity_1": 0
+        },
+        "milp_result_message": {
+          "capacity": 0
+        }
+      }
     }
   },
   "reduction_facades": {

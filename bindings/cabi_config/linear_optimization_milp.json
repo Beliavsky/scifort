@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_milp_bridge.f90",
+  "module": "scifort_linear_optimization_milp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_milp",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_MILP_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "milp": {
+      "symbol": "scifort_milp_f64",
+      "dimensions": [
+        {
+          "name": "n_c",
+          "minimum": 0
+        },
+        {
+          "name": "n_integrality",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_l",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_u",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c"
+        ],
+        "integrality": [
+          "n_integrality"
+        ],
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b_l": [
+          "n_b_l"
+        ],
+        "b_u": [
+          "n_b_u"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native milp.",
+      "argument_docs": {
+        "c": "objective coefficients",
+        "integrality": "0 continuous, 1 integer, 2 semi-cont., 3 semi-integer",
+        "a": "dense constraint matrix",
+        "b_l": "lower row bounds, -infinity permitted",
+        "b_u": "upper row bounds, +infinity permitted",
+        "lower": "variable lower bounds, default zero",
+        "upper": "variable upper bounds, default +infinity",
+        "node_limit": "maximum LP relaxations, default 10000",
+        "mip_rel_gap": "stopping gap, default 1.0e-4",
+        "tol": "feasibility/LP tolerance, default 1.0e-9",
+        "lp_maxiter": "maximum simplex pivots per node, default solver-dependent",
+        "time_limit": "approximate CPU-seconds limit, checked between nodes",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned",
+        "has_integrality": "zero omits integrality; one passes the supplied value",
+        "has_a": "zero omits a; one passes the supplied value",
+        "has_b_l": "zero omits b_l; one passes the supplied value",
+        "has_b_u": "zero omits b_u; one passes the supplied value",
+        "has_lower": "zero omits lower; one passes the supplied value",
+        "has_upper": "zero omits upper; one passes the supplied value",
+        "has_node_limit": "zero omits node_limit; one passes the supplied value",
+        "has_mip_rel_gap": "zero omits mip_rel_gap; one passes the supplied value",
+        "has_tol": "zero omits tol; one passes the supplied value",
+        "has_lp_maxiter": "zero omits lp_maxiter; one passes the supplied value",
+        "has_time_limit": "zero omits time_limit; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "milp",
+          "release_symbol": "scifort_milp_result_destroy"
+        }
+      },
+      "optional_arrays": {
+        "integrality": "has_integrality",
+        "a": "has_a",
+        "b_l": "has_b_l",
+        "b_u": "has_b_u",
+        "lower": "has_lower",
+        "upper": "has_upper"
+      },
+      "optional_scalars": {
+        "node_limit": "has_node_limit",
+        "mip_rel_gap": "has_mip_rel_gap",
+        "tol": "has_tol",
+        "lp_maxiter": "has_lp_maxiter",
+        "time_limit": "has_time_limit"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_c": "caller array extent/capacity, >=0",
+    "n_integrality": "caller array extent/capacity, >=0",
+    "n_a_1": "caller array extent/capacity, >=0",
+    "n_a_2": "caller array extent/capacity, >=0",
+    "n_b_l": "caller array extent/capacity, >=0",
+    "n_b_u": "caller array extent/capacity, >=0",
+    "n_lower": "caller array extent/capacity, >=0",
+    "n_upper": "caller array extent/capacity, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_milp_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_milp.h",
+    "coverage": "bindings/cabi_config/linear_optimization_milp_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/linear_optimization_ownership.json"
+  ]
+}

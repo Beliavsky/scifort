@@ -1,4 +1,16 @@
 ## 2026-12-15 - Complete root and Newton-Krylov interface policies
+## 2026-12-15 - Complete dense linear-optimization interface policies
+
+- Generate nine ownership/solver/result groups covering ten procedures across
+  seven native modules and five result types, with all 33 numeric/logical fields
+  and the three complete native diagnostic messages.
+- Add Python index conversion, copied read-only results and separate transport
+  and numerical completion for NNLS and assignment failures.
+- Preserve all native options, partial/failed results and empty-array behavior;
+  link the original BVLS reference program to the exact pinned dependency.
+- Add direct native all-field snapshots, layout/validation/thread checks and
+  strict C11/C++11 clients. Full SDK publication and final integration remain gates.
+
 ## 2026-12-15 - Linear-optimization interface foundations
 
 - Permit explicit signed native completion-code lists, retaining diagnostic

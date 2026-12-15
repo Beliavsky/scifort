@@ -1,0 +1,205 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_qap_bridge.f90",
+  "module": "scifort_linear_optimization_qap_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_qap",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_QAP_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "quadratic_assignment": {
+      "symbol": "scifort_quadratic_assignment_f64",
+      "dimensions": [
+        {
+          "name": "n_a_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_partial_match_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_partial_match_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_partial_guess_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_partial_guess_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_p0_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_p0_2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b_1",
+          "n_b_2"
+        ],
+        "partial_match": [
+          "n_partial_match_1",
+          "n_partial_match_2"
+        ],
+        "partial_guess": [
+          "n_partial_guess_1",
+          "n_partial_guess_2"
+        ],
+        "p0": [
+          "n_p0_1",
+          "n_p0_2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native quadratic_assignment.",
+      "argument_docs": {
+        "a": "square, finite matrix of interaction weights",
+        "b": "equally sized, square, finite matrix",
+        "method": "'faq' (default) or '2opt'",
+        "maximize": "maximize objective (default false)",
+        "partial_match": "fixed one-based (A,B) pairs",
+        "partial_guess": "initial one-based pairs for 2opt",
+        "p0": "initial doubly stochastic free block for FAQ",
+        "maxiter": "FAQ steps=30 or 2opt swaps=10000, by default",
+        "tol": "FAQ movement tolerance (default 0.03)",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned",
+        "has_partial_match": "zero omits partial_match; one passes the supplied value",
+        "has_partial_guess": "zero omits partial_guess; one passes the supplied value",
+        "has_p0": "zero omits p0; one passes the supplied value",
+        "has_method": "zero omits method; one passes the supplied value",
+        "has_maximize": "zero omits maximize; one passes the supplied value",
+        "has_maxiter": "zero omits maxiter; one passes the supplied value",
+        "has_tol": "zero omits tol; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "qap",
+          "release_symbol": "scifort_qap_result_destroy"
+        }
+      },
+      "optional_arrays": {
+        "partial_match": "has_partial_match",
+        "partial_guess": "has_partial_guess",
+        "p0": "has_p0"
+      },
+      "optional_scalars": {
+        "method": "has_method",
+        "maximize": "has_maximize",
+        "maxiter": "has_maxiter",
+        "tol": "has_tol"
+      },
+      "logical_inputs": {
+        "maximize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "faq": 1,
+          "2opt": 2
+        }
+      }
+    },
+    "quadratic_assignment_score": {
+      "symbol": "scifort_quadratic_assignment_score_f64",
+      "dimensions": [
+        {
+          "name": "n_a_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_col_ind",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b_1",
+          "n_b_2"
+        ],
+        "col_ind": [
+          "n_col_ind"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native quadratic_assignment_score.",
+      "argument_docs": {
+        "a": "square interaction weights",
+        "b": "square interaction weights, same dimension",
+        "col_ind": "complete one-based permutation",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "value": "native objective or NaN for an invalid permutation"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_a_1": "caller array extent/capacity, >=0",
+    "n_a_2": "caller array extent/capacity, >=0",
+    "n_b_1": "caller array extent/capacity, >=0",
+    "n_b_2": "caller array extent/capacity, >=0",
+    "n_partial_match_1": "caller array extent/capacity, >=0",
+    "n_partial_match_2": "caller array extent/capacity, >=0",
+    "n_partial_guess_1": "caller array extent/capacity, >=0",
+    "n_partial_guess_2": "caller array extent/capacity, >=0",
+    "n_p0_1": "caller array extent/capacity, >=0",
+    "n_p0_2": "caller array extent/capacity, >=0",
+    "n_col_ind": "caller array extent/capacity, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_qap_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_qap.h",
+    "coverage": "bindings/cabi_config/linear_optimization_qap_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/linear_optimization_ownership.json"
+  ]
+}

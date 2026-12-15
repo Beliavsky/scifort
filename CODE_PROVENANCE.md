@@ -1,3 +1,16 @@
+## Dense linear-optimization interface adapters (2026-12-15)
+
+The nine linear_optimization policy groups generate ownership, forwarding, C
+adapters and result getters for ten procedures across the existing native linear
+least-squares/BVLS, isotonic, assignment/QAP, LP and MILP modules. Their numerical
+implementations are called directly. Support helpers only transfer returned
+diagnostics and text; they copy no numerical algorithm. Policies, support helpers,
+Python index/ownership conveniences and direct-call reference fixtures are original
+MIT-licensed interface code. Existing native mathematical provenance and SLSQP
+dependency attribution remain applicable. All native fields are exposed, including
+nonconvergence and invalid-input diagnostics; no algorithm is reimplemented in the
+interface layer.
+
 ## Linear-optimization interface dependency preparation (2026-12-15)
 
 Standalone interface builds now register the existing SLSQP 1.6.0 dependency at

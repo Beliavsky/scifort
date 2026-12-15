@@ -1,0 +1,1389 @@
+{
+  "generated_symbol_count": 36,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_isotonic_result_destroy",
+          "type": "isotonic"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "isotonic_result_blocks",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_isotonic_result_blocks"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_isotonic_result_destroy",
+          "type": "isotonic"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "isotonic_result_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_isotonic_result_status"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_isotonic_result_destroy",
+          "type": "isotonic"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "isotonic_result_weights",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_isotonic_result_weights"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_isotonic_result_destroy",
+          "type": "isotonic"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "isotonic_result_x",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_isotonic_result_x"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_active_mask",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_active_mask"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_cost",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_cost"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_fun",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_fun"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_grad",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_grad"
+      ]
+    },
+    {
+      "arguments": [
+        "value",
+        "used",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity"
+      ],
+      "dimensions": {
+        "capacity": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "value": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_message",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_message"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_nit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_nit"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_optimality",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_optimality"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_status"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_success",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_success"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linear_lsq_result_destroy",
+          "type": "linear_lsq"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linear_lsq_result_x",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linear_lsq_result_x"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_con",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_con"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_fun",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_fun"
+      ]
+    },
+    {
+      "arguments": [
+        "value",
+        "used",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity"
+      ],
+      "dimensions": {
+        "capacity": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "value": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_message",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_message"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_nit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_nit"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_slack",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_slack"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_status"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_success",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_success"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_linprog_result_destroy",
+          "type": "linprog"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "linprog_result_x",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_linprog_result_x"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_fun",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_fun"
+      ]
+    },
+    {
+      "arguments": [
+        "value",
+        "used",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity"
+      ],
+      "dimensions": {
+        "capacity": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "value": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_message",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_message"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_mip_dual_bound",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_mip_dual_bound"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_mip_gap",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_mip_gap"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_mip_node_count",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_mip_node_count"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_nit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_nit"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_status"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_success",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_success"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_milp_result_destroy",
+          "type": "milp"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "milp_result_x",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_milp_result_x"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "used_1",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity_1"
+      ],
+      "dimensions": {
+        "capacity_1": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_qap_result_destroy",
+          "type": "qap"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "qap_result_col_ind",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_1": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_1": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qap_result_col_ind"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_qap_result_destroy",
+          "type": "qap"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "qap_result_fun",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qap_result_fun"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_qap_result_destroy",
+          "type": "qap"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "qap_result_nit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qap_result_nit"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_qap_result_destroy",
+          "type": "qap"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "qap_result_status",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qap_result_status"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "state": {
+          "release_symbol": "scifort_qap_result_destroy",
+          "type": "qap"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "qap_result_success",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qap_result_success"
+      ]
+    }
+  ],
+  "public_api_count": 36,
+  "source": "src/c_api/generated/linear_optimization_results_bridge.f90",
+  "source_sha256": "f02d976257585438593a2eb0a75de41f56b2a2fa7b5e2d6dab80027b2c7333ed"
+}

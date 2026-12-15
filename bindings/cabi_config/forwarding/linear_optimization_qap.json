@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/quadratic_assignment.f90",
+  "native_module": "scifort_optimize_quadratic_assignment",
+  "module": "scifort_linear_optimization_qap_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/linear_optimization_qap_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/linear_optimization_ownership.json",
+  "entries": [
+    {
+      "name": "quadratic_assignment",
+      "target": "quadratic_assignment",
+      "description": "Call native quadratic_assignment with all original options.",
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b_1",
+          "n_b_2"
+        ],
+        "partial_match": [
+          "n_partial_match_1",
+          "n_partial_match_2"
+        ],
+        "partial_guess": [
+          "n_partial_guess_1",
+          "n_partial_guess_2"
+        ],
+        "p0": [
+          "n_p0_1",
+          "n_p0_2"
+        ]
+      },
+      "argument_docs": {
+        "a": "square, finite matrix of interaction weights",
+        "b": "equally sized, square, finite matrix",
+        "method": "'faq' (default) or '2opt'",
+        "maximize": "maximize objective (default false)",
+        "partial_match": "fixed one-based (A,B) pairs",
+        "partial_guess": "initial one-based pairs for 2opt",
+        "p0": "initial doubly stochastic free block for FAQ",
+        "maxiter": "FAQ steps=30 or 2opt swaps=10000, by default",
+        "tol": "FAQ movement tolerance (default 0.03)",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "qap",
+        "completion": {
+          "function": {
+            "source": "src/c_api/linear_optimization_support.f90",
+            "module": "scifort_linear_optimization_support",
+            "procedure": "qap_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    },
+    {
+      "name": "quadratic_assignment_score",
+      "target": "quadratic_assignment_score",
+      "description": "Call native quadratic_assignment_score with all original options.",
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b_1",
+          "n_b_2"
+        ],
+        "col_ind": [
+          "n_col_ind"
+        ]
+      },
+      "argument_docs": {
+        "a": "square interaction weights",
+        "b": "square interaction weights, same dimension",
+        "col_ind": "complete one-based permutation",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "value": "native objective or NaN for an invalid permutation"
+      },
+      "result_argument": "value"
+    }
+  ]
+}

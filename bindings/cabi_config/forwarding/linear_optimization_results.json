@@ -1,0 +1,691 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/linear_optimization_support.f90",
+  "native_module": "scifort_linear_optimization_support",
+  "module": "scifort_linear_optimization_results_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/linear_optimization_results_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/linear_optimization_ownership.json",
+  "entries": [
+    {
+      "name": "linear_lsq_result_message",
+      "target": "linear_lsq_message_codes",
+      "description": "Copy complete native message.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "linear_lsq",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "linprog_result_message",
+      "target": "linprog_message_codes",
+      "description": "Copy complete native message.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "linprog",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "milp_result_message",
+      "target": "milp_message_codes",
+      "description": "Copy complete native message.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "milp",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "linear_lsq_result_x",
+      "type": "linear_lsq",
+      "component": "x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native linear_lsq x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "linear_lsq_result_fun",
+      "type": "linear_lsq",
+      "component": "fun",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native linear_lsq fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "linear_lsq_result_grad",
+      "type": "linear_lsq",
+      "component": "grad",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native linear_lsq grad.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native grad",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "linear_lsq_result_active_mask",
+      "type": "linear_lsq",
+      "component": "active_mask",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native linear_lsq active_mask.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native active_mask",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "linear_lsq_result_cost",
+      "type": "linear_lsq",
+      "component": "cost",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linear_lsq cost.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native cost",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linear_lsq_result_optimality",
+      "type": "linear_lsq",
+      "component": "optimality",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linear_lsq optimality.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native optimality",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linear_lsq_result_nit",
+      "type": "linear_lsq",
+      "component": "nit",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linear_lsq nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linear_lsq_result_status",
+      "type": "linear_lsq",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linear_lsq status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linear_lsq_result_success",
+      "type": "linear_lsq",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linear_lsq success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "isotonic_result_x",
+      "type": "isotonic",
+      "component": "x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native isotonic x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "isotonic_result_weights",
+      "type": "isotonic",
+      "component": "weights",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native isotonic weights.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native weights",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "isotonic_result_blocks",
+      "type": "isotonic",
+      "component": "blocks",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native isotonic blocks.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native blocks",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "isotonic_result_status",
+      "type": "isotonic",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native isotonic status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "qap_result_col_ind",
+      "type": "qap",
+      "component": "col_ind",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native qap col_ind.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native col_ind",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "qap_result_fun",
+      "type": "qap",
+      "component": "fun",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native qap fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "qap_result_nit",
+      "type": "qap",
+      "component": "nit",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native qap nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "qap_result_status",
+      "type": "qap",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native qap status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "qap_result_success",
+      "type": "qap",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native qap success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linprog_result_x",
+      "type": "linprog",
+      "component": "x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native linprog x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "linprog_result_slack",
+      "type": "linprog",
+      "component": "slack",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native linprog slack.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native slack",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "linprog_result_con",
+      "type": "linprog",
+      "component": "con",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native linprog con.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native con",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "linprog_result_fun",
+      "type": "linprog",
+      "component": "fun",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linprog fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linprog_result_status",
+      "type": "linprog",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linprog status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linprog_result_nit",
+      "type": "linprog",
+      "component": "nit",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linprog nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "linprog_result_success",
+      "type": "linprog",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native linprog success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "milp_result_x",
+      "type": "milp",
+      "component": "x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native milp x.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "milp_result_fun",
+      "type": "milp",
+      "component": "fun",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native milp fun.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "milp_result_mip_dual_bound",
+      "type": "milp",
+      "component": "mip_dual_bound",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native milp mip_dual_bound.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native mip_dual_bound",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "milp_result_mip_gap",
+      "type": "milp",
+      "component": "mip_gap",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native milp mip_gap.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native mip_gap",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "milp_result_mip_node_count",
+      "type": "milp",
+      "component": "mip_node_count",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native milp mip_node_count.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native mip_node_count",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "milp_result_nit",
+      "type": "milp",
+      "component": "nit",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native milp nit.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "milp_result_status",
+      "type": "milp",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native milp status.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "milp_result_success",
+      "type": "milp",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native milp success.",
+      "argument_docs": {
+        "state": "live native result owner",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    }
+  ]
+}

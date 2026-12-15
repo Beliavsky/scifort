@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_lsq_bridge.f90",
+  "module": "scifort_linear_optimization_lsq_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_lsq",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_LSQ_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "nnls": {
+      "symbol": "scifort_nnls_f64",
+      "dimensions": [
+        {
+          "name": "n_a_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b",
+          "minimum": 0
+        },
+        {
+          "name": "n_x",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b"
+        ],
+        "x": [
+          "n_x"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native nnls.",
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "b": "right-hand side",
+        "x": "nonnegative solution",
+        "rnorm": "Euclidean residual norm",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "maxiter": "active-set iteration limit",
+        "tol": "KKT stopping tolerance",
+        "native_code": "original native numerical completion code",
+        "has_maxiter": "zero omits maxiter; one passes the supplied value",
+        "has_tol": "zero omits tol; one passes the supplied value"
+      },
+      "optional_scalars": {
+        "maxiter": "has_maxiter",
+        "tol": "has_tol"
+      }
+    },
+    "lsq_linear": {
+      "symbol": "scifort_lsq_linear_f64",
+      "dimensions": [
+        {
+          "name": "n_a_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native lsq_linear.",
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "b": "right-hand side",
+        "lower": "lower bounds, default -infinity",
+        "upper": "upper bounds, default +infinity",
+        "tol": "relative KKT tolerance, default 1e-10",
+        "maxiter": "outer active-set limit, default max(100,20*n)",
+        "method": "'bvls' only (TRF not yet implemented)",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned",
+        "has_lower": "zero omits lower; one passes the supplied value",
+        "has_upper": "zero omits upper; one passes the supplied value",
+        "has_tol": "zero omits tol; one passes the supplied value",
+        "has_maxiter": "zero omits maxiter; one passes the supplied value",
+        "has_method": "zero omits method; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "linear_lsq",
+          "release_symbol": "scifort_linear_lsq_result_destroy"
+        }
+      },
+      "optional_arrays": {
+        "lower": "has_lower",
+        "upper": "has_upper"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "maxiter": "has_maxiter",
+        "method": "has_method"
+      },
+      "character_inputs": {
+        "method": {
+          "bvls": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_a_1": "caller array extent/capacity, >=0",
+    "n_a_2": "caller array extent/capacity, >=0",
+    "n_b": "caller array extent/capacity, >=0",
+    "n_x": "caller array extent/capacity, >=0",
+    "n_lower": "caller array extent/capacity, >=0",
+    "n_upper": "caller array extent/capacity, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_lsq_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_lsq.h",
+    "coverage": "bindings/cabi_config/linear_optimization_lsq_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/linear_optimization_ownership.json"
+  ]
+}

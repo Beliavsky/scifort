@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_isotonic_bridge.f90",
+  "module": "scifort_linear_optimization_isotonic_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_isotonic",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_ISOTONIC_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "isotonic_regression": {
+      "symbol": "scifort_isotonic_regression_f64",
+      "dimensions": [
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_weights",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n_y"
+        ],
+        "weights": [
+          "n_weights"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native isotonic_regression.",
+      "argument_docs": {
+        "y": "finite observations in their given order",
+        "weights": "finite strictly positive case weights",
+        "increasing": "nondecreasing if true (default true)",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned",
+        "has_weights": "zero omits weights; one passes the supplied value",
+        "has_increasing": "zero omits increasing; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "isotonic",
+          "release_symbol": "scifort_isotonic_result_destroy"
+        }
+      },
+      "optional_arrays": {
+        "weights": "has_weights"
+      },
+      "optional_scalars": {
+        "increasing": "has_increasing"
+      },
+      "logical_inputs": {
+        "increasing": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_y": "caller array extent/capacity, >=0",
+    "n_weights": "caller array extent/capacity, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_isotonic_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_isotonic.h",
+    "coverage": "bindings/cabi_config/linear_optimization_isotonic_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/linear_optimization_ownership.json"
+  ]
+}

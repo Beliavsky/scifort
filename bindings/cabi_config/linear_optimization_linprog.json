@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/linear_optimization_linprog_bridge.f90",
+  "module": "scifort_linear_optimization_linprog_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_linear_optimization_linprog",
+  "header_guard": "SCIFORT_GENERATED_LINEAR_OPTIMIZATION_LINPROG_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "linprog": {
+      "symbol": "scifort_linprog_f64",
+      "dimensions": [
+        {
+          "name": "n_c",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_ub_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_ub_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_ub",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_eq_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_a_eq_2",
+          "minimum": 0
+        },
+        {
+          "name": "n_b_eq",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "c": [
+          "n_c"
+        ],
+        "a_ub": [
+          "n_a_ub_1",
+          "n_a_ub_2"
+        ],
+        "b_ub": [
+          "n_b_ub"
+        ],
+        "a_eq": [
+          "n_a_eq_1",
+          "n_a_eq_2"
+        ],
+        "b_eq": [
+          "n_b_eq"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Call native linprog.",
+      "argument_docs": {
+        "c": "objective coefficients to minimize",
+        "a_ub": "inequality coefficients",
+        "b_ub": "upper right-hand sides",
+        "a_eq": "equality coefficients",
+        "b_eq": "equality right-hand sides",
+        "lower": "lower bounds; default zero; -infinity permitted",
+        "upper": "upper bounds; default +infinity",
+        "tol": "simplex pivot and feasibility tolerance, default 1e-9",
+        "maxiter": "maximum total simplex pivots across both phases",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned",
+        "has_a_ub": "zero omits a_ub; one passes the supplied value",
+        "has_b_ub": "zero omits b_ub; one passes the supplied value",
+        "has_a_eq": "zero omits a_eq; one passes the supplied value",
+        "has_b_eq": "zero omits b_eq; one passes the supplied value",
+        "has_lower": "zero omits lower; one passes the supplied value",
+        "has_upper": "zero omits upper; one passes the supplied value",
+        "has_tol": "zero omits tol; one passes the supplied value",
+        "has_maxiter": "zero omits maxiter; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "linprog",
+          "release_symbol": "scifort_linprog_result_destroy"
+        }
+      },
+      "optional_arrays": {
+        "a_ub": "has_a_ub",
+        "b_ub": "has_b_ub",
+        "a_eq": "has_a_eq",
+        "b_eq": "has_b_eq",
+        "lower": "has_lower",
+        "upper": "has_upper"
+      },
+      "optional_scalars": {
+        "tol": "has_tol",
+        "maxiter": "has_maxiter"
+      }
+    }
+  },
+  "argument_docs": {
+    "n_c": "caller array extent/capacity, >=0",
+    "n_a_ub_1": "caller array extent/capacity, >=0",
+    "n_a_ub_2": "caller array extent/capacity, >=0",
+    "n_b_ub": "caller array extent/capacity, >=0",
+    "n_a_eq_1": "caller array extent/capacity, >=0",
+    "n_a_eq_2": "caller array extent/capacity, >=0",
+    "n_b_eq": "caller array extent/capacity, >=0",
+    "n_lower": "caller array extent/capacity, >=0",
+    "n_upper": "caller array extent/capacity, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/linear_optimization_linprog_generated.f90",
+    "header": "include/scifort_generated_linear_optimization_linprog.h",
+    "coverage": "bindings/cabi_config/linear_optimization_linprog_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/linear_optimization_ownership.json"
+  ]
+}

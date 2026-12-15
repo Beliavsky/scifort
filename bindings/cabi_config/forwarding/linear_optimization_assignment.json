@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/assignment.f90",
+  "native_module": "scifort_optimize_assignment",
+  "module": "scifort_linear_optimization_assignment_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/linear_optimization_assignment_bridge.f90",
+  "entries": [
+    {
+      "name": "linear_sum_assignment",
+      "target": "linear_sum_assignment",
+      "description": "Call native linear_sum_assignment with all original options.",
+      "shapes": {
+        "cost_matrix": [
+          "n_cost_matrix_1",
+          "n_cost_matrix_2"
+        ],
+        "row_ind": [
+          "n_row_ind"
+        ],
+        "col_ind": [
+          "n_col_ind"
+        ]
+      },
+      "argument_docs": {
+        "cost_matrix": "finite costs; +Inf forbids a minimum-cost edge",
+        "row_ind": "sorted one-based row indices of pairs",
+        "col_ind": "corresponding one-based column indices",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "maximize": "maximize weights rather than minimize (default false)",
+        "native_code": "original native numerical completion code",
+        "row_ind_used": "native returned pair count",
+        "col_ind_used": "native returned pair count"
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          0,
+          1,
+          2
+        ]
+      },
+      "output_capacity": {
+        "row_ind": {
+          "sizes": [
+            "row_ind_used"
+          ],
+          "allow_unallocated": false
+        },
+        "col_ind": {
+          "sizes": [
+            "col_ind_used"
+          ],
+          "allow_unallocated": false
+        }
+      }
+    }
+  ]
+}

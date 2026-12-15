@@ -36,8 +36,8 @@ contains
         real(dp), intent(in) :: b(:, :) !! shape (n,n); equally sized, square, finite matrix
         character(len=*), intent(in), optional :: method !! 'faq' (default) or '2opt'
         logical, intent(in), optional :: maximize !! maximize objective (default false)
-        integer, intent(in), optional :: partial_match(:, :) !! shape (s,2); fixed one-based (A,B) pairs, (m,2)
-        integer, intent(in), optional :: partial_guess(:, :) !! shape (g,2); initial pairs for 2opt, shape (g,2)
+        integer, intent(in), optional :: partial_match(:, :) !! shape (s,2); fixed one-based (A,B) pairs
+        integer, intent(in), optional :: partial_guess(:, :) !! shape (g,2); initial one-based pairs for 2opt
         real(dp), intent(in), optional :: p0(:, :) !! shape (nf,nf); initial doubly stochastic free block for FAQ
         integer, intent(in), optional :: maxiter !! FAQ steps=30 or 2opt swaps=10000, by default
         real(dp), intent(in), optional :: tol !! FAQ movement tolerance (default 0.03)

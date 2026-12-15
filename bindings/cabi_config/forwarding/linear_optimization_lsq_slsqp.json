@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/linear_least_squares_slsqp.f90",
+  "native_module": "scifort_optimize_linear_least_squares_slsqp",
+  "module": "scifort_linear_optimization_lsq_slsqp_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/linear_optimization_lsq_slsqp_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/linear_optimization_ownership.json",
+  "entries": [
+    {
+      "name": "nnls_slsqp",
+      "target": "nnls_slsqp",
+      "description": "Call native nnls_slsqp with all original options.",
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b"
+        ],
+        "x": [
+          "n_x"
+        ]
+      },
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "b": "right-hand side",
+        "x": "solution constrained x>=0",
+        "rnorm": "residual norm",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "maxiter": "BVLS iteration limit",
+        "native_code": "original native numerical completion code"
+      },
+      "native_status_output": {
+        "argument": "native_code",
+        "completed": [
+          -3,
+          -2,
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "name": "lsq_linear_slsqp",
+      "target": "lsq_linear_slsqp",
+      "description": "Call native lsq_linear_slsqp with all original options.",
+      "shapes": {
+        "a": [
+          "n_a_1",
+          "n_a_2"
+        ],
+        "b": [
+          "n_b"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "argument_docs": {
+        "a": "coefficient matrix",
+        "b": "target values",
+        "lower": "lower bounds (may contain -infinity)",
+        "upper": "upper bounds (may contain +infinity)",
+        "maxiter": "BVLS iteration cap",
+        "status": "zero transport success; invalid 9; allocation failure 8",
+        "destination": "live result owner; remains caller-owned"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "linear_lsq",
+        "completion": {
+          "function": {
+            "source": "src/c_api/linear_optimization_support.f90",
+            "module": "scifort_linear_optimization_support",
+            "procedure": "linear_lsq_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      }
+    }
+  ]
+}
