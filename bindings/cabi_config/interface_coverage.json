@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5780,
+    "array_adapters": 5791,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7236,
-    "python": 6972,
+    "exports": 7249,
+    "python": 6983,
     "scalar": 1192
   },
   "procedures": [
@@ -13474,6 +13474,30 @@
       "python": "elementwise_argument_roots.find_root_arguments"
     },
     {
+      "array_adapter": "scifort_elementwise_indexed_minimize_bracket_minimum_f64",
+      "module": "scifort_elementwise_indexed_minimize_bridge",
+      "procedure": "bracket_minimum_indexed",
+      "python": "elementwise_indexed_minimize.bracket_minimum_indexed"
+    },
+    {
+      "array_adapter": "scifort_elementwise_indexed_minimize_find_minimum_f64",
+      "module": "scifort_elementwise_indexed_minimize_bridge",
+      "procedure": "find_minimum_indexed",
+      "python": "elementwise_indexed_minimize.find_minimum_indexed"
+    },
+    {
+      "array_adapter": "scifort_elementwise_indexed_roots_bracket_root_f64",
+      "module": "scifort_elementwise_indexed_roots_bridge",
+      "procedure": "bracket_root_indexed",
+      "python": "elementwise_indexed_roots.bracket_root_indexed"
+    },
+    {
+      "array_adapter": "scifort_elementwise_indexed_roots_find_root_f64",
+      "module": "scifort_elementwise_indexed_roots_bridge",
+      "procedure": "find_root_indexed",
+      "python": "elementwise_indexed_roots.find_root_indexed"
+    },
+    {
       "array_adapter": "scifort_elementwise_minimize_bracket_minimum_f64",
       "module": "scifort_elementwise_minimize_bridge",
       "procedure": "bracket_minimum",
@@ -13502,6 +13526,62 @@
       "module": "scifort_elementwise_roots_bridge",
       "procedure": "bracket_root",
       "python": "elementwise_roots.bracket_root"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses an opaque handle.",
+      "module": "scifort_elementwise_token_ownership",
+      "procedure": "fb_owned_box_token_argument",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal value; C uses an opaque handle.",
+      "module": "scifort_elementwise_token_ownership",
+      "procedure": "fb_owned_type_token_argument",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_elementwise_token_argument_create",
+      "module": "scifort_elementwise_token_ownership",
+      "procedure": "token_argument_create",
+      "python": "elementwise_tokens.token_argument_create"
+    },
+    {
+      "array_adapter": "scifort_elementwise_token_argument_destroy",
+      "module": "scifort_elementwise_token_ownership",
+      "procedure": "token_argument_destroy",
+      "python": "elementwise_tokens.token_argument_destroy"
+    },
+    {
+      "array_adapter": "scifort_elementwise_token_argument_from_identifiers",
+      "module": "scifort_elementwise_tokens_bridge",
+      "procedure": "from_identifiers",
+      "python": "elementwise_tokens.from_identifiers"
+    },
+    {
+      "array_adapter": "scifort_elementwise_typed_minimize_bracket_minimum_f64",
+      "module": "scifort_elementwise_typed_minimize_bridge",
+      "procedure": "bracket_minimum_typed",
+      "python": "elementwise_typed_minimize.bracket_minimum_typed"
+    },
+    {
+      "array_adapter": "scifort_elementwise_typed_minimize_find_minimum_f64",
+      "module": "scifort_elementwise_typed_minimize_bridge",
+      "procedure": "find_minimum_typed",
+      "python": "elementwise_typed_minimize.find_minimum_typed"
+    },
+    {
+      "array_adapter": "scifort_elementwise_typed_roots_bracket_root_f64",
+      "module": "scifort_elementwise_typed_roots_bridge",
+      "procedure": "bracket_root_typed",
+      "python": "elementwise_typed_roots.bracket_root_typed"
+    },
+    {
+      "array_adapter": "scifort_elementwise_typed_roots_find_root_f64",
+      "module": "scifort_elementwise_typed_roots_bridge",
+      "procedure": "find_root_typed",
+      "python": "elementwise_typed_roots.find_root_typed"
     },
     {
       "array_adapter": "scifort_elementwise_vectorized_minimize_bracket_minimum_f64",

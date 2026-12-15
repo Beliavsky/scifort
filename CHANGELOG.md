@@ -1,3 +1,10 @@
+## 2026-12-15 - Published typed and indexed elementwise interfaces
+
+- Publish five generated Python groups and six aggregate C header additions for
+  typed argument snapshots and eight typed/indexed solver methods.
+- Refresh coverage and standalone build metadata; verify deterministic generation,
+  prior-class compatibility, strict headers and the actual published Python classes.
+
 ## 2026-12-14 - Typed and indexed elementwise objectives
 
 - Generate eight root/minimum refinement and bracketing interfaces with integer
