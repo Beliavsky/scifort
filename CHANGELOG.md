@@ -1,3 +1,11 @@
+## 2026-12-14 - Separate numerical and transport callback outcomes
+
+- Add a reviewed array callback mode for trailing native logical completion,
+  transporting zero/one integer flags independently from foreign callback errors.
+- Preserve numerical failure diagnostics while rolling back owned results on
+  transport failure or malformed flags; test required/optional callbacks, exact
+  exceptions, empty arrays, nesting and threads through checked/O3 C/C++/Python.
+
 ## 2026-12-14 - Exact integer callback output transport
 
 - Add integer output arrays to reviewed multi-array callbacks, with exact range

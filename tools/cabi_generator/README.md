@@ -1,5 +1,33 @@
 # C ABI generator prototype
 
+## Numerical logical status in array callbacks
+
+`mode: "array_logical_status_subroutine"` reviews native numeric array arguments
+followed by a required default-logical scalar `intent(out)` outcome. Set
+`logical_status_argument` to that native dummy name and `capture_status: true`.
+Use the usual reviewed source/module/interface identity and call lifetime, and
+explicitly preserve or promote optional callbacks. Data arrays retain their
+reviewed real, complex or integer category, rank one through three and intent.
+
+The paired interface adds an integer output array of length one for the numerical
+outcome, followed by the separate integer transport status. The C manifest uses
+`arrays_to_arrays`, `native_status_argument: "fb_native_status"`, the helper's
+`interface_name(rule)` and `transport_arguments(rule)`. C fills the extra `int`
+element with zero for false or one for true. Python returns the ordinary output
+array(s) followed by an integer array of shape `(1,)`. Native logical storage
+never crosses the ABI.
+
+False is a normal numerical outcome: it does not set captured transport failure
+or prevent publication of a returned failure diagnostic record. A nonzero C
+callback return or Python exception captures transport failure and preserves the
+previous owned result. A flag other than zero/one is invalid transport, mapped to
+the forwarding module's `invalid_status`, with the same rollback. Subsequent
+foreign callbacks are suppressed after either transport failure.
+
+`test_forward_logical_status_callbacks.py` checks true, false, malformed flags,
+required/optional callback presence, exact exceptions, rollback, empties, nesting
+and independent threads through checked/O3 C11, C++11 and Python clients.
+
 ## Exact integer array callback outputs
 
 The existing `arrays_to_arrays` callback signature accepts `category: "integer"`
