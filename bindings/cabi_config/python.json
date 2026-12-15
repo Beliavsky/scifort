@@ -41444,6 +41444,59 @@
           "n_bracket": 0
         }
       }
+    },
+    "elementwise_roots": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_roots.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_root": {
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_root": {
+          "capacity_xl": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fr": 0,
+          "capacity_nfev": 0,
+          "capacity_nit": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
+    },
+    "elementwise_minimize": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_minimize.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_minimum": {
+          "n_xl0": 0,
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_minimum": {
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
     }
   },
   "reduction_facades": {

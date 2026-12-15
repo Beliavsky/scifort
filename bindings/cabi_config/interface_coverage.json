@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5765,
+    "array_adapters": 5767,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7219,
-    "python": 6957,
+    "exports": 7221,
+    "python": 6959,
     "scalar": 1192
   },
   "procedures": [
@@ -13422,6 +13422,18 @@
       "python": "elementary.tandg",
       "scalar": "scifort_tandg_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_elementwise_minimize_bracket_minimum_f64",
+      "module": "scifort_elementwise_minimize_bridge",
+      "procedure": "bracket_minimum",
+      "python": "elementwise_minimize.bracket_minimum"
+    },
+    {
+      "array_adapter": "scifort_elementwise_roots_bracket_root_f64",
+      "module": "scifort_elementwise_roots_bridge",
+      "procedure": "bracket_root",
+      "python": "elementwise_roots.bracket_root"
     },
     {
       "array_adapter": "scifort_ellip_harm_f64",
