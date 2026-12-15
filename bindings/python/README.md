@@ -5931,6 +5931,11 @@ and reviewed vector callbacks. A fresh development build needs the explicit
 [QUADPACK preparation step](../../docs/adaptive_quadrature_c_api.md#reproducible-external-dependency-inputs).
 Generation never downloads dependencies automatically.
 
+The external-input configuration also pins MINPACK for nonlinear solver
+interface development. The same preparation command handles both dependencies;
+the complete MINPACK notices are retained in
+[LICENSES/minpack.txt](../../LICENSES/minpack.txt).
+
 [Tanh-sinh, QMC and scalar/vector cubature](../../docs/multidimensional_integration_c_api.md)
 are available through `api.integrate`. QMC takes an explicit `api.rng()` owner;
 Python cubature avoidance points are rows, while the C/native layout uses columns.

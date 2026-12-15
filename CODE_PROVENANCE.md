@@ -1,3 +1,19 @@
+## MINPACK standalone interface build input (2026-12-14)
+
+The C/Python build manifest pins the existing `fortran-lang/minpack` dependency
+at commit `c0b5aea9fcd2b83865af921a7a7e881904f8d3c2`. Its exact upstream
+`src/minpack.f90` and `LICENSE.txt` were inspected and checked against that Git
+tree. The numerical source is unchanged and remains an external build input,
+with a normalized-text SHA-256 in `bindings/cabi_config/external_sources.json`.
+The standalone build uses `-frecursive`, matching its callback/reentrancy needs.
+No upstream C adapter or additional MINPACK source file is selected.
+
+The full modern contributor and historical University of Chicago/Argonne license
+notices are retained in `LICENSES/minpack.txt`. This product includes software
+developed by the University of Chicago, as Operator of Argonne National Laboratory.
+This adds a reproducible standalone build path for a dependency already used by
+the native root and least-squares APIs; it imports no implementation into `src`.
+
 ## Typed/indexed foreign argument interfaces (2026-12-14)
 
 The identifier ownership record, flat-grid/snapshot preparation, numeric callback

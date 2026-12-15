@@ -1,3 +1,9 @@
+## 2026-12-14 - Pinned MINPACK standalone build input
+
+- Declare the existing MINPACK dependency as a pinned, source/license-hashed
+  input for standalone C/Python builds of nonlinear root and least-squares APIs.
+- Retain the complete upstream license notices and required acknowledgment.
+
 ## 2026-12-14 - Typed and indexed elementwise objectives
 
 - Generate eight root/minimum refinement and bracketing interfaces with integer

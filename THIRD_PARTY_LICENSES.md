@@ -478,7 +478,16 @@ SciFort depends through FPM on `https://github.com/fortran-lang/minpack.git`
 for the multidimensional `root`/`fsolve` MINPACK kernels. The dependency is
 not vendored in this repository. Upstream `LICENSE.txt` contains the permissive
 modern MINPACK contributor license together with the historical University of
-Chicago/Argonne MINPACK notice. See:
+Chicago/Argonne MINPACK notice.
+
+The standalone C/Python build selects unchanged `src/minpack.f90` at commit
+`c0b5aea9fcd2b83865af921a7a7e881904f8d3c2`, with source and license hashes in
+`bindings/cabi_config/external_sources.json`. The complete distributed license
+text is retained in [LICENSES/minpack.txt](LICENSES/minpack.txt).
+This product includes software developed by the University of Chicago, as
+Operator of Argonne National Laboratory.
+
+Upstream references:
 
 - https://github.com/fortran-lang/minpack/blob/main/LICENSE.txt
 - https://github.com/fortran-lang/minpack

@@ -81,6 +81,29 @@
           "flags": []
         }
       }
+    },
+    {
+      "name": "minpack",
+      "url": "https://github.com/fortran-lang/minpack.git",
+      "revision": "c0b5aea9fcd2b83865af921a7a7e881904f8d3c2",
+      "directory": "build/cabi-dependencies/minpack",
+      "license_file": "LICENSE.txt",
+      "license_sha256": "8e51afb625ad0e8c069ed844c7c95eafe88cbecd4462971a03c3799e2de9ed18",
+      "files": {
+        "src/minpack.f90": {
+          "sha256": "44ff6b6482af824875c3af49feb4bfe9b63933cd3cf5ecf05159f931353cbe27",
+          "modules": [
+            "minpack_module"
+          ],
+          "uses": [
+            "iso_fortran_env"
+          ],
+          "includes": [],
+          "flags": [
+            "-frecursive"
+          ]
+        }
+      }
     }
   ]
 }
