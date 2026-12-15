@@ -1,3 +1,14 @@
+## 2026-12-15 - Generated callbacks borrowing native operators
+
+- Generate synchronous solver callbacks carrying two native square vector
+  operators through standard C function pointers and invocation-local contexts.
+- Add a Python callable lease that expires after callback return, separates
+  numerical failure from transport error, and serializes active operator calls.
+- Forward original higher-order native signatures without adding status arguments
+  to numerical APIs; capture foreign failures before owned-result replacement.
+- Verify checked/O3 strict C11/C++11/Python clients, including escaped operators,
+  exact exceptions, numerical false, ordinary/owned rollback, nesting and threads.
+
 ## 2026-12-15 - Generated read-only array notifications
 
 - Support all-input numeric array callbacks without synthetic output buffers,

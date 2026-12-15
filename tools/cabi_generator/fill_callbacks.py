@@ -10,13 +10,16 @@ import multi_array_callbacks
 import predicate_callbacks
 import complex_callbacks
 import borrowed_vector_callbacks
+import nested_operator_callbacks
 
 
 def is_fill(rule):
-    return borrowed_vector_callbacks.is_output(rule) or complex_callbacks.is_complex(rule) or predicate_callbacks.is_predicate(rule) or multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
+    return nested_operator_callbacks.is_output(rule) or borrowed_vector_callbacks.is_output(rule) or complex_callbacks.is_complex(rule) or predicate_callbacks.is_predicate(rule) or multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
 
 
 def validate(rule, module, kind, policy):
+    if nested_operator_callbacks.is_output(rule):
+        return nested_operator_callbacks.validate(rule,module,kind)
     if borrowed_vector_callbacks.is_output(rule):
         return borrowed_vector_callbacks.validate(rule,module,kind)
     if complex_callbacks.is_complex(rule):
@@ -69,6 +72,8 @@ def validate(rule, module, kind, policy):
 
 
 def declaration(signature, function, rule):
+    if nested_operator_callbacks.is_output(rule):
+        return nested_operator_callbacks.declaration(signature,function,rule)
     if borrowed_vector_callbacks.is_output(rule):
         return borrowed_vector_callbacks.declaration(signature,function,rule)
     if complex_callbacks.is_complex(rule):
@@ -99,6 +104,8 @@ def declaration(signature, function, rule):
 
 
 def adapter(name, function, rule, codec=None, aliases=None):
+    if nested_operator_callbacks.is_output(rule):
+        return nested_operator_callbacks.adapter(name,function,rule)
     if borrowed_vector_callbacks.is_output(rule):
         return borrowed_vector_callbacks.adapter(name,function,rule)
     if complex_callbacks.is_complex(rule):

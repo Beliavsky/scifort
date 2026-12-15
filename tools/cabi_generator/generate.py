@@ -276,6 +276,8 @@ def _generate(config, root):
     if any(entry.get('text_inputs') for entry in array_entries):
         lines.append('    use, intrinsic :: iso_c_binding, only : c_char')
     if any(entry.get('callbacks') for entry in array_entries):
+        nested_operators=any(explicit_arrays.callback_support.nested_operator_callbacks.is_output(rule)
+                             for entry in array_entries for rule in entry.get('callbacks',{}).values())
         borrowed_vector = any(explicit_arrays.callback_support.borrowed_vector_callbacks.is_output(rule)
                               for entry in array_entries for rule in entry.get('callbacks',{}).values())
         pointer = '' if any(entry.get('opaque_handles') or entry.get('borrowed_handle_arrays')
@@ -285,7 +287,9 @@ def _generate(config, root):
                                 for rule in entry.get('callbacks',{}).values())
                          for entry in array_entries) else '')
         lines.append('    use, intrinsic :: iso_c_binding, only : c_funptr, '+pointer+
-                     'c_associated, c_f_procpointer'+null_pointer+(', c_f_pointer' if borrowed_vector else ''))
+                     'c_associated, c_f_procpointer'+null_pointer+(', c_f_pointer' if borrowed_vector or nested_operators else ''))
+        if nested_operators:
+            lines.append('    use, intrinsic :: iso_c_binding, only : c_loc,c_funloc')
     if any(explicit_arrays.callback_support.fill_callbacks.is_fill(r)
            or explicit_arrays.callback_support.scalar_callbacks.has_vector(r)
            or r['signature']=='real_vector_to_real_impure'
@@ -302,6 +306,10 @@ def _generate(config, root):
         lines[3] = lines[3].replace('c_double,', 'c_double, c_int32_t,', 1)
     lines += explicit_arrays.module_imports(array_entries, symbols | {module})
     lines += ["    implicit none", "    private"]
+    has_nested_operators=any(explicit_arrays.callback_support.nested_operator_callbacks.is_output(rule)
+                             for entry in array_entries for rule in entry.get('callbacks',{}).values())
+    if has_nested_operators:
+        lines+=explicit_arrays.callback_support.nested_operator_callbacks.module_declarations()
     if any(rule.get('signature')=='arrays_to_arrays' and any(v['category']=='integer' for v in rule['arguments'])
            for entry in array_entries for rule in entry.get('callbacks',{}).values()):
         lines+=['    integer, parameter :: cg_callback_integer_kind_guard=1/merge(1,0,kind(0)==c_int)']
@@ -433,6 +441,8 @@ def _generate(config, root):
             record["native_specific"] = config["generic_specifics"][record["procedure"]]
     for name, reason in sorted(excluded.items()):
         coverage.append({"procedure": name, "state": "excluded", "reason": reason})
+    if has_nested_operators:
+        lines+=explicit_arrays.callback_support.nested_operator_callbacks.module_procedures()
     lines.append(f"end module {module}")
     import fortran_lines
     lines=fortran_lines.fold(lines)

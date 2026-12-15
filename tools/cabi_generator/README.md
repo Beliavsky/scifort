@@ -1,5 +1,62 @@
 # C ABI generator prototype
 
+## Solver callbacks borrowing native operators
+
+`signature: "two_operators_and_vector_to_vector"` reviews a synchronous native
+subroutine with, in order: two procedure arguments, a read-only real RHS vector,
+a real tolerance, a default-integer budget, a real output vector, a default-logical
+numerical outcome and a separate default-integer transport outcome. Name the last
+dummy with `native_status_argument`. Both operators must have a locally reviewed
+abstract interface accepting a real input vector, same-length real output vector
+and default-logical numerical outcome. Scalar/array intents and kinds are checked.
+The current protocol supports square binary64 vector operators.
+
+The C callback receives each operator as a function pointer plus opaque context,
+followed by RHS length/data, tolerance, budget, solution length/data, an integer
+numerical-outcome slot and the consuming project's context. The operator ABI is:
+
+```c
+int apply(int n, const double *x, int m, double *y, int *ok, void *context);
+```
+
+Operator lengths must match the enclosing RHS, and buffers must be non-NULL,
+including empty calls. Input/output buffers and the outcome slot must not overlap.
+A normal numerical outcome uses return code zero and
+`*ok` equal to zero or one. Numerical false returns a zero-filled operator output.
+Invalid lengths latch the configured transport failure for the enclosing callback,
+skip later operator work and preserve caller buffers. The C caller must not forge,
+inspect or retain operator contexts. It must serialize operator uses and finish
+worker calls before returning. No descriptor, native procedure-pointer layout or
+logical representation crosses C. Contexts and procedure pointers belong to that
+invocation; the module contains definitions and a private interoperable trampoline,
+with no saved mutable state or stable C binding label for the trampoline.
+
+Python callbacks receive `(operator1, operator2, rhs, tolerance, budget)` and return
+`(solution, success)`, with a real vector and an actual boolean. Calling a borrowed
+operator returns `(read_only_values, success)`. RHS values are read-only copies.
+Operators share a per-callback reentrant lock, and expiration waits for active
+operator work. Retaining an operator, including a shallow copy, cannot extend its
+lifetime: later calls raise `RuntimeError` before accessing native storage. This
+guard is provided by Python; C lifetime violations remain caller errors. Exceptions
+retain their identity and solution conversion is staged before publication.
+
+For an original native solver callback without a transport argument, use forwarding
+`mode: "nested_operator_solver_subroutine"`, `capture_status: true`, the reviewed
+source/module/interface identity and `lifetime: "call"`. Explicitly preserve or
+promote optional callbacks. The generated paired interface is
+`forward_nested_operator_callbacks.PAIRED`; its C policy uses the signature above
+and `native_status_argument: "fb_native_status"`. The original numerical signature
+is unchanged. Transport errors are captured before owned-result completion and
+replacement; numerical false can still publish its returned diagnostics.
+
+The two independent fixtures `test_nested_operator_callbacks.py` and
+`test_forward_nested_operator_callbacks.py` compile checked/O3 C11, C++11 and Python
+clients. They verify optional absence, borrowed operator invocation, numerical
+false, invalid dimensions/flags, exact exceptions, escaped/shallow-copied operators,
+empty vectors, nested calls, foreign worker threads, independent concurrent calls
+and ordinary/owned output rollback. Local validation used GNU Fortran 16.2.0 and
+GNU Fortran 17.0.0 20261129; other compiler integrations are not claimed.
+
 ## Read-only array notifications
 
 `arrays_to_arrays` also accepts signatures consisting entirely of input arrays,

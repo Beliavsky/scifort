@@ -10,6 +10,7 @@ import multi_array_callbacks
 import predicate_callbacks
 import complex_callbacks
 import borrowed_vector_callbacks
+import nested_operator_callbacks
 
 
 def prepare(policy, node, native_args, identifier, kind):
@@ -26,7 +27,8 @@ def prepare(policy, node, native_args, identifier, kind):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
-        extra = ({'error_status'} if predicate_callbacks.is_predicate(rule) or complex_callbacks.is_complex(rule) or borrowed_vector_callbacks.is_output(rule) else
+        extra = ({'error_status','native_status_argument'} if nested_operator_callbacks.is_output(rule) else
+                 {'error_status'} if predicate_callbacks.is_predicate(rule) or complex_callbacks.is_complex(rule) or borrowed_vector_callbacks.is_output(rule) else
                  ({'arguments','error_status'} | ({'native_status_argument'} if 'native_status_argument' in rule else set()))
                  if multi_array_callbacks.is_output(rule) else
                  {'input_rank','error_status','result_handle'} if owned_output_callbacks.is_output(rule) else
@@ -41,6 +43,7 @@ def prepare(policy, node, native_args, identifier, kind):
                                              'real_vector_to_real_impure','real_vector_to_real_vector',
                                              'reals_to_real','pure_reals_to_real','integer_and_vector_to_real_pair',
                                              borrowed_vector_callbacks.SIGNATURE,
+                                             nested_operator_callbacks.SIGNATURE,
                                              multi_array_callbacks.SIGNATURE,
                                              *array_output_callbacks.SIGNATURES,*owned_output_callbacks.SIGNATURES,
                                              *predicate_callbacks.SIGNATURES,*complex_callbacks.SIGNATURES)):
@@ -111,7 +114,7 @@ def prepare(policy, node, native_args, identifier, kind):
             or len(set(nullable)) != len(nullable) or set(nullable)-optional
             or 'nullable_callbacks' in policy and not nullable):
         raise ValueError('nullable_callbacks must select distinct native optional callbacks')
-    if any(not (predicate_callbacks.is_predicate(callbacks[a]) or complex_callbacks.is_complex(callbacks[a]) or multi_array_callbacks.is_output(callbacks[a]) or callbacks[a]['signature'] in ('real_to_real','pure_reals_to_real'))
+    if any(not (nested_operator_callbacks.is_output(callbacks[a]) or predicate_callbacks.is_predicate(callbacks[a]) or complex_callbacks.is_complex(callbacks[a]) or multi_array_callbacks.is_output(callbacks[a]) or callbacks[a]['signature'] in ('real_to_real','pure_reals_to_real'))
            for a in nullable):
         raise ValueError('nullable callbacks need a reviewed predicate, scalar or multiple-array signature')
     return callbacks, optional
@@ -124,6 +127,8 @@ def vector_count(rule):
 
 
 def c_parameters(rule):
+    if nested_operator_callbacks.is_output(rule):
+        return nested_operator_callbacks.c_parameters(rule)
     if borrowed_vector_callbacks.is_output(rule):
         return borrowed_vector_callbacks.c_parameters(rule)
     if complex_callbacks.is_complex(rule):
@@ -154,6 +159,8 @@ def local_name(callbacks, arg, role):
     """Reserve short internal names independently of native identifier lengths."""
     # Some compilers compare C-binding procedure-pointer names across host scopes.
     # Distinguish C signatures even when callback ordinals coincide in a module.
+    if nested_operator_callbacks.is_output(callbacks[arg]):
+        return f'cg_{role}_nested_operators_{list(callbacks).index(arg)}'
     if borrowed_vector_callbacks.is_output(callbacks[arg]):
         return f'cg_{role}_borrowed_vector_{list(callbacks).index(arg)}'
     if complex_callbacks.is_complex(callbacks[arg]):
@@ -219,6 +226,9 @@ def declarations(callbacks):
 
 
 def nullable_declaration(callbacks,arg):
+    if nested_operator_callbacks.is_output(callbacks[arg]):
+        return nested_operator_callbacks.nullable_declaration(local_name(callbacks,arg,'native_signature'),
+            local_name(callbacks,arg,'nullable'),callbacks[arg])
     if callbacks[arg]['signature'] in ('real_to_real','pure_reals_to_real'):
         return scalar_callbacks.nullable_declaration(local_name(callbacks,arg,'native_signature'),
             local_name(callbacks,arg,'nullable'),callbacks[arg])
@@ -240,7 +250,7 @@ def adapters(callbacks, entry=None):
             self_guarded_lines.update(range(len(lines),len(lines)+len(block)))
             lines += block
             continue
-        if borrowed_vector_callbacks.is_output(rule) or multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
+        if nested_operator_callbacks.is_output(rule) or borrowed_vector_callbacks.is_output(rule) or multi_array_callbacks.is_output(rule) or owned_output_callbacks.is_output(rule) or array_output_callbacks.is_output(rule) or rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
             lines += fill_callbacks.adapter(adapter,function,rule)
             continue
         if fill_callbacks.is_fill(rule):

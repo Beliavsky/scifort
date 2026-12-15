@@ -204,6 +204,54 @@ class StateBuffer:
             self._lock.release()
 
 
+class _OperatorLease:
+    """Serialize operator uses and wait for in-flight work before expiring the context."""
+    def __init__(self):
+        self.lock=RLock()
+        self.active=True
+
+    def close(self):
+        with self.lock:
+            self.active=False
+
+
+class BorrowedOperator:
+    """A call-scoped square real operator returning (read-only values, numerical success)."""
+    def __init__(self,function,context,extent,lease,frame):
+        self._function=function
+        self._context=context
+        self._extent=extent
+        self._lease=lease
+        self._frame=frame
+
+    def __call__(self,value):
+        with self._lease.lock:
+            if not self._lease.active:
+                raise RuntimeError('borrowed operator has expired after its callback returned')
+            if self._frame.error is not None:
+                raise self._frame.error
+            if np.ma.isMaskedArray(value):
+                raise TypeError('operator input cannot be a masked array')
+            array=np.asarray(value)
+            if array.shape!=(self._extent,) or array.dtype.kind not in 'biuf':
+                raise ValueError('operator input must be a real vector matching its borrowed extent')
+            inputs=np.array(array,dtype=np.float64,copy=True)
+            input_buffer=inputs if inputs.size else np.empty(1,dtype=np.float64)
+            output=np.empty(max(1,self._extent),dtype=np.float64)
+            outcome=C.c_int(-1)
+            status=self._function(self._extent,input_buffer.ctypes.data_as(C.POINTER(C.c_double)),
+                self._extent,output.ctypes.data_as(C.POINTER(C.c_double)),C.byref(outcome),self._context)
+            if self._frame.error is not None:
+                raise self._frame.error
+            if status:
+                raise RuntimeError('borrowed operator returned transport status '+str(status))
+            if outcome.value not in (0,1):
+                raise ValueError('borrowed operator returned an invalid logical outcome')
+            result=output[:self._extent].copy()
+            result.flags.writeable=False
+            return result,bool(outcome.value)
+
+
 class CallbackFrame:
     """Own synchronous ctypes callbacks and defer exceptions until Fortran returns."""
     _signature = C.CFUNCTYPE(C.c_double, C.c_int, C.POINTER(C.c_double), C.c_void_p)
@@ -239,6 +287,11 @@ class CallbackFrame:
     _borrowed_vector_signature = C.CFUNCTYPE(
         C.c_int,C.c_int,C.POINTER(C.c_double),C.c_double,C.c_double,
         C.POINTER(C.c_int),C.POINTER(C.c_void_p),C.c_void_p)
+    _operator_signature=C.CFUNCTYPE(C.c_int,C.c_int,C.POINTER(C.c_double),C.c_int,
+                                    C.POINTER(C.c_double),C.POINTER(C.c_int),C.c_void_p)
+    _nested_solver_signature=C.CFUNCTYPE(C.c_int,_operator_signature,C.c_void_p,
+        _operator_signature,C.c_void_p,C.c_int,C.POINTER(C.c_double),C.c_double,C.c_int,
+        C.c_int,C.POINTER(C.c_double),C.POINTER(C.c_int),C.c_void_p)
 
     def __init__(self, library=None):
         self.functions = []
@@ -258,6 +311,8 @@ class CallbackFrame:
             return self._wrap_predicate(function,name,1 if signature=='complex_to_logical' else 2)
         if signature=='arrays_to_arrays':
             return self._wrap_multi_array(function,name,arguments)
+        if signature=='two_operators_and_vector_to_vector':
+            return self._wrap_nested_solver(function,name)
         if signature in ('real_and_array_to_owned_handle','real_and_complex_array_to_owned_handle'):
             return self._wrap_owned_output(function,name,input_rank,
                 signature=='real_and_complex_array_to_owned_handle',result_handle)
@@ -494,6 +549,43 @@ class CallbackFrame:
         values=np.array(flat.reshape(shape,order='F'),copy=True,order='F')
         values.flags.writeable=False
         return values
+
+    def _wrap_nested_solver(self,function,name):
+        def invoke(op1,ctx1,op2,ctx2,n,rhs,tolerance,budget,m,solution,ok,context):
+            if self.error is not None:return 1
+            lease=None
+            try:
+                if (n<0 or m!=n or n>2**31-1 or not op1 or not op2 or not ctx1 or not ctx2
+                        or n and (not rhs or not solution) or not ok):
+                    raise ValueError('native nested callback supplied invalid operator/vector storage')
+                values=self._callback_values(rhs,n,(n,),False)
+                lease=_OperatorLease()
+                first=BorrowedOperator(op1,ctx1,n,lease,self)
+                second=BorrowedOperator(op2,ctx2,n,lease,self)
+                result=function(first,second,values,float(tolerance),int(budget))
+                lease.close()
+                if self.error is not None:raise self.error
+                if not isinstance(result,(tuple,list)) or len(result)!=2:
+                    raise TypeError(name+' must return a solution vector and a boolean outcome')
+                if np.ma.isMaskedArray(result[0]):
+                    raise TypeError(name+' solution cannot be a masked array')
+                array=np.asarray(result[0])
+                if array.shape!=(n,) or array.dtype.kind not in 'biuf':
+                    raise ValueError(name+' returned an invalid real solution vector')
+                if not isinstance(result[1],(bool,np.bool_)):
+                    raise TypeError(name+' numerical outcome must be boolean')
+                staged=np.array(array,dtype=np.float64,copy=True)
+                if n:np.ctypeslib.as_array(solution,shape=(n,))[:]=staged
+                ok[0]=int(result[1])
+                return 0
+            except BaseException as error:
+                if self.error is None:self.error=error
+                return 1
+            finally:
+                if lease is not None:lease.close()
+        callback=self._nested_solver_signature(invoke)
+        self.functions.append(callback)
+        return callback
 
     def _wrap_multi_array(self,function,name,records):
         if not isinstance(records,list) or not 2<=len(records)<=8:

@@ -1079,6 +1079,16 @@ def emit(entry, index, config):
                       for h in header]
             header[-3:-3] = [' * Nullable callbacks: '+', '.join(policy['nullable_callbacks'])+'.',
                             ' * NULL preserves native optional absence; Python None selects absence.']
+    if any(callback_support.nested_operator_callbacks.is_output(r) for r in entry.get('callbacks',{}).values()):
+        header[-3:-3]=[
+            ' * Borrowed operators and contexts are valid only until the solver callback returns.',
+            ' * Never retain, forge or dereference operator contexts; their native layout is private.',
+            ' * Operator ABI: int apply(int n,const double*x,int m,double*y,int*ok,void*context).',
+            ' * n and m must equal the enclosing RHS length; all buffers and ok must be non-NULL.',
+            ' * Operator input/output buffers and the outcome slot must not overlap.',
+            ' * Operator/solver ok flags are 0 false or 1 true; numerical false is not transport failure.',
+            ' * Serialize operator uses and finish worker calls before returning from a C callback.',
+            ' * Invalid operator calls latch transport failure and preserve caller output buffers.']
     if any(callback_support.predicate_callbacks.is_predicate(r) for r in entry.get('callbacks',{}).values()):
         if all(callback_support.predicate_callbacks.is_predicate(r) for r in entry['callbacks'].values()):
             header = [h for h in header if 'Pure callback contract:' not in h
