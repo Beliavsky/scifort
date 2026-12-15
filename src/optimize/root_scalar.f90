@@ -372,7 +372,7 @@ contains
             maxiter=maxiter, typed_args=args, f_indexed=f)
     end subroutine bracket_root_vectorized_indexed_args_into
 
-    subroutine find_root_vectorized_into(f, bracket, res, xatol, xrtol, fatol, frtol, maxiter, &
+    recursive subroutine find_root_vectorized_into(f, bracket, res, xatol, xrtol, fatol, frtol, maxiter, &
             callback, args, f_args, args_list, typed_args, f_typed, f_indexed)
         ! Assumed-rank grid dispatcher. Result rank and shape must match input.
         ! Only this subroutine broadcasts and reshapes; the rank-one solver
@@ -466,7 +466,8 @@ contains
         if (.not. valid) return
         call elementwise_flatten(bracket, linear)
         pairs = reshape(linear, [2,size(res)])
-        flat = find_root_vectorized_rank1(f, pairs, &
+        allocate(flat(size(res)))
+        call find_root_vectorized_rank1_into(f, pairs, res=flat, &
             xatol=ax, xrtol=rx, fatol=af, frtol=rf, maxiter=maxiter, callback=callback, &
             args_data=packed_args, f_args=f_args, &
             typed_args=typed_args, typed_indices=typed_indices, f_typed=f_typed, f_indexed=f_indexed)
@@ -510,7 +511,7 @@ contains
         end select
     end subroutine find_root_vectorized_into
 
-    subroutine bracket_root_vectorized_into(f, xl0, res, xr0, xmin, xmax, factor, maxiter, &
+    recursive subroutine bracket_root_vectorized_into(f, xl0, res, xr0, xmin, xmax, factor, maxiter, &
             args, f_args, args_list, typed_args, f_typed, f_indexed)
         ! Assumed-rank grid dispatcher. Result rank and shape must match input.
         ! Only this subroutine broadcasts and reshapes; the rank-one solver
@@ -600,7 +601,8 @@ contains
         end if
         if (.not. valid) return
         call elementwise_flatten(xl0, linear)
-        flat = bracket_root_vectorized_rank1(f, linear, &
+        allocate(flat(size(res)))
+        call bracket_root_vectorized_rank1_into(f, linear, res=flat, &
             xr0=right, xmin=lo, xmax=hi, factor=grow, maxiter=maxiter, args_data=packed_args, f_args=f_args, &
             typed_args=typed_args, typed_indices=typed_indices, f_typed=f_typed, f_indexed=f_indexed)
         ! SELECT RANK is required because Fortran 2018 has no assumed-rank
@@ -799,26 +801,64 @@ contains
         end do
     end subroutine find_root_batch
 
-    function find_root_vectorized_rank1(f, bracket, xatol, xrtol, fatol, frtol, maxiter, callback, args_data, f_args, &
+    recursive function find_root_vectorized_rank1(f, bracket, xatol, xrtol, fatol, frtol, maxiter, callback, args_data, f_args, &
             typed_args, typed_indices, f_typed, f_indexed) result(res)
+        !! Refine independent root brackets using packed active-point objectives.
+        !! n=size(bracket,2)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
+        procedure(elementwise_root_vector_function), optional :: f !! active-point vector callback
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
+        procedure(elementwise_root_args_function), optional :: f_args !! packed parameterized objective
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
+        procedure(elementwise_root_typed_args_function), optional :: f_typed !! typed packed callback
+        procedure(elementwise_root_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
+        real(dp), intent(in) :: bracket(:,:) !! shape (2,n); initial lane points
+        real(dp), intent(in), optional :: xatol(..) !! shape broadcasts to (n); finite >=0
+        real(dp), intent(in), optional :: xrtol(..) !! shape broadcasts to (n); finite >=0
+        real(dp), intent(in), optional :: fatol(..) !! shape broadcasts to (n); finite >=0
+        real(dp), intent(in), optional :: frtol(..) !! shape broadcasts to (n); finite >=0
+        integer, intent(in), optional :: maxiter !! common maximum iteration count
+        procedure(find_root_callback), optional :: callback !! scalar state callback
+        type(find_root_result) :: res(size(bracket, 2))
+
+        call find_root_vectorized_rank1_into( &
+            f=f,bracket=bracket,xatol=xatol, &
+            xrtol=xrtol,fatol=fatol,frtol=frtol, &
+            maxiter=maxiter,callback=callback,args_data=args_data, &
+            f_args=f_args,typed_args=typed_args,typed_indices=typed_indices, &
+            f_typed=f_typed,f_indexed=f_indexed,res=res)
+    end function find_root_vectorized_rank1
+
+    recursive subroutine find_root_vectorized_rank1_into( &
+            f,bracket,xatol,xrtol,fatol,frtol, &
+            maxiter,callback,args_data,f_args,typed_args,typed_indices, &
+            f_typed,f_indexed,res)
+        !! Refine independent root brackets using packed active-point objectives.
+        !! n=size(bracket,2)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
         ! Solve independent roots with one vector call per active iteration.
         ! Unlike find_root(f, bracket), f here takes arrays of active points.
         ! The scalar Chandrupatla controller is retained for each element.
         procedure(elementwise_root_vector_function), optional :: f !! active-point vector callback
-        real(dp), intent(in), optional :: args_data(:,:) !! prebroadcast (nargs,nproblems)
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
         procedure(elementwise_root_args_function), optional :: f_args !! packed parameterized objective
-        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! typed input snapshots
-        integer, intent(in), optional :: typed_indices(:,:) !! source offsets for every lane
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
         procedure(elementwise_root_typed_args_function), optional :: f_typed !! typed packed callback
         procedure(elementwise_root_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
-        real(dp), intent(in) :: bracket(:,:) !! endpoints (2,n)
-        real(dp), intent(in), optional :: xatol(..) !! scalar or length-n tolerance
-        real(dp), intent(in), optional :: xrtol(..) !! scalar or length-n tolerance
-        real(dp), intent(in), optional :: fatol(..) !! scalar or length-n tolerance
-        real(dp), intent(in), optional :: frtol(..) !! scalar or length-n tolerance
+        real(dp), intent(in) :: bracket(:,:) !! shape (2,n); initial lane points
+        real(dp), intent(in), optional :: xatol(..) !! shape broadcasts to (n); finite >=0
+        real(dp), intent(in), optional :: xrtol(..) !! shape broadcasts to (n); finite >=0
+        real(dp), intent(in), optional :: fatol(..) !! shape broadcasts to (n); finite >=0
+        real(dp), intent(in), optional :: frtol(..) !! shape broadcasts to (n); finite >=0
         integer, intent(in), optional :: maxiter !! common maximum iteration count
         procedure(find_root_callback), optional :: callback !! scalar state callback
-        type(find_root_result) :: res(size(bracket, 2))
+        type(find_root_result), intent(out) :: res(:) !! shape (n); native lane records
 
         integer :: n, niter, i, j, m, it
         integer, allocatable :: ids(:)
@@ -1044,7 +1084,7 @@ contains
             if (res(i)%status == 1) res(i)%status = root_status_convergence_error
             res(i)%success = (res(i)%status == root_status_success)
         end do
-    end function find_root_vectorized_rank1
+    end subroutine find_root_vectorized_rank1_into
 
     function find_root_vector(f, bracket, xatol, xrtol, fatol, frtol, maxiter, callback) result(res)
         ! Shape-preserving independent 1-dimensional batch, via the shared flat engine.
@@ -1364,24 +1404,61 @@ contains
         end do
     end subroutine bracket_root_batch
 
-    function bracket_root_vectorized_rank1(f, xl0, xr0, xmin, xmax, factor, maxiter, args_data, f_args, &
+    recursive function bracket_root_vectorized_rank1(f, xl0, xr0, xmin, xmax, factor, maxiter, args_data, f_args, &
             typed_args, typed_indices, f_typed, f_indexed) result(res)
-        ! Pack initial endpoint evaluations and subsequent active expansion
-        ! points into vector calls. Each lane keeps SciPy's scalar rules.
+        !! Expand independent root brackets using packed active-point objectives.
+        !! n=size(xl0)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
         procedure(elementwise_root_vector_function), optional :: f !! packed vector callback
-        real(dp), intent(in), optional :: args_data(:,:) !! prebroadcast (nargs,nproblems)
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
         procedure(elementwise_root_args_function), optional :: f_args !! packed parameterized objective
-        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! typed input snapshots
-        integer, intent(in), optional :: typed_indices(:,:) !! source offsets for every lane
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
         procedure(elementwise_root_typed_args_function), optional :: f_typed !! typed packed callback
         procedure(elementwise_root_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
-        real(dp), intent(in) :: xl0(:) !! initial left endpoint for each lane
+        real(dp), intent(in) :: xl0(:) !! shape (n); initial lane points
         real(dp), intent(in), optional :: xr0(..) !! broadcast right endpoint
         real(dp), intent(in), optional :: xmin(..) !! broadcast lower search limit
         real(dp), intent(in), optional :: xmax(..) !! broadcast upper search limit
         real(dp), intent(in), optional :: factor(..) !! broadcast growth factors
         integer, intent(in), optional :: maxiter !! common expansion limit
         type(bracket_root_result) :: res(size(xl0))
+
+        call bracket_root_vectorized_rank1_into( &
+            f=f,xl0=xl0,xr0=xr0, &
+            xmin=xmin,xmax=xmax,factor=factor, &
+            maxiter=maxiter,args_data=args_data,f_args=f_args, &
+            typed_args=typed_args,typed_indices=typed_indices,f_typed=f_typed, &
+            f_indexed=f_indexed,res=res)
+    end function bracket_root_vectorized_rank1
+
+    recursive subroutine bracket_root_vectorized_rank1_into( &
+            f,xl0,xr0,xmin,xmax,factor, &
+            maxiter,args_data,f_args,typed_args,typed_indices,f_typed, &
+            f_indexed,res)
+        !! Expand independent root brackets using packed active-point objectives.
+        !! n=size(xl0)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
+        ! Pack initial endpoint evaluations and subsequent active expansion
+        ! points into vector calls. Each lane keeps SciPy's scalar rules.
+        procedure(elementwise_root_vector_function), optional :: f !! packed vector callback
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
+        procedure(elementwise_root_args_function), optional :: f_args !! packed parameterized objective
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
+        procedure(elementwise_root_typed_args_function), optional :: f_typed !! typed packed callback
+        procedure(elementwise_root_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
+        real(dp), intent(in) :: xl0(:) !! shape (n); initial lane points
+        real(dp), intent(in), optional :: xr0(..) !! broadcast right endpoint
+        real(dp), intent(in), optional :: xmin(..) !! broadcast lower search limit
+        real(dp), intent(in), optional :: xmax(..) !! broadcast upper search limit
+        real(dp), intent(in), optional :: factor(..) !! broadcast growth factors
+        integer, intent(in), optional :: maxiter !! common expansion limit
+        type(bracket_root_result), intent(out) :: res(:) !! shape (n); native lane records
 
         type(vector_bracket_root_lane), allocatable :: lane(:)
         real(dp), allocatable :: right(:), lo(:), hi(:), grow(:)
@@ -1650,7 +1727,7 @@ contains
                 res(i)%status = root_status_convergence_error
             end if
         end do
-    end function bracket_root_vectorized_rank1
+    end subroutine bracket_root_vectorized_rank1_into
 
     function bracket_root_vector(f, xl0, xr0, xmin, xmax, factor, maxiter) result(res)
         ! Shape-preserving independent 1-dimensional batch, via the shared flat engine.

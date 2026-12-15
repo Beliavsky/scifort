@@ -405,7 +405,7 @@ contains
             maxiter=maxiter, typed_args=args, f_indexed=f)
     end subroutine bracket_minimum_vectorized_indexed_args_into
 
-    subroutine find_minimum_vectorized_into(f, bracket, res, xatol, xrtol, fatol, frtol, &
+    recursive subroutine find_minimum_vectorized_into(f, bracket, res, xatol, xrtol, fatol, frtol, &
             maxiter, &
             callback, args, f_args, args_list, typed_args, f_typed, f_indexed)
         ! Assumed-rank grid dispatcher. Result rank and shape must match input.
@@ -500,7 +500,8 @@ contains
         if (.not. valid) return
         call elementwise_flatten(bracket, linear)
         pairs = reshape(linear, [3,size(res)])
-        flat = find_minimum_vectorized_rank1(f, pairs, &
+        allocate(flat(size(res)))
+        call find_minimum_vectorized_rank1_into(f, pairs, res=flat, &
             xatol=ax, xrtol=rx, fatol=af, frtol=rf, maxiter=maxiter, callback=callback, &
             args_data=packed_args, f_args=f_args, &
             typed_args=typed_args, typed_indices=typed_indices, f_typed=f_typed, f_indexed=f_indexed)
@@ -544,7 +545,7 @@ contains
         end select
     end subroutine find_minimum_vectorized_into
 
-    subroutine bracket_minimum_vectorized_into(f, xm0, res, xl0, xr0, xmin, xmax, factor, &
+    recursive subroutine bracket_minimum_vectorized_into(f, xm0, res, xl0, xr0, xmin, xmax, factor, &
             maxiter, args, f_args, args_list, typed_args, f_typed, f_indexed)
         ! Assumed-rank grid dispatcher. Result rank and shape must match input.
         ! Only this subroutine broadcasts and reshapes; the rank-one solver
@@ -636,7 +637,8 @@ contains
         end if
         if (.not. valid) return
         call elementwise_flatten(xm0, linear)
-        flat = bracket_minimum_vectorized_rank1(f, linear, &
+        allocate(flat(size(res)))
+        call bracket_minimum_vectorized_rank1_into(f, linear, res=flat, &
             xl0=left, xr0=right, xmin=lo, xmax=hi, factor=grow, maxiter=maxiter, args_data=packed_args, f_args=f_args, &
             typed_args=typed_args, typed_indices=typed_indices, f_typed=f_typed, f_indexed=f_indexed)
         ! SELECT RANK is required because Fortran 2018 has no assumed-rank
@@ -787,19 +789,21 @@ contains
     end function bracket_minimum_vectorized_rank2
 
 
-    function find_minimum_vectorized_rank1(f, bracket, xatol, xrtol, fatol, frtol, maxiter, callback, args_data, f_args, &
+    recursive function find_minimum_vectorized_rank1(f, bracket, xatol, xrtol, fatol, frtol, maxiter, callback, args_data, f_args, &
             typed_args, typed_indices, f_typed, f_indexed) result(res)
-        ! Chandrupatla minimum refinement with packed vector evaluations.
-        ! Each lane runs the same scalar state machine; active lanes are packed
-        ! before each call, so the callback must be elementwise and lane-free.
+        !! Refine independent minimum brackets using packed active-point objectives.
+        !! n=size(bracket,2)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
         procedure(elementwise_minimum_vector_function), optional :: f !! packed vector objective
-        real(dp), intent(in), optional :: args_data(:,:) !! prebroadcast (nargs,nproblems)
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
         procedure(elementwise_minimum_args_function), optional :: f_args !! packed parameterized objective
-        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! typed input snapshots
-        integer, intent(in), optional :: typed_indices(:,:) !! source offsets for every lane
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
         procedure(elementwise_minimum_typed_args_function), optional :: f_typed !! typed packed callback
         procedure(elementwise_minimum_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
-        real(dp), intent(in) :: bracket(:,:) !! starting triples (3,n)
+        real(dp), intent(in) :: bracket(:,:) !! shape (3,n); initial lane points
         real(dp), intent(in), optional :: xatol(..) !! broadcast absolute x tolerance
         real(dp), intent(in), optional :: xrtol(..) !! broadcast relative x tolerance
         real(dp), intent(in), optional :: fatol(..) !! broadcast absolute f tolerance
@@ -807,6 +811,42 @@ contains
         integer, intent(in), optional :: maxiter !! common maximum iterations
         procedure(find_minimum_callback), optional :: callback !! scalar state callback
         type(find_minimum_result) :: res(size(bracket,2))
+
+        call find_minimum_vectorized_rank1_into( &
+            f=f,bracket=bracket,xatol=xatol, &
+            xrtol=xrtol,fatol=fatol,frtol=frtol, &
+            maxiter=maxiter,callback=callback,args_data=args_data, &
+            f_args=f_args,typed_args=typed_args,typed_indices=typed_indices, &
+            f_typed=f_typed,f_indexed=f_indexed,res=res)
+    end function find_minimum_vectorized_rank1
+
+    recursive subroutine find_minimum_vectorized_rank1_into( &
+            f,bracket,xatol,xrtol,fatol,frtol, &
+            maxiter,callback,args_data,f_args,typed_args,typed_indices, &
+            f_typed,f_indexed,res)
+        !! Refine independent minimum brackets using packed active-point objectives.
+        !! n=size(bracket,2)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
+        ! Chandrupatla minimum refinement with packed vector evaluations.
+        ! Each lane runs the same scalar state machine; active lanes are packed
+        ! before each call, so the callback must be elementwise and lane-free.
+        procedure(elementwise_minimum_vector_function), optional :: f !! packed vector objective
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
+        procedure(elementwise_minimum_args_function), optional :: f_args !! packed parameterized objective
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
+        procedure(elementwise_minimum_typed_args_function), optional :: f_typed !! typed packed callback
+        procedure(elementwise_minimum_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
+        real(dp), intent(in) :: bracket(:,:) !! shape (3,n); initial lane points
+        real(dp), intent(in), optional :: xatol(..) !! broadcast absolute x tolerance
+        real(dp), intent(in), optional :: xrtol(..) !! broadcast relative x tolerance
+        real(dp), intent(in), optional :: fatol(..) !! broadcast absolute f tolerance
+        real(dp), intent(in), optional :: frtol(..) !! broadcast relative f tolerance
+        integer, intent(in), optional :: maxiter !! common maximum iterations
+        procedure(find_minimum_callback), optional :: callback !! scalar state callback
+        type(find_minimum_result), intent(out) :: res(:) !! shape (n); native lane records
 
         real(dp), parameter :: phi = (1.0_dp + sqrt(5.0_dp)) / 2.0_dp
         real(dp), allocatable :: ax(:), rx(:), af(:), rf(:)
@@ -1044,7 +1084,7 @@ contains
             if (res(i)%status == 1) res(i)%status = minimize_status_convergence_error
             res(i)%success = res(i)%status == minimize_status_success
         end do
-    end function find_minimum_vectorized_rank1
+    end subroutine find_minimum_vectorized_rank1_into
 
     subroutine find_minimum_batch(f, bracket, batch_shape, xatol, xrtol, fatol, frtol, maxiter, callback, &
             res)
@@ -1940,18 +1980,21 @@ contains
         res%success = .false.
     end subroutine invalidate_minimum
 
-    function bracket_minimum_vectorized_rank1(f, xm0, xl0, xr0, xmin, xmax, factor, maxiter, args_data, f_args, &
+    recursive function bracket_minimum_vectorized_rank1(f, xm0, xl0, xr0, xmin, xmax, factor, maxiter, args_data, f_args, &
             typed_args, typed_indices, f_typed, f_indexed) result(res)
-        ! Evaluate initial triples together, then pack only active trial points.
-        ! Independent lanes reproduce bracket_minimum_scalar's search rules.
+        !! Expand independent minimum brackets using packed active-point objectives.
+        !! n=size(xm0)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
         procedure(elementwise_minimum_vector_function), optional :: f !! packed vector objective
-        real(dp), intent(in), optional :: args_data(:,:) !! prebroadcast (nargs,nproblems)
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
         procedure(elementwise_minimum_args_function), optional :: f_args !! packed parameterized objective
-        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! typed input snapshots
-        integer, intent(in), optional :: typed_indices(:,:) !! source offsets for every lane
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
         procedure(elementwise_minimum_typed_args_function), optional :: f_typed !! typed packed callback
         procedure(elementwise_minimum_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
-        real(dp), intent(in) :: xm0(:) !! initial middle abscissae
+        real(dp), intent(in) :: xm0(:) !! shape (n); initial lane points
         real(dp), intent(in), optional :: xl0(..) !! broadcast initial left points
         real(dp), intent(in), optional :: xr0(..) !! broadcast initial right points
         real(dp), intent(in), optional :: xmin(..) !! broadcast lower search limits
@@ -1959,6 +2002,41 @@ contains
         real(dp), intent(in), optional :: factor(..) !! broadcast growth factor
         integer, intent(in), optional :: maxiter !! common number of expansions
         type(bracket_minimum_result) :: res(size(xm0))
+
+        call bracket_minimum_vectorized_rank1_into( &
+            f=f,xm0=xm0,xl0=xl0, &
+            xr0=xr0,xmin=xmin,xmax=xmax, &
+            factor=factor,maxiter=maxiter,args_data=args_data, &
+            f_args=f_args,typed_args=typed_args,typed_indices=typed_indices, &
+            f_typed=f_typed,f_indexed=f_indexed,res=res)
+    end function bracket_minimum_vectorized_rank1
+
+    recursive subroutine bracket_minimum_vectorized_rank1_into( &
+            f,xm0,xl0,xr0,xmin,xmax, &
+            factor,maxiter,args_data,f_args,typed_args,typed_indices, &
+            f_typed,f_indexed,res)
+        !! Expand independent minimum brackets using packed active-point objectives.
+        !! n=size(xm0)>=0; required result shape is (n).
+        !! nargs=size(args_data,1)>=1 when present; k=size(typed_args)>=1 when present.
+        !! Optional numeric arrays broadcast to (n): scalar or length one/n.
+        !! Typed indices have one row per snapshot and one column per lane.
+        ! Evaluate initial triples together, then pack only active trial points.
+        ! Independent lanes reproduce bracket_minimum_scalar's search rules.
+        procedure(elementwise_minimum_vector_function), optional :: f !! packed vector objective
+        real(dp), intent(in), optional :: args_data(:,:) !! shape (nargs,n); prebroadcast parameters
+        procedure(elementwise_minimum_args_function), optional :: f_args !! packed parameterized objective
+        type(elementwise_typed_argument), intent(in), optional :: typed_args(:) !! shape (k); typed input snapshots
+        integer, intent(in), optional :: typed_indices(:,:) !! shape (k,n); offsets into typed snapshots
+        procedure(elementwise_minimum_typed_args_function), optional :: f_typed !! typed packed callback
+        procedure(elementwise_minimum_indexed_args_function), optional :: f_indexed !! zero-copy typed callback
+        real(dp), intent(in) :: xm0(:) !! shape (n); initial lane points
+        real(dp), intent(in), optional :: xl0(..) !! broadcast initial left points
+        real(dp), intent(in), optional :: xr0(..) !! broadcast initial right points
+        real(dp), intent(in), optional :: xmin(..) !! broadcast lower search limits
+        real(dp), intent(in), optional :: xmax(..) !! broadcast upper search limits
+        real(dp), intent(in), optional :: factor(..) !! broadcast growth factor
+        integer, intent(in), optional :: maxiter !! common number of expansions
+        type(bracket_minimum_result), intent(out) :: res(:) !! shape (n); native lane records
 
         type(vector_bracket_minimum_lane), allocatable :: lane(:)
         real(dp), allocatable :: left(:), right(:), lo(:), hi(:), grow(:)
@@ -2215,7 +2293,7 @@ contains
             res(i)%fm = lane(i)%fm
             res(i)%fr = lane(i)%fr
         end do
-    end function bracket_minimum_vectorized_rank1
+    end subroutine bracket_minimum_vectorized_rank1_into
 
     function bracket_minimum_scalar(f, xm0, xl0, xr0, xmin, xmax, factor, maxiter) result(res)
         ! Scalar adaptation of scipy.optimize.elementwise.bracket_minimum.

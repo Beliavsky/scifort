@@ -1,3 +1,13 @@
+## 2026-12-14 - Optional vectorized dispatch descriptors
+
+- Route packed root/minimum refinement and bracketing through recursive
+  subroutine controllers, avoiding absent optional descriptor reads in native
+  grid dispatch with GNU runtime checks enabled.
+- Keep the existing function signatures and executable controller bodies;
+  initialize caller-owned result records on entry and document constrained arrays.
+- Add a native regression covering all four dispatchers, empty grids and early
+  invalid-argument returns.
+
 ## 2026-12-14 - Optional packed array callback presence
 
 - Add an opt-in generator policy preserving optional native array callbacks,

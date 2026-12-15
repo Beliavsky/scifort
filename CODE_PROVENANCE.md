@@ -1,3 +1,14 @@
+## Packed controller dispatch refactoring (2026-12-14)
+
+The existing BSD-3-Clause vectorized root/minimum controllers now have private
+subroutine entries. Their complete executable bodies are retained verbatim,
+including internal procedures; the original function interfaces delegate to
+those entries. Grid dispatch calls the subroutines directly to avoid GNU
+array-result descriptor setup for absent optional arguments. Existing source
+copyrights, licenses and algorithm provenance remain unchanged. The new native
+dispatch regression is original MIT test code using elementary polynomials.
+No numerical implementation, coefficient or dependency was imported.
+
 ## Flat refinement foreign interfaces (2026-12-14)
 
 The root/minimum refinement policies, generated forwarding/C adapters, named
