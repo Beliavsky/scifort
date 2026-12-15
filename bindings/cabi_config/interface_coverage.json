@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5769,
+    "array_adapters": 5773,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7223,
-    "python": 6961,
+    "exports": 7227,
+    "python": 6965,
     "scalar": 1192
   },
   "procedures": [
@@ -13446,6 +13446,30 @@
       "module": "scifort_elementwise_roots_bridge",
       "procedure": "bracket_root",
       "python": "elementwise_roots.bracket_root"
+    },
+    {
+      "array_adapter": "scifort_elementwise_vectorized_minimize_bracket_minimum_f64",
+      "module": "scifort_elementwise_vectorized_minimize_bridge",
+      "procedure": "bracket_minimum_vectorized",
+      "python": "elementwise_vectorized_minimize.bracket_minimum_vectorized"
+    },
+    {
+      "array_adapter": "scifort_elementwise_vectorized_minimize_find_minimum_f64",
+      "module": "scifort_elementwise_vectorized_minimize_bridge",
+      "procedure": "find_minimum_vectorized",
+      "python": "elementwise_vectorized_minimize.find_minimum_vectorized"
+    },
+    {
+      "array_adapter": "scifort_elementwise_vectorized_roots_bracket_root_f64",
+      "module": "scifort_elementwise_vectorized_roots_bridge",
+      "procedure": "bracket_root_vectorized",
+      "python": "elementwise_vectorized_roots.bracket_root_vectorized"
+    },
+    {
+      "array_adapter": "scifort_elementwise_vectorized_roots_find_root_f64",
+      "module": "scifort_elementwise_vectorized_roots_bridge",
+      "procedure": "find_root_vectorized",
+      "python": "elementwise_vectorized_roots.find_root_vectorized"
     },
     {
       "array_adapter": "scifort_ellip_harm_f64",

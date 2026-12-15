@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7223 |
+| exports | 7227 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5769 |
+| array_adapters | 5773 |
 | elementwise | 1192 |
-| python | 6961 |
+| python | 6965 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2024,6 +2024,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_elementwise_minimum_refinement_bridge | find_minimum |  |  | scifort_elementwise_minimum_refinement_find_minimum_f64 |  | elementwise_minimum_refinement.find_minimum |
 | scifort_elementwise_root_refinement_bridge | find_root |  |  | scifort_elementwise_root_refinement_find_root_f64 |  | elementwise_root_refinement.find_root |
 | scifort_elementwise_roots_bridge | bracket_root |  |  | scifort_elementwise_roots_bracket_root_f64 |  | elementwise_roots.bracket_root |
+| scifort_elementwise_vectorized_minimize_bridge | bracket_minimum_vectorized |  |  | scifort_elementwise_vectorized_minimize_bracket_minimum_f64 |  | elementwise_vectorized_minimize.bracket_minimum_vectorized |
+| scifort_elementwise_vectorized_minimize_bridge | find_minimum_vectorized |  |  | scifort_elementwise_vectorized_minimize_find_minimum_f64 |  | elementwise_vectorized_minimize.find_minimum_vectorized |
+| scifort_elementwise_vectorized_roots_bridge | bracket_root_vectorized |  |  | scifort_elementwise_vectorized_roots_bracket_root_f64 |  | elementwise_vectorized_roots.bracket_root_vectorized |
+| scifort_elementwise_vectorized_roots_bridge | find_root_vectorized |  |  | scifort_elementwise_vectorized_roots_find_root_f64 |  | elementwise_vectorized_roots.find_root_vectorized |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm |  |  | scifort_ellip_harm_f64 |  | ellipsoidal_values.ellip_harm |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm_2 |  |  | scifort_ellip_harm_2_f64 |  | ellipsoidal_values.ellip_harm_2 |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm_2_array |  |  | scifort_ellip_harm_2_array_f64 |  | ellipsoidal_values.ellip_harm_2_array |

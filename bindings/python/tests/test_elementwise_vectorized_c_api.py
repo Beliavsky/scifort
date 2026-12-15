@@ -25,12 +25,11 @@ class ElementwiseVectorizedTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        from elementwise_vectorized_focused import _generated as focused
-        original=fixture._generated;plan=fixture.PLAN
+        from scifort import _generated as focused
+        original=fixture._generated
         fixture._generated=SimpleNamespace(Quadrature=focused.Elementwise_vectorized_roots)
-        fixture.PLAN=json.loads((fixture.ROOT/'build/elementwise-vectorized-focused-plan.json').read_text())
         try:fixture.QuadratureTests.setUpClass.__func__(cls)
-        finally:fixture._generated=original;fixture.PLAN=plan
+        finally:fixture._generated=original
         cls.minimum=focused.Elementwise_vectorized_minimize(cls.library)
         empty=SimpleNamespace(_specs={})
         cls.solvers=ElementwiseSolvers(SimpleNamespace(elementwise_roots=empty,elementwise_minimize=empty,
