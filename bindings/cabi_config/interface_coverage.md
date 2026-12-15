@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7275 |
+| exports | 7325 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5815 |
+| array_adapters | 5859 |
 | elementwise | 1192 |
-| python | 7007 |
+| python | 7051 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3736,6 +3736,56 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_pdf | scifort_laplace_asymmetric_pdf_f64 | scifort_laplace_asymmetric_pdf_vec_f64 |  | scifort_laplace_asymmetric_pdf_elementwise_f64 | laplace_asymmetric.pdf |
 | scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_ppf | scifort_laplace_asymmetric_ppf_f64 | scifort_laplace_asymmetric_ppf_vec_f64 |  | scifort_laplace_asymmetric_ppf_elementwise_f64 | laplace_asymmetric.ppf |
 | scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_sf | scifort_laplace_asymmetric_sf_f64 | scifort_laplace_asymmetric_sf_vec_f64 |  | scifort_laplace_asymmetric_sf_elementwise_f64 | laplace_asymmetric.sf |
+| scifort_least_squares_ownership | curve_fit_create |  |  | scifort_curve_fit_result_create |  | least_squares.curve_fit_create |
+| scifort_least_squares_ownership | curve_fit_destroy |  |  | scifort_curve_fit_result_destroy |  | least_squares.curve_fit_destroy |
+| scifort_least_squares_ownership | fb_owned_box_curve_fit |  |  |  |  |  |
+| scifort_least_squares_ownership | fb_owned_box_least_squares |  |  |  |  |  |
+| scifort_least_squares_ownership | fb_owned_box_leastsq |  |  |  |  |  |
+| scifort_least_squares_ownership | fb_owned_type_curve_fit |  |  |  |  |  |
+| scifort_least_squares_ownership | fb_owned_type_least_squares |  |  |  |  |  |
+| scifort_least_squares_ownership | fb_owned_type_leastsq |  |  |  |  |  |
+| scifort_least_squares_ownership | least_squares_create |  |  | scifort_least_squares_result_create |  | least_squares.least_squares_create |
+| scifort_least_squares_ownership | least_squares_destroy |  |  | scifort_least_squares_result_destroy |  | least_squares.least_squares_destroy |
+| scifort_least_squares_ownership | leastsq_create |  |  | scifort_leastsq_result_create |  | least_squares.leastsq_create |
+| scifort_least_squares_ownership | leastsq_destroy |  |  | scifort_leastsq_result_destroy |  | least_squares.leastsq_destroy |
+| scifort_least_squares_results_bridge | curve_fit_result_cost |  |  | scifort_curve_fit_result_cost |  | least_squares.curve_fit_result_cost |
+| scifort_least_squares_results_bridge | curve_fit_result_fvec |  |  | scifort_curve_fit_result_fvec |  | least_squares.curve_fit_result_fvec |
+| scifort_least_squares_results_bridge | curve_fit_result_message |  |  | scifort_curve_fit_result_message |  | least_squares.curve_fit_result_message |
+| scifort_least_squares_results_bridge | curve_fit_result_nfev |  |  | scifort_curve_fit_result_nfev |  | least_squares.curve_fit_result_nfev |
+| scifort_least_squares_results_bridge | curve_fit_result_njev |  |  | scifort_curve_fit_result_njev |  | least_squares.curve_fit_result_njev |
+| scifort_least_squares_results_bridge | curve_fit_result_pcov |  |  | scifort_curve_fit_result_pcov |  | least_squares.curve_fit_result_pcov |
+| scifort_least_squares_results_bridge | curve_fit_result_popt |  |  | scifort_curve_fit_result_popt |  | least_squares.curve_fit_result_popt |
+| scifort_least_squares_results_bridge | curve_fit_result_status |  |  | scifort_curve_fit_result_status |  | least_squares.curve_fit_result_status |
+| scifort_least_squares_results_bridge | curve_fit_result_success |  |  | scifort_curve_fit_result_success |  | least_squares.curve_fit_result_success |
+| scifort_least_squares_results_bridge | least_squares_result_active_mask |  |  | scifort_least_squares_result_active_mask |  | least_squares.least_squares_result_active_mask |
+| scifort_least_squares_results_bridge | least_squares_result_cost |  |  | scifort_least_squares_result_cost |  | least_squares.least_squares_result_cost |
+| scifort_least_squares_results_bridge | least_squares_result_fun |  |  | scifort_least_squares_result_fun |  | least_squares.least_squares_result_fun |
+| scifort_least_squares_results_bridge | least_squares_result_grad |  |  | scifort_least_squares_result_grad |  | least_squares.least_squares_result_grad |
+| scifort_least_squares_results_bridge | least_squares_result_jac |  |  | scifort_least_squares_result_jac |  | least_squares.least_squares_result_jac |
+| scifort_least_squares_results_bridge | least_squares_result_jac_is_operator |  |  | scifort_least_squares_result_jac_is_operator |  | least_squares.least_squares_result_jac_is_operator |
+| scifort_least_squares_results_bridge | least_squares_result_message |  |  | scifort_least_squares_result_message |  | least_squares.least_squares_result_message |
+| scifort_least_squares_results_bridge | least_squares_result_method |  |  | scifort_least_squares_result_method |  | least_squares.least_squares_result_method |
+| scifort_least_squares_results_bridge | least_squares_result_nfev |  |  | scifort_least_squares_result_nfev |  | least_squares.least_squares_result_nfev |
+| scifort_least_squares_results_bridge | least_squares_result_njev |  |  | scifort_least_squares_result_njev |  | least_squares.least_squares_result_njev |
+| scifort_least_squares_results_bridge | least_squares_result_optimality |  |  | scifort_least_squares_result_optimality |  | least_squares.least_squares_result_optimality |
+| scifort_least_squares_results_bridge | least_squares_result_status |  |  | scifort_least_squares_result_status |  | least_squares.least_squares_result_status |
+| scifort_least_squares_results_bridge | least_squares_result_success |  |  | scifort_least_squares_result_success |  | least_squares.least_squares_result_success |
+| scifort_least_squares_results_bridge | least_squares_result_x |  |  | scifort_least_squares_result_x |  | least_squares.least_squares_result_x |
+| scifort_least_squares_results_bridge | leastsq_result_cov_x |  |  | scifort_leastsq_result_cov_x |  | least_squares.leastsq_result_cov_x |
+| scifort_least_squares_results_bridge | leastsq_result_fjac |  |  | scifort_leastsq_result_fjac |  | least_squares.leastsq_result_fjac |
+| scifort_least_squares_results_bridge | leastsq_result_fvec |  |  | scifort_leastsq_result_fvec |  | least_squares.leastsq_result_fvec |
+| scifort_least_squares_results_bridge | leastsq_result_ipvt |  |  | scifort_leastsq_result_ipvt |  | least_squares.leastsq_result_ipvt |
+| scifort_least_squares_results_bridge | leastsq_result_message |  |  | scifort_leastsq_result_message |  | least_squares.leastsq_result_message |
+| scifort_least_squares_results_bridge | leastsq_result_nfev |  |  | scifort_leastsq_result_nfev |  | least_squares.leastsq_result_nfev |
+| scifort_least_squares_results_bridge | leastsq_result_njev |  |  | scifort_leastsq_result_njev |  | least_squares.leastsq_result_njev |
+| scifort_least_squares_results_bridge | leastsq_result_qtf |  |  | scifort_leastsq_result_qtf |  | least_squares.leastsq_result_qtf |
+| scifort_least_squares_results_bridge | leastsq_result_status |  |  | scifort_leastsq_result_status |  | least_squares.leastsq_result_status |
+| scifort_least_squares_results_bridge | leastsq_result_success |  |  | scifort_leastsq_result_success |  | least_squares.leastsq_result_success |
+| scifort_least_squares_results_bridge | leastsq_result_x |  |  | scifort_leastsq_result_x |  | least_squares.leastsq_result_x |
+| scifort_least_squares_solvers_bridge | curve_fit |  |  | scifort_curve_fit_f64 |  | least_squares.curve_fit |
+| scifort_least_squares_solvers_bridge | least_squares_jac_scale |  |  | scifort_least_squares_jac_scale_f64 |  | least_squares.least_squares_jac_scale |
+| scifort_least_squares_solvers_bridge | least_squares_numeric_scale |  |  | scifort_least_squares_numeric_scale_f64 |  | least_squares.least_squares_numeric_scale |
+| scifort_least_squares_solvers_bridge | leastsq |  |  | scifort_leastsq_f64 |  | least_squares.leastsq |
 | scifort_legendre_elliptic_values_bridge | values_ellipe |  |  | scifort_ellipe_f64 |  | legendre_elliptic_values.ellipe |
 | scifort_legendre_elliptic_values_bridge | values_ellipe_array |  |  | scifort_ellipe_array_f64 |  | legendre_elliptic_values.ellipe_array |
 | scifort_legendre_elliptic_values_bridge | values_ellipeinc |  |  | scifort_ellipeinc_f64 |  | legendre_elliptic_values.ellipeinc |
