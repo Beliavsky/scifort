@@ -1,3 +1,10 @@
+## 2026-12-14 - Cold parser initialization
+
+- Initialize the Fortran statement grammar before extracting public interfaces
+  from procedures with internal implementations. Generation no longer depends
+  on an unrelated module having been parsed first.
+- Verify first-use extraction and missing-parent rejection in a fresh Python process.
+
 ## 2026-12-14 - Callback-safe owned argument lists
 
 - Permit synchronous callbacks with generated immutable native object-array

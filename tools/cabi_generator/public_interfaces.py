@@ -9,6 +9,8 @@ import generation_cache
 
 
 def parse(path,module,names):
+    # Statement matching below also needs fparser's initialized grammar classes.
+    parser=ParserFactory().create(std='f2008')
     if (not isinstance(names,list) or not names
             or any(not isinstance(n,str) or not re.fullmatch(r'[a-z][a-z0-9_]{0,62}',n) for n in names)
             or len(set(names))!=len(names)):
@@ -46,4 +48,4 @@ def parse(path,module,names):
     if skip is not None or omitted!=set(names):
         raise ValueError('every omitted parent needs one internal implementation and a named END statement')
     generation_cache.note_parse()
-    return ParserFactory().create(std='f2008')(FortranStringReader(''.join(lines)))
+    return parser(FortranStringReader(''.join(lines)))
