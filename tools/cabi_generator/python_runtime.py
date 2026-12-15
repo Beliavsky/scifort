@@ -877,6 +877,9 @@ class ArrayGroup:
             if not spec['minimums'][dim] <= length <= np.iinfo(np.intc).max:
                 raise ValueError(f'{dim} is outside the supported C integer extent range')
             dimensions[dim] = length
+        for dim,maximum in spec.get('dimension_maxima',{}).items():
+            if dimensions[dim]>maximum:
+                raise ValueError(f'{dim} exceeds the reviewed C extent maximum {maximum}')
         for arg, dim in spec.get('zero_based_indices', {}).items():
             array = originals[arg]
             if np.any(array < 0) or np.any(array >= dimensions[dim]):

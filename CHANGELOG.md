@@ -1,3 +1,9 @@
+## 2026-12-14 - Reviewed C extent ceilings
+
+- Add opt-in dimension maxima to C adapters, headers, coverage and Python array
+  bindings, rejecting unsupported counts before native calls or output allocation.
+- Use explicit limits for packed solver workspace arithmetic and bracket widths.
+
 ## 2026-12-14 - Optional vectorized dispatch descriptors
 
 - Route packed root/minimum refinement and bracketing through recursive

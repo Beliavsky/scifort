@@ -199,6 +199,8 @@ def _prepare(policy, root, py_name):
                     spec['optional_arrays'] = optional_arrays
                 if entry.get('fixed_dimensions'):
                     spec['fixed_dimensions']=entry['fixed_dimensions']
+                if entry.get('dimension_maxima'):
+                    spec['dimension_maxima']=entry['dimension_maxima']
                 if entry.get('optional_outputs'):
                     spec['optional_outputs'] = entry['optional_outputs']
                 if entry['policy'].get('logical_outputs'):

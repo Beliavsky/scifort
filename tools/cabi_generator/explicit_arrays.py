@@ -30,7 +30,7 @@ def prepare(config, api, identifier, source_lines, root=None):
         if is_function:
             fields |= {'result_argument', 'optional_policy'}
         optional_fields = {'logical_inputs', 'logical_outputs', 'shape_contract', 'length_choices',
-                           'integer_limits', 'integer_sums', 'synthetic_status', 'optional_arrays',
+                           'integer_limits', 'integer_sums', 'dimension_maxima', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
@@ -193,6 +193,12 @@ def prepare(config, api, identifier, source_lines, root=None):
                 raise ValueError(f"{name}: dimension name conflicts with an argument or reserved cg_ prefix")
             if type(minimum) is not int or minimum < 0 or minimum > 2147483647:
                 raise ValueError(f"{name}: minimum extents must be nonnegative C int values")
+        maxima=policy.get('dimension_maxima',{})
+        if (not isinstance(maxima,dict) or ('dimension_maxima' in policy and not maxima)
+                or set(maxima)-set(dimensions)
+                or any(type(value) is not int or not dimensions[dim]<=value<=2147483647
+                       for dim,value in maxima.items())):
+            raise ValueError(f'{name}: dimension maxima must name declared extents and fit their C integer range')
         if any(arg.startswith("cg_") for arg in args):
             raise ValueError(f"{name}: cg_ argument names are reserved")
         invalid = policy["invalid_status"]
@@ -530,6 +536,11 @@ def prepare(config, api, identifier, source_lines, root=None):
         if fixed_inputs:
             entry['explicit_input_shapes']=fixed_inputs
             entry['fixed_dimensions']=explicit_input_shapes.dimensions(fixed_inputs,shapes,dimensions)
+        if maxima:
+            if any(value>maxima.get(dim,2147483647)
+                   for dim,value in entry.get('fixed_dimensions',{}).items()):
+                raise ValueError(f'{name}: dimension maximum excludes a fixed native extent')
+            entry['dimension_maxima']=maxima
         if promoted_outputs:entry['required_optional_outputs']=promoted_outputs
         if callbacks:
             if any(m['intent'] == 'inout' and m['category'] != 'state' for m in metadata.values()):
@@ -816,6 +827,9 @@ def emit(entry, index, config):
     for dim, minimum in dimensions.items():
         lines += [f"        if ({dim} < {minimum}_c_int) then",
                   f"            {status}={policy['invalid_status']}_c_int", "            return", "        end if"]
+    for dim,maximum in entry.get('dimension_maxima',{}).items():
+        lines += [f'        if ({dim} > {maximum}_c_int) then',
+                  f"            {status}={policy['invalid_status']}_c_int",'            return','        end if']
     for dim,value in entry.get('fixed_dimensions',{}).items():
         lines += [f'        if ({dim} /= {value}_c_int) then',
                   f"            {status}={policy['invalid_status']}_c_int",'            return','        end if']
@@ -1250,6 +1264,10 @@ def emit(entry, index, config):
                 'nullable_callbacks', 'native_array_attributes'):
         if policy.get(key):
             record[key] = policy[key]
+    if entry.get('dimension_maxima'):
+        record['dimension_maxima']=entry['dimension_maxima']
+        header[-3:-3]=[f' * Required C extent range: {entry["dimensions"][dim]} <= {dim} <= {maximum}; invalid status preserves outputs.'
+                       for dim,maximum in entry['dimension_maxima'].items()]
     if entry.get('fixed_dimensions'):
         record['fixed_dimensions']=entry['fixed_dimensions']
         header[-3:-3]=[f' * Fixed native input extent: {dim} == {value}; mismatch preserves outputs.'

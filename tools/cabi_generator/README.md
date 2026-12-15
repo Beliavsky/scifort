@@ -1,5 +1,19 @@
 # C ABI generator prototype
 
+## Reviewed C extent ceilings
+
+An explicit-array entry can set `dimension_maxima` to a nonempty mapping of its
+C dimension names to inclusive upper bounds. Bounds must be C integers at least
+as large as the configured minimum; unknown dimensions, booleans and bounds
+excluding a fixed native input extent are rejected. No ceiling is inferred.
+
+The C adapter checks ceilings before native execution or output allocation and
+preserves caller outputs on rejection. Headers and coverage records publish the
+bounds. Generated Python classes validate them before allocating output buffers.
+A minimum and maximum with the same value can enforce a required matrix width.
+Use reviewed workspace/index arithmetic to choose ceilings; this policy limits
+individual dimensions and does not imply a bound on every shape product.
+
 ## Preserving optional array callbacks
 
 An `array_subroutine` callback rule can set `preserve_optional: true` when the
