@@ -503,12 +503,11 @@ class CallbackFrame:
             if (not isinstance(record,dict) or set(record)!={'category','rank','intent'}
                     or record['category'] not in ('real','complex','integer')
                     or type(record['rank']) is not int or record['rank'] not in (1,2,3)
-                    or record['intent'] not in ('in','out')
-                    or record['category']=='integer' and record['intent']!='in'):
+                    or record['intent'] not in ('in','out')):
                 raise ValueError('invalid multiple-array callback argument record')
             types += [C.c_int]*record['rank']+[C.POINTER(C.c_int if record['category']=='integer' else C.c_double)]
-        if {r['intent'] for r in records}!={'in','out'}:
-            raise ValueError('multiple-array callback needs inputs and outputs')
+        if not any(r['intent']=='in' for r in records):
+            raise ValueError('multiple-array callback needs at least one input')
         def invoke(*arguments):
             if self.error is not None:return 1
             try:
@@ -529,24 +528,35 @@ class CallbackFrame:
                             values=values.reshape(shape,order='F');values.flags.writeable=False
                             inputs.append(values)
                         else:inputs.append(self._callback_values(pointer,count,shape,complex_value))
-                    else:outputs.append((pointer,count,shape,complex_value))
+                    else:outputs.append((pointer,count,shape,record['category']))
                 result=function(*inputs)
+                if not outputs:
+                    if result is not None:
+                        raise TypeError(f'{name} notification callback must return None')
+                    return 0
                 if len(outputs)==1:result=(result,)
                 elif not isinstance(result,(tuple,list)) or len(result)!=len(outputs):
                     raise ValueError(f'{name} must return {len(outputs)} output arrays')
                 staged=[]
-                for value,(_,count,shape,complex_value) in zip(result,outputs):
+                for value,(_,count,shape,category) in zip(result,outputs):
                     array=np.asarray(value)
-                    if array.shape!=shape or array.dtype.kind not in ('biufc' if complex_value else 'biuf'):
+                    complex_value=category=='complex'
+                    kinds='iu' if category=='integer' else 'biufc' if complex_value else 'biuf'
+                    if array.shape!=shape or array.dtype.kind not in kinds:
                         raise ValueError(f'{name} callback output shape or numeric category is invalid')
-                    if complex_value:
+                    if category=='integer':
+                        limits=np.iinfo(np.intc)
+                        if count and (int(array.min())<limits.min or int(array.max())>limits.max):
+                            raise ValueError(f'{name} callback output exceeds the C integer range')
+                        staged.append(np.array(array,dtype=np.intc,copy=True,order='F').ravel(order='F'))
+                    elif complex_value:
                         packed=np.empty((2,*shape),dtype=np.float64,order='F')
                         packed[0]=array.real;packed[1]=array.imag
                         staged.append(packed.ravel(order='F'))
                     else:staged.append(np.array(array,dtype=np.float64,copy=True,order='F').ravel(order='F'))
                 # Validate and convert every output before publishing any of them.
-                for flat,(pointer,count,_,complex_value) in zip(staged,outputs):
-                    if count:np.ctypeslib.as_array(pointer,shape=(count*(2 if complex_value else 1),))[:]=flat
+                for flat,(pointer,count,_,category) in zip(staged,outputs):
+                    if count:np.ctypeslib.as_array(pointer,shape=(count*(2 if category=='complex' else 1),))[:]=flat
                 return 0
             except BaseException as error:
                 self.error=error

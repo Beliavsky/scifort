@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7249 |
+| exports | 7273 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5791 |
+| array_adapters | 5813 |
 | elementwise | 1192 |
-| python | 6983 |
+| python | 7005 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -7164,6 +7164,30 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_unitary_group | unitary_group_status_invalid_shape |  |  |  |  |  |
 | scifort_unitary_group | unitary_group_status_numerical_failure |  |  |  |  |  |
 | scifort_unitary_group | unitary_group_status_success |  |  |  |  |  |
+| scifort_vector_root_ownership | fb_owned_box_vector_root |  |  |  |  |  |
+| scifort_vector_root_ownership | fb_owned_type_vector_root |  |  |  |  |  |
+| scifort_vector_root_ownership | root_result_create |  |  | scifort_vector_root_result_create |  | vector_roots.root_result_create |
+| scifort_vector_root_ownership | root_result_destroy |  |  | scifort_vector_root_result_destroy |  | vector_roots.root_result_destroy |
+| scifort_vector_root_results_bridge | result_fjac |  |  | scifort_vector_roots_result_fjac |  | vector_roots.result_fjac |
+| scifort_vector_root_results_bridge | result_fun |  |  | scifort_vector_roots_result_fun |  | vector_roots.result_fun |
+| scifort_vector_root_results_bridge | result_ipvt |  |  | scifort_vector_roots_result_ipvt |  | vector_roots.result_ipvt |
+| scifort_vector_root_results_bridge | result_message |  |  | scifort_vector_roots_result_message |  | vector_roots.result_message |
+| scifort_vector_root_results_bridge | result_method |  |  | scifort_vector_roots_result_method |  | vector_roots.result_method |
+| scifort_vector_root_results_bridge | result_nfev |  |  | scifort_vector_roots_result_nfev |  | vector_roots.result_nfev |
+| scifort_vector_root_results_bridge | result_nit |  |  | scifort_vector_roots_result_nit |  | vector_roots.result_nit |
+| scifort_vector_root_results_bridge | result_njev |  |  | scifort_vector_roots_result_njev |  | vector_roots.result_njev |
+| scifort_vector_root_results_bridge | result_qtf |  |  | scifort_vector_roots_result_qtf |  | vector_roots.result_qtf |
+| scifort_vector_root_results_bridge | result_r |  |  | scifort_vector_roots_result_r |  | vector_roots.result_r |
+| scifort_vector_root_results_bridge | result_status |  |  | scifort_vector_roots_result_status |  | vector_roots.result_status |
+| scifort_vector_root_results_bridge | result_success |  |  | scifort_vector_roots_result_success |  | vector_roots.result_success |
+| scifort_vector_root_results_bridge | result_x |  |  | scifort_vector_roots_result_x |  | vector_roots.result_x |
+| scifort_vector_root_solvers_bridge | anderson |  |  | scifort_vector_roots_anderson_f64 |  | vector_roots.anderson |
+| scifort_vector_root_solvers_bridge | broyden1 |  |  | scifort_vector_roots_broyden1_f64 |  | vector_roots.broyden1 |
+| scifort_vector_root_solvers_bridge | broyden2 |  |  | scifort_vector_roots_broyden2_f64 |  | vector_roots.broyden2 |
+| scifort_vector_root_solvers_bridge | diagbroyden |  |  | scifort_vector_roots_diagbroyden_f64 |  | vector_roots.diagbroyden |
+| scifort_vector_root_solvers_bridge | excitingmixing |  |  | scifort_vector_roots_excitingmixing_f64 |  | vector_roots.excitingmixing |
+| scifort_vector_root_solvers_bridge | fsolve |  |  | scifort_vector_roots_fsolve_f64 |  | vector_roots.fsolve |
+| scifort_vector_root_solvers_bridge | linearmixing |  |  | scifort_vector_roots_linearmixing_f64 |  | vector_roots.linearmixing |
 | scifort_vonmises_fisher | vonmises_fisher_entropy |  |  | scifort_vonmises_fisher_entropy_f64 |  | vonmises_fisher.entropy |
 | scifort_vonmises_fisher | vonmises_fisher_fit |  |  | scifort_vonmises_fisher_fit_f64 |  | vonmises_fisher.fit |
 | scifort_vonmises_fisher | vonmises_fisher_logpdf |  |  | scifort_vonmises_fisher_logpdf_f64 |  | vonmises_fisher.logpdf |
