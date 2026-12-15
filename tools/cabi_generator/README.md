@@ -1,5 +1,53 @@
 # C ABI generator prototype
 
+## Iteration-record stopping callbacks
+
+A synchronous native callback of the form `subroutine observer(state,stop)` can
+use `callback_adapters` mode `record_stop_subroutine`. Its first argument must be
+a public scalar value record with `intent(in)` and its second a default logical
+scalar with `intent(out)`. Review the complete record layout explicitly:
+
+```json
+"callback_adapters": {
+  "callback": {
+    "source": "native.f90", "module": "callback_types",
+    "interface": "observer", "mode": "record_stop_subroutine",
+    "lifetime": "call",
+    "record": {
+      "source": "native.f90", "module": "record_types", "type": "packet",
+      "real_fields": ["x", "width"],
+      "integer_fields": ["iteration", "code"],
+      "logical_fields": {"done": {"false": 0, "true": 1}}
+    }
+  }
+}
+```
+
+Every component must appear exactly once. Supported fields are scalar real values
+of the configured working kind, default integers and explicitly encoded default
+logicals. Pointer/allocatable fields, arrays, private components, inheritance and
+type-bound procedures are rejected. The generator resolves imported callback and
+record type aliases and verifies the declarations against the policy.
+
+The forwarding interface packs real fields into one borrowed read-only vector
+and integer fields followed by encoded logical fields into another. It requests
+a real output vector of length one: zero means continue and one means stop.
+Other values, including NaN and infinity, return the configured invalid status.
+This representation reuses the C manifest's `arrays_to_arrays` callback transport
+with argument records `real/in/rank 1`, `integer/in/rank 1`, `real/out/rank 1`.
+Set `native_status_argument` to `fb_native_status` and review a positive callback
+`error_status`. Interface names are derived deterministically from the reviewed
+policy; inspect the generated forwarding declaration when configuring the C
+manifest. No native record layout crosses the C boundary.
+
+A nonzero callback transport status stops iteration and propagates failure.
+Python exceptions retain their identity and are raised after Fortran returns.
+The native solver's own result/status remains distinct from adapter failure.
+Optional callbacks preserve absence; the C manifest must separately review
+`nullable_callbacks` to expose NULL and Python `None`. State is local to each
+recursive call, supporting nested and concurrent invocations. Callbacks and
+borrowed vector storage must never be retained after the call.
+
 ## Native flat-grid shape metadata
 
 A `flat_shape_inputs` entry can validate a required native shape vector against

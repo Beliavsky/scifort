@@ -107,11 +107,12 @@ int main(void){
 }
 """,encoding='ascii')
         check=self.root/'check.py'
-        check.write_text("""import ctypes as C,sys
+        check.write_text("""import ctypes as C,sys,os,shutil
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0,sys.argv[1])
 from example._generated import Optional
+if os.name=='nt':_dll=os.add_dll_directory(os.path.dirname(shutil.which('gfortran')))
 api=Optional(C.CDLL(sys.argv[2]))
 for complex_values in (False,True):
  method=api.apply_complex if complex_values else api.apply_real

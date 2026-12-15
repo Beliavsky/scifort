@@ -800,6 +800,10 @@ def artifacts(config,root):
         for key,lines in callbacks['interfaces'].items():
             if key in interfaces and interfaces[key]!=lines:raise ValueError('callback interfaces collide')
             interfaces[key]=lines
+        for alias,provider in callbacks.get('type_imports',{}).items():
+            if alias in records and records[alias]!=provider:
+                raise ValueError('callback record type import aliases collide')
+            records[alias]=provider
         if record:
             provider=(record['module'],record['typename'])
             if record['alias'] in records and records[record['alias']]!=provider:

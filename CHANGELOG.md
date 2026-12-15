@@ -1,3 +1,11 @@
+## 2026-12-14 - Generated iteration-record callbacks
+
+- Add project-independent forwarding policies for synchronous native record/stop
+  callbacks, with complete scalar-field review and explicit logical encodings.
+- Pack records into portable numeric vectors, preserve optional callback absence
+  and stop requests, and propagate foreign callback errors without exposing
+  compiler-dependent record layouts.
+
 ## 2026-12-14 - Generated elementwise bracketing interfaces
 
 - Generate scalar-objective root and minimum batch bracketing C adapters with

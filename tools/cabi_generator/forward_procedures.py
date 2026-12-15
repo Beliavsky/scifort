@@ -18,6 +18,7 @@ import forward_packed_callbacks
 import forward_callback_capture
 import forward_borrowed_vectors
 import forward_scalar_functions
+import forward_record_callbacks
 
 
 def describe(node,args):
@@ -42,24 +43,30 @@ def prepare(rules,args,node,tree,config,root):
                        if str(m.content[0].items[1]).lower()==config['native_module'])
     imports=dict(discover.imports(native_module),**discover.imports(node))
     interfaces={};adapters=[];actuals={};declarations=[];initialize=[];has_inplace=False
+    type_imports={}
     for arg in args:
         name=arg['name']
         if name not in rules:continue
         rule=rules[name]
-        if isinstance(rule,dict) and rule.get('mode') in ('scalar_function','array_function','allocated_array_function','pure_predicate','array_subroutine','vector_reduction','packed_array_subroutine','borrowed_vector_function'):
+        if isinstance(rule,dict) and rule.get('mode') in ('record_stop_subroutine','scalar_function','array_function','allocated_array_function','pure_predicate','array_subroutine','vector_reduction','packed_array_subroutine','borrowed_vector_function'):
             helper={'array_function':forward_array_functions,
                     'allocated_array_function':forward_allocated_callbacks,
                     'pure_predicate':forward_predicates,'array_subroutine':forward_array_subroutines,
                     'vector_reduction':forward_vector_reductions,
                     'packed_array_subroutine':forward_packed_callbacks,
                     'borrowed_vector_function':forward_borrowed_vectors,
-                    'scalar_function':forward_scalar_functions}[rule['mode']]
+                    'scalar_function':forward_scalar_functions,
+                    'record_stop_subroutine':forward_record_callbacks}[rule['mode']]
             function=helper.prepare(rule,arg,tree,imports,config,root)
             for key,value in function['interfaces'].items():
                 if key in interfaces and interfaces[key]!=value:raise ValueError('callback interfaces collide')
                 interfaces[key]=value
             adapters+=function['adapters'];declarations+=function['declarations']
             initialize+=function['initialize'];actuals[name]=function['actual']
+            for alias,provider in function.get('type_imports',{}).items():
+                if alias in type_imports and type_imports[alias]!=provider:
+                    raise ValueError('callback record type imports collide')
+                type_imports[alias]=provider
             continue
         has_inplace=True
         if (not isinstance(rule,dict) or set(rule)!={'source','module','interface','category','rank','lifetime'}
@@ -147,7 +154,8 @@ def prepare(rules,args,node,tree,config,root):
         declarations=['        integer :: fb_callback_failure',*declarations]
         initialize=['        fb_callback_failure=0',*initialize]
     return dict(interfaces=interfaces,adapters=adapters,actuals=actuals,
-                declarations=declarations,initialize=initialize,has_inplace=has_inplace)
+                declarations=declarations,initialize=initialize,has_inplace=has_inplace,
+                type_imports=type_imports)
 
 
 def declaration(arg,doc):
