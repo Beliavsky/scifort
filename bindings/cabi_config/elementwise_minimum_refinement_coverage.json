@@ -1,0 +1,359 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "shape_xatol",
+        "shape_xrtol",
+        "shape_fatol",
+        "shape_frtol",
+        "f",
+        "f_context",
+        "bracket",
+        "batch_shape",
+        "has_xatol",
+        "xatol",
+        "has_xrtol",
+        "xrtol",
+        "has_fatol",
+        "fatol",
+        "has_frtol",
+        "frtol",
+        "has_maxiter",
+        "maxiter",
+        "callback",
+        "callback_context",
+        "used",
+        "x",
+        "f_x",
+        "xl",
+        "xm",
+        "xr",
+        "fl",
+        "fm",
+        "fr",
+        "nit",
+        "nfev",
+        "native_status",
+        "success",
+        "status"
+      ],
+      "callbacks": {
+        "callback": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "integer",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "callback_context",
+          "error_status": 8,
+          "interface": "fb_record_arrays_ab6efd6ab934c46052a4",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "f": {
+          "context": "f_context",
+          "interface": "fb_scalar_real_function",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "endpoints",
+        "n",
+        "ndim",
+        "capacity_x",
+        "capacity_f_x",
+        "capacity_xl",
+        "capacity_xm",
+        "capacity_xr",
+        "capacity_fl",
+        "capacity_fm",
+        "capacity_fr",
+        "capacity_nit",
+        "capacity_nfev",
+        "capacity_native_status",
+        "capacity_success",
+        "n_xatol",
+        "rank_xatol",
+        "n_xrtol",
+        "rank_xrtol",
+        "n_fatol",
+        "rank_fatol",
+        "n_frtol",
+        "rank_frtol"
+      ],
+      "dimensions": {
+        "capacity_f_x": 0,
+        "capacity_fl": 0,
+        "capacity_fm": 0,
+        "capacity_fr": 0,
+        "capacity_native_status": 0,
+        "capacity_nfev": 0,
+        "capacity_nit": 0,
+        "capacity_success": 0,
+        "capacity_x": 0,
+        "capacity_xl": 0,
+        "capacity_xm": 0,
+        "capacity_xr": 0,
+        "endpoints": 0,
+        "n": 0,
+        "n_fatol": 0,
+        "n_frtol": 0,
+        "n_xatol": 0,
+        "n_xrtol": 0,
+        "ndim": 0,
+        "rank_fatol": 0,
+        "rank_frtol": 0,
+        "rank_xatol": 0,
+        "rank_xrtol": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "fatol": [
+          "contiguous",
+          "target"
+        ],
+        "frtol": [
+          "contiguous",
+          "target"
+        ],
+        "xatol": [
+          "contiguous",
+          "target"
+        ],
+        "xrtol": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "callback"
+      ],
+      "optional_arrays": {
+        "fatol": "has_fatol",
+        "frtol": "has_frtol",
+        "xatol": "has_xatol",
+        "xrtol": "has_xrtol"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "maxiter": "has_maxiter"
+      },
+      "procedure": "find_minimum",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity_f_x": {
+            "argument": "f_x",
+            "axis": 1
+          },
+          "capacity_fl": {
+            "argument": "fl",
+            "axis": 1
+          },
+          "capacity_fm": {
+            "argument": "fm",
+            "axis": 1
+          },
+          "capacity_fr": {
+            "argument": "fr",
+            "axis": 1
+          },
+          "capacity_native_status": {
+            "argument": "native_status",
+            "axis": 1
+          },
+          "capacity_nfev": {
+            "argument": "nfev",
+            "axis": 1
+          },
+          "capacity_nit": {
+            "argument": "nit",
+            "axis": 1
+          },
+          "capacity_success": {
+            "argument": "success",
+            "axis": 1
+          },
+          "capacity_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "capacity_xl": {
+            "argument": "xl",
+            "axis": 1
+          },
+          "capacity_xm": {
+            "argument": "xm",
+            "axis": 1
+          },
+          "capacity_xr": {
+            "argument": "xr",
+            "axis": 1
+          },
+          "endpoints": {
+            "argument": "bracket",
+            "axis": 1
+          },
+          "n": {
+            "argument": "bracket",
+            "axis": 2
+          },
+          "n_fatol": {
+            "argument": "fatol",
+            "axis": 1
+          },
+          "n_frtol": {
+            "argument": "frtol",
+            "axis": 1
+          },
+          "n_xatol": {
+            "argument": "xatol",
+            "axis": 1
+          },
+          "n_xrtol": {
+            "argument": "xrtol",
+            "axis": 1
+          },
+          "ndim": {
+            "argument": "batch_shape",
+            "axis": 1
+          },
+          "rank_fatol": {
+            "argument": "shape_fatol",
+            "axis": 1
+          },
+          "rank_frtol": {
+            "argument": "shape_frtol",
+            "axis": 1
+          },
+          "rank_xatol": {
+            "argument": "shape_xatol",
+            "axis": 1
+          },
+          "rank_xrtol": {
+            "argument": "shape_xrtol",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "capacity_f_x": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_native_status": 0,
+          "capacity_nfev": 0,
+          "capacity_nit": 0,
+          "capacity_success": 0,
+          "capacity_x": 0,
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "endpoints": 0,
+          "n": 0,
+          "n_fatol": 0,
+          "n_frtol": 0,
+          "n_xatol": 0,
+          "n_xrtol": 0,
+          "ndim": 0,
+          "rank_fatol": 0,
+          "rank_frtol": 0,
+          "rank_xatol": 0,
+          "rank_xrtol": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "batch_shape": [
+          "ndim"
+        ],
+        "bracket": [
+          "endpoints",
+          "n"
+        ],
+        "f_x": [
+          "capacity_f_x"
+        ],
+        "fatol": [
+          "n_fatol"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fm": [
+          "capacity_fm"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "frtol": [
+          "n_frtol"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "shape_fatol": [
+          "rank_fatol"
+        ],
+        "shape_frtol": [
+          "rank_frtol"
+        ],
+        "shape_xatol": [
+          "rank_xatol"
+        ],
+        "shape_xrtol": [
+          "rank_xrtol"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "x": [
+          "capacity_x"
+        ],
+        "xatol": [
+          "n_xatol"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xm": [
+          "capacity_xm"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "xrtol": [
+          "n_xrtol"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elementwise_minimum_refinement_find_minimum_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/elementwise_minimum_refinement_bridge.f90",
+  "source_sha256": "6a427f03c34666d236623f12fae41ee812a95b529f6990c6d5feb7671771e76f"
+}

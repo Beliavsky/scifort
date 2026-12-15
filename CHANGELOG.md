@@ -1,3 +1,12 @@
+## 2026-12-14 - Generated elementwise refinement interfaces
+
+- Generate root/minimum batch refinement adapters with independently broadcast
+  tolerance arrays and complete native lane records, including stopping status.
+- Add shaped Python refinement methods and immutable named iteration callbacks
+  returning Boolean stop requests; preserve absence, exceptions and reentry.
+- Expose and document existing flat native subroutines without changing their
+  numerical bodies, retaining scalar, empty and multidimensional grids.
+
 ## 2026-12-14 - Generated iteration-record callbacks
 
 - Add project-independent forwarding policies for synchronous native record/stop

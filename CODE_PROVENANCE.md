@@ -1,3 +1,13 @@
+## Flat refinement foreign interfaces (2026-12-14)
+
+The root/minimum refinement policies, generated forwarding/C adapters, named
+Python stopping callbacks and direct-native reference fixtures are original MIT
+interface code. They call existing batch solvers and preserve their BSD-3-Clause
+notices and previously recorded algorithmic provenance. Native edits expose two
+existing subroutines and document array contracts and defaults; numerical bodies
+and existing public signatures are unchanged. No implementation, constants or
+additional dependency were imported.
+
 ## Flat bracketing foreign interfaces (2026-12-14)
 
 The flat-bracketing forwarding/C policies, adapters, shaped Python result facade

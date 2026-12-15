@@ -151,6 +151,7 @@ module scifort_optimize_root_scalar
     public :: scalar_root_function
     public :: root_scalar
     public :: bracket_root
+    public :: find_root_batch
     public :: bracket_root_batch
     public :: find_root
     public :: find_root_callback
@@ -749,20 +750,31 @@ contains
 
     subroutine find_root_batch(f, bracket, batch_shape, xatol, xrtol, fatol, frtol, maxiter, callback, &
             res)
-        implicit none
+        !! Refine independent scalar brackets and return flat lane diagnostics.
+        !! SciFort extension: flat subroutine form of the native batch API.
+        !! n=size(bracket,2)>=0; r=size(batch_shape)>=0; product(batch_shape)=n.
+        !! Extents are nonnegative; an empty shape describes one scalar problem.
+        !! The product of max(1,extent) must fit in the default integer kind.
+        !! Optional tolerances have rank 0..min(15,r); trailing axes must be
+        !! one or the matching grid extent, including zero for empty axes.
+        !! Callbacks run sequentially for each lane and may stop that lane.
+        !! xatol defaults to 4*tiny(1.0_dp).
+        !! xrtol defaults to 4*epsilon(1.0_dp).
+        !! fatol defaults to tiny(1.0_dp).
+        !! frtol defaults to 0.
         ! Subroutine dispatch avoids temporary descriptors for absent assumed-rank
         ! arguments in array-valued function calls on affected compilers.
         ! One independent scalar solve per element; reshape by thin rank wrappers.
         procedure(scalar_root_function) :: f !! common scalar function
-        real(dp), intent(in) :: bracket(:, :) !! flattened problem inputs
-        integer, intent(in) :: batch_shape(:) !! desired output dimensions
-        real(dp), intent(in), optional :: xatol(..) !! broadcast parameter
-        real(dp), intent(in), optional :: xrtol(..) !! broadcast parameter
-        real(dp), intent(in), optional :: fatol(..) !! broadcast parameter
-        real(dp), intent(in), optional :: frtol(..) !! broadcast parameter
-        integer, intent(in), optional :: maxiter !! shared iteration limit
-        procedure(find_root_callback), optional :: callback !! scalar callback
-        type(find_root_result), allocatable, intent(out) :: res(:) !! flattened independent solver results
+        real(dp), intent(in) :: bracket(:, :) !! shape (2,n); initial bracket points in each column
+        integer, intent(in) :: batch_shape(:) !! shape (r); grid extents in Fortran axis order
+        real(dp), intent(in), optional :: xatol(..) !! shape broadcasts to batch_shape; finite >=0
+        real(dp), intent(in), optional :: xrtol(..) !! shape broadcasts to batch_shape; finite >=0
+        real(dp), intent(in), optional :: fatol(..) !! shape broadcasts to batch_shape; finite >=0
+        real(dp), intent(in), optional :: frtol(..) !! shape broadcasts to batch_shape; finite >=0
+        integer, intent(in), optional :: maxiter !! shared refinement limit >=0 (default 2046)
+        procedure(find_root_callback), optional :: callback !! borrowed lane record callback; absent means no stop hook
+        type(find_root_result), allocatable, intent(out) :: res(:) !! shape (n); allocated lane diagnostics
         logical :: valid
         integer :: i, n
         real(dp), allocatable :: ax(:), rx(:), af(:), rf(:)

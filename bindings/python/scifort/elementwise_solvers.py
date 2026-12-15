@@ -10,7 +10,12 @@ from ._runtime import Distribution
 
 
 GROUPS=('elementwise_roots','elementwise_minimize')
-POINTS=MappingProxyType({'bracket_root':'xl0','bracket_minimum':'xm0'})
+REFINEMENT_GROUPS=('elementwise_root_refinement','elementwise_minimum_refinement')
+REFINEMENT_FIELDS=MappingProxyType({
+    'find_root':('x','f_x','xl','xr','fl','fr'),
+    'find_minimum':('x','f_x','xl','xm','xr','fl','fm','fr')})
+POINTS=MappingProxyType({'bracket_root':'xl0','bracket_minimum':'xm0',
+                         'find_root':'bracket','find_minimum':'bracket'})
 
 
 @dataclass(frozen=True)
@@ -44,15 +49,17 @@ class ElementwiseSolvers:
     """Independent scalar callbacks on grids, retaining native trailing-axis broadcasting."""
     def __init__(self,api):
         self._methods={}
-        for group in GROUPS:
-            bridge=getattr(api,group)
+        for group in (*GROUPS,*REFINEMENT_GROUPS):
+            bridge=getattr(api,group,None) if group in REFINEMENT_GROUPS else getattr(api,group)
+            if bridge is None:continue
             for name,spec in bridge._specs.items():
                 if name not in POINTS or name in self._methods:
                     raise ValueError('Unreviewed or ambiguous elementwise solver: '+name)
-                visible={'f',POINTS[name],*spec.get('optional_arrays',{}),
+                visible={'f',POINTS[name],*spec.get('callbacks',{}),*spec.get('optional_arrays',{}),
                          *spec.get('optional_scalars',{})}
                 native=getattr(bridge,name)
-                public=Signature([parameter for parameter in signature(native).parameters.values()
+                public=Signature([parameter.replace(default=None) if parameter.name=='callback' else parameter
+                                  for parameter in signature(native).parameters.values()
                                   if parameter.name in visible])
                 self._methods[name]=(bridge,spec,public)
 
@@ -85,11 +92,33 @@ class ElementwiseSolvers:
             return Distribution._real_array(value,label)
 
         points=real_array(inputs[initial],initial)
-        count=int(points.size)
+        grid_shape=points.shape
+        if name in REFINEMENT_FIELDS:
+            width=2 if name=='find_root' else 3
+            if points.ndim<1 or points.shape[0]!=width:
+                raise ValueError('bracket must have '+str(width)+' points along its first axis')
+            grid_shape=points.shape[1:]
+        count=int(np.prod(grid_shape,dtype=object))
         if count>np.iinfo(np.intc).max:
             raise ValueError('Problem count exceeds the supported C integer range')
-        inputs[initial]=points.ravel(order='F')
-        inputs['batch_shape']=np.asarray(points.shape,dtype=np.int64)
+        inputs[initial]=(points.reshape((points.shape[0],count),order='F')
+                         if name in REFINEMENT_FIELDS else points.ravel(order='F'))
+        inputs['batch_shape']=np.asarray(grid_shape,dtype=np.int64)
+        if name in REFINEMENT_FIELDS:
+            callback=inputs.get('callback')
+            if callback is not None:
+                if not callable(callback):raise TypeError('callback must be callable or None')
+                from .optimize import SolverResult
+                def observe(reals,integers):
+                    if integers[3] not in (0,1):raise ValueError('Invalid native success flag')
+                    values={field:float(value) for field,value in zip(REFINEMENT_FIELDS[name],reals)}
+                    values.update(nit=int(integers[0]),nfev=int(integers[1]),success=bool(integers[3]))
+                    stop=callback(SolverResult(int(integers[2]),values))
+                    if not isinstance(stop,(bool,np.bool_)):
+                        raise TypeError('callback must return a Boolean stop request')
+                    return np.array([float(stop)])
+                inputs['callback']=observe
+            else:inputs['callback']=None
         for argument in spec.get('optional_arrays',{}):
             value=inputs.get(argument)
             shape=()
@@ -106,7 +135,7 @@ class ElementwiseSolvers:
             raise ValueError(name+': invalid metadata or buffers (status '+str(result.status)+')')
         if result.outputs['used']!=count:
             raise ValueError(name+': native lane count does not match the input grid')
-        values={('status' if field=='native_status' else field):array[:count].reshape(points.shape,order='F')
+        values={('status' if field=='native_status' else field):array[:count].reshape(grid_shape,order='F')
                 for field,array in result.outputs.items() if field!='used'}
         success=values['success']
         if np.any((success!=0)&(success!=1)):
