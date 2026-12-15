@@ -11,11 +11,16 @@ from ._runtime import Distribution
 
 GROUPS=('elementwise_roots','elementwise_minimize')
 REFINEMENT_GROUPS=('elementwise_root_refinement','elementwise_minimum_refinement')
+VECTORIZED_GROUPS=('elementwise_vectorized_roots','elementwise_vectorized_minimize')
 REFINEMENT_FIELDS=MappingProxyType({
     'find_root':('x','f_x','xl','xr','fl','fr'),
-    'find_minimum':('x','f_x','xl','xm','xr','fl','fm','fr')})
+    'find_minimum':('x','f_x','xl','xm','xr','fl','fm','fr'),
+    'find_root_vectorized':('x','f_x','xl','xr','fl','fr'),
+    'find_minimum_vectorized':('x','f_x','xl','xm','xr','fl','fm','fr')})
 POINTS=MappingProxyType({'bracket_root':'xl0','bracket_minimum':'xm0',
-                         'find_root':'bracket','find_minimum':'bracket'})
+                         'find_root':'bracket','find_minimum':'bracket',
+                         'find_root_vectorized':'bracket','find_minimum_vectorized':'bracket',
+                         'bracket_root_vectorized':'xl0','bracket_minimum_vectorized':'xm0'})
 
 
 @dataclass(frozen=True)
@@ -49,8 +54,8 @@ class ElementwiseSolvers:
     """Independent scalar callbacks on grids, retaining native trailing-axis broadcasting."""
     def __init__(self,api):
         self._methods={}
-        for group in (*GROUPS,*REFINEMENT_GROUPS):
-            bridge=getattr(api,group,None) if group in REFINEMENT_GROUPS else getattr(api,group)
+        for group in (*GROUPS,*REFINEMENT_GROUPS,*VECTORIZED_GROUPS):
+            bridge=getattr(api,group) if group in GROUPS else getattr(api,group,None)
             if bridge is None:continue
             for name,spec in bridge._specs.items():
                 if name not in POINTS or name in self._methods:
@@ -58,9 +63,17 @@ class ElementwiseSolvers:
                 visible={'f',POINTS[name],*spec.get('callbacks',{}),*spec.get('optional_arrays',{}),
                          *spec.get('optional_scalars',{})}
                 native=getattr(bridge,name)
-                public=Signature([parameter.replace(default=None) if parameter.name=='callback' else parameter
+                public=Signature([parameter.replace(default=None) if parameter.name in ('callback','f_args') else parameter
                                   for parameter in signature(native).parameters.values()
                                   if parameter.name in visible])
+                if group in VECTORIZED_GROUPS:
+                    parameters=list(public.parameters.values())
+                    by_name={parameter.name:parameter for parameter in parameters}
+                    leading=[by_name[arg].replace(kind=by_name[arg].POSITIONAL_OR_KEYWORD,
+                        default=by_name[arg].empty) for arg in ('f',POINTS[name])]
+                    trailing=[parameter.replace(kind=parameter.KEYWORD_ONLY) for parameter in parameters
+                              if parameter.name not in ('f',POINTS[name])]
+                    public=Signature([*leading,*trailing])
                 self._methods[name]=(bridge,spec,public)
 
     @property
@@ -94,7 +107,7 @@ class ElementwiseSolvers:
         points=real_array(inputs[initial],initial)
         grid_shape=points.shape
         if name in REFINEMENT_FIELDS:
-            width=2 if name=='find_root' else 3
+            width=2 if name.startswith('find_root') else 3
             if points.ndim<1 or points.shape[0]!=width:
                 raise ValueError('bracket must have '+str(width)+' points along its first axis')
             grid_shape=points.shape[1:]

@@ -1,3 +1,13 @@
+## Packed objective foreign interfaces (2026-12-14)
+
+The flat-grid/parameter preparation module, forwarding/C policies, generated
+adapters, shaped Python integration and polynomial fixtures are original MIT
+interface code. They call existing native broadcasting and vectorized solver
+APIs; their numerical algorithms remain in the BSD-3-Clause provider modules.
+The associated controller dispatch refactoring retains the original executable
+bodies and all applicable notices. No upstream code, coefficients or additional
+dependency were imported for these interfaces.
+
 ## Packed controller dispatch refactoring (2026-12-14)
 
 The existing BSD-3-Clause vectorized root/minimum controllers now have private

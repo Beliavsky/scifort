@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/elementwise_vectorized_native.f90",
+  "native_module": "scifort_elementwise_vectorized_native",
+  "module": "scifort_elementwise_vectorized_minimize_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/elementwise_vectorized_minimize_bridge.f90",
+  "entries": [
+    {
+      "name": "bracket_minimum_vectorized",
+      "target": "bracket_minimum_flat",
+      "shapes": {
+        "xm0": [
+          "n"
+        ],
+        "batch_shape": [
+          "ndim"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xm": [
+          "capacity_xm"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fm": [
+          "capacity_fm"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "xl0": [
+          "n_xl0"
+        ],
+        "shape_xl0": [
+          "rank_xl0"
+        ],
+        "xr0": [
+          "n_xr0"
+        ],
+        "shape_xr0": [
+          "rank_xr0"
+        ],
+        "xmin": [
+          "n_xmin"
+        ],
+        "shape_xmin": [
+          "rank_xmin"
+        ],
+        "xmax": [
+          "n_xmax"
+        ],
+        "shape_xmax": [
+          "rank_xmax"
+        ],
+        "args": [
+          "n_args"
+        ],
+        "shape_args": [
+          "rank_args"
+        ],
+        "factor": [
+          "n_factor"
+        ],
+        "shape_factor": [
+          "rank_factor"
+        ]
+      },
+      "description": "Forward packed bracket_minimum objectives with native lane records.",
+      "argument_docs": {
+        "f": "optional borrowed packed objective; return one value per point",
+        "batch_shape": "nonnegative grid extents in Fortran axis order",
+        "factor": "optional finite factors >1; trailing-axis native broadcasting",
+        "maxiter": "shared expansion limit >=0; native default when absent",
+        "used": "number of returned lane records",
+        "status": "zero transport success; nine invalid metadata or capacity",
+        "xm0": "initial points in flat Fortran element order",
+        "xl": "leftmost bracket endpoint",
+        "xm": "middle bracket point",
+        "xr": "rightmost bracket endpoint",
+        "fl": "objective value at xl",
+        "fm": "objective value at xm",
+        "fr": "objective value at xr",
+        "nit": "number of bracket expansion iterations",
+        "nfev": "number of scalar objective evaluations",
+        "native_status": "SciPy-style termination code",
+        "success": "true if the triple brackets a minimum; zero false, one true",
+        "xl0": "optional flat xl0 values; native trailing-axis broadcasting",
+        "shape_xl0": "nonnegative xl0 extents; empty shape denotes scalar",
+        "xr0": "optional flat xr0 values; native trailing-axis broadcasting",
+        "shape_xr0": "nonnegative xr0 extents; empty shape denotes scalar",
+        "xmin": "optional flat xmin values; native trailing-axis broadcasting",
+        "shape_xmin": "nonnegative xmin extents; empty shape denotes scalar",
+        "xmax": "optional flat xmax values; native trailing-axis broadcasting",
+        "shape_xmax": "nonnegative xmax extents; empty shape denotes scalar",
+        "shape_factor": "nonnegative factor extents; empty shape denotes scalar",
+        "f_args": "optional borrowed packed objective with parameter columns",
+        "args": "optional parameter stack with leading parameter axis and trailing grid axes",
+        "shape_args": "nonnegative args extents; first extent counts parameters"
+      },
+      "optional_rank_inputs": {
+        "xl0": {
+          "shape": "shape_xl0",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "xr0": {
+          "shape": "shape_xr0",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "xmin": {
+          "shape": "shape_xmin",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "xmax": {
+          "shape": "shape_xmax",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "args": {
+          "shape": "shape_args",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "factor": {
+          "shape": "shape_factor",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        }
+      },
+      "flat_shape_inputs": {
+        "xm0": {
+          "shape": "batch_shape",
+          "axis": 1,
+          "minimum_rank": 0,
+          "maximum_rank": 2147483647,
+          "maximum_nonzero_product": 2147483647
+        }
+      },
+      "output_record": {
+        "argument": "res",
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "bracket_minimum_result",
+        "status": null,
+        "transport_status": true,
+        "array_size": "used",
+        "fields": {
+          "xl": {
+            "argument": "xl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xm": {
+            "argument": "xm",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xr": {
+            "argument": "xr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fl": {
+            "argument": "fl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fm": {
+            "argument": "fm",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fr": {
+            "argument": "fr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nit": {
+            "argument": "nit",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nfev": {
+            "argument": "nfev",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "status": {
+            "argument": "native_status",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "elementwise_minimum_vector_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "preserve_optional": true
+        },
+        "f_args": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "elementwise_minimum_args_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "preserve_optional": true
+        }
+      }
+    },
+    {
+      "name": "find_minimum_vectorized",
+      "target": "find_minimum_flat",
+      "shapes": {
+        "bracket": [
+          "endpoints",
+          "n"
+        ],
+        "batch_shape": [
+          "ndim"
+        ],
+        "x": [
+          "capacity_x"
+        ],
+        "f_x": [
+          "capacity_f_x"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xm": [
+          "capacity_xm"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fm": [
+          "capacity_fm"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "xatol": [
+          "n_xatol"
+        ],
+        "shape_xatol": [
+          "rank_xatol"
+        ],
+        "xrtol": [
+          "n_xrtol"
+        ],
+        "shape_xrtol": [
+          "rank_xrtol"
+        ],
+        "fatol": [
+          "n_fatol"
+        ],
+        "shape_fatol": [
+          "rank_fatol"
+        ],
+        "frtol": [
+          "n_frtol"
+        ],
+        "shape_frtol": [
+          "rank_frtol"
+        ],
+        "args": [
+          "n_args"
+        ],
+        "shape_args": [
+          "rank_args"
+        ]
+      },
+      "description": "Forward packed find_minimum objectives with native lane records.",
+      "argument_docs": {
+        "f": "optional borrowed packed objective; return one value per point",
+        "batch_shape": "nonnegative grid extents in Fortran axis order",
+        "maxiter": "shared refinement limit >=0; native default when absent",
+        "used": "number of returned lane records",
+        "status": "zero transport success; nine invalid metadata or capacity",
+        "bracket": "initial bracket columns in Fortran element order",
+        "x": "current best abscissa",
+        "f_x": "value at current best abscissa",
+        "xl": "left bracket endpoint",
+        "xm": "middle bracket point",
+        "xr": "right bracket endpoint",
+        "fl": "function at left endpoint",
+        "fm": "function at middle point",
+        "fr": "function at right endpoint",
+        "nit": "number of iterations",
+        "nfev": "total scalar function evaluations",
+        "native_status": "0 success, -1/-2/-3/-4 failure",
+        "success": "convergence to requested tolerances; zero false, one true",
+        "xatol": "optional flat xatol values; native trailing-axis broadcasting",
+        "shape_xatol": "nonnegative xatol extents; empty shape denotes scalar",
+        "xrtol": "optional flat xrtol values; native trailing-axis broadcasting",
+        "shape_xrtol": "nonnegative xrtol extents; empty shape denotes scalar",
+        "fatol": "optional flat fatol values; native trailing-axis broadcasting",
+        "shape_fatol": "nonnegative fatol extents; empty shape denotes scalar",
+        "frtol": "optional flat frtol values; native trailing-axis broadcasting",
+        "shape_frtol": "nonnegative frtol extents; empty shape denotes scalar",
+        "callback": "borrowed scalar lane record; stop code zero continue, one stop",
+        "f_args": "optional borrowed packed objective with parameter columns",
+        "args": "optional parameter stack with leading parameter axis and trailing grid axes",
+        "shape_args": "nonnegative args extents; first extent counts parameters"
+      },
+      "optional_rank_inputs": {
+        "xatol": {
+          "shape": "shape_xatol",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "xrtol": {
+          "shape": "shape_xrtol",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "fatol": {
+          "shape": "shape_fatol",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "frtol": {
+          "shape": "shape_frtol",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        },
+        "args": {
+          "shape": "shape_args",
+          "minimum_rank": 0,
+          "maximum_rank": 15,
+          "maximum_nonzero_product": 2147483647
+        }
+      },
+      "flat_shape_inputs": {
+        "bracket": {
+          "shape": "batch_shape",
+          "axis": 2,
+          "minimum_rank": 0,
+          "maximum_rank": 2147483647,
+          "maximum_nonzero_product": 2147483647
+        }
+      },
+      "output_record": {
+        "argument": "res",
+        "source": "src/optimize/minimize_scalar.f90",
+        "module": "scifort_optimize_minimize_scalar",
+        "type": "find_minimum_result",
+        "status": null,
+        "transport_status": true,
+        "array_size": "used",
+        "fields": {
+          "x": {
+            "argument": "x",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "f_x": {
+            "argument": "f_x",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xl": {
+            "argument": "xl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xm": {
+            "argument": "xm",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "xr": {
+            "argument": "xr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fl": {
+            "argument": "fl",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fm": {
+            "argument": "fm",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "fr": {
+            "argument": "fr",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nit": {
+            "argument": "nit",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "nfev": {
+            "argument": "nfev",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "status": {
+            "argument": "native_status",
+            "sizes": [],
+            "allow_unallocated": false
+          },
+          "success": {
+            "argument": "success",
+            "sizes": [],
+            "allow_unallocated": false
+          }
+        },
+        "field_encodings": {
+          "success": {
+            "false": 0,
+            "true": 1
+          }
+        }
+      },
+      "callback_adapters": {
+        "f": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "elementwise_minimum_vector_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "preserve_optional": true
+        },
+        "callback": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "find_minimum_callback",
+          "mode": "record_stop_subroutine",
+          "lifetime": "call",
+          "record": {
+            "source": "src/optimize/minimize_scalar.f90",
+            "module": "scifort_optimize_minimize_scalar",
+            "type": "find_minimum_result",
+            "real_fields": [
+              "x",
+              "f_x",
+              "xl",
+              "xm",
+              "xr",
+              "fl",
+              "fm",
+              "fr"
+            ],
+            "integer_fields": [
+              "nit",
+              "nfev",
+              "status"
+            ],
+            "logical_fields": {
+              "success": {
+                "false": 0,
+                "true": 1
+              }
+            }
+          }
+        },
+        "f_args": {
+          "source": "src/optimize/minimize_scalar.f90",
+          "module": "scifort_optimize_minimize_scalar",
+          "interface": "elementwise_minimum_args_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "preserve_optional": true
+        }
+      },
+      "dimension_minimums": {
+        "endpoints": 3
+      }
+    }
+  ]
+}

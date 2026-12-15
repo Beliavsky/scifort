@@ -4,6 +4,15 @@
   bindings, rejecting unsupported counts before native calls or output allocation.
 - Use explicit limits for packed solver workspace arithmetic and bracket widths.
 
+## 2026-12-14 - Generated packed elementwise interfaces
+
+- Generate vectorized root/minimum refinement and bracketing C/Python methods
+  with packed objectives, stacked real parameters and full lane diagnostics.
+- Preserve independent broadcasting, array expansion factors, callback absence,
+  scalar stop records, exceptions, nested calls and concurrent calls.
+- Compare packed callback lengths and every result field with original shaped
+  native dispatchers; validate strict C11/C++11 clients and error buffers.
+
 ## 2026-12-14 - Optional vectorized dispatch descriptors
 
 - Route packed root/minimum refinement and bracketing through recursive
