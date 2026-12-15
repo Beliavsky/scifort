@@ -1,3 +1,10 @@
+## 2026-12-15 - Conditional ABI extent ceilings
+
+- Add reviewed method/presence-specific dimension maxima without restricting
+  methods that do not use the bounded workspace arithmetic.
+- Reject optional-value conditions without an explicit presence requirement;
+  verify ignored placeholders, native-call suppression and preserved C outputs.
+
 ## 2026-12-15 - Generated callbacks borrowing native operators
 
 - Generate synchronous solver callbacks carrying two native square vector

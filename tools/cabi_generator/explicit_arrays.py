@@ -16,6 +16,7 @@ import input_presence
 import complex_scalars
 import borrowed_handles
 import opaque_releases
+import conditional_dimensions
 
 from fparser.two import Fortran2003 as F
 
@@ -30,7 +31,7 @@ def prepare(config, api, identifier, source_lines, root=None):
         if is_function:
             fields |= {'result_argument', 'optional_policy'}
         optional_fields = {'logical_inputs', 'logical_outputs', 'shape_contract', 'length_choices',
-                           'integer_limits', 'integer_sums', 'dimension_maxima', 'synthetic_status', 'optional_arrays',
+                           'integer_limits', 'integer_sums', 'dimension_maxima', 'conditional_dimension_maxima', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
                            'output_error_status', 'dimension_inputs', 'callbacks', 'argument_docs',
@@ -476,6 +477,7 @@ def prepare(config, api, identifier, source_lines, root=None):
         if used != set(dimensions):
             raise ValueError(f"{name}: unused dimension names")
         choices = shape_contracts.length_choices(policy, dimensions)
+        conditional_maxima=conditional_dimensions.prepare(policy,metadata,dimensions)
         for key in ('integer_limits', 'integer_sums'):
             rules = policy.get(key, {})
             if not isinstance(rules, dict):
@@ -536,6 +538,7 @@ def prepare(config, api, identifier, source_lines, root=None):
                                    else 'documented shape differs from wrapper policy'))
         entry = dict(name=name, policy=policy, args=args, metadata=metadata,
                      dimensions=dimensions, documentation_review=review)
+        if conditional_maxima:entry['conditional_dimension_maxima']=conditional_maxima
         if fixed_inputs:
             entry['explicit_input_shapes']=fixed_inputs
             entry['fixed_dimensions']=explicit_input_shapes.dimensions(fixed_inputs,shapes,dimensions)
@@ -833,6 +836,7 @@ def emit(entry, index, config):
     for dim,maximum in entry.get('dimension_maxima',{}).items():
         lines += [f'        if ({dim} > {maximum}_c_int) then',
                   f"            {status}={policy['invalid_status']}_c_int",'            return','        end if']
+    lines+=conditional_dimensions.emit(entry.get('conditional_dimension_maxima',[]),status,policy['invalid_status'])
     for dim,value in entry.get('fixed_dimensions',{}).items():
         lines += [f'        if ({dim} /= {value}_c_int) then',
                   f"            {status}={policy['invalid_status']}_c_int",'            return','        end if']
@@ -1281,6 +1285,9 @@ def emit(entry, index, config):
         record['dimension_maxima']=entry['dimension_maxima']
         header[-3:-3]=[f' * Required C extent range: {entry["dimensions"][dim]} <= {dim} <= {maximum}; invalid status preserves outputs.'
                        for dim,maximum in entry['dimension_maxima'].items()]
+    if entry.get('conditional_dimension_maxima'):
+        record['conditional_dimension_maxima']=entry['conditional_dimension_maxima']
+        header[-3:-3]=conditional_dimensions.header(entry['conditional_dimension_maxima'])
     if entry.get('fixed_dimensions'):
         record['fixed_dimensions']=entry['fixed_dimensions']
         header[-3:-3]=[f' * Fixed native input extent: {dim} == {value}; mismatch preserves outputs.'

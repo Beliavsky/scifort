@@ -1,5 +1,32 @@
 # C ABI generator prototype
 
+## Conditional C extent ceilings
+
+`conditional_dimension_maxima` applies dimension ceilings only for explicitly
+reviewed scalar selections. Each rule has nonempty `when` and `maxima` objects:
+
+```json
+"conditional_dimension_maxima": [
+  {"when": {"has_method": [0]}, "maxima": {"n": 4}},
+  {"when": {"has_method": [1], "method": [1]}, "maxima": {"n": 4}}
+]
+```
+
+Conditions are conjunctions of scalar C-int membership tests. Presence flags use
+zero/one, and enum selectors use their reviewed codes. A presence-controlled
+optional scalar may select a rule only when the same rule explicitly requires its
+presence flag to equal one. Thus an ignored placeholder cannot change the bound.
+Ceilings reference declared dimensions and lie between their minimum and C-int
+maximum. No policy text is evaluated as code. Applicable rules all enforce their
+ceilings before native execution and leave caller outputs unchanged on rejection.
+Other method selections retain their existing extent ranges.
+
+These executable policies are separate from the shape documentation prototype's
+prose-only `@when` notes. Headers and coverage records report the exact reviewed
+conditions. `test_conditional_dimension_maxima.py` validates schema rejection,
+absent/present selections, ignored placeholders, boundary/longer vectors and
+concurrent calls through checked/O3 C11, C++11 and Python clients.
+
 ## Solver callbacks borrowing native operators
 
 `signature: "two_operators_and_vector_to_vector"` reviews a synchronous native
