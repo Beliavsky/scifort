@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7227 |
+| exports | 7236 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5773 |
+| array_adapters | 5780 |
 | elementwise | 1192 |
-| python | 6965 |
+| python | 6972 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2020,8 +2020,17 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_elementary_bridge | extra_sinc | scifort_sinc_f64 | scifort_sinc_vec_f64 |  | scifort_sinc_elementwise_f64 | elementary.sinc |
 | scifort_elementary_bridge | extra_sindg | scifort_sindg_f64 | scifort_sindg_vec_f64 |  | scifort_sindg_elementwise_f64 | elementary.sindg |
 | scifort_elementary_bridge | extra_tandg | scifort_tandg_f64 | scifort_tandg_vec_f64 |  | scifort_tandg_elementwise_f64 | elementary.tandg |
+| scifort_elementwise_argument_minimize_bridge | bracket_minimum_arguments |  |  | scifort_elementwise_argument_minimize_bracket_minimum_f64 |  | elementwise_argument_minimize.bracket_minimum_arguments |
+| scifort_elementwise_argument_minimize_bridge | find_minimum_arguments |  |  | scifort_elementwise_argument_minimize_find_minimum_f64 |  | elementwise_argument_minimize.find_minimum_arguments |
+| scifort_elementwise_argument_ownership | fb_owned_box_real_argument |  |  |  |  |  |
+| scifort_elementwise_argument_ownership | fb_owned_type_real_argument |  |  |  |  |  |
+| scifort_elementwise_argument_ownership | real_argument_create |  |  | scifort_elementwise_real_argument_create |  | elementwise_arguments.real_argument_create |
+| scifort_elementwise_argument_ownership | real_argument_destroy |  |  | scifort_elementwise_real_argument_destroy |  | elementwise_arguments.real_argument_destroy |
+| scifort_elementwise_argument_roots_bridge | bracket_root_arguments |  |  | scifort_elementwise_argument_roots_bracket_root_f64 |  | elementwise_argument_roots.bracket_root_arguments |
+| scifort_elementwise_argument_roots_bridge | find_root_arguments |  |  | scifort_elementwise_argument_roots_find_root_f64 |  | elementwise_argument_roots.find_root_arguments |
 | scifort_elementwise_minimize_bridge | bracket_minimum |  |  | scifort_elementwise_minimize_bracket_minimum_f64 |  | elementwise_minimize.bracket_minimum |
 | scifort_elementwise_minimum_refinement_bridge | find_minimum |  |  | scifort_elementwise_minimum_refinement_find_minimum_f64 |  | elementwise_minimum_refinement.find_minimum |
+| scifort_elementwise_real_arguments_bridge | from_values |  |  | scifort_elementwise_real_argument_from_values_f64 |  | elementwise_arguments.from_values |
 | scifort_elementwise_root_refinement_bridge | find_root |  |  | scifort_elementwise_root_refinement_find_root_f64 |  | elementwise_root_refinement.find_root |
 | scifort_elementwise_roots_bridge | bracket_root |  |  | scifort_elementwise_roots_bracket_root_f64 |  | elementwise_roots.bracket_root |
 | scifort_elementwise_vectorized_minimize_bridge | bracket_minimum_vectorized |  |  | scifort_elementwise_vectorized_minimize_bracket_minimum_f64 |  | elementwise_vectorized_minimize.bracket_minimum_vectorized |

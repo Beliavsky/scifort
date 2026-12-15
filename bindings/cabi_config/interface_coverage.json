@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5773,
+    "array_adapters": 5780,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7227,
-    "python": 6965,
+    "exports": 7236,
+    "python": 6972,
     "scalar": 1192
   },
   "procedures": [
@@ -13424,6 +13424,56 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_elementwise_argument_minimize_bracket_minimum_f64",
+      "module": "scifort_elementwise_argument_minimize_bridge",
+      "procedure": "bracket_minimum_arguments",
+      "python": "elementwise_argument_minimize.bracket_minimum_arguments"
+    },
+    {
+      "array_adapter": "scifort_elementwise_argument_minimize_find_minimum_f64",
+      "module": "scifort_elementwise_argument_minimize_bridge",
+      "procedure": "find_minimum_arguments",
+      "python": "elementwise_argument_minimize.find_minimum_arguments"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal owner; C uses an opaque handle.",
+      "module": "scifort_elementwise_argument_ownership",
+      "procedure": "fb_owned_box_real_argument",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal value; C uses an opaque handle.",
+      "module": "scifort_elementwise_argument_ownership",
+      "procedure": "fb_owned_type_real_argument",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_elementwise_real_argument_create",
+      "module": "scifort_elementwise_argument_ownership",
+      "procedure": "real_argument_create",
+      "python": "elementwise_arguments.real_argument_create"
+    },
+    {
+      "array_adapter": "scifort_elementwise_real_argument_destroy",
+      "module": "scifort_elementwise_argument_ownership",
+      "procedure": "real_argument_destroy",
+      "python": "elementwise_arguments.real_argument_destroy"
+    },
+    {
+      "array_adapter": "scifort_elementwise_argument_roots_bracket_root_f64",
+      "module": "scifort_elementwise_argument_roots_bridge",
+      "procedure": "bracket_root_arguments",
+      "python": "elementwise_argument_roots.bracket_root_arguments"
+    },
+    {
+      "array_adapter": "scifort_elementwise_argument_roots_find_root_f64",
+      "module": "scifort_elementwise_argument_roots_bridge",
+      "procedure": "find_root_arguments",
+      "python": "elementwise_argument_roots.find_root_arguments"
+    },
+    {
       "array_adapter": "scifort_elementwise_minimize_bracket_minimum_f64",
       "module": "scifort_elementwise_minimize_bridge",
       "procedure": "bracket_minimum",
@@ -13434,6 +13484,12 @@
       "module": "scifort_elementwise_minimum_refinement_bridge",
       "procedure": "find_minimum",
       "python": "elementwise_minimum_refinement.find_minimum"
+    },
+    {
+      "array_adapter": "scifort_elementwise_real_argument_from_values_f64",
+      "module": "scifort_elementwise_real_arguments_bridge",
+      "procedure": "from_values",
+      "python": "elementwise_arguments.from_values"
     },
     {
       "array_adapter": "scifort_elementwise_root_refinement_find_root_f64",
