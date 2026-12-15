@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "module": "scifort_vector_root_ownership",
+  "status_argument": "status",
+  "output": "src/c_api/generated/vector_root_ownership.f90",
+  "owned_types": {
+    "vector_root": {
+      "source": "src/optimize/root.f90",
+      "module": "scifort_optimize_root",
+      "type": "vector_root_result",
+      "create": "root_result_create",
+      "destroy": "root_result_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  }
+}

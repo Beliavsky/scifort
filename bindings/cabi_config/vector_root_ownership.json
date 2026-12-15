@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/vector_root_ownership.f90",
+  "module": "scifort_vector_root_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_vector_root_ownership",
+  "header_guard": "SCIFORT_GENERATED_VECTOR_ROOT_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_vector_root": "Internal value; C uses an opaque handle.",
+    "fb_owned_box_vector_root": "Internal owner; C uses an opaque handle."
+  },
+  "subroutines": {
+    "root_result_create": {
+      "symbol": "scifort_vector_root_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "root_result_destroy": {
+      "symbol": "scifort_vector_root_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/vector_root_ownership_generated.f90",
+    "header": "include/scifort_generated_vector_root_ownership.h",
+    "coverage": "bindings/cabi_config/vector_root_ownership_coverage.json",
+    "shape_documentation": "docs/vector_root_ownership_shapes.md"
+  }
+}

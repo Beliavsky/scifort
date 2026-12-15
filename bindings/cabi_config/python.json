@@ -41852,6 +41852,47 @@
       "defaults": {},
       "dimension_defaults": {},
       "output_dimensions": {}
+    },
+    "vector_roots": {
+      "manifests": [
+        "bindings/cabi_config/vector_root_ownership.json",
+        "bindings/cabi_config/vector_root_solvers.json",
+        "bindings/cabi_config/vector_root_results.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "fsolve": {
+          "n_band": 0,
+          "n_diag": 0
+        }
+      },
+      "output_dimensions": {
+        "result_x": {
+          "capacity_1": 0
+        },
+        "result_fun": {
+          "capacity_1": 0
+        },
+        "result_fjac": {
+          "capacity_1": 0,
+          "capacity_2": 0
+        },
+        "result_r": {
+          "capacity_1": 0
+        },
+        "result_qtf": {
+          "capacity_1": 0
+        },
+        "result_ipvt": {
+          "capacity_1": 0
+        },
+        "result_message": {
+          "capacity": 0
+        },
+        "result_method": {
+          "capacity": 0
+        }
+      }
     }
   },
   "reduction_facades": {

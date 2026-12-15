@@ -1,3 +1,19 @@
+## Vector nonlinear solver interface adapters (2026-12-14)
+
+The vector-root ownership, forwarding and C adapters are generated from reviewed
+SciFort policies by `tools/cabi_generator`; no numerical implementation is copied
+into them. `src/c_api/vector_root_support.f90`, the Python facade and the new
+integration/reference fixtures are original MIT-licensed interface code. They
+call existing `scifort_optimize_root` procedures and preserve native result data.
+The always-true pure completion predicate transfers returned diagnostics even
+when a numerical solve fails; captured foreign callback failures are checked
+before that transfer. Text helpers copy complete native ASCII strings as integer
+code arrays without exposing compiler character layouts.
+
+Existing root-module and MINPACK provenance and notices remain applicable and
+unchanged. The standalone dependency is the exact pinned MINPACK input documented
+below; these adapters introduce no new numerical algorithm or coefficients.
+
 ## MINPACK standalone interface build input (2026-12-14)
 
 The C/Python build manifest pins the existing `fortran-lang/minpack` dependency

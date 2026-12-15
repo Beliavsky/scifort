@@ -1,0 +1,396 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/vector_root_results_bridge.f90",
+  "module": "scifort_vector_root_results_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_vector_root_results",
+  "header_guard": "SCIFORT_GENERATED_VECTOR_ROOT_RESULTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "result_x": {
+      "symbol": "scifort_vector_roots_result_x",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver x.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    },
+    "result_fun": {
+      "symbol": "scifort_vector_roots_result_fun",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver fun.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    },
+    "result_fjac": {
+      "symbol": "scifort_vector_roots_result_fjac",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1",
+          "capacity_2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver fjac.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native fjac",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent",
+        "used_2": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    },
+    "result_r": {
+      "symbol": "scifort_vector_roots_result_r",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver r.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native r",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    },
+    "result_qtf": {
+      "symbol": "scifort_vector_roots_result_qtf",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver qtf.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native qtf",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    },
+    "result_ipvt": {
+      "symbol": "scifort_vector_roots_result_ipvt",
+      "dimensions": [
+        {
+          "name": "capacity_1",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "capacity_1"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver ipvt.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native ipvt",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    },
+    "result_nfev": {
+      "symbol": "scifort_vector_roots_result_nfev",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver nfev.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native nfev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "result_njev": {
+      "symbol": "scifort_vector_roots_result_njev",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver njev.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native njev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "result_nit": {
+      "symbol": "scifort_vector_roots_result_nit",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver nit.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "result_status": {
+      "symbol": "scifort_vector_roots_result_status",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver status.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "scalar_only": true
+    },
+    "result_success": {
+      "symbol": "scifort_vector_roots_result_success",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy native solver success.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "state": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "scalar_only": true,
+      "logical_outputs": {
+        "value": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "result_message": {
+      "symbol": "scifort_vector_roots_result_message",
+      "dimensions": [
+        {
+          "name": "capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy complete native message text as ASCII codes.",
+      "argument_docs": {
+        "value": "live solver result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "value": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    },
+    "result_method": {
+      "symbol": "scifort_vector_roots_result_method",
+      "dimensions": [
+        {
+          "name": "capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy complete native method text as ASCII codes.",
+      "argument_docs": {
+        "value": "live solver result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "opaque_handles": {
+        "value": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "capacity_1": "caller capacity, >=0",
+    "capacity_2": "caller capacity, >=0",
+    "capacity": "caller text capacity, >=0"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/vector_root_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/vector_root_results_generated.f90",
+    "header": "include/scifort_generated_vector_root_results.h",
+    "coverage": "bindings/cabi_config/vector_root_results_coverage.json"
+  }
+}

@@ -803,5 +803,8 @@
   "elementwise_typed_roots.json",
   "elementwise_typed_minimize.json",
   "elementwise_indexed_roots.json",
-  "elementwise_indexed_minimize.json"
+  "elementwise_indexed_minimize.json",
+  "vector_root_ownership.json",
+  "vector_root_solvers.json",
+  "vector_root_results.json"
 ]

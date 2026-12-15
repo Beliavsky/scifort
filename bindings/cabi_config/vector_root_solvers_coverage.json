@@ -1,0 +1,934 @@
+{
+  "generated_symbol_count": 7,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_iter",
+        "iter",
+        "has_maxiter",
+        "maxiter",
+        "has_f_tol",
+        "f_tol",
+        "has_f_rtol",
+        "f_rtol",
+        "has_x_tol",
+        "x_tol",
+        "has_x_rtol",
+        "x_rtol",
+        "has_line_search",
+        "line_search",
+        "has_alpha",
+        "alpha",
+        "has_m",
+        "m",
+        "has_w0",
+        "w0",
+        "tol_norm",
+        "tol_norm_context",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "none": 3,
+          "wolfe": 2
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "f_rtol": "has_f_rtol",
+        "f_tol": "has_f_tol",
+        "iter": "has_iter",
+        "line_search": "has_line_search",
+        "m": "has_m",
+        "maxiter": "has_maxiter",
+        "w0": "has_w0",
+        "x_rtol": "has_x_rtol",
+        "x_tol": "has_x_tol"
+      },
+      "procedure": "anderson",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_anderson_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_iter",
+        "iter",
+        "has_maxiter",
+        "maxiter",
+        "has_f_tol",
+        "f_tol",
+        "has_f_rtol",
+        "f_rtol",
+        "has_x_tol",
+        "x_tol",
+        "has_x_rtol",
+        "x_rtol",
+        "has_line_search",
+        "line_search",
+        "has_alpha",
+        "alpha",
+        "has_reduction_method",
+        "reduction_method",
+        "has_max_rank",
+        "max_rank",
+        "tol_norm",
+        "tol_norm_context",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "none": 3,
+          "wolfe": 2
+        },
+        "reduction_method": {
+          "restart": 1,
+          "simple": 2,
+          "svd": 3
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "f_rtol": "has_f_rtol",
+        "f_tol": "has_f_tol",
+        "iter": "has_iter",
+        "line_search": "has_line_search",
+        "max_rank": "has_max_rank",
+        "maxiter": "has_maxiter",
+        "reduction_method": "has_reduction_method",
+        "x_rtol": "has_x_rtol",
+        "x_tol": "has_x_tol"
+      },
+      "procedure": "broyden1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_broyden1_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_iter",
+        "iter",
+        "has_maxiter",
+        "maxiter",
+        "has_f_tol",
+        "f_tol",
+        "has_f_rtol",
+        "f_rtol",
+        "has_x_tol",
+        "x_tol",
+        "has_x_rtol",
+        "x_rtol",
+        "has_line_search",
+        "line_search",
+        "has_alpha",
+        "alpha",
+        "has_reduction_method",
+        "reduction_method",
+        "has_max_rank",
+        "max_rank",
+        "tol_norm",
+        "tol_norm_context",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "none": 3,
+          "wolfe": 2
+        },
+        "reduction_method": {
+          "restart": 1,
+          "simple": 2,
+          "svd": 3
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "f_rtol": "has_f_rtol",
+        "f_tol": "has_f_tol",
+        "iter": "has_iter",
+        "line_search": "has_line_search",
+        "max_rank": "has_max_rank",
+        "maxiter": "has_maxiter",
+        "reduction_method": "has_reduction_method",
+        "x_rtol": "has_x_rtol",
+        "x_tol": "has_x_tol"
+      },
+      "procedure": "broyden2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_broyden2_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_iter",
+        "iter",
+        "has_maxiter",
+        "maxiter",
+        "has_f_tol",
+        "f_tol",
+        "has_f_rtol",
+        "f_rtol",
+        "has_x_tol",
+        "x_tol",
+        "has_x_rtol",
+        "x_rtol",
+        "has_line_search",
+        "line_search",
+        "has_alpha",
+        "alpha",
+        "tol_norm",
+        "tol_norm_context",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "none": 3,
+          "wolfe": 2
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "f_rtol": "has_f_rtol",
+        "f_tol": "has_f_tol",
+        "iter": "has_iter",
+        "line_search": "has_line_search",
+        "maxiter": "has_maxiter",
+        "x_rtol": "has_x_rtol",
+        "x_tol": "has_x_tol"
+      },
+      "procedure": "diagbroyden",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_diagbroyden_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_iter",
+        "iter",
+        "has_maxiter",
+        "maxiter",
+        "has_f_tol",
+        "f_tol",
+        "has_f_rtol",
+        "f_rtol",
+        "has_x_tol",
+        "x_tol",
+        "has_x_rtol",
+        "x_rtol",
+        "has_line_search",
+        "line_search",
+        "has_alpha",
+        "alpha",
+        "has_alphamax",
+        "alphamax",
+        "tol_norm",
+        "tol_norm_context",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "none": 3,
+          "wolfe": 2
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "alphamax": "has_alphamax",
+        "f_rtol": "has_f_rtol",
+        "f_tol": "has_f_tol",
+        "iter": "has_iter",
+        "line_search": "has_line_search",
+        "maxiter": "has_maxiter",
+        "x_rtol": "has_x_rtol",
+        "x_tol": "has_x_tol"
+      },
+      "procedure": "excitingmixing",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_excitingmixing_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "jac",
+        "jac_context",
+        "has_xtol",
+        "xtol",
+        "has_maxfev",
+        "maxfev",
+        "has_band",
+        "band",
+        "has_epsfcn",
+        "epsfcn",
+        "has_factor",
+        "factor",
+        "has_diag",
+        "diag",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "jac": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 2
+            }
+          ],
+          "context": "jac_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr2t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "dimension_maxima": {
+        "n": 46340
+      },
+      "dimension_order": [
+        "n",
+        "n_band",
+        "n_diag"
+      ],
+      "dimensions": {
+        "n": 0,
+        "n_band": 0,
+        "n_diag": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "jac"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_arrays": {
+        "band": "has_band",
+        "diag": "has_diag"
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "epsfcn": "has_epsfcn",
+        "factor": "has_factor",
+        "maxfev": "has_maxfev",
+        "xtol": "has_xtol"
+      },
+      "procedure": "fsolve",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          },
+          "n_band": {
+            "argument": "band",
+            "axis": 1
+          },
+          "n_diag": {
+            "argument": "diag",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "n_band": 0,
+          "n_diag": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "band": [
+          "n_band"
+        ],
+        "diag": [
+          "n_diag"
+        ],
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_fsolve_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "fun",
+        "fun_context",
+        "x0",
+        "has_iter",
+        "iter",
+        "has_maxiter",
+        "maxiter",
+        "has_f_tol",
+        "f_tol",
+        "has_f_rtol",
+        "f_rtol",
+        "has_x_tol",
+        "x_tol",
+        "has_x_rtol",
+        "x_rtol",
+        "has_line_search",
+        "line_search",
+        "has_alpha",
+        "alpha",
+        "tol_norm",
+        "tol_norm_context",
+        "destination",
+        "status"
+      ],
+      "callbacks": {
+        "fun": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "interface": "fb_arrays_multir1nr1t_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        },
+        "tol_norm": {
+          "arguments": [
+            {
+              "category": "real",
+              "intent": "in",
+              "rank": 1
+            },
+            {
+              "category": "real",
+              "intent": "out",
+              "rank": 1
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "native_status_argument": "fb_native_status",
+          "signature": "arrays_to_arrays"
+        }
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "none": 3,
+          "wolfe": 2
+        }
+      },
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "optional_scalars": {
+        "alpha": "has_alpha",
+        "f_rtol": "has_f_rtol",
+        "f_tol": "has_f_tol",
+        "iter": "has_iter",
+        "line_search": "has_line_search",
+        "maxiter": "has_maxiter",
+        "x_rtol": "has_x_rtol",
+        "x_tol": "has_x_tol"
+      },
+      "procedure": "linearmixing",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "x0",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_roots_linearmixing_f64"
+      ]
+    }
+  ],
+  "public_api_count": 7,
+  "source": "src/c_api/generated/vector_root_solvers_bridge.f90",
+  "source_sha256": "4c26cd651e1f7422fc928cd94d9ce8571fbfd953aee31003cba3ee7a0bf96d7b"
+}

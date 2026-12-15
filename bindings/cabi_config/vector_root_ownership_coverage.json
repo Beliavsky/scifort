@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "fb_owned_box_vector_root",
+      "reason": "Internal owner; C uses an opaque handle.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_vector_root",
+      "reason": "Internal value; C uses an opaque handle.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "root_result_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_root_result_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_vector_root_result_destroy",
+          "type": "vector_root"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "root_result_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vector_root_result_destroy"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/vector_root_ownership.f90",
+  "source_sha256": "bcea1747e965fa3a95152cc36a30cd5d19a55870cb41f7e3741daf20ca4dcd6a"
+}

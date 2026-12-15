@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/vector_root_support.f90",
+  "native_module": "scifort_vector_root_support",
+  "module": "scifort_vector_root_results_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/vector_root_results_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/vector_root_ownership.json",
+  "entries": [
+    {
+      "name": "result_message",
+      "target": "root_message_codes",
+      "description": "Copy complete native message text as ASCII codes.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live solver result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "vector_root",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "result_method",
+      "target": "root_method_codes",
+      "description": "Copy complete native method text as ASCII codes.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live solver result",
+        "values": "copied ASCII character codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "vector_root",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "result_x",
+      "type": "vector_root",
+      "component": "x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native solver x.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "result_fun",
+      "type": "vector_root",
+      "component": "fun",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native solver fun.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "result_fjac",
+      "type": "vector_root",
+      "component": "fjac",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1",
+        "capacity_2"
+      ],
+      "sizes": [
+        "used_1",
+        "used_2"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native solver fjac.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native fjac",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent",
+        "used_2": "required native extent"
+      }
+    },
+    {
+      "name": "result_r",
+      "type": "vector_root",
+      "component": "r",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native solver r.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native r",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "result_qtf",
+      "type": "vector_root",
+      "component": "qtf",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native solver qtf.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native qtf",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "result_ipvt",
+      "type": "vector_root",
+      "component": "ipvt",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native solver ipvt.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native ipvt",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "result_nfev",
+      "type": "vector_root",
+      "component": "nfev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native solver nfev.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native nfev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "result_njev",
+      "type": "vector_root",
+      "component": "njev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native solver njev.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native njev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "result_nit",
+      "type": "vector_root",
+      "component": "nit",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native solver nit.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native nit",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "result_status",
+      "type": "vector_root",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native solver status.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "result_success",
+      "type": "vector_root",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native solver success.",
+      "argument_docs": {
+        "state": "live solver result",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    }
+  ]
+}

@@ -1,3 +1,14 @@
+## 2026-12-14 - Generated vector nonlinear solver interface policies
+
+- Add owned result, solver and copied-field policies for fsolve, Broyden 1/2,
+  Anderson, linear mixing, diagonal Broyden and exciting mixing, retaining every
+  native option, optional Jacobian/norm callback and complete diagnostic record.
+- Add a Python convenience facade with private result lifetime, read-only copied
+  fields, native numerical failure records and exact callback exceptions.
+- Document reviewed native array constraints and the C callback/lifetime contract.
+- Add direct native comparisons and checked C11/C++11/Python integration tests;
+  full SDK publication and final native-suite integration remain separate gates.
+
 ## 2026-12-14 - Captured callback failure before owned-result commit
 
 - Add opt-in status capture to numeric array callbacks and vector reductions,

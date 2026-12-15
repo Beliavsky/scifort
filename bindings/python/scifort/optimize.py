@@ -61,6 +61,14 @@ class ScalarSolvers:
                 self._methods[name] = (group, bridge)
 
     @property
+    def vector_roots(self):
+        """Vector nonlinear solvers with complete copied native result records."""
+        if '_vector_roots' not in self.__dict__:
+            from .vector_roots import VectorRoots
+            self._vector_roots = VectorRoots(self._api)
+        return self._vector_roots
+
+    @property
     def elementwise(self):
         """Independent grid solvers with shaped native diagnostic arrays."""
         if '_elementwise' not in self.__dict__:

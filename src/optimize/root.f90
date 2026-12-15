@@ -47,17 +47,20 @@ module scifort_optimize_root
 
     abstract interface
         subroutine vector_root_function(x, fvec)
+            !! n = size(x) >= 1; m = size(fvec) >= 1; square methods require m = n.
+            !! Least-squares methods require m >= n.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! independent variable vector
-            real(dp), intent(out) :: fvec(:) !! residual vector at x
+            real(dp), intent(in) :: x(:) !! shape (n); independent variable vector
+            real(dp), intent(out) :: fvec(:) !! shape (m); residual vector at x
         end subroutine vector_root_function
 
         subroutine vector_root_jacobian(x, fjac)
+            !! n = size(x) >= 1; m = size(fjac,1) >= n; square methods require m = n.
             import dp
             implicit none
-            real(dp), intent(in) :: x(:) !! independent variable vector
-            real(dp), intent(out) :: fjac(:, :) !! residual-by-variable Jacobian
+            real(dp), intent(in) :: x(:) !! shape (n); independent variable vector
+            real(dp), intent(out) :: fjac(:, :) !! shape (m,n); residual-by-variable Jacobian
         end subroutine vector_root_jacobian
     end interface
 
@@ -399,15 +402,16 @@ contains
 
     function fsolve(fun, x0, jac, xtol, maxfev, band, epsfcn, factor, diag) &
             result(res)
+        !! n = size(x0), n >= 1; residuals and square Jacobians use this dimension.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         procedure(vector_root_jacobian), optional :: jac !! analytic Jacobian callback
         real(dp), intent(in), optional :: xtol !! relative parameter tolerance
         integer, intent(in), optional :: maxfev !! function-evaluation cap
-        integer, intent(in), optional :: band(:) !! [subdiagonals, superdiagonals]
+        integer, intent(in), optional :: band(:) !! shape (2); [subdiagonals, superdiagonals]
         real(dp), intent(in), optional :: epsfcn !! finite-difference step control
         real(dp), intent(in), optional :: factor !! initial trust-region scale
-        real(dp), intent(in), optional :: diag(:) !! positive variable scaling factors
+        real(dp), intent(in), optional :: diag(:) !! shape (n); positive variable scaling factors
         type(vector_root_result) :: res
 
         res = solve_hybr(fun, x0, jac, xtol=xtol, maxfev=maxfev, band=band, &
@@ -418,8 +422,9 @@ contains
     function broyden1(fun, x0, iter, maxiter, f_tol, f_rtol, x_tol, x_rtol, &
             line_search, alpha, reduction_method, max_rank, &
             tol_norm) result(res)
+        !! n = size(x0), n >= 1; residuals and square Jacobians use this dimension.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         integer, intent(in), optional :: iter !! exact number of iterations to make
         integer, intent(in), optional :: maxiter !! maximum nonlinear iterations
         real(dp), intent(in), optional :: f_tol !! absolute residual max-norm tolerance
@@ -442,8 +447,9 @@ contains
     function broyden2(fun, x0, iter, maxiter, f_tol, f_rtol, x_tol, x_rtol, &
             line_search, alpha, reduction_method, max_rank, &
             tol_norm) result(res)
+        !! n = size(x0), n >= 1; residuals and square Jacobians use this dimension.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         integer, intent(in), optional :: iter !! exact number of iterations to make
         integer, intent(in), optional :: maxiter !! maximum nonlinear iterations
         real(dp), intent(in), optional :: f_tol !! absolute residual max-norm tolerance
@@ -465,8 +471,9 @@ contains
 
     function anderson(fun, x0, iter, maxiter, f_tol, f_rtol, x_tol, x_rtol, &
             line_search, alpha, m, w0, tol_norm) result(res)
+        !! n = size(x0), n >= 1; residuals and square Jacobians use this dimension.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         integer, intent(in), optional :: iter !! exact number of iterations to make
         integer, intent(in), optional :: maxiter !! maximum nonlinear iterations
         real(dp), intent(in), optional :: f_tol !! absolute residual max-norm tolerance
@@ -488,8 +495,9 @@ contains
 
     function linearmixing(fun, x0, iter, maxiter, f_tol, f_rtol, x_tol, x_rtol, &
             line_search, alpha, tol_norm) result(res)
+        !! n = size(x0), n >= 1; residuals and square Jacobians use this dimension.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         integer, intent(in), optional :: iter !! exact number of iterations to make
         integer, intent(in), optional :: maxiter !! maximum nonlinear iterations
         real(dp), intent(in), optional :: f_tol !! absolute residual max-norm tolerance
@@ -508,8 +516,9 @@ contains
 
     function diagbroyden(fun, x0, iter, maxiter, f_tol, f_rtol, x_tol, x_rtol, &
             line_search, alpha, tol_norm) result(res)
+        !! n = size(x0), n >= 1; residuals and square Jacobians use this dimension.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         integer, intent(in), optional :: iter !! exact number of iterations to make
         integer, intent(in), optional :: maxiter !! maximum nonlinear iterations
         real(dp), intent(in), optional :: f_tol !! absolute residual max-norm tolerance
@@ -528,8 +537,9 @@ contains
 
     function excitingmixing(fun, x0, iter, maxiter, f_tol, f_rtol, x_tol, x_rtol, &
             line_search, alpha, alphamax, tol_norm) result(res)
+        !! n = size(x0), n >= 1; residuals and square Jacobians use this dimension.
         procedure(vector_root_function) :: fun !! residual callback
-        real(dp), intent(in) :: x0(:) !! starting vector
+        real(dp), intent(in) :: x0(:) !! shape (n); starting vector
         integer, intent(in), optional :: iter !! exact number of iterations to make
         integer, intent(in), optional :: maxiter !! maximum nonlinear iterations
         real(dp), intent(in), optional :: f_tol !! absolute residual max-norm tolerance

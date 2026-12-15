@@ -1,0 +1,854 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/vector_root_solvers_bridge.f90",
+  "module": "scifort_vector_root_solvers_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_vector_root_solvers",
+  "header_guard": "SCIFORT_GENERATED_VECTOR_ROOT_SOLVERS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "fsolve": {
+      "symbol": "scifort_vector_roots_fsolve_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "n_band",
+          "minimum": 0
+        },
+        {
+          "name": "n_diag",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ],
+        "band": [
+          "n_band"
+        ],
+        "diag": [
+          "n_diag"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native fsolve once and retain all returned diagnostics.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "jac": "analytic Jacobian callback",
+        "xtol": "relative parameter tolerance",
+        "maxfev": "function-evaluation cap",
+        "band": "[subdiagonals, superdiagonals]",
+        "epsfcn": "finite-difference step control",
+        "factor": "initial trust-region scale",
+        "diag": "positive variable scaling factors",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "jac_context": "borrowed synchronous callback context",
+        "has_xtol": "zero omits xtol; one passes its supplied value",
+        "has_maxfev": "zero omits maxfev; one passes its supplied value",
+        "has_epsfcn": "zero omits epsfcn; one passes its supplied value",
+        "has_factor": "zero omits factor; one passes its supplied value",
+        "has_band": "zero omits band; one passes its supplied value",
+        "has_diag": "zero omits diag; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac": {
+          "interface": "fb_arrays_multir1nr2t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "jac"
+      ],
+      "optional_scalars": {
+        "xtol": "has_xtol",
+        "maxfev": "has_maxfev",
+        "epsfcn": "has_epsfcn",
+        "factor": "has_factor"
+      },
+      "optional_arrays": {
+        "band": "has_band",
+        "diag": "has_diag"
+      },
+      "dimension_maxima": {
+        "n": 46340
+      }
+    },
+    "broyden1": {
+      "symbol": "scifort_vector_roots_broyden1_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native broyden1 once and retain all returned diagnostics.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial Jacobian scaling",
+        "reduction_method": "restart, simple, or svd",
+        "max_rank": "maximum inverse-Jacobian rank",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "has_iter": "zero omits iter; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_f_tol": "zero omits f_tol; one passes its supplied value",
+        "has_f_rtol": "zero omits f_rtol; one passes its supplied value",
+        "has_x_tol": "zero omits x_tol; one passes its supplied value",
+        "has_x_rtol": "zero omits x_rtol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_alpha": "zero omits alpha; one passes its supplied value",
+        "has_reduction_method": "zero omits reduction_method; one passes its supplied value",
+        "has_max_rank": "zero omits max_rank; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "optional_scalars": {
+        "iter": "has_iter",
+        "maxiter": "has_maxiter",
+        "f_tol": "has_f_tol",
+        "f_rtol": "has_f_rtol",
+        "x_tol": "has_x_tol",
+        "x_rtol": "has_x_rtol",
+        "line_search": "has_line_search",
+        "alpha": "has_alpha",
+        "reduction_method": "has_reduction_method",
+        "max_rank": "has_max_rank"
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3
+        },
+        "reduction_method": {
+          "restart": 1,
+          "simple": 2,
+          "svd": 3
+        }
+      }
+    },
+    "broyden2": {
+      "symbol": "scifort_vector_roots_broyden2_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native broyden2 once and retain all returned diagnostics.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial Jacobian scaling",
+        "reduction_method": "restart, simple, or svd",
+        "max_rank": "maximum inverse-Jacobian rank",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "has_iter": "zero omits iter; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_f_tol": "zero omits f_tol; one passes its supplied value",
+        "has_f_rtol": "zero omits f_rtol; one passes its supplied value",
+        "has_x_tol": "zero omits x_tol; one passes its supplied value",
+        "has_x_rtol": "zero omits x_rtol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_alpha": "zero omits alpha; one passes its supplied value",
+        "has_reduction_method": "zero omits reduction_method; one passes its supplied value",
+        "has_max_rank": "zero omits max_rank; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "optional_scalars": {
+        "iter": "has_iter",
+        "maxiter": "has_maxiter",
+        "f_tol": "has_f_tol",
+        "f_rtol": "has_f_rtol",
+        "x_tol": "has_x_tol",
+        "x_rtol": "has_x_rtol",
+        "line_search": "has_line_search",
+        "alpha": "has_alpha",
+        "reduction_method": "has_reduction_method",
+        "max_rank": "has_max_rank"
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3
+        },
+        "reduction_method": {
+          "restart": 1,
+          "simple": 2,
+          "svd": 3
+        }
+      }
+    },
+    "anderson": {
+      "symbol": "scifort_vector_roots_anderson_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native anderson once and retain all returned diagnostics.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial Jacobian scaling",
+        "m": "retained Anderson history, default 5",
+        "w0": "Anderson regularization, default 0.01",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "has_iter": "zero omits iter; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_f_tol": "zero omits f_tol; one passes its supplied value",
+        "has_f_rtol": "zero omits f_rtol; one passes its supplied value",
+        "has_x_tol": "zero omits x_tol; one passes its supplied value",
+        "has_x_rtol": "zero omits x_rtol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_alpha": "zero omits alpha; one passes its supplied value",
+        "has_m": "zero omits m; one passes its supplied value",
+        "has_w0": "zero omits w0; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "optional_scalars": {
+        "iter": "has_iter",
+        "maxiter": "has_maxiter",
+        "f_tol": "has_f_tol",
+        "f_rtol": "has_f_rtol",
+        "x_tol": "has_x_tol",
+        "x_rtol": "has_x_rtol",
+        "line_search": "has_line_search",
+        "alpha": "has_alpha",
+        "m": "has_m",
+        "w0": "has_w0"
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3
+        }
+      }
+    },
+    "linearmixing": {
+      "symbol": "scifort_vector_roots_linearmixing_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native linearmixing once and retain all returned diagnostics.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "scalar mixing parameter",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "has_iter": "zero omits iter; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_f_tol": "zero omits f_tol; one passes its supplied value",
+        "has_f_rtol": "zero omits f_rtol; one passes its supplied value",
+        "has_x_tol": "zero omits x_tol; one passes its supplied value",
+        "has_x_rtol": "zero omits x_rtol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_alpha": "zero omits alpha; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "optional_scalars": {
+        "iter": "has_iter",
+        "maxiter": "has_maxiter",
+        "f_tol": "has_f_tol",
+        "f_rtol": "has_f_rtol",
+        "x_tol": "has_x_tol",
+        "x_rtol": "has_x_rtol",
+        "line_search": "has_line_search",
+        "alpha": "has_alpha"
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3
+        }
+      }
+    },
+    "diagbroyden": {
+      "symbol": "scifort_vector_roots_diagbroyden_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native diagbroyden once and retain all returned diagnostics.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial diagonal scaling",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "has_iter": "zero omits iter; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_f_tol": "zero omits f_tol; one passes its supplied value",
+        "has_f_rtol": "zero omits f_rtol; one passes its supplied value",
+        "has_x_tol": "zero omits x_tol; one passes its supplied value",
+        "has_x_rtol": "zero omits x_rtol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_alpha": "zero omits alpha; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "optional_scalars": {
+        "iter": "has_iter",
+        "maxiter": "has_maxiter",
+        "f_tol": "has_f_tol",
+        "f_rtol": "has_f_rtol",
+        "x_tol": "has_x_tol",
+        "x_rtol": "has_x_rtol",
+        "line_search": "has_line_search",
+        "alpha": "has_alpha"
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3
+        }
+      }
+    },
+    "excitingmixing": {
+      "symbol": "scifort_vector_roots_excitingmixing_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native excitingmixing once and retain all returned diagnostics.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial diagonal mixing scale",
+        "alphamax": "maximum diagonal mixing scale",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "tol_norm_context": "borrowed synchronous callback context",
+        "has_iter": "zero omits iter; one passes its supplied value",
+        "has_maxiter": "zero omits maxiter; one passes its supplied value",
+        "has_f_tol": "zero omits f_tol; one passes its supplied value",
+        "has_f_rtol": "zero omits f_rtol; one passes its supplied value",
+        "has_x_tol": "zero omits x_tol; one passes its supplied value",
+        "has_x_rtol": "zero omits x_rtol; one passes its supplied value",
+        "has_line_search": "zero omits line_search; one passes its supplied value",
+        "has_alpha": "zero omits alpha; one passes its supplied value",
+        "has_alphamax": "zero omits alphamax; one passes its supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "vector_root",
+          "release_symbol": "scifort_vector_root_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "tol_norm": {
+          "interface": "fb_reduce_pair_real_real_1_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "tol_norm_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "tol_norm"
+      ],
+      "optional_scalars": {
+        "iter": "has_iter",
+        "maxiter": "has_maxiter",
+        "f_tol": "has_f_tol",
+        "f_rtol": "has_f_rtol",
+        "x_tol": "has_x_tol",
+        "x_rtol": "has_x_rtol",
+        "line_search": "has_line_search",
+        "alpha": "has_alpha",
+        "alphamax": "has_alphamax"
+      },
+      "character_inputs": {
+        "line_search": {
+          "armijo": 1,
+          "wolfe": 2,
+          "none": 3
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "variable count; fsolve <=46340 keeps MINPACK packed-workspace arithmetic in C int range",
+    "n_band": "caller array extent, >=0",
+    "n_diag": "caller array extent, >=0"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/vector_root_ownership.json"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/vector_root_solvers_generated.f90",
+    "header": "include/scifort_generated_vector_root_solvers.h",
+    "coverage": "bindings/cabi_config/vector_root_solvers_coverage.json"
+  }
+}

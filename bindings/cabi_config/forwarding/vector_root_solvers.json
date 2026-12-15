@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/root.f90",
+  "native_module": "scifort_optimize_root",
+  "module": "scifort_vector_root_solvers_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/vector_root_solvers_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/vector_root_ownership.json",
+  "entries": [
+    {
+      "name": "fsolve",
+      "target": "fsolve",
+      "description": "Run native fsolve once and retain all returned diagnostics.",
+      "shapes": {
+        "x0": [
+          "n"
+        ],
+        "band": [
+          "n_band"
+        ],
+        "diag": [
+          "n_diag"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "jac": "analytic Jacobian callback",
+        "xtol": "relative parameter tolerance",
+        "maxfev": "function-evaluation cap",
+        "band": "[subdiagonals, superdiagonals]",
+        "epsfcn": "finite-difference step control",
+        "factor": "initial trust-region scale",
+        "diag": "positive variable scaling factors",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true
+        },
+        "jac": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_jacobian",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true,
+          "preserve_optional": true
+        }
+      }
+    },
+    {
+      "name": "broyden1",
+      "target": "broyden1",
+      "description": "Run native broyden1 once and retain all returned diagnostics.",
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial Jacobian scaling",
+        "reduction_method": "restart, simple, or svd",
+        "max_rank": "maximum inverse-Jacobian rank",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true
+        },
+        "tol_norm": {
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "category": "real",
+          "result_category": "real",
+          "pure": false,
+          "lifetime": "call",
+          "capture_status": true,
+          "preserve_optional": true
+        }
+      }
+    },
+    {
+      "name": "broyden2",
+      "target": "broyden2",
+      "description": "Run native broyden2 once and retain all returned diagnostics.",
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial Jacobian scaling",
+        "reduction_method": "restart, simple, or svd",
+        "max_rank": "maximum inverse-Jacobian rank",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true
+        },
+        "tol_norm": {
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "category": "real",
+          "result_category": "real",
+          "pure": false,
+          "lifetime": "call",
+          "capture_status": true,
+          "preserve_optional": true
+        }
+      }
+    },
+    {
+      "name": "anderson",
+      "target": "anderson",
+      "description": "Run native anderson once and retain all returned diagnostics.",
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial Jacobian scaling",
+        "m": "retained Anderson history, default 5",
+        "w0": "Anderson regularization, default 0.01",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true
+        },
+        "tol_norm": {
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "category": "real",
+          "result_category": "real",
+          "pure": false,
+          "lifetime": "call",
+          "capture_status": true,
+          "preserve_optional": true
+        }
+      }
+    },
+    {
+      "name": "linearmixing",
+      "target": "linearmixing",
+      "description": "Run native linearmixing once and retain all returned diagnostics.",
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "scalar mixing parameter",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true
+        },
+        "tol_norm": {
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "category": "real",
+          "result_category": "real",
+          "pure": false,
+          "lifetime": "call",
+          "capture_status": true,
+          "preserve_optional": true
+        }
+      }
+    },
+    {
+      "name": "diagbroyden",
+      "target": "diagbroyden",
+      "description": "Run native diagbroyden once and retain all returned diagnostics.",
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial diagonal scaling",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true
+        },
+        "tol_norm": {
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "category": "real",
+          "result_category": "real",
+          "pure": false,
+          "lifetime": "call",
+          "capture_status": true,
+          "preserve_optional": true
+        }
+      }
+    },
+    {
+      "name": "excitingmixing",
+      "target": "excitingmixing",
+      "description": "Run native excitingmixing once and retain all returned diagnostics.",
+      "shapes": {
+        "x0": [
+          "n"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting vector",
+        "iter": "exact number of iterations to make",
+        "maxiter": "maximum nonlinear iterations",
+        "f_tol": "absolute residual max-norm tolerance",
+        "f_rtol": "relative residual tolerance",
+        "x_tol": "absolute step max-norm tolerance",
+        "x_rtol": "relative step tolerance",
+        "line_search": "armijo, wolfe, or none",
+        "alpha": "initial diagonal mixing scale",
+        "alphamax": "maximum diagonal mixing scale",
+        "tol_norm": "custom stopping norm",
+        "destination": "live result destination; retain ownership and do not mutate during callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "vector_root",
+        "completion": {
+          "function": {
+            "source": "src/c_api/vector_root_support.f90",
+            "module": "scifort_vector_root_support",
+            "procedure": "root_result_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/root.f90",
+          "module": "scifort_optimize_root",
+          "interface": "vector_root_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "lifetime": "call",
+          "capture_status": true
+        },
+        "tol_norm": {
+          "source": "src/optimize/nonlin.f90",
+          "module": "scifort_optimize_nonlin",
+          "interface": "nonlin_norm_function",
+          "mode": "vector_reduction",
+          "category": "real",
+          "result_category": "real",
+          "pure": false,
+          "lifetime": "call",
+          "capture_status": true,
+          "preserve_optional": true
+        }
+      }
+    }
+  ]
+}
