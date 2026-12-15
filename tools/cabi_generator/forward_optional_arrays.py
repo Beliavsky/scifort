@@ -12,8 +12,11 @@ def prepare(entry, args, config, dtype):
             or type(rule['allocation_status']) is not int
             or not 0<rule['allocation_status']<2**31):
         raise ValueError('copy_optional_arrays requires a positive allocation_status')
-    if any(k in entry for k in ('rank_dispatch','callback_adapters','polymorphic_inputs')):
-        raise ValueError('optional array copies cannot combine dispatch, callbacks or polymorphic inputs')
+    if any(k in entry for k in ('rank_dispatch','polymorphic_inputs')):
+        raise ValueError('optional array copies cannot combine dispatch or polymorphic inputs')
+    callbacks=entry.get('callback_adapters',{})
+    if any(rule.get('capture_status') is not True for rule in callbacks.values()):
+        raise ValueError('optional array copies require captured callback failures')
     arrays=[a for a in args if a['optional'] and a['rank']]
     if not arrays:
         raise ValueError('copy_optional_arrays requires optional native input arrays')

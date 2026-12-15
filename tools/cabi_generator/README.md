@@ -1,5 +1,22 @@
 # C ABI generator prototype
 
+## Optional array snapshots with captured callbacks
+
+`copy_optional_arrays: {"allocation_status": 8}` may accompany reviewed
+`callback_adapters` when every callback opts into `capture_status: true`.
+Each present read-only numeric array is copied once into an invocation-local
+allocatable; an absent array remains unallocated, preserving native optional
+absence. Present empty arrays remain present. This uses one native call rather
+than branching over every combination of optional arrays. Allocation failure
+returns before native execution; callback failures retain the existing first-error
+capture and owned-result rollback. Runtime-rank dispatch and polymorphic inputs
+remain outside this combination.
+
+`test_optional_array_callback_copies.py` checks all 64 presence masks for six
+independent arrays of ranks one through three, including present empty arrays,
+optional/required callbacks, rollback, exact exceptions, nesting and independent
+threads, plus checked/O3 C11, C++11 and Python clients.
+
 ## Captured callback status before owned-result commit
 
 An `array_subroutine` callback rule may set `capture_status: true` when the

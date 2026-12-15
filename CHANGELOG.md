@@ -1,3 +1,10 @@
+## 2026-12-14 - Optional array snapshots with captured callbacks
+
+- Allow linear-size forwarding of many optional numeric arrays alongside
+  explicitly captured callback failures, preserving absence and present empties.
+- Verify all six-array presence masks, result rollback, exact exceptions, nesting
+  and concurrency through checked/optimized C11, C++11 and Python fixtures.
+
 ## 2026-12-14 - Generated vector nonlinear solver interface policies
 
 - Add owned result, solver and copied-field policies for fsolve, Broyden 1/2,
