@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7219 |
+| exports | 7221 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5765 |
+| array_adapters | 5767 |
 | elementwise | 1192 |
-| python | 6957 |
+| python | 6959 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2020,6 +2020,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_elementary_bridge | extra_sinc | scifort_sinc_f64 | scifort_sinc_vec_f64 |  | scifort_sinc_elementwise_f64 | elementary.sinc |
 | scifort_elementary_bridge | extra_sindg | scifort_sindg_f64 | scifort_sindg_vec_f64 |  | scifort_sindg_elementwise_f64 | elementary.sindg |
 | scifort_elementary_bridge | extra_tandg | scifort_tandg_f64 | scifort_tandg_vec_f64 |  | scifort_tandg_elementwise_f64 | elementary.tandg |
+| scifort_elementwise_minimize_bridge | bracket_minimum |  |  | scifort_elementwise_minimize_bracket_minimum_f64 |  | elementwise_minimize.bracket_minimum |
+| scifort_elementwise_roots_bridge | bracket_root |  |  | scifort_elementwise_roots_bracket_root_f64 |  | elementwise_roots.bracket_root |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm |  |  | scifort_ellip_harm_f64 |  | ellipsoidal_values.ellip_harm |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm_2 |  |  | scifort_ellip_harm_2_f64 |  | ellipsoidal_values.ellip_harm_2 |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm_2_array |  |  | scifort_ellip_harm_2_array_f64 |  | ellipsoidal_values.ellip_harm_2_array |

@@ -789,5 +789,7 @@
   "sparse_real_exponential.json",
   "aggregate_scores.json",
   "scalar_roots.json",
-  "scalar_minimize.json"
+  "scalar_minimize.json",
+  "elementwise_roots.json",
+  "elementwise_minimize.json"
 ]
