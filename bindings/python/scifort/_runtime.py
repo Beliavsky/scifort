@@ -204,6 +204,54 @@ class StateBuffer:
             self._lock.release()
 
 
+class _OperatorLease:
+    """Serialize operator uses and wait for in-flight work before expiring the context."""
+    def __init__(self):
+        self.lock=RLock()
+        self.active=True
+
+    def close(self):
+        with self.lock:
+            self.active=False
+
+
+class BorrowedOperator:
+    """A call-scoped square real operator returning (read-only values, numerical success)."""
+    def __init__(self,function,context,extent,lease,frame):
+        self._function=function
+        self._context=context
+        self._extent=extent
+        self._lease=lease
+        self._frame=frame
+
+    def __call__(self,value):
+        with self._lease.lock:
+            if not self._lease.active:
+                raise RuntimeError('borrowed operator has expired after its callback returned')
+            if self._frame.error is not None:
+                raise self._frame.error
+            if np.ma.isMaskedArray(value):
+                raise TypeError('operator input cannot be a masked array')
+            array=np.asarray(value)
+            if array.shape!=(self._extent,) or array.dtype.kind not in 'biuf':
+                raise ValueError('operator input must be a real vector matching its borrowed extent')
+            inputs=np.array(array,dtype=np.float64,copy=True)
+            input_buffer=inputs if inputs.size else np.empty(1,dtype=np.float64)
+            output=np.empty(max(1,self._extent),dtype=np.float64)
+            outcome=C.c_int(-1)
+            status=self._function(self._extent,input_buffer.ctypes.data_as(C.POINTER(C.c_double)),
+                self._extent,output.ctypes.data_as(C.POINTER(C.c_double)),C.byref(outcome),self._context)
+            if self._frame.error is not None:
+                raise self._frame.error
+            if status:
+                raise RuntimeError('borrowed operator returned transport status '+str(status))
+            if outcome.value not in (0,1):
+                raise ValueError('borrowed operator returned an invalid logical outcome')
+            result=output[:self._extent].copy()
+            result.flags.writeable=False
+            return result,bool(outcome.value)
+
+
 class CallbackFrame:
     """Own synchronous ctypes callbacks and defer exceptions until Fortran returns."""
     _signature = C.CFUNCTYPE(C.c_double, C.c_int, C.POINTER(C.c_double), C.c_void_p)
@@ -239,6 +287,11 @@ class CallbackFrame:
     _borrowed_vector_signature = C.CFUNCTYPE(
         C.c_int,C.c_int,C.POINTER(C.c_double),C.c_double,C.c_double,
         C.POINTER(C.c_int),C.POINTER(C.c_void_p),C.c_void_p)
+    _operator_signature=C.CFUNCTYPE(C.c_int,C.c_int,C.POINTER(C.c_double),C.c_int,
+                                    C.POINTER(C.c_double),C.POINTER(C.c_int),C.c_void_p)
+    _nested_solver_signature=C.CFUNCTYPE(C.c_int,_operator_signature,C.c_void_p,
+        _operator_signature,C.c_void_p,C.c_int,C.POINTER(C.c_double),C.c_double,C.c_int,
+        C.c_int,C.POINTER(C.c_double),C.POINTER(C.c_int),C.c_void_p)
 
     def __init__(self, library=None):
         self.functions = []
@@ -258,6 +311,8 @@ class CallbackFrame:
             return self._wrap_predicate(function,name,1 if signature=='complex_to_logical' else 2)
         if signature=='arrays_to_arrays':
             return self._wrap_multi_array(function,name,arguments)
+        if signature=='two_operators_and_vector_to_vector':
+            return self._wrap_nested_solver(function,name)
         if signature in ('real_and_array_to_owned_handle','real_and_complex_array_to_owned_handle'):
             return self._wrap_owned_output(function,name,input_rank,
                 signature=='real_and_complex_array_to_owned_handle',result_handle)
@@ -495,6 +550,43 @@ class CallbackFrame:
         values.flags.writeable=False
         return values
 
+    def _wrap_nested_solver(self,function,name):
+        def invoke(op1,ctx1,op2,ctx2,n,rhs,tolerance,budget,m,solution,ok,context):
+            if self.error is not None:return 1
+            lease=None
+            try:
+                if (n<0 or m!=n or n>2**31-1 or not op1 or not op2 or not ctx1 or not ctx2
+                        or n and (not rhs or not solution) or not ok):
+                    raise ValueError('native nested callback supplied invalid operator/vector storage')
+                values=self._callback_values(rhs,n,(n,),False)
+                lease=_OperatorLease()
+                first=BorrowedOperator(op1,ctx1,n,lease,self)
+                second=BorrowedOperator(op2,ctx2,n,lease,self)
+                result=function(first,second,values,float(tolerance),int(budget))
+                lease.close()
+                if self.error is not None:raise self.error
+                if not isinstance(result,(tuple,list)) or len(result)!=2:
+                    raise TypeError(name+' must return a solution vector and a boolean outcome')
+                if np.ma.isMaskedArray(result[0]):
+                    raise TypeError(name+' solution cannot be a masked array')
+                array=np.asarray(result[0])
+                if array.shape!=(n,) or array.dtype.kind not in 'biuf':
+                    raise ValueError(name+' returned an invalid real solution vector')
+                if not isinstance(result[1],(bool,np.bool_)):
+                    raise TypeError(name+' numerical outcome must be boolean')
+                staged=np.array(array,dtype=np.float64,copy=True)
+                if n:np.ctypeslib.as_array(solution,shape=(n,))[:]=staged
+                ok[0]=int(result[1])
+                return 0
+            except BaseException as error:
+                if self.error is None:self.error=error
+                return 1
+            finally:
+                if lease is not None:lease.close()
+        callback=self._nested_solver_signature(invoke)
+        self.functions.append(callback)
+        return callback
+
     def _wrap_multi_array(self,function,name,records):
         if not isinstance(records,list) or not 2<=len(records)<=8:
             raise ValueError('multiple-array callback needs 2..8 argument records')
@@ -503,12 +595,11 @@ class CallbackFrame:
             if (not isinstance(record,dict) or set(record)!={'category','rank','intent'}
                     or record['category'] not in ('real','complex','integer')
                     or type(record['rank']) is not int or record['rank'] not in (1,2,3)
-                    or record['intent'] not in ('in','out')
-                    or record['category']=='integer' and record['intent']!='in'):
+                    or record['intent'] not in ('in','out')):
                 raise ValueError('invalid multiple-array callback argument record')
             types += [C.c_int]*record['rank']+[C.POINTER(C.c_int if record['category']=='integer' else C.c_double)]
-        if {r['intent'] for r in records}!={'in','out'}:
-            raise ValueError('multiple-array callback needs inputs and outputs')
+        if not any(r['intent']=='in' for r in records):
+            raise ValueError('multiple-array callback needs at least one input')
         def invoke(*arguments):
             if self.error is not None:return 1
             try:
@@ -529,24 +620,35 @@ class CallbackFrame:
                             values=values.reshape(shape,order='F');values.flags.writeable=False
                             inputs.append(values)
                         else:inputs.append(self._callback_values(pointer,count,shape,complex_value))
-                    else:outputs.append((pointer,count,shape,complex_value))
+                    else:outputs.append((pointer,count,shape,record['category']))
                 result=function(*inputs)
+                if not outputs:
+                    if result is not None:
+                        raise TypeError(f'{name} notification callback must return None')
+                    return 0
                 if len(outputs)==1:result=(result,)
                 elif not isinstance(result,(tuple,list)) or len(result)!=len(outputs):
                     raise ValueError(f'{name} must return {len(outputs)} output arrays')
                 staged=[]
-                for value,(_,count,shape,complex_value) in zip(result,outputs):
+                for value,(_,count,shape,category) in zip(result,outputs):
                     array=np.asarray(value)
-                    if array.shape!=shape or array.dtype.kind not in ('biufc' if complex_value else 'biuf'):
+                    complex_value=category=='complex'
+                    kinds='iu' if category=='integer' else 'biufc' if complex_value else 'biuf'
+                    if array.shape!=shape or array.dtype.kind not in kinds:
                         raise ValueError(f'{name} callback output shape or numeric category is invalid')
-                    if complex_value:
+                    if category=='integer':
+                        limits=np.iinfo(np.intc)
+                        if count and (int(array.min())<limits.min or int(array.max())>limits.max):
+                            raise ValueError(f'{name} callback output exceeds the C integer range')
+                        staged.append(np.array(array,dtype=np.intc,copy=True,order='F').ravel(order='F'))
+                    elif complex_value:
                         packed=np.empty((2,*shape),dtype=np.float64,order='F')
                         packed[0]=array.real;packed[1]=array.imag
                         staged.append(packed.ravel(order='F'))
                     else:staged.append(np.array(array,dtype=np.float64,copy=True,order='F').ravel(order='F'))
                 # Validate and convert every output before publishing any of them.
-                for flat,(pointer,count,_,complex_value) in zip(staged,outputs):
-                    if count:np.ctypeslib.as_array(pointer,shape=(count*(2 if complex_value else 1),))[:]=flat
+                for flat,(pointer,count,_,category) in zip(staged,outputs):
+                    if count:np.ctypeslib.as_array(pointer,shape=(count*(2 if category=='complex' else 1),))[:]=flat
                 return 0
             except BaseException as error:
                 self.error=error

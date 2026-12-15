@@ -637,6 +637,7 @@
     "tridiagonal_eigen",
     "uniform_direction",
     "unitary_group",
+    "vector_roots",
     "vonmises_fisher",
     "wishart",
     "wright_bessel_values"
@@ -1167,6 +1168,7 @@
       "src/c_api/zipfian_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "build/cabi-dependencies/minpack/src/minpack.f90": [],
     "build/cabi-dependencies/quadpack/src/quadpack.F90": [
       "build/cabi-dependencies/quadpack/src/quadpack_double.F90",
       "build/cabi-dependencies/quadpack/src/quadpack_quad.F90",
@@ -5969,6 +5971,42 @@
       "src/random.f90",
       "src/stats/unitary_group.f90"
     ],
+    "src/c_api/generated/vector_root_dispatch_bridge.f90": [
+      "src/c_api/generated/vector_root_ownership.f90",
+      "src/c_api/vector_root_support.f90",
+      "src/kinds.f90",
+      "src/optimize/root.f90"
+    ],
+    "src/c_api/generated/vector_root_dispatch_generated.f90": [
+      "src/c_api/generated/vector_root_dispatch_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/vector_root_ownership.f90": [
+      "src/optimize/root.f90"
+    ],
+    "src/c_api/generated/vector_root_ownership_generated.f90": [
+      "src/c_api/generated/vector_root_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/vector_root_results_bridge.f90": [
+      "src/c_api/generated/vector_root_ownership.f90",
+      "src/c_api/vector_root_support.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/vector_root_results_generated.f90": [
+      "src/c_api/generated/vector_root_results_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/vector_root_solvers_bridge.f90": [
+      "src/c_api/generated/vector_root_ownership.f90",
+      "src/c_api/vector_root_support.f90",
+      "src/kinds.f90",
+      "src/optimize/root.f90"
+    ],
+    "src/c_api/generated/vector_root_solvers_generated.f90": [
+      "src/c_api/generated/vector_root_solvers_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/vonmises_fisher_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
@@ -6662,6 +6700,9 @@
     "src/c_api/uniform_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/uniform.f90"
+    ],
+    "src/c_api/vector_root_support.f90": [
+      "src/optimize/root.f90"
     ],
     "src/c_api/vonmises_line_probability_bridge.f90": [
       "src/kinds.f90",
@@ -7740,7 +7781,19 @@
       "src/kinds.f90"
     ],
     "src/ndimage_watershed.f90": [],
+    "src/optimize/df_sane.f90": [
+      "src/kinds.f90"
+    ],
     "src/optimize/elementwise_batch.f90": [
+      "src/kinds.f90"
+    ],
+    "src/optimize/krylov_augmentation.f90": [
+      "src/kinds.f90"
+    ],
+    "src/optimize/krylov_iterative.f90": [
+      "src/kinds.f90"
+    ],
+    "src/optimize/krylov_rank_ls.f90": [
       "src/kinds.f90"
     ],
     "src/optimize/lsmr.f90": [
@@ -7750,10 +7803,27 @@
       "src/kinds.f90",
       "src/optimize/elementwise_batch.f90"
     ],
+    "src/optimize/nonlin.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/optimize/krylov_augmentation.f90",
+      "src/optimize/krylov_iterative.f90",
+      "src/optimize/krylov_rank_ls.f90",
+      "src/optimize/wolfe.f90"
+    ],
+    "src/optimize/root.f90": [
+      "build/cabi-dependencies/minpack/src/minpack.f90",
+      "src/kinds.f90",
+      "src/optimize/df_sane.f90",
+      "src/optimize/nonlin.f90"
+    ],
     "src/optimize/root_scalar.f90": [
       "src/differentiate.f90",
       "src/kinds.f90",
       "src/optimize/elementwise_batch.f90"
+    ],
+    "src/optimize/wolfe.f90": [
+      "src/kinds.f90"
     ],
     "src/random.f90": [
       "src/kinds.f90"
@@ -9736,9 +9806,33 @@
       "name": "quadpack",
       "revision": "ab42d50794280a8e7996f2ee4cda1f8753dfde5b",
       "url": "https://github.com/jacobwilliams/quadpack.git"
+    },
+    {
+      "directory": "build/cabi-dependencies/minpack",
+      "files": {
+        "src/minpack.f90": {
+          "flags": [
+            "-frecursive"
+          ],
+          "includes": [],
+          "modules": [
+            "minpack_module"
+          ],
+          "sha256": "44ff6b6482af824875c3af49feb4bfe9b63933cd3cf5ecf05159f931353cbe27",
+          "uses": [
+            "iso_fortran_env"
+          ]
+        }
+      },
+      "license_file": "LICENSE.txt",
+      "license_sha256": "8e51afb625ad0e8c069ed844c7c95eafe88cbecd4462971a03c3799e2de9ed18",
+      "name": "minpack",
+      "revision": "c0b5aea9fcd2b83865af921a7a7e881904f8d3c2",
+      "url": "https://github.com/fortran-lang/minpack.git"
     }
   ],
   "extra_input_sha256": {
+    "build/cabi-dependencies/minpack/LICENSE.txt": "8e51afb625ad0e8c069ed844c7c95eafe88cbecd4462971a03c3799e2de9ed18",
     "build/cabi-dependencies/quadpack/LICENSE": "f38966793afb5b11d5cc07398324bf866fff4fb88bb41c26c5b1f896b7a69be9",
     "build/cabi-dependencies/quadpack/src/quadpack_generic.F90": "c99ab78b9639e4c66c82ae3acd56efcd53a50026d3b8993ce4737fbaa91e88e8"
   },
@@ -10009,6 +10103,7 @@
     "cg_python_yulesimon_compat": "bindings/python/native/yulesimon_compat.f90",
     "cg_python_zipf_compat": "bindings/python/native/zipf_compat.f90",
     "cg_python_zipfian_compat": "bindings/python/native/zipfian_compat.f90",
+    "minpack_module": "build/cabi-dependencies/minpack/src/minpack.f90",
     "quadpack": "build/cabi-dependencies/quadpack/src/quadpack.F90",
     "quadpack_double": "build/cabi-dependencies/quadpack/src/quadpack_double.F90",
     "quadpack_quad": "build/cabi-dependencies/quadpack/src/quadpack_quad.F90",
@@ -10861,6 +10956,10 @@
     "scifort_c_api_generated_uniform": "src/c_api/generated/uniform_generated.f90",
     "scifort_c_api_generated_uniform_direction": "src/c_api/generated/uniform_direction_generated.f90",
     "scifort_c_api_generated_unitary_group": "src/c_api/generated/unitary_group_generated.f90",
+    "scifort_c_api_generated_vector_root_dispatch": "src/c_api/generated/vector_root_dispatch_generated.f90",
+    "scifort_c_api_generated_vector_root_ownership": "src/c_api/generated/vector_root_ownership_generated.f90",
+    "scifort_c_api_generated_vector_root_results": "src/c_api/generated/vector_root_results_generated.f90",
+    "scifort_c_api_generated_vector_root_solvers": "src/c_api/generated/vector_root_solvers_generated.f90",
     "scifort_c_api_generated_vonmises": "src/c_api/generated/vonmises_generated.f90",
     "scifort_c_api_generated_vonmises_fisher": "src/c_api/generated/vonmises_fisher_generated.f90",
     "scifort_c_api_generated_vonmises_line": "src/c_api/generated/vonmises_line_generated.f90",
@@ -11398,10 +11497,17 @@
     "scifort_norminvgauss_probability_bridge": "src/c_api/norminvgauss_probability_bridge.f90",
     "scifort_ode_bridge": "src/c_api/ode_bridge.f90",
     "scifort_operator_bridge": "src/c_api/operator_bridge.f90",
+    "scifort_optimize_df_sane": "src/optimize/df_sane.f90",
     "scifort_optimize_elementwise_batch": "src/optimize/elementwise_batch.f90",
+    "scifort_optimize_krylov_augmentation": "src/optimize/krylov_augmentation.f90",
+    "scifort_optimize_krylov_iterative": "src/optimize/krylov_iterative.f90",
+    "scifort_optimize_krylov_rank_ls": "src/optimize/krylov_rank_ls.f90",
     "scifort_optimize_lsmr": "src/optimize/lsmr.f90",
     "scifort_optimize_minimize_scalar": "src/optimize/minimize_scalar.f90",
+    "scifort_optimize_nonlin": "src/optimize/nonlin.f90",
+    "scifort_optimize_root": "src/optimize/root.f90",
     "scifort_optimize_root_scalar": "src/optimize/root_scalar.f90",
+    "scifort_optimize_wolfe": "src/optimize/wolfe.f90",
     "scifort_ortho_group": "src/stats/ortho_group.f90",
     "scifort_orthogonal_constructors": "src/special/orthogonal_constructors.f90",
     "scifort_orthogonal_polynomials": "src/special/orthogonal_polynomials.f90",
@@ -11786,6 +11892,11 @@
     "scifort_uniform_direction": "src/stats/uniform_direction.f90",
     "scifort_uniform_probability_bridge": "src/c_api/uniform_probability_bridge.f90",
     "scifort_unitary_group": "src/stats/unitary_group.f90",
+    "scifort_vector_root_dispatch_bridge": "src/c_api/generated/vector_root_dispatch_bridge.f90",
+    "scifort_vector_root_ownership": "src/c_api/generated/vector_root_ownership.f90",
+    "scifort_vector_root_results_bridge": "src/c_api/generated/vector_root_results_bridge.f90",
+    "scifort_vector_root_solvers_bridge": "src/c_api/generated/vector_root_solvers_bridge.f90",
+    "scifort_vector_root_support": "src/c_api/vector_root_support.f90",
     "scifort_vonmises": "src/stats/vonmises.f90",
     "scifort_vonmises_fisher": "src/stats/vonmises_fisher.f90",
     "scifort_vonmises_line": "src/stats/vonmises_line.f90",
@@ -11812,6 +11923,9 @@
   "pipeline_config": "bindings/cabi_config/pipeline.json",
   "schema_version": 1,
   "source_flags": {
+    "build/cabi-dependencies/minpack/src/minpack.f90": [
+      "-frecursive"
+    ],
     "build/cabi-dependencies/quadpack/src/quadpack.F90": [
       "-frecursive",
       "-std=gnu"
@@ -11962,6 +12076,7 @@
     "bindings/python/native/yulesimon_compat.f90": "7b061591cf5fd0669ce276d20ec6192a82cc8e3624b840d4b59eb0571c08215d",
     "bindings/python/native/zipf_compat.f90": "0f451348f5aad4f393002fdaeb3d59718a9a03de8a1233656c24a749c0bbe7ea",
     "bindings/python/native/zipfian_compat.f90": "5b8a32bbc2035817257e56c7cdc821af850bc7bb75b35842f66107511229f7b4",
+    "build/cabi-dependencies/minpack/src/minpack.f90": "44ff6b6482af824875c3af49feb4bfe9b63933cd3cf5ecf05159f931353cbe27",
     "build/cabi-dependencies/quadpack/src/quadpack.F90": "dcc28dbacb0dc0030b52eba6d8adcc01b27ee063a49d600faaf2f7062f1f5654",
     "build/cabi-dependencies/quadpack/src/quadpack_double.F90": "5c01c420405b15aa3dac881671644b62857a33353b4d0f18cc9d6fb948b1d10d",
     "build/cabi-dependencies/quadpack/src/quadpack_quad.F90": "b43f71d197cd5f5d3d857466131fd1e6b6e88aa44890c291da21333b6a156e91",
@@ -13087,6 +13202,14 @@
     "src/c_api/generated/uniform_direction_generated.f90": "b8f02bf1c8ff6966672f907cc8aa3fa756a25db99c5b65e37daf63067ba388e7",
     "src/c_api/generated/uniform_generated.f90": "fd22c78bcc809c5434d4338fd0b1fe3e151e999d352200fc53ec68a0496ca08e",
     "src/c_api/generated/unitary_group_generated.f90": "a32756436cfdb7aaf487f746dfa674f48af6da2c2f0cb8f3ce981d61ec50cddc",
+    "src/c_api/generated/vector_root_dispatch_bridge.f90": "ddc783cbf0f6a77dd7e1568a56247c65592d133fbc46799fa37c76d3d9c3e144",
+    "src/c_api/generated/vector_root_dispatch_generated.f90": "8c0a6529a2f1531c137d04d996a58fcf642189135a6fbb673cd41325629bd585",
+    "src/c_api/generated/vector_root_ownership.f90": "bcea1747e965fa3a95152cc36a30cd5d19a55870cb41f7e3741daf20ca4dcd6a",
+    "src/c_api/generated/vector_root_ownership_generated.f90": "e1062c3ed258bf901a2b4ad9a1a68786c5e51a43a120c039be0f8af7fc5cad32",
+    "src/c_api/generated/vector_root_results_bridge.f90": "ae2f8e7da5cc8e0c6b44a4909b56b416d8fc5becf5fad5b99fa3bc0fc3c4d3f7",
+    "src/c_api/generated/vector_root_results_generated.f90": "e52347cb371910d9663209018137fd3249e3ab32b786817618e61f49238b50aa",
+    "src/c_api/generated/vector_root_solvers_bridge.f90": "4c26cd651e1f7422fc928cd94d9ce8571fbfd953aee31003cba3ee7a0bf96d7b",
+    "src/c_api/generated/vector_root_solvers_generated.f90": "7215f6e1fb58d460bb7ae4f3a5b33a49cb63a8084120562b3b7f88ead8c2121d",
     "src/c_api/generated/vonmises_fisher_generated.f90": "a5fe2b2f2ec96eaa7bb3538f77dc55b957de9749c56e8847f7a0728f8b91516a",
     "src/c_api/generated/vonmises_generated.f90": "6536d7526d98ade22f6f4b0388ee3af994687ea8e5142d30f00e447e1a3e6e95",
     "src/c_api/generated/vonmises_line_generated.f90": "43a558d49e7d95d3c2df2559aa8173aadaa6cf0bdf402b264c4f4f3d65469872",
@@ -13236,6 +13359,7 @@
     "src/c_api/truncweibull_min_probability_bridge.f90": "326165be21f1fa3b2f39446052048a9ebc2b1cc4de499272d52b23d91c0743a5",
     "src/c_api/tukeylambda_probability_bridge.f90": "5acddd424963279d16650e91cee8a423287631bde4b4fc4f1976cb4b352066e7",
     "src/c_api/uniform_probability_bridge.f90": "3b54840b22216bead460a3be939d0ade2830f284d38cef87ad55657a3099080b",
+    "src/c_api/vector_root_support.f90": "1657328c968b66e81a972993bc4bbd8f9c69df5eb72c38d7c38b90976bce644d",
     "src/c_api/vonmises_line_probability_bridge.f90": "695a32db5ff9c684324aa7a1680f41b368973d6498a93c512c0931263e6ece8d",
     "src/c_api/vonmises_probability_bridge.f90": "e5475f4d5119cd0791f750546cac44ab63f8b8eabb5192eb17f408d41d7520a2",
     "src/c_api/wald_probability_bridge.f90": "9e6dfe1d47a5879afa1ce61a3c5549badb23a19f48a15d290a297ac7deac5f46",
@@ -13420,10 +13544,17 @@
     "src/ndimage_measurements.f90": "91b165d300b4832ffc71b50357f3e9134084d4645e48c7376b68ece099fb4592",
     "src/ndimage_morphology.f90": "2f9b2b93a8408ced0d7bf3fc6aa4c427470b25f2748b308485dc91e48a52a585",
     "src/ndimage_watershed.f90": "d8592fb71145530798651623f0368c18a88c985d52ef5a0e11bbc1c94ddb4a4c",
+    "src/optimize/df_sane.f90": "3e449c1b3ce1f7d79dd7a264c5c92b25e079d0107613973f8f34bd1c2723698f",
     "src/optimize/elementwise_batch.f90": "cd4d34c59494147125b6a63edf49d7511e44f37c65fe8b04c4bd371e9585ab7f",
+    "src/optimize/krylov_augmentation.f90": "9041a33344febc33afee9e0c2e3c01900a1521cf7a7fdd0f1b4af24086dc0f48",
+    "src/optimize/krylov_iterative.f90": "e0997d15e9b814def7a70bd24727726523c6f5f1f384378f6ce6fc8232799181",
+    "src/optimize/krylov_rank_ls.f90": "bb7f07931f05601150131025d459a4d2a6ef0dd9a9a5ce138e5264a06415f5e4",
     "src/optimize/lsmr.f90": "4219e34edd5ea4a315750718721b1f700f960fbc84d0520a8944fe3355dded6d",
     "src/optimize/minimize_scalar.f90": "6d7a73a1703e996d4ff6a86d4b17e44efdaad8eb3234f3c528eedff8e3c514ab",
+    "src/optimize/nonlin.f90": "baee469824ab3a64bd863cb6aca7a9cfb9c622e88bc73d682d7a7a746b5794d9",
+    "src/optimize/root.f90": "1687c46bf21852c4bafe8c728645bcb92d404e2465cff3b5bafc042430a0007e",
     "src/optimize/root_scalar.f90": "e493976bc04a4b205faf66f9ba4c46f93b22133aafc27d7e300a76f06d47ca89",
+    "src/optimize/wolfe.f90": "3acc166a7e9d34ffd8c6ee54d892119df8754853da98dbae5d65257cdc6fb295",
     "src/random.f90": "a7750baa20e5ce22a9f0c72286cc37102619eff6069507e61a0b4cc1a8de9ff9",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
@@ -15680,6 +15811,23 @@
     "src/c_api/generated/uniform_generated.f90",
     "src/stats/unitary_group.f90",
     "src/c_api/generated/unitary_group_generated.f90",
+    "build/cabi-dependencies/minpack/src/minpack.f90",
+    "src/optimize/df_sane.f90",
+    "src/optimize/krylov_augmentation.f90",
+    "src/optimize/krylov_iterative.f90",
+    "src/optimize/krylov_rank_ls.f90",
+    "src/optimize/wolfe.f90",
+    "src/optimize/nonlin.f90",
+    "src/optimize/root.f90",
+    "src/c_api/generated/vector_root_ownership.f90",
+    "src/c_api/vector_root_support.f90",
+    "src/c_api/generated/vector_root_dispatch_bridge.f90",
+    "src/c_api/generated/vector_root_dispatch_generated.f90",
+    "src/c_api/generated/vector_root_ownership_generated.f90",
+    "src/c_api/generated/vector_root_results_bridge.f90",
+    "src/c_api/generated/vector_root_results_generated.f90",
+    "src/c_api/generated/vector_root_solvers_bridge.f90",
+    "src/c_api/generated/vector_root_solvers_generated.f90",
     "src/c_api/generated/vonmises_fisher_generated.f90",
     "src/c_api/generated/vonmises_generated.f90",
     "src/c_api/generated/vonmises_line_generated.f90",
