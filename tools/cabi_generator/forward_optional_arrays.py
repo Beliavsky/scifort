@@ -17,9 +17,12 @@ def prepare(entry, args, config, dtype):
     callbacks=entry.get('callback_adapters',{})
     if any(rule.get('capture_status') is not True for rule in callbacks.values()):
         raise ValueError('optional array copies require captured callback failures')
-    arrays=[a for a in args if a['optional'] and a['rank']]
+    # Reviewed logical inputs have their own integer decoder and local snapshot.
+    # Leave them to that decoder, which also validates the native declaration.
+    logical=entry.get('logical_array_inputs',{})
+    arrays=[a for a in args if a['optional'] and a['rank'] and a['name'] not in logical]
     if not arrays:
-        raise ValueError('copy_optional_arrays requires optional native input arrays')
+        raise ValueError('copy_optional_arrays requires optional native numeric input arrays')
     for arg in arrays:
         if (set(arg['attributes'])!={'intent(in)','optional'}
                 or arg['type'].replace(' ','').startswith(('type(','class(','logical','character'))

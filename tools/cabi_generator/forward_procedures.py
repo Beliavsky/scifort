@@ -15,6 +15,7 @@ import forward_predicates
 import forward_array_subroutines
 import forward_logical_status_callbacks
 import forward_nested_operator_callbacks
+import forward_numeric_predicates
 import forward_vector_reductions
 import forward_packed_callbacks
 import forward_callback_capture
@@ -50,12 +51,13 @@ def prepare(rules,args,node,tree,config,root):
         name=arg['name']
         if name not in rules:continue
         rule=rules[name]
-        if isinstance(rule,dict) and rule.get('mode') in ('record_stop_subroutine','scalar_function','array_function','allocated_array_function','pure_predicate','array_subroutine','array_logical_status_subroutine','nested_operator_solver_subroutine','vector_reduction','packed_array_subroutine','borrowed_vector_function'):
+        if isinstance(rule,dict) and rule.get('mode') in ('record_stop_subroutine','scalar_function','array_function','allocated_array_function','pure_predicate','numeric_predicate','array_subroutine','array_logical_status_subroutine','nested_operator_solver_subroutine','vector_reduction','packed_array_subroutine','borrowed_vector_function'):
             helper={'array_function':forward_array_functions,
                     'allocated_array_function':forward_allocated_callbacks,
                     'pure_predicate':forward_predicates,'array_subroutine':forward_array_subroutines,
                     'array_logical_status_subroutine':forward_logical_status_callbacks,
                     'nested_operator_solver_subroutine':forward_nested_operator_callbacks,
+                    'numeric_predicate':forward_numeric_predicates,
                     'vector_reduction':forward_vector_reductions,
                     'packed_array_subroutine':forward_packed_callbacks,
                     'borrowed_vector_function':forward_borrowed_vectors,

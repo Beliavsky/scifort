@@ -1,4 +1,12 @@
 ## 2026-12-15 - Complete root and Newton-Krylov interface policies
+## 2026-12-15 - Least-squares callback generator foundations
+
+- Generate reviewed logical predicates with mixed scalar/array numeric inputs,
+  explicit failure decisions and captured foreign errors before owned-result commit.
+- Combine optional numeric snapshots with reviewed optional logical masks while
+  preserving absence, empty arrays and rollback on invalid mask encodings.
+- These generic facilities prepare the nonlinear least-squares interfaces; they
+  do not yet publish those solver interfaces.
 
 - Generate complete root/newton_krylov forwarding and C adapters, preserving all
   87/68 native arguments, 9/8 callbacks and 7/5 optional arrays.

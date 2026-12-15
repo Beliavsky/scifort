@@ -151,6 +151,31 @@ dtype. `test_integer_array_callback_outputs.py` verifies exact endpoints,
 invalid categories/ranges, mixed-output rollback, callback exceptions, empty
 results, nesting and threads through checked/O3 C11, C++11 and Python clients.
 
+## Mixed scalar/array predicates
+
+`mode: "numeric_predicate"` reviews a non-pure default-logical function with
+an explicit result and one to seven read-only real/integer inputs. Each reviewed
+`arguments` record names `category`, `rank` (zero through three) and `intent: "in"`.
+The original abstract interface is checked against those records. Scalars travel
+as length-one arrays in the paired `arrays_to_arrays` callback; arrays keep their
+rank. A final integer array of length one carries zero for false or one for true.
+No native logical representation crosses the C boundary.
+
+Rules require `capture_status: true`, `lifetime: "call"` and an explicit boolean
+`failure_result`. That last choice belongs to the consuming project: for example,
+a stop predicate can return true after a foreign failure while native execution
+unwinds. The first foreign error is captured before an owned-result commit, and
+later foreign callbacks are suppressed. A malformed decision returns the configured
+invalid status. A valid true/false numerical result remains distinct from a
+transport failure. Optional callbacks require either `preserve_optional: true` or
+`promote_optional: true`, as for the other captured callback modes.
+
+Use `forward_numeric_predicates.interface_name(rule)` and
+`transport_arguments(rule)` for the paired interface and C callback records.
+`test_forward_numeric_predicates.py` checks scalar packing, numerical stops,
+invalid decisions, exact Python exceptions, owned-result rollback, nesting and
+threads through checked/O3 C11, C++11 and Python clients.
+
 ## Optional array snapshots with captured callbacks
 
 `copy_optional_arrays: {"allocation_status": 8}` may accompany reviewed
@@ -163,10 +188,18 @@ returns before native execution; callback failures retain the existing first-err
 capture and owned-result rollback. Runtime-rank dispatch and polymorphic inputs
 remain outside this combination.
 
+Reviewed `logical_array_inputs` may coexist with these numeric snapshots. Their
+separate decoder validates each integer encoding before native execution and
+creates an invocation-local logical array only when present. Absent and present
+empty masks retain their distinct native meanings. At least one optional numeric
+array is required by `copy_optional_arrays`; the logical decoder works independently.
+
 `test_optional_array_callback_copies.py` checks all 64 presence masks for six
 independent arrays of ranks one through three, including present empty arrays,
 optional/required callbacks, rollback, exact exceptions, nesting and independent
-threads, plus checked/O3 C11, C++11 and Python clients.
+threads, plus checked/O3 C11, C++11 and Python clients. Each presence mask is tested
+with an absent, present empty and present nonempty logical mask; invalid encodings
+leave the owned result unchanged and do not invoke the foreign callback.
 
 ## Captured callback status before owned-result commit
 
