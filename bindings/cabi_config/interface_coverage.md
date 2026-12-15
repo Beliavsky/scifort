@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 7325 |
+| exports | 7391 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 5859 |
+| array_adapters | 5915 |
 | elementwise | 1192 |
-| python | 7051 |
+| python | 7107 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3983,6 +3983,72 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_linalg_trigonometric | sinm |  |  | scifort_trigonometric_complex_sinm_f64 |  | matrix_trig_complex.sinm |
 | scifort_linalg_trigonometric | tanhm |  |  | scifort_trigonometric_complex_tanhm_f64 |  | matrix_trig_complex.tanhm |
 | scifort_linalg_trigonometric | tanm |  |  | scifort_trigonometric_complex_tanm_f64 |  | matrix_trig_complex.tanm |
+| scifort_linear_optimization_assignment_bridge | linear_sum_assignment |  |  | scifort_linear_sum_assignment_f64 |  | linear_optimization.linear_sum_assignment |
+| scifort_linear_optimization_isotonic_bridge | isotonic_regression |  |  | scifort_isotonic_regression_f64 |  | linear_optimization.isotonic_regression |
+| scifort_linear_optimization_linprog_bridge | linprog |  |  | scifort_linprog_f64 |  | linear_optimization.linprog |
+| scifort_linear_optimization_lsq_bridge | lsq_linear |  |  | scifort_lsq_linear_f64 |  | linear_optimization.lsq_linear |
+| scifort_linear_optimization_lsq_bridge | nnls |  |  | scifort_nnls_f64 |  | linear_optimization.nnls |
+| scifort_linear_optimization_lsq_slsqp_bridge | lsq_linear_slsqp |  |  | scifort_lsq_linear_slsqp_f64 |  | linear_optimization.lsq_linear_slsqp |
+| scifort_linear_optimization_lsq_slsqp_bridge | nnls_slsqp |  |  | scifort_nnls_slsqp_f64 |  | linear_optimization.nnls_slsqp |
+| scifort_linear_optimization_milp_bridge | milp |  |  | scifort_milp_f64 |  | linear_optimization.milp |
+| scifort_linear_optimization_ownership | fb_owned_box_isotonic |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_box_linear_lsq |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_box_linprog |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_box_milp |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_box_qap |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_type_isotonic |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_type_linear_lsq |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_type_linprog |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_type_milp |  |  |  |  |  |
+| scifort_linear_optimization_ownership | fb_owned_type_qap |  |  |  |  |  |
+| scifort_linear_optimization_ownership | isotonic_create |  |  | scifort_isotonic_result_create |  | linear_optimization.isotonic_create |
+| scifort_linear_optimization_ownership | isotonic_destroy |  |  | scifort_isotonic_result_destroy |  | linear_optimization.isotonic_destroy |
+| scifort_linear_optimization_ownership | linear_lsq_create |  |  | scifort_linear_lsq_result_create |  | linear_optimization.linear_lsq_create |
+| scifort_linear_optimization_ownership | linear_lsq_destroy |  |  | scifort_linear_lsq_result_destroy |  | linear_optimization.linear_lsq_destroy |
+| scifort_linear_optimization_ownership | linprog_create |  |  | scifort_linprog_result_create |  | linear_optimization.linprog_create |
+| scifort_linear_optimization_ownership | linprog_destroy |  |  | scifort_linprog_result_destroy |  | linear_optimization.linprog_destroy |
+| scifort_linear_optimization_ownership | milp_create |  |  | scifort_milp_result_create |  | linear_optimization.milp_create |
+| scifort_linear_optimization_ownership | milp_destroy |  |  | scifort_milp_result_destroy |  | linear_optimization.milp_destroy |
+| scifort_linear_optimization_ownership | qap_create |  |  | scifort_qap_result_create |  | linear_optimization.qap_create |
+| scifort_linear_optimization_ownership | qap_destroy |  |  | scifort_qap_result_destroy |  | linear_optimization.qap_destroy |
+| scifort_linear_optimization_qap_bridge | quadratic_assignment |  |  | scifort_quadratic_assignment_f64 |  | linear_optimization.quadratic_assignment |
+| scifort_linear_optimization_qap_bridge | quadratic_assignment_score |  |  | scifort_quadratic_assignment_score_f64 |  | linear_optimization.quadratic_assignment_score |
+| scifort_linear_optimization_results_bridge | isotonic_result_blocks |  |  | scifort_isotonic_result_blocks |  | linear_optimization.isotonic_result_blocks |
+| scifort_linear_optimization_results_bridge | isotonic_result_status |  |  | scifort_isotonic_result_status |  | linear_optimization.isotonic_result_status |
+| scifort_linear_optimization_results_bridge | isotonic_result_weights |  |  | scifort_isotonic_result_weights |  | linear_optimization.isotonic_result_weights |
+| scifort_linear_optimization_results_bridge | isotonic_result_x |  |  | scifort_isotonic_result_x |  | linear_optimization.isotonic_result_x |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_active_mask |  |  | scifort_linear_lsq_result_active_mask |  | linear_optimization.linear_lsq_result_active_mask |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_cost |  |  | scifort_linear_lsq_result_cost |  | linear_optimization.linear_lsq_result_cost |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_fun |  |  | scifort_linear_lsq_result_fun |  | linear_optimization.linear_lsq_result_fun |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_grad |  |  | scifort_linear_lsq_result_grad |  | linear_optimization.linear_lsq_result_grad |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_message |  |  | scifort_linear_lsq_result_message |  | linear_optimization.linear_lsq_result_message |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_nit |  |  | scifort_linear_lsq_result_nit |  | linear_optimization.linear_lsq_result_nit |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_optimality |  |  | scifort_linear_lsq_result_optimality |  | linear_optimization.linear_lsq_result_optimality |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_status |  |  | scifort_linear_lsq_result_status |  | linear_optimization.linear_lsq_result_status |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_success |  |  | scifort_linear_lsq_result_success |  | linear_optimization.linear_lsq_result_success |
+| scifort_linear_optimization_results_bridge | linear_lsq_result_x |  |  | scifort_linear_lsq_result_x |  | linear_optimization.linear_lsq_result_x |
+| scifort_linear_optimization_results_bridge | linprog_result_con |  |  | scifort_linprog_result_con |  | linear_optimization.linprog_result_con |
+| scifort_linear_optimization_results_bridge | linprog_result_fun |  |  | scifort_linprog_result_fun |  | linear_optimization.linprog_result_fun |
+| scifort_linear_optimization_results_bridge | linprog_result_message |  |  | scifort_linprog_result_message |  | linear_optimization.linprog_result_message |
+| scifort_linear_optimization_results_bridge | linprog_result_nit |  |  | scifort_linprog_result_nit |  | linear_optimization.linprog_result_nit |
+| scifort_linear_optimization_results_bridge | linprog_result_slack |  |  | scifort_linprog_result_slack |  | linear_optimization.linprog_result_slack |
+| scifort_linear_optimization_results_bridge | linprog_result_status |  |  | scifort_linprog_result_status |  | linear_optimization.linprog_result_status |
+| scifort_linear_optimization_results_bridge | linprog_result_success |  |  | scifort_linprog_result_success |  | linear_optimization.linprog_result_success |
+| scifort_linear_optimization_results_bridge | linprog_result_x |  |  | scifort_linprog_result_x |  | linear_optimization.linprog_result_x |
+| scifort_linear_optimization_results_bridge | milp_result_fun |  |  | scifort_milp_result_fun |  | linear_optimization.milp_result_fun |
+| scifort_linear_optimization_results_bridge | milp_result_message |  |  | scifort_milp_result_message |  | linear_optimization.milp_result_message |
+| scifort_linear_optimization_results_bridge | milp_result_mip_dual_bound |  |  | scifort_milp_result_mip_dual_bound |  | linear_optimization.milp_result_mip_dual_bound |
+| scifort_linear_optimization_results_bridge | milp_result_mip_gap |  |  | scifort_milp_result_mip_gap |  | linear_optimization.milp_result_mip_gap |
+| scifort_linear_optimization_results_bridge | milp_result_mip_node_count |  |  | scifort_milp_result_mip_node_count |  | linear_optimization.milp_result_mip_node_count |
+| scifort_linear_optimization_results_bridge | milp_result_nit |  |  | scifort_milp_result_nit |  | linear_optimization.milp_result_nit |
+| scifort_linear_optimization_results_bridge | milp_result_status |  |  | scifort_milp_result_status |  | linear_optimization.milp_result_status |
+| scifort_linear_optimization_results_bridge | milp_result_success |  |  | scifort_milp_result_success |  | linear_optimization.milp_result_success |
+| scifort_linear_optimization_results_bridge | milp_result_x |  |  | scifort_milp_result_x |  | linear_optimization.milp_result_x |
+| scifort_linear_optimization_results_bridge | qap_result_col_ind |  |  | scifort_qap_result_col_ind |  | linear_optimization.qap_result_col_ind |
+| scifort_linear_optimization_results_bridge | qap_result_fun |  |  | scifort_qap_result_fun |  | linear_optimization.qap_result_fun |
+| scifort_linear_optimization_results_bridge | qap_result_nit |  |  | scifort_qap_result_nit |  | linear_optimization.qap_result_nit |
+| scifort_linear_optimization_results_bridge | qap_result_status |  |  | scifort_qap_result_status |  | linear_optimization.qap_result_status |
+| scifort_linear_optimization_results_bridge | qap_result_success |  |  | scifort_qap_result_success |  | linear_optimization.qap_result_success |
 | scifort_loggamma_probability_bridge | loggamma_cdf | scifort_loggamma_cdf_f64 | scifort_loggamma_cdf_vec_f64 |  | scifort_loggamma_cdf_elementwise_f64 | loggamma.cdf |
 | scifort_loggamma_probability_bridge | loggamma_isf | scifort_loggamma_isf_f64 | scifort_loggamma_isf_vec_f64 |  | scifort_loggamma_isf_elementwise_f64 | loggamma.isf |
 | scifort_loggamma_probability_bridge | loggamma_logcdf | scifort_loggamma_logcdf_f64 | scifort_loggamma_logcdf_vec_f64 |  | scifort_loggamma_logcdf_elementwise_f64 | loggamma.logcdf |

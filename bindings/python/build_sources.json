@@ -258,6 +258,7 @@
     "likelihood_bridge",
     "likelihood_nd",
     "linalg",
+    "linear_optimization",
     "lti_model_ownership",
     "lu_complex",
     "lu_real",
@@ -1178,6 +1179,14 @@
     "build/cabi-dependencies/quadpack/src/quadpack_double.F90": [],
     "build/cabi-dependencies/quadpack/src/quadpack_quad.F90": [],
     "build/cabi-dependencies/quadpack/src/quadpack_single.F90": [],
+    "build/cabi-dependencies/slsqp/src/bvls_module.f90": [
+      "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90",
+      "build/cabi-dependencies/slsqp/src/slsqp_support.F90"
+    ],
+    "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90": [],
+    "build/cabi-dependencies/slsqp/src/slsqp_support.F90": [
+      "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90"
+    ],
     "src/association_extended.f90": [
       "src/descriptive.f90",
       "src/kinds.f90",
@@ -3413,6 +3422,94 @@
     "src/c_api/generated/linalg_generated.f90": [
       "src/kinds.f90",
       "src/linalg.f90"
+    ],
+    "src/c_api/generated/linear_optimization_assignment_bridge.f90": [
+      "src/kinds.f90",
+      "src/optimize/assignment.f90"
+    ],
+    "src/c_api/generated/linear_optimization_assignment_generated.f90": [
+      "src/c_api/generated/linear_optimization_assignment_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_isotonic_bridge.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/c_api/linear_optimization_support.f90",
+      "src/kinds.f90",
+      "src/optimize/isotonic.f90"
+    ],
+    "src/c_api/generated/linear_optimization_isotonic_generated.f90": [
+      "src/c_api/generated/linear_optimization_isotonic_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_linprog_bridge.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/c_api/linear_optimization_support.f90",
+      "src/kinds.f90",
+      "src/optimize/linprog.f90"
+    ],
+    "src/c_api/generated/linear_optimization_linprog_generated.f90": [
+      "src/c_api/generated/linear_optimization_linprog_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_lsq_bridge.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/c_api/linear_optimization_support.f90",
+      "src/kinds.f90",
+      "src/optimize/linear_least_squares.f90"
+    ],
+    "src/c_api/generated/linear_optimization_lsq_generated.f90": [
+      "src/c_api/generated/linear_optimization_lsq_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_lsq_slsqp_bridge.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/c_api/linear_optimization_support.f90",
+      "src/kinds.f90",
+      "src/optimize/linear_least_squares_slsqp.f90"
+    ],
+    "src/c_api/generated/linear_optimization_lsq_slsqp_generated.f90": [
+      "src/c_api/generated/linear_optimization_lsq_slsqp_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_milp_bridge.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/c_api/linear_optimization_support.f90",
+      "src/kinds.f90",
+      "src/optimize/milp.f90"
+    ],
+    "src/c_api/generated/linear_optimization_milp_generated.f90": [
+      "src/c_api/generated/linear_optimization_milp_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_ownership.f90": [
+      "src/optimize/isotonic.f90",
+      "src/optimize/linear_least_squares.f90",
+      "src/optimize/linprog.f90",
+      "src/optimize/milp.f90",
+      "src/optimize/quadratic_assignment.f90"
+    ],
+    "src/c_api/generated/linear_optimization_ownership_generated.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_qap_bridge.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/c_api/linear_optimization_support.f90",
+      "src/kinds.f90",
+      "src/optimize/quadratic_assignment.f90"
+    ],
+    "src/c_api/generated/linear_optimization_qap_generated.f90": [
+      "src/c_api/generated/linear_optimization_qap_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_results_bridge.f90": [
+      "src/c_api/generated/linear_optimization_ownership.f90",
+      "src/c_api/linear_optimization_support.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/linear_optimization_results_generated.f90": [
+      "src/c_api/generated/linear_optimization_results_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/logarithm_complex_generated.f90": [
       "src/kinds.f90",
@@ -6304,6 +6401,13 @@
       "src/kinds.f90",
       "src/stats/levy_stable.f90"
     ],
+    "src/c_api/linear_optimization_support.f90": [
+      "src/optimize/isotonic.f90",
+      "src/optimize/linear_least_squares.f90",
+      "src/optimize/linprog.f90",
+      "src/optimize/milp.f90",
+      "src/optimize/quadratic_assignment.f90"
+    ],
     "src/c_api/loggamma_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/loggamma.f90"
@@ -7811,10 +7915,16 @@
       "src/kinds.f90"
     ],
     "src/ndimage_watershed.f90": [],
+    "src/optimize/assignment.f90": [
+      "src/kinds.f90"
+    ],
     "src/optimize/df_sane.f90": [
       "src/kinds.f90"
     ],
     "src/optimize/elementwise_batch.f90": [
+      "src/kinds.f90"
+    ],
+    "src/optimize/isotonic.f90": [
       "src/kinds.f90"
     ],
     "src/optimize/krylov_augmentation.f90": [
@@ -7832,8 +7942,26 @@
       "src/linalg.f90",
       "src/optimize/lsmr.f90"
     ],
+    "src/optimize/linear_least_squares.f90": [
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/linalg_svd.f90"
+    ],
+    "src/optimize/linear_least_squares_slsqp.f90": [
+      "build/cabi-dependencies/slsqp/src/bvls_module.f90",
+      "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90",
+      "src/kinds.f90",
+      "src/optimize/linear_least_squares.f90"
+    ],
+    "src/optimize/linprog.f90": [
+      "src/kinds.f90"
+    ],
     "src/optimize/lsmr.f90": [
       "src/kinds.f90"
+    ],
+    "src/optimize/milp.f90": [
+      "src/kinds.f90",
+      "src/optimize/linprog.f90"
     ],
     "src/optimize/minimize_scalar.f90": [
       "src/kinds.f90",
@@ -7846,6 +7974,10 @@
       "src/optimize/krylov_iterative.f90",
       "src/optimize/krylov_rank_ls.f90",
       "src/optimize/wolfe.f90"
+    ],
+    "src/optimize/quadratic_assignment.f90": [
+      "src/kinds.f90",
+      "src/optimize/assignment.f90"
     ],
     "src/optimize/root.f90": [
       "build/cabi-dependencies/minpack/src/minpack.f90",
@@ -9865,12 +9997,68 @@
       "name": "minpack",
       "revision": "c0b5aea9fcd2b83865af921a7a7e881904f8d3c2",
       "url": "https://github.com/fortran-lang/minpack.git"
+    },
+    {
+      "directory": "build/cabi-dependencies/slsqp",
+      "files": {
+        "src/bvls_module.f90": {
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ],
+          "includes": [],
+          "modules": [
+            "bvls_module"
+          ],
+          "sha256": "d01ea70a1b555dc9710f89d1fbe63116f9b46d5dcd20780479d6d70a3bff2b0b",
+          "uses": [
+            "slsqp_kinds",
+            "slsqp_support"
+          ]
+        },
+        "src/slsqp_kinds.F90": {
+          "flags": [
+            "-frecursive",
+            "-std=gnu",
+            "-DREAL64"
+          ],
+          "includes": [],
+          "modules": [
+            "slsqp_kinds"
+          ],
+          "sha256": "1a2d5acb5a6b770fe592b1a77a83ba39a9979dfb73eca9a9845138324737ca35",
+          "uses": [
+            "iso_fortran_env"
+          ]
+        },
+        "src/slsqp_support.F90": {
+          "flags": [
+            "-frecursive",
+            "-std=gnu",
+            "-DREAL64"
+          ],
+          "includes": [],
+          "modules": [
+            "slsqp_support"
+          ],
+          "sha256": "d7fabcd45732d71a7e09ca9577e957c1eede797d97313932a2c8958e07b66178",
+          "uses": [
+            "slsqp_kinds"
+          ]
+        }
+      },
+      "license_file": "LICENSE",
+      "license_sha256": "ec67e3b03b5f2b786bd4719327e948fe2842fca32b3907376ae97e432ba781ea",
+      "name": "slsqp",
+      "revision": "bfdc349e4043be3a25424d931551bde4867d12ea",
+      "url": "https://github.com/jacobwilliams/slsqp.git"
     }
   ],
   "extra_input_sha256": {
     "build/cabi-dependencies/minpack/LICENSE.txt": "8e51afb625ad0e8c069ed844c7c95eafe88cbecd4462971a03c3799e2de9ed18",
     "build/cabi-dependencies/quadpack/LICENSE": "f38966793afb5b11d5cc07398324bf866fff4fb88bb41c26c5b1f896b7a69be9",
-    "build/cabi-dependencies/quadpack/src/quadpack_generic.F90": "c99ab78b9639e4c66c82ae3acd56efcd53a50026d3b8993ce4737fbaa91e88e8"
+    "build/cabi-dependencies/quadpack/src/quadpack_generic.F90": "c99ab78b9639e4c66c82ae3acd56efcd53a50026d3b8993ce4737fbaa91e88e8",
+    "build/cabi-dependencies/slsqp/LICENSE": "ec67e3b03b5f2b786bd4719327e948fe2842fca32b3907376ae97e432ba781ea"
   },
   "families": [
     "alpha",
@@ -10007,6 +10195,7 @@
     "zipfian"
   ],
   "modules": {
+    "bvls_module": "build/cabi-dependencies/slsqp/src/bvls_module.f90",
     "cg_python_alpha_compat": "bindings/python/native/alpha_compat.f90",
     "cg_python_anglit_compat": "bindings/python/native/anglit_compat.f90",
     "cg_python_arcsine_compat": "bindings/python/native/arcsine_compat.f90",
@@ -10553,6 +10742,15 @@
     "scifort_c_api_generated_levy_l": "src/c_api/generated/levy_l_generated.f90",
     "scifort_c_api_generated_levy_stable": "src/c_api/generated/levy_stable_generated.f90",
     "scifort_c_api_generated_linalg": "src/c_api/generated/linalg_generated.f90",
+    "scifort_c_api_generated_linear_optimization_assignment": "src/c_api/generated/linear_optimization_assignment_generated.f90",
+    "scifort_c_api_generated_linear_optimization_isotonic": "src/c_api/generated/linear_optimization_isotonic_generated.f90",
+    "scifort_c_api_generated_linear_optimization_linprog": "src/c_api/generated/linear_optimization_linprog_generated.f90",
+    "scifort_c_api_generated_linear_optimization_lsq": "src/c_api/generated/linear_optimization_lsq_generated.f90",
+    "scifort_c_api_generated_linear_optimization_lsq_slsqp": "src/c_api/generated/linear_optimization_lsq_slsqp_generated.f90",
+    "scifort_c_api_generated_linear_optimization_milp": "src/c_api/generated/linear_optimization_milp_generated.f90",
+    "scifort_c_api_generated_linear_optimization_ownership": "src/c_api/generated/linear_optimization_ownership_generated.f90",
+    "scifort_c_api_generated_linear_optimization_qap": "src/c_api/generated/linear_optimization_qap_generated.f90",
+    "scifort_c_api_generated_linear_optimization_results": "src/c_api/generated/linear_optimization_results_generated.f90",
     "scifort_c_api_generated_logarithm_complex": "src/c_api/generated/logarithm_complex_generated.f90",
     "scifort_c_api_generated_logarithm_limits": "src/c_api/generated/logarithm_limits_generated.f90",
     "scifort_c_api_generated_logarithm_real": "src/c_api/generated/logarithm_real_generated.f90",
@@ -11460,6 +11658,16 @@
     "scifort_linalg_svd": "src/linalg_svd.f90",
     "scifort_linalg_toeplitz": "src/linalg_toeplitz.f90",
     "scifort_linalg_trigonometric": "src/linalg_trigonometric.f90",
+    "scifort_linear_optimization_assignment_bridge": "src/c_api/generated/linear_optimization_assignment_bridge.f90",
+    "scifort_linear_optimization_isotonic_bridge": "src/c_api/generated/linear_optimization_isotonic_bridge.f90",
+    "scifort_linear_optimization_linprog_bridge": "src/c_api/generated/linear_optimization_linprog_bridge.f90",
+    "scifort_linear_optimization_lsq_bridge": "src/c_api/generated/linear_optimization_lsq_bridge.f90",
+    "scifort_linear_optimization_lsq_slsqp_bridge": "src/c_api/generated/linear_optimization_lsq_slsqp_bridge.f90",
+    "scifort_linear_optimization_milp_bridge": "src/c_api/generated/linear_optimization_milp_bridge.f90",
+    "scifort_linear_optimization_ownership": "src/c_api/generated/linear_optimization_ownership.f90",
+    "scifort_linear_optimization_qap_bridge": "src/c_api/generated/linear_optimization_qap_bridge.f90",
+    "scifort_linear_optimization_results_bridge": "src/c_api/generated/linear_optimization_results_bridge.f90",
+    "scifort_linear_optimization_support": "src/c_api/linear_optimization_support.f90",
     "scifort_log_gamma": "src/special/log_gamma.f90",
     "scifort_loggamma": "src/stats/loggamma.f90",
     "scifort_loggamma_probability_bridge": "src/c_api/loggamma_probability_bridge.f90",
@@ -11540,15 +11748,22 @@
     "scifort_norminvgauss_probability_bridge": "src/c_api/norminvgauss_probability_bridge.f90",
     "scifort_ode_bridge": "src/c_api/ode_bridge.f90",
     "scifort_operator_bridge": "src/c_api/operator_bridge.f90",
+    "scifort_optimize_assignment": "src/optimize/assignment.f90",
     "scifort_optimize_df_sane": "src/optimize/df_sane.f90",
     "scifort_optimize_elementwise_batch": "src/optimize/elementwise_batch.f90",
+    "scifort_optimize_isotonic": "src/optimize/isotonic.f90",
     "scifort_optimize_krylov_augmentation": "src/optimize/krylov_augmentation.f90",
     "scifort_optimize_krylov_iterative": "src/optimize/krylov_iterative.f90",
     "scifort_optimize_krylov_rank_ls": "src/optimize/krylov_rank_ls.f90",
     "scifort_optimize_least_squares": "src/optimize/least_squares.f90",
+    "scifort_optimize_linear_least_squares": "src/optimize/linear_least_squares.f90",
+    "scifort_optimize_linear_least_squares_slsqp": "src/optimize/linear_least_squares_slsqp.f90",
+    "scifort_optimize_linprog": "src/optimize/linprog.f90",
     "scifort_optimize_lsmr": "src/optimize/lsmr.f90",
+    "scifort_optimize_milp": "src/optimize/milp.f90",
     "scifort_optimize_minimize_scalar": "src/optimize/minimize_scalar.f90",
     "scifort_optimize_nonlin": "src/optimize/nonlin.f90",
+    "scifort_optimize_quadratic_assignment": "src/optimize/quadratic_assignment.f90",
     "scifort_optimize_root": "src/optimize/root.f90",
     "scifort_optimize_root_scalar": "src/optimize/root_scalar.f90",
     "scifort_optimize_wolfe": "src/optimize/wolfe.f90",
@@ -11962,7 +12177,9 @@
     "scifort_zipf": "src/stats/zipf.f90",
     "scifort_zipf_probability_bridge": "src/c_api/zipf_probability_bridge.f90",
     "scifort_zipfian": "src/stats/zipfian.f90",
-    "scifort_zipfian_probability_bridge": "src/c_api/zipfian_probability_bridge.f90"
+    "scifort_zipfian_probability_bridge": "src/c_api/zipfian_probability_bridge.f90",
+    "slsqp_kinds": "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90",
+    "slsqp_support": "build/cabi-dependencies/slsqp/src/slsqp_support.F90"
   },
   "pipeline_config": "bindings/cabi_config/pipeline.json",
   "schema_version": 1,
@@ -11985,6 +12202,20 @@
     "build/cabi-dependencies/quadpack/src/quadpack_single.F90": [
       "-frecursive",
       "-std=gnu"
+    ],
+    "build/cabi-dependencies/slsqp/src/bvls_module.f90": [
+      "-frecursive",
+      "-std=gnu"
+    ],
+    "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90": [
+      "-frecursive",
+      "-std=gnu",
+      "-DREAL64"
+    ],
+    "build/cabi-dependencies/slsqp/src/slsqp_support.F90": [
+      "-frecursive",
+      "-std=gnu",
+      "-DREAL64"
     ]
   },
   "source_sha256": {
@@ -12125,6 +12356,9 @@
     "build/cabi-dependencies/quadpack/src/quadpack_double.F90": "5c01c420405b15aa3dac881671644b62857a33353b4d0f18cc9d6fb948b1d10d",
     "build/cabi-dependencies/quadpack/src/quadpack_quad.F90": "b43f71d197cd5f5d3d857466131fd1e6b6e88aa44890c291da21333b6a156e91",
     "build/cabi-dependencies/quadpack/src/quadpack_single.F90": "26b88a2c02fa994b127b6313aa3080c921fbf0ea2b278ae34e94fe70037deb18",
+    "build/cabi-dependencies/slsqp/src/bvls_module.f90": "d01ea70a1b555dc9710f89d1fbe63116f9b46d5dcd20780479d6d70a3bff2b0b",
+    "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90": "1a2d5acb5a6b770fe592b1a77a83ba39a9979dfb73eca9a9845138324737ca35",
+    "build/cabi-dependencies/slsqp/src/slsqp_support.F90": "d7fabcd45732d71a7e09ca9577e957c1eede797d97313932a2c8958e07b66178",
     "src/association_extended.f90": "27e3bf32e76f5387eae2781def97f9658253d147e0c1b3c37cc0e6614105a924",
     "src/binned_statistic.f90": "2dfd0e986356ed6cc88fcfd9579a17a8c230043a759e13e8211ce931a7718ffd",
     "src/c_api/adaptive_quadrature_bridge.f90": "ef73d1a5e8bb91d3aff064d0300230117139c6a3ff90d4b2cc8027713952ff5b",
@@ -12650,6 +12884,24 @@
     "src/c_api/generated/levy_l_generated.f90": "c9d042cf0ad52ef474bcf04cb93a69c70f3d3d365033f4d17252088498713091",
     "src/c_api/generated/levy_stable_generated.f90": "596eaeb8393be99d8856b91dd31ea018a08aebcae8c93e0a9cbb9d792c5f9344",
     "src/c_api/generated/linalg_generated.f90": "567cc92538c53a7a4506fd400838cd16ec2b81975340912b8c1789a0956cd50e",
+    "src/c_api/generated/linear_optimization_assignment_bridge.f90": "df324e3d8d8f1b749ed25c2078e16dc6758245be890313e54f3ec67e0ecce188",
+    "src/c_api/generated/linear_optimization_assignment_generated.f90": "598998038ff13e7174c508820bd70cf5bda62d6cff92e0527e5e9a015b0fada9",
+    "src/c_api/generated/linear_optimization_isotonic_bridge.f90": "07aa215aaca61ac250365cb637ddcb24dfa2b1cc5f17195271daedc333813454",
+    "src/c_api/generated/linear_optimization_isotonic_generated.f90": "bcfbbede8f4c95cdcdcabb81bb76d5d864afa7366aefa5ca03f5918dff4ad859",
+    "src/c_api/generated/linear_optimization_linprog_bridge.f90": "4f69468f21c462852828425ff27bd145d5a478bfaae6e7c9147a1369de4cb1d3",
+    "src/c_api/generated/linear_optimization_linprog_generated.f90": "2e956e10f3d2dcefd12892d9ed246d8dd228b523d76bf76bc7b942b622cb6005",
+    "src/c_api/generated/linear_optimization_lsq_bridge.f90": "35479eb19fed42b4e05d557ab60ed9678dcf854bf081c427f859ba1211816527",
+    "src/c_api/generated/linear_optimization_lsq_generated.f90": "506e5d9432c3d0ca5ee569bab9c3b6d0924ea711544467f14850fe879681e6b4",
+    "src/c_api/generated/linear_optimization_lsq_slsqp_bridge.f90": "558f5fe7286da409553c6e3a441f3b90229dd8881aa8c5b26848e009875cf5e5",
+    "src/c_api/generated/linear_optimization_lsq_slsqp_generated.f90": "f2084760b05bbd225e835910217bee2b9329e65d2ea568db3c3bdf56e1547988",
+    "src/c_api/generated/linear_optimization_milp_bridge.f90": "fbae251681bc3de718d8f836f7da828a4b628134ac7680da0cf918c97507dc56",
+    "src/c_api/generated/linear_optimization_milp_generated.f90": "7f00545110ebc62404be307499ec19c17a3cd17e30c5a66bc58a409a83c21287",
+    "src/c_api/generated/linear_optimization_ownership.f90": "baa35cd7d1900c6d83d6cbc53ee29b20cd087dba1599f90485645a32c9c5eb1d",
+    "src/c_api/generated/linear_optimization_ownership_generated.f90": "02cafbeef87d88994b40839bc8fb16e4cf3ec1789aa76e809154d0035e22138b",
+    "src/c_api/generated/linear_optimization_qap_bridge.f90": "e4cb7485328a935b20f1767d8fe7d6305b7eb6d41f1c3f6929bc25a313f9958d",
+    "src/c_api/generated/linear_optimization_qap_generated.f90": "7d1b49c9f6cd575dfc829ef9136e83ddb27bd4d13ebfe99e1f6e7c153f70324a",
+    "src/c_api/generated/linear_optimization_results_bridge.f90": "f02d976257585438593a2eb0a75de41f56b2a2fa7b5e2d6dab80027b2c7333ed",
+    "src/c_api/generated/linear_optimization_results_generated.f90": "aca3a687b2c07c4c88d1ac0d69bc52fc62f30180f7bd539b95c99fcba382c9ad",
     "src/c_api/generated/logarithm_complex_generated.f90": "e1493c97cde09809e88faa2f8a4d1b2d256f9f4b0a7ce91df953ce03031c356f",
     "src/c_api/generated/logarithm_limits_generated.f90": "79d159c0ee43eeff9202c0fa41b2b7d11b1f267b16a892753fff3ed1985946b9",
     "src/c_api/generated/logarithm_real_generated.f90": "0149c644e77ffa9f8bd4b7b277697aea1b1a7aba34ba414f97f199d86780e1aa",
@@ -13324,6 +13576,7 @@
     "src/c_api/levy_l_probability_bridge.f90": "b953de2979492faa230517f94821c519034c51af8c1da022c6caf85e156f3aaa",
     "src/c_api/levy_probability_bridge.f90": "09c8073229fa60f5a9d5c9d316e9ce0bdd7cdfe07658dcc480a9752f988816f0",
     "src/c_api/levy_stable_probability_bridge.f90": "2bfd817f2bebac545242b9bbf9f83138d6107256acef66e1772c0334267bbe6c",
+    "src/c_api/linear_optimization_support.f90": "813a616234bb8e313ccbc91568aaa35d50eb2f9a1ff40ebb5d8ef0e35b793f7b",
     "src/c_api/loggamma_probability_bridge.f90": "6862cd34e9e40b762d38487803ee13a0cd83d1f0b126ec9edaac4de1e3b62ee5",
     "src/c_api/loglaplace_probability_bridge.f90": "ab965da77adf7330bf97af6f5b621dc47b35e3fc6a9dcfce25fbd15d9b0ccddc",
     "src/c_api/logrank_bridge.f90": "a38b942dd17bfb0fff23233d2515419323f54b253f61e8ffd797e47e3c47081e",
@@ -13595,15 +13848,22 @@
     "src/ndimage_measurements.f90": "91b165d300b4832ffc71b50357f3e9134084d4645e48c7376b68ece099fb4592",
     "src/ndimage_morphology.f90": "2f9b2b93a8408ced0d7bf3fc6aa4c427470b25f2748b308485dc91e48a52a585",
     "src/ndimage_watershed.f90": "d8592fb71145530798651623f0368c18a88c985d52ef5a0e11bbc1c94ddb4a4c",
+    "src/optimize/assignment.f90": "f8492e18002b45d043bfeb1c0b3cdab3da0ceff7dfffd81cfb024a772455bb7a",
     "src/optimize/df_sane.f90": "3e449c1b3ce1f7d79dd7a264c5c92b25e079d0107613973f8f34bd1c2723698f",
     "src/optimize/elementwise_batch.f90": "cd4d34c59494147125b6a63edf49d7511e44f37c65fe8b04c4bd371e9585ab7f",
+    "src/optimize/isotonic.f90": "92a367d7248a2192572458e91336291c92da5a399aa766c42e1f715eb9545888",
     "src/optimize/krylov_augmentation.f90": "9041a33344febc33afee9e0c2e3c01900a1521cf7a7fdd0f1b4af24086dc0f48",
     "src/optimize/krylov_iterative.f90": "e0997d15e9b814def7a70bd24727726523c6f5f1f384378f6ce6fc8232799181",
     "src/optimize/krylov_rank_ls.f90": "bb7f07931f05601150131025d459a4d2a6ef0dd9a9a5ce138e5264a06415f5e4",
     "src/optimize/least_squares.f90": "573f891053d12bbf7c38112a20e22b0d90ce1fa384c9afc3006fe96bce6ba848",
+    "src/optimize/linear_least_squares.f90": "2fcaf08261c82cbf803a1f194250903e99c2dd1ad752426bee2a3a3a0c0b5be1",
+    "src/optimize/linear_least_squares_slsqp.f90": "11a20eae152edaf37b3a3bd265968862d570db3ef4ad4ad5187e51efd01780f4",
+    "src/optimize/linprog.f90": "d07504c1b823eee9204027ddc5fb5b970bb597869d36e52bd593e4fbeb69a607",
     "src/optimize/lsmr.f90": "4219e34edd5ea4a315750718721b1f700f960fbc84d0520a8944fe3355dded6d",
+    "src/optimize/milp.f90": "b954bcf9f538022371fa655abe91ef750a1c1f5a0eaf011aa2664fcbfcece0e3",
     "src/optimize/minimize_scalar.f90": "6d7a73a1703e996d4ff6a86d4b17e44efdaad8eb3234f3c528eedff8e3c514ab",
     "src/optimize/nonlin.f90": "baee469824ab3a64bd863cb6aca7a9cfb9c622e88bc73d682d7a7a746b5794d9",
+    "src/optimize/quadratic_assignment.f90": "aba97cc34c3cfb945c812fc76ba6b357af176c2e26533f08908713256240c17d",
     "src/optimize/root.f90": "1687c46bf21852c4bafe8c728645bcb92d404e2465cff3b5bafc042430a0007e",
     "src/optimize/root_scalar.f90": "e493976bc04a4b205faf66f9ba4c46f93b22133aafc27d7e300a76f06d47ca89",
     "src/optimize/wolfe.f90": "3acc166a7e9d34ffd8c6ee54d892119df8754853da98dbae5d65257cdc6fb295",
@@ -15048,6 +15308,35 @@
     "src/c_api/generated/levy_l_generated.f90",
     "src/c_api/generated/levy_stable_generated.f90",
     "src/c_api/generated/linalg_generated.f90",
+    "src/optimize/assignment.f90",
+    "src/c_api/generated/linear_optimization_assignment_bridge.f90",
+    "src/c_api/generated/linear_optimization_assignment_generated.f90",
+    "src/optimize/isotonic.f90",
+    "src/optimize/linear_least_squares.f90",
+    "src/optimize/linprog.f90",
+    "src/optimize/milp.f90",
+    "src/optimize/quadratic_assignment.f90",
+    "src/c_api/generated/linear_optimization_ownership.f90",
+    "src/c_api/linear_optimization_support.f90",
+    "src/c_api/generated/linear_optimization_isotonic_bridge.f90",
+    "src/c_api/generated/linear_optimization_isotonic_generated.f90",
+    "src/c_api/generated/linear_optimization_linprog_bridge.f90",
+    "src/c_api/generated/linear_optimization_linprog_generated.f90",
+    "src/c_api/generated/linear_optimization_lsq_bridge.f90",
+    "src/c_api/generated/linear_optimization_lsq_generated.f90",
+    "build/cabi-dependencies/slsqp/src/slsqp_kinds.F90",
+    "build/cabi-dependencies/slsqp/src/slsqp_support.F90",
+    "build/cabi-dependencies/slsqp/src/bvls_module.f90",
+    "src/optimize/linear_least_squares_slsqp.f90",
+    "src/c_api/generated/linear_optimization_lsq_slsqp_bridge.f90",
+    "src/c_api/generated/linear_optimization_lsq_slsqp_generated.f90",
+    "src/c_api/generated/linear_optimization_milp_bridge.f90",
+    "src/c_api/generated/linear_optimization_milp_generated.f90",
+    "src/c_api/generated/linear_optimization_ownership_generated.f90",
+    "src/c_api/generated/linear_optimization_qap_bridge.f90",
+    "src/c_api/generated/linear_optimization_qap_generated.f90",
+    "src/c_api/generated/linear_optimization_results_bridge.f90",
+    "src/c_api/generated/linear_optimization_results_generated.f90",
     "src/linalg_logarithm.f90",
     "src/c_api/generated/logarithm_complex_generated.f90",
     "src/c_api/generated/logarithm_limits_generated.f90",

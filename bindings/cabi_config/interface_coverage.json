@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 5859,
+    "array_adapters": 5915,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 7325,
-    "python": 7051,
+    "exports": 7391,
+    "python": 7107,
     "scalar": 1192
   },
   "procedures": [
@@ -26916,6 +26916,412 @@
       "module": "scifort_linalg_trigonometric",
       "procedure": "tanm",
       "python": "matrix_trig_complex.tanm"
+    },
+    {
+      "array_adapter": "scifort_linear_sum_assignment_f64",
+      "module": "scifort_linear_optimization_assignment_bridge",
+      "procedure": "linear_sum_assignment",
+      "python": "linear_optimization.linear_sum_assignment"
+    },
+    {
+      "array_adapter": "scifort_isotonic_regression_f64",
+      "module": "scifort_linear_optimization_isotonic_bridge",
+      "procedure": "isotonic_regression",
+      "python": "linear_optimization.isotonic_regression"
+    },
+    {
+      "array_adapter": "scifort_linprog_f64",
+      "module": "scifort_linear_optimization_linprog_bridge",
+      "procedure": "linprog",
+      "python": "linear_optimization.linprog"
+    },
+    {
+      "array_adapter": "scifort_lsq_linear_f64",
+      "module": "scifort_linear_optimization_lsq_bridge",
+      "procedure": "lsq_linear",
+      "python": "linear_optimization.lsq_linear"
+    },
+    {
+      "array_adapter": "scifort_nnls_f64",
+      "module": "scifort_linear_optimization_lsq_bridge",
+      "procedure": "nnls",
+      "python": "linear_optimization.nnls"
+    },
+    {
+      "array_adapter": "scifort_lsq_linear_slsqp_f64",
+      "module": "scifort_linear_optimization_lsq_slsqp_bridge",
+      "procedure": "lsq_linear_slsqp",
+      "python": "linear_optimization.lsq_linear_slsqp"
+    },
+    {
+      "array_adapter": "scifort_nnls_slsqp_f64",
+      "module": "scifort_linear_optimization_lsq_slsqp_bridge",
+      "procedure": "nnls_slsqp",
+      "python": "linear_optimization.nnls_slsqp"
+    },
+    {
+      "array_adapter": "scifort_milp_f64",
+      "module": "scifort_linear_optimization_milp_bridge",
+      "procedure": "milp",
+      "python": "linear_optimization.milp"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_box_isotonic",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_box_linear_lsq",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_box_linprog",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_box_milp",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_box_qap",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_type_isotonic",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_type_linear_lsq",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_type_linprog",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_type_milp",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Internal native value; C uses an opaque owner.",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "fb_owned_type_qap",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_isotonic_result_create",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "isotonic_create",
+      "python": "linear_optimization.isotonic_create"
+    },
+    {
+      "array_adapter": "scifort_isotonic_result_destroy",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "isotonic_destroy",
+      "python": "linear_optimization.isotonic_destroy"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_create",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "linear_lsq_create",
+      "python": "linear_optimization.linear_lsq_create"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_destroy",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "linear_lsq_destroy",
+      "python": "linear_optimization.linear_lsq_destroy"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_create",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "linprog_create",
+      "python": "linear_optimization.linprog_create"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_destroy",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "linprog_destroy",
+      "python": "linear_optimization.linprog_destroy"
+    },
+    {
+      "array_adapter": "scifort_milp_result_create",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "milp_create",
+      "python": "linear_optimization.milp_create"
+    },
+    {
+      "array_adapter": "scifort_milp_result_destroy",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "milp_destroy",
+      "python": "linear_optimization.milp_destroy"
+    },
+    {
+      "array_adapter": "scifort_qap_result_create",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "qap_create",
+      "python": "linear_optimization.qap_create"
+    },
+    {
+      "array_adapter": "scifort_qap_result_destroy",
+      "module": "scifort_linear_optimization_ownership",
+      "procedure": "qap_destroy",
+      "python": "linear_optimization.qap_destroy"
+    },
+    {
+      "array_adapter": "scifort_quadratic_assignment_f64",
+      "module": "scifort_linear_optimization_qap_bridge",
+      "procedure": "quadratic_assignment",
+      "python": "linear_optimization.quadratic_assignment"
+    },
+    {
+      "array_adapter": "scifort_quadratic_assignment_score_f64",
+      "module": "scifort_linear_optimization_qap_bridge",
+      "procedure": "quadratic_assignment_score",
+      "python": "linear_optimization.quadratic_assignment_score"
+    },
+    {
+      "array_adapter": "scifort_isotonic_result_blocks",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "isotonic_result_blocks",
+      "python": "linear_optimization.isotonic_result_blocks"
+    },
+    {
+      "array_adapter": "scifort_isotonic_result_status",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "isotonic_result_status",
+      "python": "linear_optimization.isotonic_result_status"
+    },
+    {
+      "array_adapter": "scifort_isotonic_result_weights",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "isotonic_result_weights",
+      "python": "linear_optimization.isotonic_result_weights"
+    },
+    {
+      "array_adapter": "scifort_isotonic_result_x",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "isotonic_result_x",
+      "python": "linear_optimization.isotonic_result_x"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_active_mask",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_active_mask",
+      "python": "linear_optimization.linear_lsq_result_active_mask"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_cost",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_cost",
+      "python": "linear_optimization.linear_lsq_result_cost"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_fun",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_fun",
+      "python": "linear_optimization.linear_lsq_result_fun"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_grad",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_grad",
+      "python": "linear_optimization.linear_lsq_result_grad"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_message",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_message",
+      "python": "linear_optimization.linear_lsq_result_message"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_nit",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_nit",
+      "python": "linear_optimization.linear_lsq_result_nit"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_optimality",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_optimality",
+      "python": "linear_optimization.linear_lsq_result_optimality"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_status",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_status",
+      "python": "linear_optimization.linear_lsq_result_status"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_success",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_success",
+      "python": "linear_optimization.linear_lsq_result_success"
+    },
+    {
+      "array_adapter": "scifort_linear_lsq_result_x",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linear_lsq_result_x",
+      "python": "linear_optimization.linear_lsq_result_x"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_con",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_con",
+      "python": "linear_optimization.linprog_result_con"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_fun",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_fun",
+      "python": "linear_optimization.linprog_result_fun"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_message",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_message",
+      "python": "linear_optimization.linprog_result_message"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_nit",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_nit",
+      "python": "linear_optimization.linprog_result_nit"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_slack",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_slack",
+      "python": "linear_optimization.linprog_result_slack"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_status",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_status",
+      "python": "linear_optimization.linprog_result_status"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_success",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_success",
+      "python": "linear_optimization.linprog_result_success"
+    },
+    {
+      "array_adapter": "scifort_linprog_result_x",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "linprog_result_x",
+      "python": "linear_optimization.linprog_result_x"
+    },
+    {
+      "array_adapter": "scifort_milp_result_fun",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_fun",
+      "python": "linear_optimization.milp_result_fun"
+    },
+    {
+      "array_adapter": "scifort_milp_result_message",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_message",
+      "python": "linear_optimization.milp_result_message"
+    },
+    {
+      "array_adapter": "scifort_milp_result_mip_dual_bound",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_mip_dual_bound",
+      "python": "linear_optimization.milp_result_mip_dual_bound"
+    },
+    {
+      "array_adapter": "scifort_milp_result_mip_gap",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_mip_gap",
+      "python": "linear_optimization.milp_result_mip_gap"
+    },
+    {
+      "array_adapter": "scifort_milp_result_mip_node_count",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_mip_node_count",
+      "python": "linear_optimization.milp_result_mip_node_count"
+    },
+    {
+      "array_adapter": "scifort_milp_result_nit",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_nit",
+      "python": "linear_optimization.milp_result_nit"
+    },
+    {
+      "array_adapter": "scifort_milp_result_status",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_status",
+      "python": "linear_optimization.milp_result_status"
+    },
+    {
+      "array_adapter": "scifort_milp_result_success",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_success",
+      "python": "linear_optimization.milp_result_success"
+    },
+    {
+      "array_adapter": "scifort_milp_result_x",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "milp_result_x",
+      "python": "linear_optimization.milp_result_x"
+    },
+    {
+      "array_adapter": "scifort_qap_result_col_ind",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "qap_result_col_ind",
+      "python": "linear_optimization.qap_result_col_ind"
+    },
+    {
+      "array_adapter": "scifort_qap_result_fun",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "qap_result_fun",
+      "python": "linear_optimization.qap_result_fun"
+    },
+    {
+      "array_adapter": "scifort_qap_result_nit",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "qap_result_nit",
+      "python": "linear_optimization.qap_result_nit"
+    },
+    {
+      "array_adapter": "scifort_qap_result_status",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "qap_result_status",
+      "python": "linear_optimization.qap_result_status"
+    },
+    {
+      "array_adapter": "scifort_qap_result_success",
+      "module": "scifort_linear_optimization_results_bridge",
+      "procedure": "qap_result_success",
+      "python": "linear_optimization.qap_result_success"
     },
     {
       "bulk": "scifort_loggamma_cdf_vec_f64",
