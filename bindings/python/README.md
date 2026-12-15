@@ -1,5 +1,9 @@
 # SciFort Python interface
 
+[Nonlinear least-squares interfaces](../../docs/least_squares_c_api.md) cover both
+`least_squares` overloads, `leastsq` and `curve_fit`, with all native options,
+callbacks and copied result fields through `api.optimize.least_squares`.
+
 [Vector nonlinear solver policies](../../docs/vector_root_c_api.md) add generated
 interfaces for `root`, `newton_krylov`, `fsolve`, Broyden 1/2, Anderson and three
 mixing methods, with complete copied diagnostics, all native optional controls

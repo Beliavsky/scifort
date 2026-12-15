@@ -1,0 +1,1060 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/least_squares_solvers_bridge.f90",
+  "module": "scifort_least_squares_solvers_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_least_squares_solvers",
+  "header_guard": "SCIFORT_GENERATED_LEAST_SQUARES_SOLVERS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "least_squares_numeric_scale": {
+      "symbol": "scifort_least_squares_numeric_scale_f64",
+      "dimensions": [
+        {
+          "name": "n_x0",
+          "minimum": 0
+        },
+        {
+          "name": "n_x_scale",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper",
+          "minimum": 0
+        },
+        {
+          "name": "n_jac_sparsity_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_jac_sparsity_2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n_x0"
+        ],
+        "x_scale": [
+          "n_x_scale"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ],
+        "jac_sparsity": [
+          "n_jac_sparsity_1",
+          "n_jac_sparsity_2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native least_squares_numeric_scale with all original options and callbacks.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting parameter vector",
+        "m": "residual count",
+        "jac": "analytic Jacobian",
+        "method": "trf, dogbox, or lm; default trf",
+        "ftol": "relative cost tolerance; default 1e-8",
+        "xtol": "relative parameter tolerance; default 1e-8",
+        "gtol": "first-order tolerance; default 1e-8",
+        "max_nfev": "maximum reported residual evaluations",
+        "x_scale": "positive variable scales",
+        "diff_step": "relative finite-difference step",
+        "lower": "lower parameter bounds; default -infinity",
+        "upper": "upper parameter bounds; default +infinity",
+        "loss": "built-in robust loss name",
+        "f_scale": "positive robust-loss scale; default 1",
+        "loss_fun": "custom robust loss",
+        "diff_scheme": "finite-difference scheme",
+        "callback": "return true to stop after an iteration",
+        "complex_fun": "analytic continuation for cs",
+        "tr_solver": "TRF/dogbox trust solver: exact or lsmr",
+        "tr_regularize": "regularize LSMR subproblem; default true",
+        "jac_matvec": "compute J(x)*v without forming J",
+        "jac_rmatvec": "compute transpose(J(x))*w",
+        "jac_sparsity": "structural nonzeros for grouped numerical differences",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "jac_context": "borrowed synchronous callback context",
+        "loss_fun_context": "borrowed synchronous callback context",
+        "callback_context": "borrowed synchronous callback context",
+        "complex_fun_context": "borrowed synchronous callback context",
+        "jac_matvec_context": "borrowed synchronous callback context",
+        "jac_rmatvec_context": "borrowed synchronous callback context",
+        "has_method": "zero omits method; one passes the supplied value",
+        "has_ftol": "zero omits ftol; one passes the supplied value",
+        "has_xtol": "zero omits xtol; one passes the supplied value",
+        "has_gtol": "zero omits gtol; one passes the supplied value",
+        "has_max_nfev": "zero omits max_nfev; one passes the supplied value",
+        "has_diff_step": "zero omits diff_step; one passes the supplied value",
+        "has_loss": "zero omits loss; one passes the supplied value",
+        "has_f_scale": "zero omits f_scale; one passes the supplied value",
+        "has_diff_scheme": "zero omits diff_scheme; one passes the supplied value",
+        "has_tr_solver": "zero omits tr_solver; one passes the supplied value",
+        "has_tr_regularize": "zero omits tr_regularize; one passes the supplied value",
+        "has_x_scale": "zero omits x_scale; one passes the supplied value",
+        "has_lower": "zero omits lower; one passes the supplied value",
+        "has_upper": "zero omits upper; one passes the supplied value",
+        "has_jac_sparsity": "zero omits jac_sparsity; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "least_squares",
+          "release_symbol": "scifort_least_squares_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac": {
+          "interface": "fb_arrays_multir1nr2t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "loss_fun": {
+          "interface": "fb_arrays_multir1nr1tr1tr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "loss_fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "callback": {
+          "interface": "fb_predicate_multir1nr1nr1ni1ni1ni1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "callback_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "complex_fun": {
+          "interface": "fb_arrays_multic1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "complex_fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac_matvec": {
+          "interface": "fb_arrays_multir1nr1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_matvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac_rmatvec": {
+          "interface": "fb_arrays_multir1nr1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_rmatvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "jac",
+        "loss_fun",
+        "callback",
+        "complex_fun",
+        "jac_matvec",
+        "jac_rmatvec"
+      ],
+      "optional_scalars": {
+        "method": "has_method",
+        "ftol": "has_ftol",
+        "xtol": "has_xtol",
+        "gtol": "has_gtol",
+        "max_nfev": "has_max_nfev",
+        "diff_step": "has_diff_step",
+        "loss": "has_loss",
+        "f_scale": "has_f_scale",
+        "diff_scheme": "has_diff_scheme",
+        "tr_solver": "has_tr_solver",
+        "tr_regularize": "has_tr_regularize"
+      },
+      "optional_arrays": {
+        "x_scale": "has_x_scale",
+        "lower": "has_lower",
+        "upper": "has_upper",
+        "jac_sparsity": "has_jac_sparsity"
+      },
+      "logical_inputs": {
+        "tr_regularize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "lm": 1,
+          "trf": 2,
+          "dogbox": 3
+        },
+        "loss": {
+          "linear": 1,
+          "soft_l1": 2,
+          "huber": 3,
+          "cauchy": 4,
+          "arctan": 5
+        },
+        "diff_scheme": {
+          "2-point": 1,
+          "3-point": 2,
+          "cs": 3
+        },
+        "tr_solver": {
+          "exact": 1,
+          "lsmr": 2
+        }
+      }
+    },
+    "least_squares_jac_scale": {
+      "symbol": "scifort_least_squares_jac_scale_f64",
+      "dimensions": [
+        {
+          "name": "n_x0",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper",
+          "minimum": 0
+        },
+        {
+          "name": "n_jac_sparsity_1",
+          "minimum": 0
+        },
+        {
+          "name": "n_jac_sparsity_2",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n_x0"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ],
+        "jac_sparsity": [
+          "n_jac_sparsity_1",
+          "n_jac_sparsity_2"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native least_squares_jac_scale with all original options and callbacks.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting parameter vector",
+        "m": "residual count",
+        "jac": "analytic Jacobian",
+        "method": "trf, dogbox, or lm; default trf",
+        "ftol": "relative cost tolerance; default 1e-8",
+        "xtol": "relative parameter tolerance; default 1e-8",
+        "gtol": "first-order tolerance; default 1e-8",
+        "max_nfev": "maximum reported residual evaluations",
+        "x_scale": "Jacobian scaling selector; must be 'jac'",
+        "diff_step": "relative finite-difference step",
+        "lower": "lower parameter bounds; default -infinity",
+        "upper": "upper parameter bounds; default +infinity",
+        "loss": "built-in robust loss name",
+        "f_scale": "positive robust-loss scale; default 1",
+        "loss_fun": "custom robust loss",
+        "diff_scheme": "finite-difference scheme",
+        "callback": "return true to stop after an iteration",
+        "complex_fun": "analytic continuation for cs",
+        "tr_solver": "TRF/dogbox trust solver: exact or lsmr",
+        "tr_regularize": "regularize LSMR subproblem; default true",
+        "jac_matvec": "matrix-free J(x)*v callback",
+        "jac_rmatvec": "matrix-free transpose(J(x))*w callback",
+        "jac_sparsity": "structural nonzeros for grouped numerical differences",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "jac_context": "borrowed synchronous callback context",
+        "loss_fun_context": "borrowed synchronous callback context",
+        "callback_context": "borrowed synchronous callback context",
+        "complex_fun_context": "borrowed synchronous callback context",
+        "jac_matvec_context": "borrowed synchronous callback context",
+        "jac_rmatvec_context": "borrowed synchronous callback context",
+        "has_method": "zero omits method; one passes the supplied value",
+        "has_ftol": "zero omits ftol; one passes the supplied value",
+        "has_xtol": "zero omits xtol; one passes the supplied value",
+        "has_gtol": "zero omits gtol; one passes the supplied value",
+        "has_max_nfev": "zero omits max_nfev; one passes the supplied value",
+        "has_diff_step": "zero omits diff_step; one passes the supplied value",
+        "has_loss": "zero omits loss; one passes the supplied value",
+        "has_f_scale": "zero omits f_scale; one passes the supplied value",
+        "has_diff_scheme": "zero omits diff_scheme; one passes the supplied value",
+        "has_tr_solver": "zero omits tr_solver; one passes the supplied value",
+        "has_tr_regularize": "zero omits tr_regularize; one passes the supplied value",
+        "has_lower": "zero omits lower; one passes the supplied value",
+        "has_upper": "zero omits upper; one passes the supplied value",
+        "has_jac_sparsity": "zero omits jac_sparsity; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "least_squares",
+          "release_symbol": "scifort_least_squares_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac": {
+          "interface": "fb_arrays_multir1nr2t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "loss_fun": {
+          "interface": "fb_arrays_multir1nr1tr1tr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "loss_fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "callback": {
+          "interface": "fb_predicate_multir1nr1nr1ni1ni1ni1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "callback_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "complex_fun": {
+          "interface": "fb_arrays_multic1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "complex_fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac_matvec": {
+          "interface": "fb_arrays_multir1nr1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_matvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac_rmatvec": {
+          "interface": "fb_arrays_multir1nr1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_rmatvec_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "jac",
+        "loss_fun",
+        "callback",
+        "complex_fun",
+        "jac_matvec",
+        "jac_rmatvec"
+      ],
+      "optional_scalars": {
+        "method": "has_method",
+        "ftol": "has_ftol",
+        "xtol": "has_xtol",
+        "gtol": "has_gtol",
+        "max_nfev": "has_max_nfev",
+        "diff_step": "has_diff_step",
+        "loss": "has_loss",
+        "f_scale": "has_f_scale",
+        "diff_scheme": "has_diff_scheme",
+        "tr_solver": "has_tr_solver",
+        "tr_regularize": "has_tr_regularize"
+      },
+      "optional_arrays": {
+        "lower": "has_lower",
+        "upper": "has_upper",
+        "jac_sparsity": "has_jac_sparsity"
+      },
+      "logical_inputs": {
+        "tr_regularize": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "lm": 1,
+          "trf": 2,
+          "dogbox": 3
+        },
+        "x_scale": {
+          "jac": 1
+        },
+        "loss": {
+          "linear": 1,
+          "soft_l1": 2,
+          "huber": 3,
+          "cauchy": 4,
+          "arctan": 5
+        },
+        "diff_scheme": {
+          "2-point": 1,
+          "3-point": 2,
+          "cs": 3
+        },
+        "tr_solver": {
+          "exact": 1,
+          "lsmr": 2
+        }
+      }
+    },
+    "leastsq": {
+      "symbol": "scifort_leastsq_f64",
+      "dimensions": [
+        {
+          "name": "n_x0",
+          "minimum": 0
+        },
+        {
+          "name": "n_diag",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x0": [
+          "n_x0"
+        ],
+        "diag": [
+          "n_diag"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native leastsq with all original options and callbacks.",
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting parameter vector",
+        "m": "residual count; must be at least size(x0)",
+        "jac": "analytic Jacobian",
+        "ftol": "relative cost tolerance",
+        "xtol": "relative parameter tolerance",
+        "gtol": "orthogonality tolerance",
+        "maxfev": "maximum residual evaluations",
+        "epsfcn": "lmdif finite-difference error estimate",
+        "factor": "initial trust-region scale",
+        "diag": "positive variable scaling factors",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "fun_context": "borrowed synchronous callback context",
+        "jac_context": "borrowed synchronous callback context",
+        "has_ftol": "zero omits ftol; one passes the supplied value",
+        "has_xtol": "zero omits xtol; one passes the supplied value",
+        "has_gtol": "zero omits gtol; one passes the supplied value",
+        "has_maxfev": "zero omits maxfev; one passes the supplied value",
+        "has_epsfcn": "zero omits epsfcn; one passes the supplied value",
+        "has_factor": "zero omits factor; one passes the supplied value",
+        "has_diag": "zero omits diag; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "leastsq",
+          "release_symbol": "scifort_leastsq_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "fun": {
+          "interface": "fb_arrays_multir1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "fun_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac": {
+          "interface": "fb_arrays_multir1nr2t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "jac"
+      ],
+      "optional_scalars": {
+        "ftol": "has_ftol",
+        "xtol": "has_xtol",
+        "gtol": "has_gtol",
+        "maxfev": "has_maxfev",
+        "epsfcn": "has_epsfcn",
+        "factor": "has_factor"
+      },
+      "optional_arrays": {
+        "diag": "has_diag"
+      }
+    },
+    "curve_fit": {
+      "symbol": "scifort_curve_fit_f64",
+      "dimensions": [
+        {
+          "name": "n_xdata",
+          "minimum": 0
+        },
+        {
+          "name": "n_ydata",
+          "minimum": 0
+        },
+        {
+          "name": "n_p0",
+          "minimum": 0
+        },
+        {
+          "name": "n_sigma",
+          "minimum": 0
+        },
+        {
+          "name": "n_diag",
+          "minimum": 0
+        },
+        {
+          "name": "n_lower",
+          "minimum": 0
+        },
+        {
+          "name": "n_upper",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "xdata": [
+          "n_xdata"
+        ],
+        "ydata": [
+          "n_ydata"
+        ],
+        "p0": [
+          "n_p0"
+        ],
+        "sigma": [
+          "n_sigma"
+        ],
+        "diag": [
+          "n_diag"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Run native curve_fit with all original options and callbacks.",
+      "argument_docs": {
+        "model": "model values for xdata and parameters",
+        "xdata": "independent data vector",
+        "ydata": "observed dependent data vector",
+        "p0": "required initial parameter vector",
+        "jac": "analytic model Jacobian",
+        "sigma": "positive one-sigma errors for ydata",
+        "absolute_sigma": "retain absolute sigma covariance scale",
+        "ftol": "relative cost tolerance",
+        "xtol": "relative parameter tolerance",
+        "gtol": "first-order tolerance",
+        "maxfev": "maximum reported residual evaluations",
+        "factor": "LM initial trust-region scale",
+        "diag": "positive LM parameter scales",
+        "method": "lm, trf, or dogbox",
+        "lower": "lower parameter bounds",
+        "upper": "upper parameter bounds",
+        "loss": "robust loss for TRF/dogbox",
+        "f_scale": "positive robust-loss scale",
+        "diff_step": "relative difference step for TRF/dogbox",
+        "diff_scheme": "2-point, 3-point, or cs",
+        "complex_model": "analytic continuation for cs",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9",
+        "model_context": "borrowed synchronous callback context",
+        "jac_context": "borrowed synchronous callback context",
+        "complex_model_context": "borrowed synchronous callback context",
+        "has_absolute_sigma": "zero omits absolute_sigma; one passes the supplied value",
+        "has_ftol": "zero omits ftol; one passes the supplied value",
+        "has_xtol": "zero omits xtol; one passes the supplied value",
+        "has_gtol": "zero omits gtol; one passes the supplied value",
+        "has_maxfev": "zero omits maxfev; one passes the supplied value",
+        "has_factor": "zero omits factor; one passes the supplied value",
+        "has_method": "zero omits method; one passes the supplied value",
+        "has_loss": "zero omits loss; one passes the supplied value",
+        "has_f_scale": "zero omits f_scale; one passes the supplied value",
+        "has_diff_step": "zero omits diff_step; one passes the supplied value",
+        "has_diff_scheme": "zero omits diff_scheme; one passes the supplied value",
+        "has_sigma": "zero omits sigma; one passes the supplied value",
+        "has_diag": "zero omits diag; one passes the supplied value",
+        "has_lower": "zero omits lower; one passes the supplied value",
+        "has_upper": "zero omits upper; one passes the supplied value"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "curve_fit",
+          "release_symbol": "scifort_curve_fit_result_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "destination"
+      ],
+      "callbacks": {
+        "model": {
+          "interface": "fb_arrays_multir1nr1nr1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "model_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "jac": {
+          "interface": "fb_arrays_multir1nr1nr2t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "context": "jac_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        },
+        "complex_model": {
+          "interface": "fb_arrays_multir1nc1nc1t_status",
+          "signature": "arrays_to_arrays",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "context": "complex_model_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status"
+        }
+      },
+      "nullable_callbacks": [
+        "jac",
+        "complex_model"
+      ],
+      "optional_scalars": {
+        "absolute_sigma": "has_absolute_sigma",
+        "ftol": "has_ftol",
+        "xtol": "has_xtol",
+        "gtol": "has_gtol",
+        "maxfev": "has_maxfev",
+        "factor": "has_factor",
+        "method": "has_method",
+        "loss": "has_loss",
+        "f_scale": "has_f_scale",
+        "diff_step": "has_diff_step",
+        "diff_scheme": "has_diff_scheme"
+      },
+      "optional_arrays": {
+        "sigma": "has_sigma",
+        "diag": "has_diag",
+        "lower": "has_lower",
+        "upper": "has_upper"
+      },
+      "logical_inputs": {
+        "absolute_sigma": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "character_inputs": {
+        "method": {
+          "lm": 1,
+          "trf": 2,
+          "dogbox": 3
+        },
+        "loss": {
+          "linear": 1,
+          "soft_l1": 2,
+          "huber": 3,
+          "cauchy": 4,
+          "arctan": 5
+        },
+        "diff_scheme": {
+          "2-point": 1,
+          "3-point": 2,
+          "cs": 3
+        }
+      }
+    }
+  },
+  "argument_docs": {
+    "n_x0": "caller array extent, >=0",
+    "n_x_scale": "caller array extent, >=0",
+    "n_lower": "caller array extent, >=0",
+    "n_upper": "caller array extent, >=0",
+    "n_jac_sparsity_1": "caller array extent, >=0",
+    "n_jac_sparsity_2": "caller array extent, >=0",
+    "n_diag": "caller array extent, >=0",
+    "n_xdata": "caller array extent, >=0",
+    "n_ydata": "caller array extent, >=0",
+    "n_p0": "caller array extent, >=0",
+    "n_sigma": "caller array extent, >=0"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/least_squares_solvers_generated.f90",
+    "header": "include/scifort_generated_least_squares_solvers.h",
+    "coverage": "bindings/cabi_config/least_squares_solvers_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/least_squares_ownership.json"
+  ]
+}

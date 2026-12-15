@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "source": "src/optimize/least_squares.f90",
+  "native_module": "scifort_optimize_least_squares",
+  "module": "scifort_least_squares_solvers_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/least_squares_solvers_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/least_squares_ownership.json",
+  "entries": [
+    {
+      "name": "least_squares_numeric_scale",
+      "target": "least_squares",
+      "description": "Run native least_squares_numeric_scale with all original options and callbacks.",
+      "shapes": {
+        "x0": [
+          "n_x0"
+        ],
+        "x_scale": [
+          "n_x_scale"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ],
+        "jac_sparsity": [
+          "n_jac_sparsity_1",
+          "n_jac_sparsity_2"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting parameter vector",
+        "m": "residual count",
+        "jac": "analytic Jacobian",
+        "method": "trf, dogbox, or lm; default trf",
+        "ftol": "relative cost tolerance; default 1e-8",
+        "xtol": "relative parameter tolerance; default 1e-8",
+        "gtol": "first-order tolerance; default 1e-8",
+        "max_nfev": "maximum reported residual evaluations",
+        "x_scale": "positive variable scales",
+        "diff_step": "relative finite-difference step",
+        "lower": "lower parameter bounds; default -infinity",
+        "upper": "upper parameter bounds; default +infinity",
+        "loss": "built-in robust loss name",
+        "f_scale": "positive robust-loss scale; default 1",
+        "loss_fun": "custom robust loss",
+        "diff_scheme": "finite-difference scheme",
+        "callback": "return true to stop after an iteration",
+        "complex_fun": "analytic continuation for cs",
+        "tr_solver": "TRF/dogbox trust solver: exact or lsmr",
+        "tr_regularize": "regularize LSMR subproblem; default true",
+        "jac_matvec": "compute J(x)*v without forming J",
+        "jac_rmatvec": "compute transpose(J(x))*w",
+        "jac_sparsity": "structural nonzeros for grouped numerical differences",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "least_squares",
+        "completion": {
+          "function": {
+            "source": "src/c_api/least_squares_support.f90",
+            "module": "scifort_least_squares_support",
+            "procedure": "least_squares_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_residual_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jac": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_jacobian_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "loss_fun": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "robust_loss_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "callback": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_callback",
+          "mode": "numeric_predicate",
+          "failure_result": true,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 0,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 0,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 0,
+              "intent": "in"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "complex_fun": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_complex_residual_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "jac_matvec": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_jacobian_matvec_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "jac_rmatvec": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_jacobian_rmatvec_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      },
+      "specific": "least_squares_numeric_scale",
+      "logical_array_inputs": {
+        "jac_sparsity": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "least_squares_jac_scale",
+      "target": "least_squares",
+      "description": "Run native least_squares_jac_scale with all original options and callbacks.",
+      "shapes": {
+        "x0": [
+          "n_x0"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ],
+        "jac_sparsity": [
+          "n_jac_sparsity_1",
+          "n_jac_sparsity_2"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting parameter vector",
+        "m": "residual count",
+        "jac": "analytic Jacobian",
+        "method": "trf, dogbox, or lm; default trf",
+        "ftol": "relative cost tolerance; default 1e-8",
+        "xtol": "relative parameter tolerance; default 1e-8",
+        "gtol": "first-order tolerance; default 1e-8",
+        "max_nfev": "maximum reported residual evaluations",
+        "x_scale": "Jacobian scaling selector; must be 'jac'",
+        "diff_step": "relative finite-difference step",
+        "lower": "lower parameter bounds; default -infinity",
+        "upper": "upper parameter bounds; default +infinity",
+        "loss": "built-in robust loss name",
+        "f_scale": "positive robust-loss scale; default 1",
+        "loss_fun": "custom robust loss",
+        "diff_scheme": "finite-difference scheme",
+        "callback": "return true to stop after an iteration",
+        "complex_fun": "analytic continuation for cs",
+        "tr_solver": "TRF/dogbox trust solver: exact or lsmr",
+        "tr_regularize": "regularize LSMR subproblem; default true",
+        "jac_matvec": "matrix-free J(x)*v callback",
+        "jac_rmatvec": "matrix-free transpose(J(x))*w callback",
+        "jac_sparsity": "structural nonzeros for grouped numerical differences",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "least_squares",
+        "completion": {
+          "function": {
+            "source": "src/c_api/least_squares_support.f90",
+            "module": "scifort_least_squares_support",
+            "procedure": "least_squares_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_residual_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jac": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_jacobian_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "loss_fun": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "robust_loss_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "callback": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_callback",
+          "mode": "numeric_predicate",
+          "failure_result": true,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 0,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 0,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 0,
+              "intent": "in"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "complex_fun": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_complex_residual_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "jac_matvec": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_jacobian_matvec_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "jac_rmatvec": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_jacobian_rmatvec_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      },
+      "specific": "least_squares_jac_scale",
+      "logical_array_inputs": {
+        "jac_sparsity": {
+          "false": 0,
+          "true": 1,
+          "allocation_status": 8
+        }
+      }
+    },
+    {
+      "name": "leastsq",
+      "target": "leastsq",
+      "description": "Run native leastsq with all original options and callbacks.",
+      "shapes": {
+        "x0": [
+          "n_x0"
+        ],
+        "diag": [
+          "n_diag"
+        ]
+      },
+      "argument_docs": {
+        "fun": "residual callback",
+        "x0": "starting parameter vector",
+        "m": "residual count; must be at least size(x0)",
+        "jac": "analytic Jacobian",
+        "ftol": "relative cost tolerance",
+        "xtol": "relative parameter tolerance",
+        "gtol": "orthogonality tolerance",
+        "maxfev": "maximum residual evaluations",
+        "epsfcn": "lmdif finite-difference error estimate",
+        "factor": "initial trust-region scale",
+        "diag": "positive variable scaling factors",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "leastsq",
+        "completion": {
+          "function": {
+            "source": "src/c_api/least_squares_support.f90",
+            "module": "scifort_least_squares_support",
+            "procedure": "leastsq_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "fun": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_residual_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jac": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "least_squares_jacobian_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    },
+    {
+      "name": "curve_fit",
+      "target": "curve_fit",
+      "description": "Run native curve_fit with all original options and callbacks.",
+      "shapes": {
+        "xdata": [
+          "n_xdata"
+        ],
+        "ydata": [
+          "n_ydata"
+        ],
+        "p0": [
+          "n_p0"
+        ],
+        "sigma": [
+          "n_sigma"
+        ],
+        "diag": [
+          "n_diag"
+        ],
+        "lower": [
+          "n_lower"
+        ],
+        "upper": [
+          "n_upper"
+        ]
+      },
+      "argument_docs": {
+        "model": "model values for xdata and parameters",
+        "xdata": "independent data vector",
+        "ydata": "observed dependent data vector",
+        "p0": "required initial parameter vector",
+        "jac": "analytic model Jacobian",
+        "sigma": "positive one-sigma errors for ydata",
+        "absolute_sigma": "retain absolute sigma covariance scale",
+        "ftol": "relative cost tolerance",
+        "xtol": "relative parameter tolerance",
+        "gtol": "first-order tolerance",
+        "maxfev": "maximum reported residual evaluations",
+        "factor": "LM initial trust-region scale",
+        "diag": "positive LM parameter scales",
+        "method": "lm, trf, or dogbox",
+        "lower": "lower parameter bounds",
+        "upper": "upper parameter bounds",
+        "loss": "robust loss for TRF/dogbox",
+        "f_scale": "positive robust-loss scale",
+        "diff_step": "relative difference step for TRF/dogbox",
+        "diff_scheme": "2-point, 3-point, or cs",
+        "complex_model": "analytic continuation for cs",
+        "destination": "live result destination; retain ownership throughout callbacks",
+        "status": "zero transport success; callback/allocation failure 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "curve_fit",
+        "completion": {
+          "function": {
+            "source": "src/c_api/least_squares_support.f90",
+            "module": "scifort_least_squares_support",
+            "procedure": "curve_fit_returned"
+          },
+          "success": true,
+          "failure_status": 9
+        }
+      },
+      "callback_adapters": {
+        "model": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "curve_model_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "jac": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "curve_model_jacobian",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 2,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        },
+        "complex_model": {
+          "source": "src/optimize/least_squares.f90",
+          "module": "scifort_optimize_least_squares",
+          "lifetime": "call",
+          "capture_status": true,
+          "interface": "curve_model_complex_function",
+          "mode": "array_subroutine",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "complex",
+              "rank": 1,
+              "intent": "out"
+            }
+          ],
+          "preserve_optional": true
+        }
+      },
+      "copy_optional_arrays": {
+        "allocation_status": 8
+      }
+    }
+  ]
+}

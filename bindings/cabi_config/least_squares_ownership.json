@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/least_squares_ownership.f90",
+  "module": "scifort_least_squares_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_least_squares_ownership",
+  "header_guard": "SCIFORT_GENERATED_LEAST_SQUARES_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_least_squares": "Internal native value; C uses an opaque handle.",
+    "fb_owned_box_least_squares": "Internal native value; C uses an opaque handle.",
+    "fb_owned_type_leastsq": "Internal native value; C uses an opaque handle.",
+    "fb_owned_box_leastsq": "Internal native value; C uses an opaque handle.",
+    "fb_owned_type_curve_fit": "Internal native value; C uses an opaque handle.",
+    "fb_owned_box_curve_fit": "Internal native value; C uses an opaque handle."
+  },
+  "subroutines": {
+    "least_squares_create": {
+      "symbol": "scifort_least_squares_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "least_squares",
+          "release_symbol": "scifort_least_squares_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "least_squares_destroy": {
+      "symbol": "scifort_least_squares_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "least_squares",
+          "release_symbol": "scifort_least_squares_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "leastsq_create": {
+      "symbol": "scifort_leastsq_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "leastsq",
+          "release_symbol": "scifort_leastsq_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "leastsq_destroy": {
+      "symbol": "scifort_leastsq_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "leastsq",
+          "release_symbol": "scifort_leastsq_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "curve_fit_create": {
+      "symbol": "scifort_curve_fit_result_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "curve_fit",
+          "release_symbol": "scifort_curve_fit_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "curve_fit_destroy": {
+      "symbol": "scifort_curve_fit_result_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage a caller-owned native nonlinear solver result.",
+      "opaque_handles": {
+        "handle": {
+          "type": "curve_fit",
+          "release_symbol": "scifort_curve_fit_result_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/least_squares_ownership_generated.f90",
+    "header": "include/scifort_generated_least_squares_ownership.h",
+    "coverage": "bindings/cabi_config/least_squares_ownership_coverage.json"
+  }
+}

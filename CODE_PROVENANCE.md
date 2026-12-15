@@ -1,3 +1,15 @@
+## Nonlinear least-squares interface adapters (2026-12-15)
+
+The least_squares ownership/solver/result policies call the existing native
+least_squares, leastsq and curve_fit implementations without copying numerical
+code. Generated adapters, mixed numeric predicate transport, optional-array/mask
+coordination, result/text transfer helpers, Python facade and direct-call reference
+fixtures are original MIT-licensed interface code. Native least-squares, LSMR
+and MINPACK notices, licenses and existing provenance remain unchanged. Source
+changes in src/optimize/least_squares.f90 document existing array relationships.
+The reference fixtures solve elementary straight-line fits by calling those native
+APIs; their residual/model callbacks are original test examples.
+
 ## Complete nonlinear dispatcher interfaces (2026-12-15)
 
 The `vector_root_dispatch` policies and generated adapters call the existing

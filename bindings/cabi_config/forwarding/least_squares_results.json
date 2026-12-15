@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/least_squares_support.f90",
+  "native_module": "scifort_least_squares_support",
+  "module": "scifort_least_squares_results_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/least_squares_results_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/least_squares_ownership.json",
+  "entries": [
+    {
+      "name": "least_squares_result_message",
+      "target": "least_squares_message_codes",
+      "description": "Copy complete native message.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "least_squares",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "least_squares_result_method",
+      "target": "least_squares_method_codes",
+      "description": "Copy complete native method.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "least_squares",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "leastsq_result_message",
+      "target": "leastsq_message_codes",
+      "description": "Copy complete native message.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "leastsq",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    },
+    {
+      "name": "curve_fit_result_message",
+      "target": "curve_fit_message_codes",
+      "description": "Copy complete native message.",
+      "shapes": {
+        "values": [
+          "capacity"
+        ]
+      },
+      "argument_docs": {
+        "value": "live native result",
+        "values": "copied ASCII codes",
+        "used": "trimmed text length",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      },
+      "owned_arguments": {
+        "value": {
+          "type": "curve_fit",
+          "access": "read"
+        }
+      },
+      "result_argument": "values",
+      "result_capacity": {
+        "sizes": [
+          "used"
+        ],
+        "allow_unallocated": false
+      }
+    }
+  ],
+  "properties": [
+    {
+      "name": "least_squares_result_x",
+      "type": "least_squares",
+      "component": "x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native least_squares x.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "least_squares_result_cost",
+      "type": "least_squares",
+      "component": "cost",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native least_squares cost.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native cost",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "least_squares_result_fun",
+      "type": "least_squares",
+      "component": "fun",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native least_squares fun.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native fun",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "least_squares_result_jac",
+      "type": "least_squares",
+      "component": "jac",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1",
+        "capacity_2"
+      ],
+      "sizes": [
+        "used_1",
+        "used_2"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native least_squares jac.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native jac",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent",
+        "used_2": "required native extent"
+      }
+    },
+    {
+      "name": "least_squares_result_jac_is_operator",
+      "type": "least_squares",
+      "component": "jac_is_operator",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native least_squares jac_is_operator.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native jac_is_operator",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "least_squares_result_grad",
+      "type": "least_squares",
+      "component": "grad",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native least_squares grad.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native grad",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "least_squares_result_optimality",
+      "type": "least_squares",
+      "component": "optimality",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native least_squares optimality.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native optimality",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "least_squares_result_active_mask",
+      "type": "least_squares",
+      "component": "active_mask",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native least_squares active_mask.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native active_mask",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "least_squares_result_nfev",
+      "type": "least_squares",
+      "component": "nfev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native least_squares nfev.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native nfev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "least_squares_result_njev",
+      "type": "least_squares",
+      "component": "njev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native least_squares njev.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native njev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "least_squares_result_status",
+      "type": "least_squares",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native least_squares status.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "least_squares_result_success",
+      "type": "least_squares",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native least_squares success.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "leastsq_result_x",
+      "type": "leastsq",
+      "component": "x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native leastsq x.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "leastsq_result_cov_x",
+      "type": "leastsq",
+      "component": "cov_x",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1",
+        "capacity_2"
+      ],
+      "sizes": [
+        "used_1",
+        "used_2"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native leastsq cov_x.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native cov_x",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent",
+        "used_2": "required native extent"
+      }
+    },
+    {
+      "name": "leastsq_result_fvec",
+      "type": "leastsq",
+      "component": "fvec",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native leastsq fvec.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native fvec",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "leastsq_result_fjac",
+      "type": "leastsq",
+      "component": "fjac",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1",
+        "capacity_2"
+      ],
+      "sizes": [
+        "used_1",
+        "used_2"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native leastsq fjac.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native fjac",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent",
+        "used_2": "required native extent"
+      }
+    },
+    {
+      "name": "leastsq_result_ipvt",
+      "type": "leastsq",
+      "component": "ipvt",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native leastsq ipvt.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native ipvt",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "leastsq_result_qtf",
+      "type": "leastsq",
+      "component": "qtf",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native leastsq qtf.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native qtf",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "leastsq_result_nfev",
+      "type": "leastsq",
+      "component": "nfev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native leastsq nfev.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native nfev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "leastsq_result_njev",
+      "type": "leastsq",
+      "component": "njev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native leastsq njev.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native njev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "leastsq_result_status",
+      "type": "leastsq",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native leastsq status.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "leastsq_result_success",
+      "type": "leastsq",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native leastsq success.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "curve_fit_result_popt",
+      "type": "curve_fit",
+      "component": "popt",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native curve_fit popt.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native popt",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "curve_fit_result_pcov",
+      "type": "curve_fit",
+      "component": "pcov",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1",
+        "capacity_2"
+      ],
+      "sizes": [
+        "used_1",
+        "used_2"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native curve_fit pcov.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native pcov",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent",
+        "used_2": "required native extent"
+      }
+    },
+    {
+      "name": "curve_fit_result_fvec",
+      "type": "curve_fit",
+      "component": "fvec",
+      "argument": "state",
+      "output": "value",
+      "shape": [
+        "capacity_1"
+      ],
+      "sizes": [
+        "used_1"
+      ],
+      "allow_unallocated": true,
+      "description": "Copy native curve_fit fvec.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native fvec",
+        "status": "zero success; invalid owner or insufficient capacity 9",
+        "used_1": "required native extent"
+      }
+    },
+    {
+      "name": "curve_fit_result_cost",
+      "type": "curve_fit",
+      "component": "cost",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native curve_fit cost.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native cost",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "curve_fit_result_nfev",
+      "type": "curve_fit",
+      "component": "nfev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native curve_fit nfev.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native nfev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "curve_fit_result_njev",
+      "type": "curve_fit",
+      "component": "njev",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native curve_fit njev.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native njev",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "curve_fit_result_status",
+      "type": "curve_fit",
+      "component": "status",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native curve_fit status.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native status",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    },
+    {
+      "name": "curve_fit_result_success",
+      "type": "curve_fit",
+      "component": "success",
+      "argument": "state",
+      "output": "value",
+      "shape": [],
+      "sizes": [],
+      "allow_unallocated": false,
+      "description": "Copy native curve_fit success.",
+      "argument_docs": {
+        "state": "live native result",
+        "value": "copied native success",
+        "status": "zero success; invalid owner or insufficient capacity 9"
+      }
+    }
+  ]
+}

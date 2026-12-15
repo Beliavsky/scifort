@@ -42009,6 +42009,98 @@
           "capacity_success": 0
         }
       }
+    },
+    "least_squares": {
+      "manifests": [
+        "bindings/cabi_config/least_squares_ownership.json",
+        "bindings/cabi_config/least_squares_solvers.json",
+        "bindings/cabi_config/least_squares_results.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "least_squares_numeric_scale": {
+          "n_x_scale": 0,
+          "n_lower": 0,
+          "n_upper": 0,
+          "n_jac_sparsity_1": 0,
+          "n_jac_sparsity_2": 0
+        },
+        "least_squares_jac_scale": {
+          "n_lower": 0,
+          "n_upper": 0,
+          "n_jac_sparsity_1": 0,
+          "n_jac_sparsity_2": 0
+        },
+        "leastsq": {
+          "n_diag": 0
+        },
+        "curve_fit": {
+          "n_sigma": 0,
+          "n_diag": 0,
+          "n_lower": 0,
+          "n_upper": 0
+        }
+      },
+      "output_dimensions": {
+        "least_squares_result_x": {
+          "capacity_1": 0
+        },
+        "least_squares_result_fun": {
+          "capacity_1": 0
+        },
+        "least_squares_result_jac": {
+          "capacity_1": 0,
+          "capacity_2": 0
+        },
+        "least_squares_result_grad": {
+          "capacity_1": 0
+        },
+        "least_squares_result_active_mask": {
+          "capacity_1": 0
+        },
+        "least_squares_result_message": {
+          "capacity": 0
+        },
+        "least_squares_result_method": {
+          "capacity": 0
+        },
+        "leastsq_result_x": {
+          "capacity_1": 0
+        },
+        "leastsq_result_cov_x": {
+          "capacity_1": 0,
+          "capacity_2": 0
+        },
+        "leastsq_result_fvec": {
+          "capacity_1": 0
+        },
+        "leastsq_result_fjac": {
+          "capacity_1": 0,
+          "capacity_2": 0
+        },
+        "leastsq_result_ipvt": {
+          "capacity_1": 0
+        },
+        "leastsq_result_qtf": {
+          "capacity_1": 0
+        },
+        "leastsq_result_message": {
+          "capacity": 0
+        },
+        "curve_fit_result_popt": {
+          "capacity_1": 0
+        },
+        "curve_fit_result_pcov": {
+          "capacity_1": 0,
+          "capacity_2": 0
+        },
+        "curve_fit_result_fvec": {
+          "capacity_1": 0
+        },
+        "curve_fit_result_message": {
+          "capacity": 0
+        }
+      }
     }
   },
   "reduction_facades": {

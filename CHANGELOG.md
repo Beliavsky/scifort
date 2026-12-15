@@ -1,4 +1,16 @@
 ## 2026-12-15 - Complete root and Newton-Krylov interface policies
+## 2026-12-15 - Complete nonlinear least-squares interface policies
+
+- Generate opaque ownership, forwarding/C adapters and complete copied-result
+  getters for both least_squares overloads, leastsq and curve_fit.
+- Preserve every native argument, including custom losses, stop callbacks,
+  complex-step models, matrix-free Jacobian products and optional sparsity masks.
+- Add a Python facade with numeric/Jacobian scaling selection, boolean masks,
+  scalar stop-callback inputs and native numerical failure diagnostics.
+- Compare all result fields with direct native calls; test strict C/C++ callers,
+  callback rollback, invalid masks, empty optional arrays, nesting and threads.
+- Full SDK publication and final native-suite integration remain validation gates.
+
 ## 2026-12-15 - Least-squares callback generator foundations
 
 - Generate reviewed logical predicates with mixed scalar/array numeric inputs,

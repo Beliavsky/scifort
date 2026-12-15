@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "module": "scifort_least_squares_ownership",
+  "status_argument": "status",
+  "output": "src/c_api/generated/least_squares_ownership.f90",
+  "owned_types": {
+    "least_squares": {
+      "source": "src/optimize/least_squares.f90",
+      "module": "scifort_optimize_least_squares",
+      "type": "least_squares_result",
+      "create": "least_squares_create",
+      "destroy": "least_squares_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "leastsq": {
+      "source": "src/optimize/least_squares.f90",
+      "module": "scifort_optimize_least_squares",
+      "type": "leastsq_result",
+      "create": "leastsq_create",
+      "destroy": "leastsq_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    },
+    "curve_fit": {
+      "source": "src/optimize/least_squares.f90",
+      "module": "scifort_optimize_least_squares",
+      "type": "curve_fit_result",
+      "create": "curve_fit_create",
+      "destroy": "curve_fit_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  }
+}

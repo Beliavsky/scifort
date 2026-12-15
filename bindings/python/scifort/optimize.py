@@ -69,6 +69,14 @@ class ScalarSolvers:
         return self._vector_roots
 
     @property
+    def least_squares(self):
+        """Nonlinear least squares and curve fitting with copied native diagnostics."""
+        if '_least_squares' not in self.__dict__:
+            from .least_squares import NonlinearLeastSquares
+            self._least_squares = NonlinearLeastSquares(self._api)
+        return self._least_squares
+
+    @property
     def elementwise(self):
         """Independent grid solvers with shaped native diagnostic arrays."""
         if '_elementwise' not in self.__dict__:

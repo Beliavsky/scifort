@@ -809,5 +809,8 @@
   "vector_root_results.json",
   "elementwise_vectorized_roots.json",
   "elementwise_vectorized_minimize.json",
-  "vector_root_dispatch.json"
+  "vector_root_dispatch.json",
+  "least_squares_ownership.json",
+  "least_squares_solvers.json",
+  "least_squares_results.json"
 ]
