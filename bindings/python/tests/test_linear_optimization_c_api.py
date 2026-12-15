@@ -217,8 +217,9 @@ class LinearOptimizationTests(unittest.TestCase):
         self.assertFalse(self.api.lsq_linear_slsqp(np.empty((0, 2)), [], [0., 0.], [1., 1.]).success)
 
     def test_strict_c_and_cpp_clients_and_negative_nnls_diagnostics(self):
-        groups = ['linear_optimization_ownership', 'linear_optimization_results',
-                  *json.loads((fixture.ROOT/'build/linear-optimization-groups.json').read_text())]
+        groups = ['linear_optimization_'+suffix for suffix in
+                  ('ownership', 'results', 'lsq', 'lsq_slsqp', 'isotonic',
+                   'assignment', 'qap', 'linprog', 'milp')]
         lines = ['#include "scifort_generated_'+g+'.h"' for g in groups]
         lines += ['#include <math.h>', 'int main(void){',
             'int status=0,code=0;double a[6]={1,1,0,0,0,1},b[3]={2,1,1},x[2]={0},rnorm=0;']
