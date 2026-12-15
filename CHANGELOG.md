@@ -1,3 +1,10 @@
+## 2026-12-15 - Generated read-only array notifications
+
+- Support all-input numeric array callbacks without synthetic output buffers,
+  retaining explicit optional presence and captured transport failure semantics.
+- Require Python notifications to return None; verify read-only values, exact
+  exceptions, rollback, empties, nesting and threads through checked/O3 clients.
+
 ## 2026-12-14 - Separate numerical and transport callback outcomes
 
 - Add a reviewed array callback mode for trailing native logical completion,

@@ -20,8 +20,8 @@ def arguments(rule):
                 or type(value['rank']) is not int or value['rank'] not in (1,2,3)
                 or value['intent'] not in ('in','out')):
             raise ValueError('callback arrays require real/complex/integer in/out, rank 1..3')
-    if {value['intent'] for value in values}!={'in','out'}:
-        raise ValueError('array callbacks need both input and output arrays')
+    if not any(value['intent']=='in' for value in values):
+        raise ValueError('array callbacks need at least one input array')
     return values
 
 

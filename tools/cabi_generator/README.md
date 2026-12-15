@@ -1,5 +1,26 @@
 # C ABI generator prototype
 
+## Read-only array notifications
+
+`arrays_to_arrays` also accepts signatures consisting entirely of input arrays,
+such as an accepted-iterate notification receiving a point and its residual.
+At least one input remains required; the existing two-to-eight argument limit
+and reviewed numeric categories/ranks still apply. C callbacks receive const
+array pointers and return zero for success. Python notifications receive copied,
+read-only arrays and must return `None`.
+
+Use `array_subroutine` forwarding with `capture_status: true` to retain an
+original native notification signature while capturing foreign failures before
+owned-result publication. Required and explicitly preserved/promoted optional
+notifications follow the same presence and lifetime rules as mapping callbacks.
+The paired interface has no synthetic numerical output; only its separate native
+transport status is added. Notifications and contexts must not escape the call.
+
+`test_forward_array_notifications.py` checks required/optional presence,
+read-only input, exact exceptions, rejected non-`None` returns, result rollback,
+empty arrays, nesting and independent threads through checked/O3 C11, C++11 and
+Python clients.
+
 ## Numerical logical status in array callbacks
 
 `mode: "array_logical_status_subroutine"` reviews native numeric array arguments

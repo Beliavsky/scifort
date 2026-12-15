@@ -506,8 +506,8 @@ class CallbackFrame:
                     or record['intent'] not in ('in','out')):
                 raise ValueError('invalid multiple-array callback argument record')
             types += [C.c_int]*record['rank']+[C.POINTER(C.c_int if record['category']=='integer' else C.c_double)]
-        if {r['intent'] for r in records}!={'in','out'}:
-            raise ValueError('multiple-array callback needs inputs and outputs')
+        if not any(r['intent']=='in' for r in records):
+            raise ValueError('multiple-array callback needs at least one input')
         def invoke(*arguments):
             if self.error is not None:return 1
             try:
@@ -530,6 +530,10 @@ class CallbackFrame:
                         else:inputs.append(self._callback_values(pointer,count,shape,complex_value))
                     else:outputs.append((pointer,count,shape,record['category']))
                 result=function(*inputs)
+                if not outputs:
+                    if result is not None:
+                        raise TypeError(f'{name} notification callback must return None')
+                    return 0
                 if len(outputs)==1:result=(result,)
                 elif not isinstance(result,(tuple,list)) or len(result)!=len(outputs):
                     raise ValueError(f'{name} must return {len(outputs)} output arrays')
