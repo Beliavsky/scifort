@@ -18,9 +18,8 @@ def arguments(rule):
         if (not isinstance(value,dict) or set(value)!={'category','rank','intent'}
                 or value['category'] not in ('real','complex','integer')
                 or type(value['rank']) is not int or value['rank'] not in (1,2,3)
-                or value['intent'] not in ('in','out')
-                or value['category']=='integer' and value['intent']!='in'):
-            raise ValueError('callback arrays require real/complex in/out or integer input, rank 1..3')
+                or value['intent'] not in ('in','out')):
+            raise ValueError('callback arrays require real/complex/integer in/out, rank 1..3')
     if {value['intent'] for value in values}!={'in','out'}:
         raise ValueError('array callbacks need both input and output arrays')
     return values
@@ -103,7 +102,8 @@ def declaration(signature,function,rule):
 def adapter(name,function,rule):
     values=arguments(rule);names=[f'cg_a{i+1}' for i in range(len(values))]
     failure=str(rule['error_status'])+'_c_int';nan='ieee_value(0.0_cg_kind,ieee_quiet_nan)'
-    empty=lambda v:nan if v['category']=='real' else f'cmplx({nan},{nan},kind=cg_kind)'
+    empty=lambda v:('0' if v['category']=='integer' else
+                    nan if v['category']=='real' else f'cmplx({nan},{nan},kind=cg_kind)')
     status='cg_native_status' if 'native_status_argument' in rule else None
     parameters=names+([status] if status else [])
     lines=[f"        recursive subroutine {name}({','.join(parameters)})"]

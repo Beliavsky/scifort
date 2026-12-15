@@ -1,5 +1,23 @@
 # C ABI generator prototype
 
+## Exact integer array callback outputs
+
+The existing `arrays_to_arrays` callback signature accepts `category: "integer"`
+for output arrays as well as inputs, at reviewed ranks one through three.
+The C callback fills signed `int` elements; the native paired interface uses
+default integers, checked by compilation against the interoperable callback.
+On callback failure, internal integer buffers are cleared to zero while the
+ordinary caller-output transaction remains unchanged.
+
+Python callbacks must return integer arrays with the requested shapes. Floats,
+booleans, complex values and values outside `numpy.intc` bounds are rejected;
+validation precedes conversion, so large unsigned integers cannot wrap silently.
+Every output is staged before any output buffer is updated. Endian and strided
+arrays are copied in Fortran order. Empty integer outputs still require an integer
+dtype. `test_integer_array_callback_outputs.py` verifies exact endpoints,
+invalid categories/ranges, mixed-output rollback, callback exceptions, empty
+results, nesting and threads through checked/O3 C11, C++11 and Python clients.
+
 ## Optional array snapshots with captured callbacks
 
 `copy_optional_arrays: {"allocation_status": 8}` may accompany reviewed

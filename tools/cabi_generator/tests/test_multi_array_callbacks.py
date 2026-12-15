@@ -152,12 +152,13 @@ def c_client():
     return '\n'.join(lines+main+['return 0;}'])+'\n'
 
 
-PYTHON_CLIENT='''import ctypes as C,json,sys
+PYTHON_CLIENT='''import ctypes as C,json,sys,os,shutil
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0,sys.argv[1])
 from example._generated import Optional
 from example._runtime import CallbackFrame
+if os.name=='nt':directory=os.add_dll_directory(os.path.dirname(shutil.which('gfortran')))
 api=Optional(C.CDLL(sys.argv[2]));cases=json.load(open(sys.argv[3]));saved=[]
 for case,records in cases.items():
  for n in (2,0):

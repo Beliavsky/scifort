@@ -1,3 +1,10 @@
+## 2026-12-14 - Exact integer callback output transport
+
+- Add integer output arrays to reviewed multi-array callbacks, with exact range
+  checks and staged Python conversion before publishing any mixed output.
+- Cover signed endpoints, unsigned overflow, invalid types/shapes, empties,
+  callback rollback, nesting and concurrency in checked/O3 C11/C++11/Python tests.
+
 ## 2026-12-14 - Root and Newton-Krylov array contracts
 
 - Document every remaining constrained assumed-shape input in the root dispatcher,
