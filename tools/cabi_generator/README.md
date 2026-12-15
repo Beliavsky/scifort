@@ -2022,7 +2022,8 @@ native allocation/assignment retains its existing runtime behavior.
 Forwarded procedures with callbacks require snapshot access for every owned
 input. Direct read borrowing and transactional mutation remain rejected there.
 The ordinary C adapter additionally requires explicit `callback_input_handles`,
-a nonempty list covering its `intent(in)` opaque handle inputs. This is a
+a nonempty list covering its `intent(in)` opaque scalar and borrowed-array handle
+inputs. This is a
 reviewed lifetime promise from the consuming native integration, not proof
 inferred from a `c_ptr` declaration. Output/inout handles, unknown/repeated names,
 and policies without callbacks are rejected. Newly owned callback outputs retain
@@ -2177,9 +2178,23 @@ Owned-result destinations must differ from every borrowed array element and
 ordinary owned input. Repetition within input lists is allowed. A scalar input
 may also appear in a list: the list holds an independent snapshot. Python uses
 the existing frozen borrowed-list validation and deterministic handle locking;
-C callers keep all objects alive and synchronize shared access during calls.
-Mutable/optional object arrays and callbacks are rejected. Reviewed numeric
-`rank_dispatch` can accompany the snapshots: shape validation, destination/list
+C callers keep all objects alive while the bridge reads them and synchronize
+shared access. Closure during a callback is permitted only after the native
+integration has prepared the reviewed snapshots described below.
+Mutable/optional object arrays are rejected. Synchronous callbacks may accompany
+snapshot arrays: the forwarding bridge copies every input value before native
+execution, so later callback mutation or closure of the original handles cannot
+change those snapshots. In the C policy, explicitly include every borrowed handle
+array name in `callback_input_handles`, alongside any scalar snapshot inputs.
+This is a reviewed lifetime promise by the native integration; a `c_ptr` array
+declaration alone does not establish it. An unreviewed C array/callback combination
+is rejected. The pointer list remains borrowed; foreign callback code must not
+retain it. Python freezes the input list and validates and locks its elements
+before entering native code, using the existing per-call callback error handling.
+`test_forward_array_snapshot_callbacks.py` checks repeated and empty lists,
+source-list mutation, source closure, nesting, concurrency, exact Python exceptions,
+unchanged error buffers and strict C11/C++11 clients in checked/optimized builds.
+Reviewed numeric `rank_dispatch` can accompany the snapshots: shape validation, destination/list
 alias checks and copying occur before the selected native call. Function
 dispatch retains its existing single required numeric-input and owned/capacity
 result restrictions. The object array itself remains fixed-rank; see the
@@ -4284,7 +4299,10 @@ nonoptional assumed-shape `type(c_ptr), intent(in)` arrays. The generated C
 argument is `void *const *`, with an explicit reviewed length; empty lists still
 need a valid array pointer. Entries borrow live objects, may repeat, and never
 transfer ownership. The release procedure remains selected and checked in the
-same manifest. Callback procedures and function results are currently excluded.
+same manifest. Function results are excluded. Callback procedures require an
+explicit `callback_input_handles` review for every borrowed array and a native
+integration that snapshots those values before any callback can run; generated
+`owned_array_arguments` with snapshot access provide that integration.
 
 Python accepts a list or tuple of `OwnedHandle` values. It freezes the sequence,
 retains every owner, validates its full type/release policy and library identity,

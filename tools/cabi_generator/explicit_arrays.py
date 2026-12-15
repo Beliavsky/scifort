@@ -123,8 +123,11 @@ def prepare(config, api, identifier, source_lines, root=None):
             if arg in codecs:
                 raise ValueError(f'{name}: opaque handle cannot also be a state codec')
         callback_inputs=policy.get('callback_input_handles',[])
+        borrowed_rules=policy.get('borrowed_handle_arrays',{})
+        borrowed_names=set(borrowed_rules) if isinstance(borrowed_rules,dict) else set()
         if (not isinstance(callback_inputs,list) or any(not isinstance(a,str) for a in callback_inputs)
-                or len(set(callback_inputs))!=len(callback_inputs) or set(callback_inputs)-set(handles)
+                or len(set(callback_inputs))!=len(callback_inputs)
+                or set(callback_inputs)-(set(handles)|borrowed_names)
                 or 'callback_input_handles' in policy and (not callbacks or not callback_inputs)):
             raise ValueError('callback_input_handles requires distinct reviewed callback handle inputs')
         borrowed=borrowed_handles.prepare(policy,native_args,identifier,handles,codecs,

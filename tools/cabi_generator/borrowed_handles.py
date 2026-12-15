@@ -7,8 +7,10 @@ def prepare(policy, args, identifier, scalar_handles, codecs, callbacks, is_func
     rules=policy.get('borrowed_handle_arrays',{})
     if (not isinstance(rules,dict) or ('borrowed_handle_arrays' in policy and not rules)
             or set(rules)-set(args) or set(rules)&(set(scalar_handles)|set(codecs))
-            or rules and (callbacks or is_function)):
-        raise ValueError('borrowed_handle_arrays needs distinct noncallback subroutine inputs')
+            or rules and is_function):
+        raise ValueError('borrowed_handle_arrays needs distinct subroutine inputs')
+    if callbacks and set(rules)-set(policy.get('callback_input_handles',[])):
+        raise ValueError('callback handle arrays require an explicit stable-input policy')
     for arg,rule in rules.items():
         identifier(arg)
         if not isinstance(rule,dict) or set(rule)!={'type','release_symbol'}:

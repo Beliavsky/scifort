@@ -111,9 +111,10 @@ int main(void){
 }
 '''
 
-PYTHON='''import ctypes as C,sys,copy,pickle
+PYTHON='''import ctypes as C,sys,copy,pickle,os,shutil
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,sys.argv[1]);from example._generated import Optional
+if os.name=='nt':directory=os.add_dll_directory(os.path.dirname(shutil.which('gfortran')))
 lib=C.CDLL(sys.argv[2]);api=Optional(lib)
 one=api.make([2]).outputs['handle'];two=api.make([3]).outputs['handle']
 assert api.aggregate([one,two,one]).outputs['total']==7

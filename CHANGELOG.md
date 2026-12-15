@@ -1,3 +1,12 @@
+## 2026-12-14 - Callback-safe owned argument lists
+
+- Permit synchronous callbacks with generated immutable native object-array
+  snapshots, retaining complete per-call copies before callback execution.
+- Extend the explicit C `callback_input_handles` review to borrowed handle lists;
+  unreviewed combinations remain rejected.
+- Test repeated/empty lists, callback mutation and closure, nesting, concurrency,
+  exception identity and strict checked/optimized C11/C++11 clients.
+
 ## 2026-12-14 - Typed character argument snapshots
 
 - Preserve character element boundaries through a statically typed copy path,
