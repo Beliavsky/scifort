@@ -793,5 +793,7 @@
   "elementwise_roots.json",
   "elementwise_minimize.json",
   "elementwise_root_refinement.json",
-  "elementwise_minimum_refinement.json"
+  "elementwise_minimum_refinement.json",
+  "elementwise_vectorized_roots.json",
+  "elementwise_vectorized_minimize.json"
 ]
