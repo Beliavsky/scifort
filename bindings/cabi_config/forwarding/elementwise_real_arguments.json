@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/elementwise_argument_native.f90",
+  "native_module": "scifort_elementwise_argument_native",
+  "module": "scifort_elementwise_real_arguments_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/elementwise_real_arguments_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/elementwise_argument_ownership.json",
+  "entries": [
+    {
+      "name": "from_values",
+      "target": "real_argument_from",
+      "description": "Copy one independently shaped real objective argument.",
+      "shapes": {
+        "values": [
+          "n"
+        ],
+        "values_shape": [
+          "rank_values"
+        ]
+      },
+      "argument_docs": {
+        "values": "flat parameter values in Fortran order",
+        "values_shape": "original parameter extents; empty means scalar",
+        "destination": "live destination snapshot; preserved on error",
+        "status": "zero success; allocation 8; invalid owner/shape 9"
+      },
+      "rank_dispatch": {
+        "arrays": {
+          "values": "values_shape"
+        },
+        "minimum_rank": 0,
+        "maximum_rank": 15
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "real_argument",
+        "completion": {
+          "component": "status"
+        }
+      }
+    }
+  ]
+}

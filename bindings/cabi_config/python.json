@@ -41555,6 +41555,108 @@
           "capacity_success": 0
         }
       }
+    },
+    "elementwise_argument_roots": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_argument_roots.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_root_arguments": {
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0,
+          "n_factor": 0
+        },
+        "find_root_arguments": {
+          "n_xatol": 0,
+          "n_xrtol": 0,
+          "n_fatol": 0,
+          "n_frtol": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_root_arguments": {
+          "capacity_xl": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fr": 0,
+          "capacity_nfev": 0,
+          "capacity_nit": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        },
+        "find_root_arguments": {
+          "capacity_x": 0,
+          "capacity_f_x": 0,
+          "capacity_xl": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
+    },
+    "elementwise_argument_minimize": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_argument_minimize.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_minimum_arguments": {
+          "n_xl0": 0,
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0,
+          "n_factor": 0
+        },
+        "find_minimum_arguments": {
+          "n_xatol": 0,
+          "n_xrtol": 0,
+          "n_fatol": 0,
+          "n_frtol": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_minimum_arguments": {
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        },
+        "find_minimum_arguments": {
+          "capacity_x": 0,
+          "capacity_f_x": 0,
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
+    },
+    "elementwise_arguments": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_argument_ownership.json",
+        "bindings/cabi_config/elementwise_real_arguments.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {},
+      "output_dimensions": {}
     }
   },
   "reduction_facades": {

@@ -12,15 +12,20 @@ from ._runtime import Distribution
 GROUPS=('elementwise_roots','elementwise_minimize')
 REFINEMENT_GROUPS=('elementwise_root_refinement','elementwise_minimum_refinement')
 VECTORIZED_GROUPS=('elementwise_vectorized_roots','elementwise_vectorized_minimize')
+ARGUMENT_GROUPS=('elementwise_argument_roots','elementwise_argument_minimize')
 REFINEMENT_FIELDS=MappingProxyType({
     'find_root':('x','f_x','xl','xr','fl','fr'),
     'find_minimum':('x','f_x','xl','xm','xr','fl','fm','fr'),
     'find_root_vectorized':('x','f_x','xl','xr','fl','fr'),
-    'find_minimum_vectorized':('x','f_x','xl','xm','xr','fl','fm','fr')})
+    'find_minimum_vectorized':('x','f_x','xl','xm','xr','fl','fm','fr'),
+    'find_root_arguments':('x','f_x','xl','xr','fl','fr'),
+    'find_minimum_arguments':('x','f_x','xl','xm','xr','fl','fm','fr')})
 POINTS=MappingProxyType({'bracket_root':'xl0','bracket_minimum':'xm0',
                          'find_root':'bracket','find_minimum':'bracket',
                          'find_root_vectorized':'bracket','find_minimum_vectorized':'bracket',
-                         'bracket_root_vectorized':'xl0','bracket_minimum_vectorized':'xm0'})
+                         'bracket_root_vectorized':'xl0','bracket_minimum_vectorized':'xm0',
+                         'find_root_arguments':'bracket','find_minimum_arguments':'bracket',
+                         'bracket_root_arguments':'xl0','bracket_minimum_arguments':'xm0'})
 
 
 @dataclass(frozen=True)
@@ -54,27 +59,53 @@ class ElementwiseSolvers:
     """Independent scalar callbacks on grids, retaining native trailing-axis broadcasting."""
     def __init__(self,api):
         self._methods={}
-        for group in (*GROUPS,*REFINEMENT_GROUPS,*VECTORIZED_GROUPS):
+        self._argument_owner=getattr(api,'elementwise_arguments',None)
+        for group in (*GROUPS,*REFINEMENT_GROUPS,*VECTORIZED_GROUPS,*ARGUMENT_GROUPS):
             bridge=getattr(api,group) if group in GROUPS else getattr(api,group,None)
             if bridge is None:continue
             for name,spec in bridge._specs.items():
                 if name not in POINTS or name in self._methods:
                     raise ValueError('Unreviewed or ambiguous elementwise solver: '+name)
-                visible={'f',POINTS[name],*spec.get('callbacks',{}),*spec.get('optional_arrays',{}),
+                visible={'f','arguments',POINTS[name],*spec.get('callbacks',{}),*spec.get('optional_arrays',{}),
                          *spec.get('optional_scalars',{})}
                 native=getattr(bridge,name)
-                public=Signature([parameter.replace(default=None) if parameter.name in ('callback','f_args') else parameter
+                public=Signature([parameter.replace(default=None) if parameter.name=='callback'
+                                  or parameter.name=='f_args' and group not in ARGUMENT_GROUPS else parameter
                                   for parameter in signature(native).parameters.values()
                                   if parameter.name in visible])
-                if group in VECTORIZED_GROUPS:
+                if group in (*VECTORIZED_GROUPS,*ARGUMENT_GROUPS):
                     parameters=list(public.parameters.values())
                     by_name={parameter.name:parameter for parameter in parameters}
+                    positional=(('f_args',POINTS[name],'arguments') if group in ARGUMENT_GROUPS
+                                else ('f',POINTS[name]))
                     leading=[by_name[arg].replace(kind=by_name[arg].POSITIONAL_OR_KEYWORD,
-                        default=by_name[arg].empty) for arg in ('f',POINTS[name])]
+                        default=by_name[arg].empty) for arg in positional]
                     trailing=[parameter.replace(kind=parameter.KEYWORD_ONLY) for parameter in parameters
-                              if parameter.name not in ('f',POINTS[name])]
+                              if parameter.name not in positional]
                     public=Signature([*leading,*trailing])
                 self._methods[name]=(bridge,spec,public)
+
+    def argument(self,values):
+        """Copy one real scalar/array parameter into an explicitly owned snapshot."""
+        if self._argument_owner is None:
+            raise ValueError('This library does not expose elementwise argument ownership')
+        if np.ma.isMaskedArray(values):raise ValueError('values must not be masked')
+        values=Distribution._real_array(values,'values')
+        if values.ndim>15:raise ValueError('Argument rank exceeds the native Fortran limit')
+        created=self._argument_owner.real_argument_create()
+        handle=created.outputs['handle']
+        if created.status!=0 or handle is None:
+            if handle is not None:handle.close()
+            raise ValueError('Unable to allocate an elementwise argument snapshot')
+        try:
+            result=self._argument_owner.from_values(values=values.ravel(order='F'),
+                values_shape=np.asarray(values.shape,dtype=np.int64),destination=handle)
+            if result.status!=0:
+                raise ValueError('Invalid elementwise argument snapshot (status '+str(result.status)+')')
+        except BaseException:
+            handle.close()
+            raise
+        return handle
 
     @property
     def methods(self):

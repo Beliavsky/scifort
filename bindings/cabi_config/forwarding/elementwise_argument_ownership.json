@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "module": "scifort_elementwise_argument_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "real_argument": {
+      "source": "src/c_api/elementwise_argument_native.f90",
+      "module": "scifort_elementwise_argument_native",
+      "type": "real_argument",
+      "create": "real_argument_create",
+      "destroy": "real_argument_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": [
+        {
+          "source": "src/optimize/elementwise_batch.f90",
+          "module": "scifort_optimize_elementwise_batch",
+          "type": "elementwise_argument"
+        }
+      ]
+    }
+  },
+  "output": "src/c_api/generated/elementwise_argument_ownership.f90"
+}

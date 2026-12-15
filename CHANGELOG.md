@@ -1,3 +1,12 @@
+## 2026-12-14 - Independently shaped real argument interfaces
+
+- Generate owned real argument snapshots, rank-zero through rank-fifteen copying,
+  and four packed root/minimum refinement and bracketing interfaces.
+- Retain independent parameter broadcasting, shaped lane diagnostics, callback
+  errors, per-call snapshots, explicit ownership and nested/concurrent calls.
+- Document the native and foreign buffer/shape contracts and add focused native,
+  Python and strict C11/C++11 regression clients.
+
 ## 2026-12-14 - Cold parser initialization
 
 - Initialize the Fortran statement grammar before extracting public interfaces

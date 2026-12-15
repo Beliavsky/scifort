@@ -261,6 +261,9 @@ root/minimum refinement, broadcast tolerances and named stopping callbacks.
 [Packed elementwise interfaces](docs/elementwise_vectorized_c_api.md) add vector
 objectives, broadcast parameter stacks and expansion factors for all four methods.
 
+[Independently shaped arguments](docs/elementwise_argument_c_api.md) add owned
+parameter snapshots and per-parameter broadcasting for the same four methods.
+
 [Aggregate distribution scores](docs/aggregate_scores_c_api.md) expose native
 log-likelihood gradients for all 130 families, with named component order.
 Generated wrappers and a module-ordered development build plan are checked in;

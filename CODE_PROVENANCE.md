@@ -1,3 +1,12 @@
+## Independently shaped real argument interfaces (2026-12-14)
+
+The parameter ownership record, flat preparation procedures, reviewed policies,
+generated ownership/forwarding/C adapters, Python convenience methods and
+polynomial fixtures are original MIT interface code. They call existing native
+argument construction, broadcasting and vectorized solvers; the existing
+BSD-3-Clause numerical providers and their notices remain unchanged. No upstream
+implementation, coefficient, license text or additional dependency was imported.
+
 ## Packed objective foreign interfaces (2026-12-14)
 
 The flat-grid/parameter preparation module, forwarding/C policies, generated

@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/elementwise_argument_ownership.f90",
+  "module": "scifort_elementwise_argument_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_elementwise_argument_ownership",
+  "header_guard": "SCIFORT_GENERATED_ELEMENTWISE_ARGUMENT_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_real_argument": "Internal value; C uses an opaque handle.",
+    "fb_owned_box_real_argument": "Internal owner; C uses an opaque handle."
+  },
+  "subroutines": {
+    "real_argument_create": {
+      "symbol": "scifort_elementwise_real_argument_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage an owned independently shaped real parameter snapshot.",
+      "opaque_handles": {
+        "handle": {
+          "type": "real_argument",
+          "release_symbol": "scifort_elementwise_real_argument_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "real_argument_destroy": {
+      "symbol": "scifort_elementwise_real_argument_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage an owned independently shaped real parameter snapshot.",
+      "opaque_handles": {
+        "handle": {
+          "type": "real_argument",
+          "release_symbol": "scifort_elementwise_real_argument_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/elementwise_argument_ownership_generated.f90",
+    "header": "include/scifort_generated_elementwise_argument_ownership.h",
+    "coverage": "bindings/cabi_config/elementwise_argument_ownership_coverage.json",
+    "shape_documentation": "docs/elementwise_argument_ownership_shapes.md"
+  }
+}

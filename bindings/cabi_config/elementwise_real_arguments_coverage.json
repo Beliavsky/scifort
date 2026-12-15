@@ -1,0 +1,72 @@
+{
+  "generated_symbol_count": 1,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "values_shape",
+        "values",
+        "destination",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "rank_values"
+      ],
+      "dimensions": {
+        "n": 0,
+        "rank_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "destination": {
+          "release_symbol": "scifort_elementwise_real_argument_destroy",
+          "type": "real_argument"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "from_values",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "values",
+            "axis": 1
+          },
+          "rank_values": {
+            "argument": "values_shape",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "rank_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "n"
+        ],
+        "values_shape": [
+          "rank_values"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elementwise_real_argument_from_values_f64"
+      ]
+    }
+  ],
+  "public_api_count": 1,
+  "source": "src/c_api/generated/elementwise_real_arguments_bridge.f90",
+  "source_sha256": "1c36f318b22b0bee8e85e783f54e1624bede5ecbb2ee3b45753941995d2b5c5e"
+}

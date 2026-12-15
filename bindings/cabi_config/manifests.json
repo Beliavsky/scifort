@@ -793,5 +793,9 @@
   "elementwise_roots.json",
   "elementwise_minimize.json",
   "elementwise_root_refinement.json",
-  "elementwise_minimum_refinement.json"
+  "elementwise_minimum_refinement.json",
+  "elementwise_argument_ownership.json",
+  "elementwise_real_arguments.json",
+  "elementwise_argument_roots.json",
+  "elementwise_argument_minimize.json"
 ]

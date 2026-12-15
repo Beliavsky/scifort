@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/elementwise_real_arguments_bridge.f90",
+  "module": "scifort_elementwise_real_arguments_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_elementwise_real_arguments",
+  "header_guard": "SCIFORT_GENERATED_ELEMENTWISE_REAL_ARGUMENTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_values": {
+      "symbol": "scifort_elementwise_real_argument_from_values_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "rank_values",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n"
+        ],
+        "values_shape": [
+          "rank_values"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy one independently shaped real parameter snapshot.",
+      "argument_docs": {
+        "values": "flat parameter values in Fortran order",
+        "values_shape": "original parameter extents; empty means scalar",
+        "destination": "live destination snapshot; preserved on error",
+        "status": "zero success; allocation 8; invalid owner/shape 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "real_argument",
+          "release_symbol": "scifort_elementwise_real_argument_destroy"
+        }
+      },
+      "native_array_attributes": {
+        "values": [
+          "contiguous",
+          "target"
+        ]
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "flat value count",
+    "rank_values": "parameter rank, zero through fifteen"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/elementwise_real_arguments_generated.f90",
+    "header": "include/scifort_generated_elementwise_real_arguments.h",
+    "coverage": "bindings/cabi_config/elementwise_real_arguments_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/elementwise_argument_ownership.json"
+  ]
+}
