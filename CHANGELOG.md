@@ -60,6 +60,13 @@
   input for standalone C/Python builds of nonlinear root and least-squares APIs.
 - Retain the complete upstream license notices and required acknowledgment.
 
+## 2026-12-15 - Published typed and indexed elementwise interfaces
+
+- Publish five generated Python groups and six aggregate C header additions for
+  typed argument snapshots and eight typed/indexed solver methods.
+- Refresh coverage and standalone build metadata; verify deterministic generation,
+  prior-class compatibility, strict headers and the actual published Python classes.
+
 ## 2026-12-14 - Typed and indexed elementwise objectives
 
 - Generate eight root/minimum refinement and bracketing interfaces with integer
@@ -104,6 +111,11 @@
   construction and active-lane packing.
 - Cover scalar, strided, matrix, rank-fifteen, empty and broadcast snapshots,
   copy independence and repeated active-lane selection.
+
+## 2026-12-14 - Published bracketing test inputs
+
+- Run elementwise bracketing integration tests against the checked-in Python
+  bindings and build manifest, without temporary focused-generation artifacts.
 
 ## 2026-12-14 - Reviewed C extent ceilings
 
