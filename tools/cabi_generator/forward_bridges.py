@@ -383,10 +383,12 @@ def procedure(config,entry,tree,source,root,owned_types=None):
     character_result=None
     owned_result=None
     if 'owned_result' in entry:
-        if (not function or callbacks['adapters']
+        if (not function
                 or any(k in entry for k in ('result_record','result_argument','character_result',
                     'object_status','output_record'))):
             raise ValueError('owned_result needs a function without another result/completion protocol')
+        if any(not rule.get('capture_status') for rule in entry.get('callback_adapters',{}).values()):
+            raise ValueError('owned-result callbacks require captured failure status before commit')
     if 'result_integer_kind' in entry and (not function or any(k in entry for k in
             ('owned_result','result_record','character_result'))):
         raise ValueError('result_integer_kind requires an ordinary integer function result')

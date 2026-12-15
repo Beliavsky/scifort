@@ -113,11 +113,12 @@ int main(void){int status,shape[1]={3};double x[3]={1,2,3},y[2],shift=.5;
             run(['python',self.root/'check.py',self.root/'python',library],folder)
 
 
-PYTHON='''import ctypes as C,sys
+PYTHON='''import ctypes as C,sys,os,shutil
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0,sys.argv[1])
 from example._generated import Optional
+if os.name=='nt':directory=os.add_dll_directory(os.path.dirname(shutil.which('gfortran')))
 api=Optional(C.CDLL(sys.argv[2]))
 def reduce(x):
  assert not x.flags.writeable

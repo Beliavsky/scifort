@@ -6,16 +6,25 @@ import audit_parser
 import discover
 import generate
 import generation_cache
+import forward_callback_capture
 
 
 def prepare(rule,arg,tree,imports,config,root):
     fields={'source','module','interface','mode','pure','lifetime'}
     paired=isinstance(rule,dict) and bool({'category','result_category'} & set(rule))
     if paired:fields|={'category','result_category'}
-    if (not isinstance(rule,dict) or set(rule)!=fields or rule['mode']!='vector_reduction'
+    capture=isinstance(rule,dict) and rule.get('capture_status') is True
+    optional=isinstance(rule,dict) and rule.get('preserve_optional') is True
+    promoted=isinstance(rule,dict) and rule.get('promote_optional') is True
+    options={'capture_status','preserve_optional','promote_optional'}
+    if (not isinstance(rule,dict) or set(rule)-options!=fields or rule['mode']!='vector_reduction'
             or type(rule['pure']) is not bool or rule['lifetime']!='call'
-            or not arg.get('_procedure') or arg['optional']
-            or set(arg['attributes'])-{'intent(in)'}):
+            or not arg.get('_procedure') or arg['optional']!=(optional or promoted)
+            or set(arg['attributes'])-{'intent(in)','optional'}
+            or 'capture_status' in rule and not capture
+            or any(key in rule and rule[key] is not True for key in ('preserve_optional','promote_optional'))
+            or optional and promoted or (optional or promoted) and not capture
+            or capture and rule['pure']):
         raise ValueError('vector_reduction requires a required synchronous native function and reviewed purity')
     category=rule.get('category','real');result_category=rule.get('result_category','real')
     if paired and (category not in ('real','complex') or result_category not in ('real','complex')
@@ -51,6 +60,7 @@ def prepare(rule,arg,tree,imports,config,root):
             or set(inp.get('attributes',[]))!={'intent(in)'}
             or not numeric(out,result_category) or out.get('rank')!=0 or out.get('attributes')):
         raise ValueError('vector reduction requires a reviewed assumed-shape input and ordinary scalar result')
+    if capture:return captured_adapter(arg,kind,category,result_category,optional)
     if paired:return paired_adapter(arg,kind,category,result_category)
     interface='fb_reduce_real_1_'+('pure' if rule['pure'] else 'impure')
     lines=['    abstract interface',
@@ -86,3 +96,47 @@ def paired_adapter(arg,kind,category,result_category):
         '            call '+arg['name']+'(fb_values,fb_result)',
         '            fb_value=fb_result(1)','        end function '+adapter]
     return dict(interfaces={interface:lines},adapters=adapters,declarations=[],initialize=[],actual=adapter)
+
+
+def captured_interface_name(category='real',result_category='real'):
+    return 'fb_reduce_pair_'+category+'_'+result_category+'_1_status'
+
+
+def captured_adapter(arg,kind,category,result_category,optional):
+    """Pair a vector reduction with an explicit callback completion status."""
+    paired=captured_interface_name(category,result_category)
+    native='fb_reduce_native_'+category+'_'+result_category
+    adapter='fb_adapter_'+arg['name']
+    for name in (paired,native,adapter):generate.identifier(name)
+    interfaces={paired:[
+        '    abstract interface','        subroutine '+paired+'(values,result,fb_native_status)',
+        '            import '+kind,'            implicit none',
+        '            !! n=size(values)>=0; size(result)=1.',
+        '            '+category+'('+kind+'), intent(in) :: values(:) !! shape (n); borrowed vector',
+        '            '+result_category+'('+kind+'), intent(out) :: result(:) !! shape (1); reduction',
+        '            integer, intent(out) :: fb_native_status !! zero successful callback',
+        '        end subroutine '+paired,'    end interface'],
+        native:['    abstract interface','        function '+native+'(values) result(value)',
+        '            import '+kind,'            implicit none',
+        '            !! n=size(values)>=0.',
+        '            '+category+'('+kind+'), intent(in) :: values(:) !! shape (n); borrowed vector',
+        '            '+result_category+'('+kind+') :: value !! scalar reduction',
+        '        end function '+native,'    end interface']}
+    callback,actual,declarations,initialize=forward_callback_capture.prepare(
+        arg['name'],paired,native,adapter,optional)
+    arg.update(type='procedure('+paired+')',attributes=['intent(in)']+(['optional'] if optional else []),
+               optional=optional,_paired_procedure=paired)
+    body=['        recursive function '+adapter+'(values) result(value)',
+        '            !! n=size(values)>=0; borrowed elements retain native order.',
+        '            '+category+'('+kind+'), intent(in) :: values(:) !! shape (n); callback input',
+        '            '+result_category+'('+kind+') :: value !! scalar callback result',
+        '            '+result_category+'('+kind+') :: output(1)',
+        '            integer :: callback_status','            value=0',
+        '            if (fb_callback_failure/=0) return',
+        '            output=0','            callback_status=0',
+        '            call '+callback+'(values,output,callback_status)',
+        '            if (callback_status/=0) then',
+        '                fb_callback_failure=callback_status','                return','            end if',
+        '            value=output(1)','        end function '+adapter]
+    return dict(interfaces=interfaces,adapters=body,declarations=declarations,
+                initialize=initialize,actual=actual)

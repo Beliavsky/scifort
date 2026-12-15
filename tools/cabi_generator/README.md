@@ -1,5 +1,42 @@
 # C ABI generator prototype
 
+## Captured callback status before owned-result commit
+
+An `array_subroutine` callback rule may set `capture_status: true` when the
+original native callback has no status argument. The generated paired interface
+adds a trailing default-integer `fb_native_status`. Its C callback policy uses
+`native_status_argument: "fb_native_status"`, the generated interface name ending
+in `_status`, and the existing positive `error_status`. The external C callback
+still returns its ordinary integer outcome; the C adapter fills the paired
+Fortran status. Python callbacks return values or raise as before.
+
+The forwarding adapter retains the original native signature. It records the
+first callback failure in invocation-local state and suppresses subsequent
+foreign callbacks. Native output arrays are initialized to zero before calls and
+reset on failure; they are discarded with the failed operation. The provider may
+continue internally until it returns. The bridge tests the captured status before
+completion checks and any owned-result replacement. `owned_result` entries with
+adapted callbacks require this explicit capture review for every callback.
+
+`capture_status` is mutually exclusive with `native_status_argument` in the
+forwarding rule: the latter already describes a status in the original native
+interface. Optional callbacks retain the existing `preserve_optional: true` or
+`promote_optional: true` review. Captured `vector_reduction` callbacks also support
+these presence rules, require reviewed non-pure callbacks, and use a paired array
+output of length one before returning the scalar to the native provider.
+
+These rules preserve ordinary numerical failure records according to the
+consuming project's completion policy; they do not equate convergence with
+transport success. The caller must retain a live owned-result destination
+throughout the operation and must not close or mutate it from a callback.
+Snapshot input owners retain their separate documented lifetime rules.
+
+`test_forward_captured_array_status.py` and
+`test_forward_captured_reduction_status.py` compile independent real callback
+fixtures in checked and optimized Fortran/C11/C++11/Python builds. They verify
+unchanged owned values after callback failure, absence and promotion, exact Python
+exception identity, short-circuiting, empty inputs, nesting and threaded calls.
+
 ## Reviewed C extent ceilings
 
 An explicit-array entry can set `dimension_maxima` to a nonempty mapping of its

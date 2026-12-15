@@ -1,3 +1,12 @@
+## 2026-12-14 - Captured callback failure before owned-result commit
+
+- Add opt-in status capture to numeric array callbacks and vector reductions,
+  preserving original native interfaces and reviewed optional callback presence.
+- Reject uncaptured owned-result callback combinations; check captured failures
+  before replacing result owners and suppress further foreign calls after failure.
+- Verify rollback, exceptions, absence, nesting and concurrency with independent
+  checked/optimized Fortran, C11, C++11 and Python fixtures.
+
 ## 2026-12-14 - Pinned MINPACK standalone build input
 
 - Declare the existing MINPACK dependency as a pinned, source/license-hashed
