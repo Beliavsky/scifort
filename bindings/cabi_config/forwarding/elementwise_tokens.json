@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source": "src/c_api/elementwise_token_native.f90",
+  "native_module": "scifort_elementwise_token_native",
+  "module": "scifort_elementwise_tokens_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "status_argument": "status",
+  "invalid_status": 9,
+  "output": "src/c_api/generated/elementwise_tokens_bridge.f90",
+  "ownership_registry": "bindings/cabi_config/forwarding/elementwise_token_ownership.json",
+  "entries": [
+    {
+      "name": "from_identifiers",
+      "target": "token_argument_from",
+      "description": "Copy integer value identifiers and their independently shaped parameter dimensions.",
+      "shapes": {
+        "tokens": [
+          "n"
+        ],
+        "token_shape": [
+          "ndim"
+        ]
+      },
+      "argument_docs": {
+        "tokens": "caller-defined value identifiers in Fortran order",
+        "token_shape": "nonnegative original extents; empty shape denotes one scalar",
+        "destination": "live destination owner; preserved on rejection",
+        "status": "zero copied; one invalid parameter shape; allocation 8; invalid transport 9"
+      },
+      "owned_result": {
+        "argument": "destination",
+        "type": "token_argument",
+        "completion": {
+          "component": "status"
+        }
+      }
+    }
+  ]
+}

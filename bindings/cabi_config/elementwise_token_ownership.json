@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/elementwise_token_ownership.f90",
+  "module": "scifort_elementwise_token_ownership",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_elementwise_token_ownership",
+  "header_guard": "SCIFORT_GENERATED_ELEMENTWISE_TOKEN_OWNERSHIP_H",
+  "functions": {},
+  "excluded": {
+    "fb_owned_type_token_argument": "Internal value; C uses an opaque handle.",
+    "fb_owned_box_token_argument": "Internal owner; C uses an opaque handle."
+  },
+  "subroutines": {
+    "token_argument_create": {
+      "symbol": "scifort_elementwise_token_argument_create",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage owned caller-defined identifier/shape snapshots.",
+      "opaque_handles": {
+        "handle": {
+          "type": "token_argument",
+          "release_symbol": "scifort_elementwise_token_argument_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    },
+    "token_argument_destroy": {
+      "symbol": "scifort_elementwise_token_argument_destroy",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Manage owned caller-defined identifier/shape snapshots.",
+      "opaque_handles": {
+        "handle": {
+          "type": "token_argument",
+          "release_symbol": "scifort_elementwise_token_argument_destroy"
+        }
+      },
+      "argument_docs": {
+        "handle": "caller-owned native handle slot",
+        "status": "zero success; invalid transport 9; allocation failure 8"
+      }
+    }
+  },
+  "argument_docs": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/elementwise_token_ownership_generated.f90",
+    "header": "include/scifort_generated_elementwise_token_ownership.h",
+    "coverage": "bindings/cabi_config/elementwise_token_ownership_coverage.json",
+    "shape_documentation": "docs/elementwise_token_ownership_shapes.md"
+  }
+}

@@ -797,5 +797,11 @@
   "elementwise_argument_ownership.json",
   "elementwise_real_arguments.json",
   "elementwise_argument_roots.json",
-  "elementwise_argument_minimize.json"
+  "elementwise_argument_minimize.json",
+  "elementwise_token_ownership.json",
+  "elementwise_tokens.json",
+  "elementwise_typed_roots.json",
+  "elementwise_typed_minimize.json",
+  "elementwise_indexed_roots.json",
+  "elementwise_indexed_minimize.json"
 ]

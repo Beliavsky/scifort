@@ -1,0 +1,591 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/elementwise_typed_roots_bridge.f90",
+  "module": "scifort_elementwise_typed_roots_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_elementwise_typed_roots",
+  "header_guard": "SCIFORT_GENERATED_ELEMENTWISE_TYPED_ROOTS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "bracket_root_typed": {
+      "symbol": "scifort_elementwise_typed_roots_bracket_root_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_xl",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_xr",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_fl",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_fr",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_nfev",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_nit",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_native_status",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_success",
+          "minimum": 0
+        },
+        {
+          "name": "n_xr0",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xr0",
+          "minimum": 0
+        },
+        {
+          "name": "n_xmin",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xmin",
+          "minimum": 0
+        },
+        {
+          "name": "n_xmax",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xmax",
+          "minimum": 0
+        },
+        {
+          "name": "n_factor",
+          "minimum": 0
+        },
+        {
+          "name": "rank_factor",
+          "minimum": 0
+        },
+        {
+          "name": "narguments",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "xl0": [
+          "n"
+        ],
+        "batch_shape": [
+          "ndim"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "xr0": [
+          "n_xr0"
+        ],
+        "shape_xr0": [
+          "rank_xr0"
+        ],
+        "xmin": [
+          "n_xmin"
+        ],
+        "shape_xmin": [
+          "rank_xmin"
+        ],
+        "xmax": [
+          "n_xmax"
+        ],
+        "shape_xmax": [
+          "rank_xmax"
+        ],
+        "factor": [
+          "n_factor"
+        ],
+        "shape_factor": [
+          "rank_factor"
+        ],
+        "arguments": [
+          "narguments"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native typed parameter callbacks through integer metadata.",
+      "argument_docs": {
+        "batch_shape": "nonnegative grid extents in Fortran axis order",
+        "factor": "optional finite factors >1; trailing-axis native broadcasting",
+        "maxiter": "shared expansion limit >=0; native default when absent",
+        "used": "number of returned lane records",
+        "status": "zero transport success; nine invalid metadata or capacity",
+        "xl0": "initial points in flat Fortran element order",
+        "xl": "left endpoint of the discovered or searched interval",
+        "xr": "right endpoint of the discovered or searched interval",
+        "fl": "objective value at xl",
+        "fr": "objective value at xr",
+        "nfev": "number of function evaluations",
+        "nit": "number of expansion iterations",
+        "native_status": "0, -1, -2, -3, or -5",
+        "success": "true if an endpoint vanishes or signs differ; zero false, one true",
+        "xr0": "optional flat xr0 values; native trailing-axis broadcasting",
+        "shape_xr0": "nonnegative xr0 extents; empty shape denotes scalar",
+        "xmin": "optional flat xmin values; native trailing-axis broadcasting",
+        "shape_xmin": "nonnegative xmin extents; empty shape denotes scalar",
+        "xmax": "optional flat xmax values; native trailing-axis broadcasting",
+        "shape_xmax": "nonnegative xmax extents; empty shape denotes scalar",
+        "has_factor": "zero absent; one present",
+        "has_maxiter": "zero absent; one present",
+        "has_xr0": "zero absent; one present",
+        "has_xmin": "zero absent; one present",
+        "has_xmax": "zero absent; one present",
+        "shape_factor": "nonnegative factor extents; empty shape denotes scalar",
+        "arguments": "borrowed list of parameter snapshot handles",
+        "narguments": "number of independently shaped parameters",
+        "f_typed": "borrowed objective receiving points and value identifiers",
+        "f_typed_context": "borrowed caller-owned value lookup context"
+      },
+      "optional_scalars": {
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "xr0": "has_xr0",
+        "xmin": "has_xmin",
+        "xmax": "has_xmax",
+        "factor": "has_factor"
+      },
+      "native_array_attributes": {
+        "xr0": [
+          "contiguous",
+          "target"
+        ],
+        "xmin": [
+          "contiguous",
+          "target"
+        ],
+        "xmax": [
+          "contiguous",
+          "target"
+        ],
+        "factor": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "f_typed": {
+          "interface": "fb_arrays_multir1ni2nr1t",
+          "signature": "arrays_to_arrays",
+          "context": "f_typed_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "dimension_maxima": {
+        "n": 1073741823
+      },
+      "borrowed_handle_arrays": {
+        "arguments": {
+          "type": "token_argument",
+          "release_symbol": "scifort_elementwise_token_argument_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "arguments"
+      ]
+    },
+    "find_root_typed": {
+      "symbol": "scifort_elementwise_typed_roots_find_root_f64",
+      "dimensions": [
+        {
+          "name": "endpoints",
+          "minimum": 2
+        },
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_x",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_f_x",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_xl",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_xr",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_fl",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_fr",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_nit",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_nfev",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_native_status",
+          "minimum": 0
+        },
+        {
+          "name": "capacity_success",
+          "minimum": 0
+        },
+        {
+          "name": "n_xatol",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xatol",
+          "minimum": 0
+        },
+        {
+          "name": "n_xrtol",
+          "minimum": 0
+        },
+        {
+          "name": "rank_xrtol",
+          "minimum": 0
+        },
+        {
+          "name": "n_fatol",
+          "minimum": 0
+        },
+        {
+          "name": "rank_fatol",
+          "minimum": 0
+        },
+        {
+          "name": "n_frtol",
+          "minimum": 0
+        },
+        {
+          "name": "rank_frtol",
+          "minimum": 0
+        },
+        {
+          "name": "narguments",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "bracket": [
+          "endpoints",
+          "n"
+        ],
+        "batch_shape": [
+          "ndim"
+        ],
+        "x": [
+          "capacity_x"
+        ],
+        "f_x": [
+          "capacity_f_x"
+        ],
+        "xl": [
+          "capacity_xl"
+        ],
+        "xr": [
+          "capacity_xr"
+        ],
+        "fl": [
+          "capacity_fl"
+        ],
+        "fr": [
+          "capacity_fr"
+        ],
+        "nit": [
+          "capacity_nit"
+        ],
+        "nfev": [
+          "capacity_nfev"
+        ],
+        "native_status": [
+          "capacity_native_status"
+        ],
+        "success": [
+          "capacity_success"
+        ],
+        "xatol": [
+          "n_xatol"
+        ],
+        "shape_xatol": [
+          "rank_xatol"
+        ],
+        "xrtol": [
+          "n_xrtol"
+        ],
+        "shape_xrtol": [
+          "rank_xrtol"
+        ],
+        "fatol": [
+          "n_fatol"
+        ],
+        "shape_fatol": [
+          "rank_fatol"
+        ],
+        "frtol": [
+          "n_frtol"
+        ],
+        "shape_frtol": [
+          "rank_frtol"
+        ],
+        "arguments": [
+          "narguments"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "recursive_adapter": true,
+      "shape_contract": true,
+      "description": "Forward native typed parameter callbacks through integer metadata.",
+      "argument_docs": {
+        "batch_shape": "nonnegative grid extents in Fortran axis order",
+        "maxiter": "shared refinement limit >=0; native default when absent",
+        "used": "number of returned lane records",
+        "status": "zero transport success; nine invalid metadata or capacity",
+        "bracket": "initial bracket columns in Fortran element order",
+        "x": "best current root estimate",
+        "f_x": "function value at x",
+        "xl": "left endpoint of current bracket",
+        "xr": "right endpoint of current bracket",
+        "fl": "function value at xl",
+        "fr": "function value at xr",
+        "nit": "refinement iterations",
+        "nfev": "scalar function evaluations",
+        "native_status": "0/-1/-2/-3/-4 or -5 invalid input",
+        "success": "true when convergence criterion is met; zero false, one true",
+        "xatol": "optional flat xatol values; native trailing-axis broadcasting",
+        "shape_xatol": "nonnegative xatol extents; empty shape denotes scalar",
+        "xrtol": "optional flat xrtol values; native trailing-axis broadcasting",
+        "shape_xrtol": "nonnegative xrtol extents; empty shape denotes scalar",
+        "fatol": "optional flat fatol values; native trailing-axis broadcasting",
+        "shape_fatol": "nonnegative fatol extents; empty shape denotes scalar",
+        "frtol": "optional flat frtol values; native trailing-axis broadcasting",
+        "shape_frtol": "nonnegative frtol extents; empty shape denotes scalar",
+        "callback": "borrowed scalar lane record; stop code zero continue, one stop",
+        "has_maxiter": "zero absent; one present",
+        "has_xatol": "zero absent; one present",
+        "has_xrtol": "zero absent; one present",
+        "has_fatol": "zero absent; one present",
+        "has_frtol": "zero absent; one present",
+        "callback_context": "borrowed lane callback context",
+        "arguments": "borrowed list of parameter snapshot handles",
+        "narguments": "number of independently shaped parameters",
+        "f_typed": "borrowed objective receiving points and value identifiers",
+        "f_typed_context": "borrowed caller-owned value lookup context"
+      },
+      "optional_scalars": {
+        "maxiter": "has_maxiter"
+      },
+      "optional_arrays": {
+        "xatol": "has_xatol",
+        "xrtol": "has_xrtol",
+        "fatol": "has_fatol",
+        "frtol": "has_frtol"
+      },
+      "native_array_attributes": {
+        "xatol": [
+          "contiguous",
+          "target"
+        ],
+        "xrtol": [
+          "contiguous",
+          "target"
+        ],
+        "fatol": [
+          "contiguous",
+          "target"
+        ],
+        "frtol": [
+          "contiguous",
+          "target"
+        ]
+      },
+      "callbacks": {
+        "callback": {
+          "interface": "fb_record_arrays_fa56f03aea194990e682",
+          "signature": "arrays_to_arrays",
+          "context": "callback_context",
+          "error_status": 8,
+          "native_status_argument": "fb_native_status",
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        },
+        "f_typed": {
+          "interface": "fb_arrays_multir1ni2nr1t",
+          "signature": "arrays_to_arrays",
+          "context": "f_typed_context",
+          "error_status": 8,
+          "arguments": [
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "in"
+            },
+            {
+              "category": "integer",
+              "rank": 2,
+              "intent": "in"
+            },
+            {
+              "category": "real",
+              "rank": 1,
+              "intent": "out"
+            }
+          ]
+        }
+      },
+      "nullable_callbacks": [
+        "callback"
+      ],
+      "dimension_maxima": {
+        "n": 1073741823,
+        "endpoints": 2
+      },
+      "borrowed_handle_arrays": {
+        "arguments": {
+          "type": "token_argument",
+          "release_symbol": "scifort_elementwise_token_argument_destroy"
+        }
+      },
+      "callback_input_handles": [
+        "arguments"
+      ]
+    }
+  },
+  "argument_docs": {
+    "n": "caller extent or capacity, >=0",
+    "ndim": "caller extent or capacity, >=0",
+    "capacity_xl": "caller extent or capacity, >=0",
+    "capacity_xr": "caller extent or capacity, >=0",
+    "capacity_fl": "caller extent or capacity, >=0",
+    "capacity_fr": "caller extent or capacity, >=0",
+    "capacity_nfev": "caller extent or capacity, >=0",
+    "capacity_nit": "caller extent or capacity, >=0",
+    "capacity_native_status": "caller extent or capacity, >=0",
+    "capacity_success": "caller extent or capacity, >=0",
+    "n_xr0": "caller extent or capacity, >=0",
+    "rank_xr0": "caller extent or capacity, >=0",
+    "n_xmin": "caller extent or capacity, >=0",
+    "rank_xmin": "caller extent or capacity, >=0",
+    "n_xmax": "caller extent or capacity, >=0",
+    "rank_xmax": "caller extent or capacity, >=0",
+    "n_args": "caller extent or capacity, >=0",
+    "rank_args": "caller extent or capacity, >=0",
+    "n_factor": "caller extent or capacity, >=0",
+    "rank_factor": "caller extent or capacity, >=0",
+    "endpoints": "caller extent or capacity, >=0",
+    "capacity_x": "caller extent or capacity, >=0",
+    "capacity_f_x": "caller extent or capacity, >=0",
+    "n_xatol": "caller extent or capacity, >=0",
+    "rank_xatol": "caller extent or capacity, >=0",
+    "n_xrtol": "caller extent or capacity, >=0",
+    "rank_xrtol": "caller extent or capacity, >=0",
+    "n_fatol": "caller extent or capacity, >=0",
+    "rank_fatol": "caller extent or capacity, >=0",
+    "n_frtol": "caller extent or capacity, >=0",
+    "rank_frtol": "caller extent or capacity, >=0"
+  },
+  "omit_internal_implementations": [
+    "bracket_root_typed",
+    "find_root_typed"
+  ],
+  "outputs": {
+    "fortran": "src/c_api/generated/elementwise_typed_roots_generated.f90",
+    "header": "include/scifort_generated_elementwise_typed_roots.h",
+    "coverage": "bindings/cabi_config/elementwise_typed_roots_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/elementwise_token_ownership.json"
+  ]
+}

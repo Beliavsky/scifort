@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "fb_owned_box_token_argument",
+      "reason": "Internal owner; C uses an opaque handle.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fb_owned_type_token_argument",
+      "reason": "Internal value; C uses an opaque handle.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_elementwise_token_argument_destroy",
+          "type": "token_argument"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "token_argument_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elementwise_token_argument_create"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_elementwise_token_argument_destroy",
+          "type": "token_argument"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "token_argument_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elementwise_token_argument_destroy"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/generated/elementwise_token_ownership.f90",
+  "source_sha256": "1fbd13f06715b8796851ee2ba071307dadcf1eaac32c7844b6db55cec899fbcd"
+}

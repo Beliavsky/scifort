@@ -1,3 +1,14 @@
+## Typed/indexed foreign argument interfaces (2026-12-14)
+
+The identifier ownership record, flat-grid/snapshot preparation, numeric callback
+adapters, reviewed policies, Python value retention/indexing and native/C/Python
+fixtures are original MIT interface code. They use existing native typed argument
+construction, broadcasting, packing and vectorized solver APIs. The numerical
+controllers and their BSD-3-Clause notices are unchanged. No external algorithm,
+coefficient, upstream source or additional dependency was imported. The reference
+fixture calls original shaped native APIs with integer, character, logical and
+derived-type arguments and elementary polynomial objectives.
+
 ## Independently shaped real argument interfaces (2026-12-14)
 
 The parameter ownership record, flat preparation procedures, reviewed policies,

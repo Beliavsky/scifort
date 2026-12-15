@@ -1,3 +1,14 @@
+## 2026-12-14 - Typed and indexed elementwise objectives
+
+- Generate eight root/minimum refinement and bracketing interfaces with integer
+  identifier snapshots and original-source indexed callbacks.
+- Retain exact Python/NumPy parameter values, independent shapes, explicit owner
+  lifetimes, read-only callback arrays and per-call source retention.
+- Compare every lane field and callback count with the original shaped native
+  typed/indexed APIs, including int64, character, logical and derived-type data.
+- Cover arbitrary Python integers, Unicode strings, object identity, empty and
+  rank-fifteen shapes, stopping, exceptions, closure, nesting and concurrency.
+
 ## 2026-12-14 - Independently shaped real argument interfaces
 
 - Generate owned real argument snapshots, rank-zero through rank-fifteen copying,

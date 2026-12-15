@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "module": "scifort_elementwise_token_ownership",
+  "status_argument": "status",
+  "owned_types": {
+    "token_argument": {
+      "source": "src/c_api/elementwise_token_native.f90",
+      "module": "scifort_elementwise_token_native",
+      "type": "token_argument",
+      "create": "token_argument_create",
+      "destroy": "token_argument_destroy",
+      "copy_policy": "allocatable_value",
+      "allocation_status": 8,
+      "component_types": []
+    }
+  },
+  "output": "src/c_api/generated/elementwise_token_ownership.f90"
+}

@@ -41657,6 +41657,201 @@
       "defaults": {},
       "dimension_defaults": {},
       "output_dimensions": {}
+    },
+    "elementwise_typed_roots": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_typed_roots.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_root_typed": {
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0,
+          "n_factor": 0
+        },
+        "find_root_typed": {
+          "n_xatol": 0,
+          "n_xrtol": 0,
+          "n_fatol": 0,
+          "n_frtol": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_root_typed": {
+          "capacity_xl": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fr": 0,
+          "capacity_nfev": 0,
+          "capacity_nit": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        },
+        "find_root_typed": {
+          "capacity_x": 0,
+          "capacity_f_x": 0,
+          "capacity_xl": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
+    },
+    "elementwise_typed_minimize": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_typed_minimize.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_minimum_typed": {
+          "n_xl0": 0,
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0,
+          "n_factor": 0
+        },
+        "find_minimum_typed": {
+          "n_xatol": 0,
+          "n_xrtol": 0,
+          "n_fatol": 0,
+          "n_frtol": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_minimum_typed": {
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        },
+        "find_minimum_typed": {
+          "capacity_x": 0,
+          "capacity_f_x": 0,
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
+    },
+    "elementwise_indexed_roots": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_indexed_roots.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_root_indexed": {
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0,
+          "n_factor": 0
+        },
+        "find_root_indexed": {
+          "n_xatol": 0,
+          "n_xrtol": 0,
+          "n_fatol": 0,
+          "n_frtol": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_root_indexed": {
+          "capacity_xl": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fr": 0,
+          "capacity_nfev": 0,
+          "capacity_nit": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        },
+        "find_root_indexed": {
+          "capacity_x": 0,
+          "capacity_f_x": 0,
+          "capacity_xl": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
+    },
+    "elementwise_indexed_minimize": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_indexed_minimize.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {
+        "bracket_minimum_indexed": {
+          "n_xl0": 0,
+          "n_xr0": 0,
+          "n_xmin": 0,
+          "n_xmax": 0,
+          "n_factor": 0
+        },
+        "find_minimum_indexed": {
+          "n_xatol": 0,
+          "n_xrtol": 0,
+          "n_fatol": 0,
+          "n_frtol": 0
+        }
+      },
+      "output_dimensions": {
+        "bracket_minimum_indexed": {
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        },
+        "find_minimum_indexed": {
+          "capacity_x": 0,
+          "capacity_f_x": 0,
+          "capacity_xl": 0,
+          "capacity_xm": 0,
+          "capacity_xr": 0,
+          "capacity_fl": 0,
+          "capacity_fm": 0,
+          "capacity_fr": 0,
+          "capacity_nit": 0,
+          "capacity_nfev": 0,
+          "capacity_native_status": 0,
+          "capacity_success": 0
+        }
+      }
+    },
+    "elementwise_tokens": {
+      "manifests": [
+        "bindings/cabi_config/elementwise_token_ownership.json",
+        "bindings/cabi_config/elementwise_tokens.json"
+      ],
+      "defaults": {},
+      "dimension_defaults": {},
+      "output_dimensions": {}
     }
   },
   "reduction_facades": {

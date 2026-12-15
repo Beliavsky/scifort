@@ -281,6 +281,8 @@ Never trade away correctness or provenance merely to add more functions.
   also opt into the prototype.
   Reviewed flat elementwise bracketing, refinement and packed objective bridges
   also opt into the prototype.
+  Reviewed independently shaped real and foreign-identifier argument ownership,
+  typed/indexed callback and flat solver bridges also opt into the prototype.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

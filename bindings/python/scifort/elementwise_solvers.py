@@ -13,6 +13,8 @@ GROUPS=('elementwise_roots','elementwise_minimize')
 REFINEMENT_GROUPS=('elementwise_root_refinement','elementwise_minimum_refinement')
 VECTORIZED_GROUPS=('elementwise_vectorized_roots','elementwise_vectorized_minimize')
 ARGUMENT_GROUPS=('elementwise_argument_roots','elementwise_argument_minimize')
+TOKEN_GROUPS=('elementwise_typed_roots','elementwise_typed_minimize',
+              'elementwise_indexed_roots','elementwise_indexed_minimize')
 REFINEMENT_FIELDS=MappingProxyType({
     'find_root':('x','f_x','xl','xr','fl','fr'),
     'find_minimum':('x','f_x','xl','xm','xr','fl','fm','fr'),
@@ -20,12 +22,19 @@ REFINEMENT_FIELDS=MappingProxyType({
     'find_minimum_vectorized':('x','f_x','xl','xm','xr','fl','fm','fr'),
     'find_root_arguments':('x','f_x','xl','xr','fl','fr'),
     'find_minimum_arguments':('x','f_x','xl','xm','xr','fl','fm','fr')})
+REFINEMENT_FIELDS=MappingProxyType({**REFINEMENT_FIELDS,**{
+    method+'_'+mode:REFINEMENT_FIELDS[method]
+    for method in ('find_root','find_minimum') for mode in ('typed','indexed')}})
 POINTS=MappingProxyType({'bracket_root':'xl0','bracket_minimum':'xm0',
                          'find_root':'bracket','find_minimum':'bracket',
                          'find_root_vectorized':'bracket','find_minimum_vectorized':'bracket',
                          'bracket_root_vectorized':'xl0','bracket_minimum_vectorized':'xm0',
                          'find_root_arguments':'bracket','find_minimum_arguments':'bracket',
                          'bracket_root_arguments':'xl0','bracket_minimum_arguments':'xm0'})
+POINTS=MappingProxyType({**POINTS,**{method+'_'+mode:initial
+    for method,initial in (('find_root','bracket'),('find_minimum','bracket'),
+                           ('bracket_root','xl0'),('bracket_minimum','xm0'))
+    for mode in ('typed','indexed')}})
 
 
 @dataclass(frozen=True)
@@ -60,7 +69,8 @@ class ElementwiseSolvers:
     def __init__(self,api):
         self._methods={}
         self._argument_owner=getattr(api,'elementwise_arguments',None)
-        for group in (*GROUPS,*REFINEMENT_GROUPS,*VECTORIZED_GROUPS,*ARGUMENT_GROUPS):
+        self._token_owner=getattr(api,'elementwise_tokens',None)
+        for group in (*GROUPS,*REFINEMENT_GROUPS,*VECTORIZED_GROUPS,*ARGUMENT_GROUPS,*TOKEN_GROUPS):
             bridge=getattr(api,group) if group in GROUPS else getattr(api,group,None)
             if bridge is None:continue
             for name,spec in bridge._specs.items():
@@ -73,11 +83,15 @@ class ElementwiseSolvers:
                                   or parameter.name=='f_args' and group not in ARGUMENT_GROUPS else parameter
                                   for parameter in signature(native).parameters.values()
                                   if parameter.name in visible])
-                if group in (*VECTORIZED_GROUPS,*ARGUMENT_GROUPS):
+                if group in (*VECTORIZED_GROUPS,*ARGUMENT_GROUPS,*TOKEN_GROUPS):
                     parameters=list(public.parameters.values())
                     by_name={parameter.name:parameter for parameter in parameters}
-                    positional=(('f_args',POINTS[name],'arguments') if group in ARGUMENT_GROUPS
-                                else ('f',POINTS[name]))
+                    if group in TOKEN_GROUPS:
+                        objective='f_indexed' if name.endswith('_indexed') else 'f_typed'
+                        positional=(objective,POINTS[name],'arguments')
+                    else:
+                        positional=(('f_args',POINTS[name],'arguments') if group in ARGUMENT_GROUPS
+                                    else ('f',POINTS[name]))
                     leading=[by_name[arg].replace(kind=by_name[arg].POSITIONAL_OR_KEYWORD,
                         default=by_name[arg].empty) for arg in positional]
                     trailing=[parameter.replace(kind=parameter.KEYWORD_ONLY) for parameter in parameters
@@ -107,6 +121,11 @@ class ElementwiseSolvers:
             raise
         return handle
 
+    def typed_argument(self,values):
+        """Retain exact Python/NumPy values with an owned native shape/ID snapshot."""
+        from ._elementwise_tokens import make_argument
+        return make_argument(self._token_owner,values)
+
     @property
     def methods(self):
         return tuple(sorted(self._methods))
@@ -129,6 +148,12 @@ class ElementwiseSolvers:
         bridge,spec,public=self._methods[name]
         bound=public.bind(*args,**kwargs)
         inputs=dict(bound.arguments)
+        if name.endswith(('_typed','_indexed')):
+            from ._elementwise_tokens import adapt_arguments
+            indexed=name.endswith('_indexed')
+            objective='f_indexed' if indexed else 'f_typed'
+            inputs['arguments'],inputs[objective]=adapt_arguments(
+                inputs['arguments'],inputs[objective],indexed=indexed)
         initial=POINTS[name]
 
         def real_array(value,label):

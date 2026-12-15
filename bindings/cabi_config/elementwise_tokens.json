@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/generated/elementwise_tokens_bridge.f90",
+  "module": "scifort_elementwise_tokens_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_elementwise_tokens",
+  "header_guard": "SCIFORT_GENERATED_ELEMENTWISE_TOKENS_H",
+  "functions": {},
+  "excluded": {},
+  "subroutines": {
+    "from_identifiers": {
+      "symbol": "scifort_elementwise_token_argument_from_identifiers",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "tokens": [
+          "n"
+        ],
+        "token_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "shape_contract": true,
+      "recursive_adapter": true,
+      "description": "Copy integer value identifiers and their independently shaped parameter dimensions.",
+      "argument_docs": {
+        "tokens": "caller-defined value identifiers in Fortran order",
+        "token_shape": "nonnegative original extents; empty shape denotes one scalar",
+        "destination": "live destination owner; preserved on rejection",
+        "status": "zero copied; one invalid parameter shape; allocation 8; invalid transport 9"
+      },
+      "opaque_handles": {
+        "destination": {
+          "type": "token_argument",
+          "release_symbol": "scifort_elementwise_token_argument_destroy"
+        }
+      },
+      "dimension_maxima": {
+        "ndim": 15
+      }
+    }
+  },
+  "argument_docs": {
+    "n": "identifier count",
+    "ndim": "parameter rank, zero through fifteen"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/elementwise_tokens_generated.f90",
+    "header": "include/scifort_generated_elementwise_tokens.h",
+    "coverage": "bindings/cabi_config/elementwise_tokens_coverage.json"
+  },
+  "opaque_releases": [
+    "bindings/cabi_config/elementwise_token_ownership.json"
+  ]
+}
